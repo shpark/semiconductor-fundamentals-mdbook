@@ -40,7 +40,7 @@ All figures share one plain style, like a datasheet. Keep to it:
 - One filled arrowhead. Names of blocks and states may be bold; nothing else is.
 - Plots: axis lines at the left and bottom, ticks outside, a pale grid, and titles like "Clock frequency (GHz)". The first curve is solid, the second dashed, the third dotted.
 - Waveforms: signal names at the left, time axis on top, sloped edges. Grey: may be changing. Dark grey: undecided. Dotted box: setup or hold time.
-- Resistors are rectangles. A dot marks joined wires.
+- Resistors are zigzags. Rectangles are blocks or physical parts, never resistors. A dot marks joined wires.
 
 All figures are inline SVG and follow the light or dark theme (`theme/diagrams.css`).
 

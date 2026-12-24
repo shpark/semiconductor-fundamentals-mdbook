@@ -545,6 +545,7 @@ def terminations(f):
     f.text(205, 50, "about 40 Ω")
     f.text(128, 110, "driver 10 Ω")
     f.text(578, 110, "receiver")
+    f.text(128, 240, "driver")
     f.text(578, 240, "receiver")
     f.text(496, 245, "50 Ω", "end")
     f.text(538, 285, "termination voltage", "start")
@@ -660,7 +661,7 @@ def probe_ground(f):
     f.line((434, 72), (456, 82), (456, 110))
     for x in (62, 150, 422, 456):
         f.dot(x, 110)
-    for x, y, s in ((62, 130, "signal"), (150, 130, "ground"), (408, 130, "signal"), (470, 130, "ground"), (106, 156, "large loop"), (439, 156, "small loop"),
+    for x, y, s in ((62, 10, "probe"), (422, 10, "probe"), (62, 130, "signal"), (150, 130, "ground"), (408, 130, "signal"), (470, 130, "ground"), (106, 156, "large loop"), (439, 156, "small loop"),
                     (270, 156, "screen: ringing"), (626, 156, "screen: nearly clean"), (370, 192, "Both probes look at the same signal.")):
         f.text(x, y, s)
     f.path("M 190 110 L 215 110 L 222 30 C 228 0 234 90 242 84 C 250 40 256 38 262 62 C 268 78 274 74 280 60 C 286 50 292 56 300 60 L 350 60")

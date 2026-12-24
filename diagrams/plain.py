@@ -162,8 +162,9 @@ class Fig:
 
     # circuit symbols, 1.6 px lines, one size
     def resistor(self, x, y, upright=False):
-        """Rectangle of 48 x 18 px around (x, y). Wires end 24 px from the centre."""
-        self.rect(*((x - 9, y - 24, 18, 48) if upright else (x - 24, y - 9, 48, 18)))
+        """Zigzag, 48 px long, around (x, y). Wires end 24 px from the centre."""
+        p = ((-24, 0), (-20, -8), (-12, 8), (-4, -8), (4, 8), (12, -8), (20, 8), (24, 0))
+        self.line(*[(x + b, y + a) if upright else (x + a, y + b) for a, b in p])
 
     def ground(self, x, y):
         for w, d in ((12, 0), (7.5, 5), (3, 10)):

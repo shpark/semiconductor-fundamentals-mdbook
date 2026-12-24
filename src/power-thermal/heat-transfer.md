@@ -102,11 +102,11 @@ In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
 <text class="name" x="620" y="42" text-anchor="middle">Air</text>
 <text x="620" y="61" text-anchor="middle">25 °C</text>
 <path class="wave" fill="none" d="M 80 80 L 181 80"/>
-<rect class="wave" x="181" y="71" width="48" height="18"/>
+<path class="wave" fill="none" d="M 181 80 L 185 72 L 193 88 L 201 72 L 209 88 L 217 72 L 225 88 L 229 80"/>
 <path class="wave" fill="none" d="M 229 80 L 330 80"/>
 <text x="205" y="110" text-anchor="middle">0.5 K/W</text>
 <path class="wave" fill="none" d="M 330 80 L 451 80"/>
-<rect class="wave" x="451" y="71" width="48" height="18"/>
+<path class="wave" fill="none" d="M 451 80 L 455 72 L 463 88 L 471 72 L 479 88 L 487 72 L 495 88 L 499 80"/>
 <path class="wave" fill="none" d="M 499 80 L 620 80"/>
 <text x="475" y="110" text-anchor="middle">2.0 K/W</text>
 <text x="350" y="138" text-anchor="middle">heat flow 20 W, from left to right</text>
