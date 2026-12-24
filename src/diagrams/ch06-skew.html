@@ -11,9 +11,9 @@
 <line class="guide" x1="190.0" y1="31" x2="190.0" y2="228"/>
 <line class="guide" x1="600.0" y1="31" x2="600.0" y2="69"/>
 <line class="guide" x1="150.0" y1="31" x2="150.0" y2="69"/>
-<rect class="band setup" x="520.0" y="155" width="120.0" height="34"/>
-<rect class="band hold" x="190.0" y="155" width="155.0" height="34"/>
-<text class="dim" x="108" y="18" text-anchor="end">time (ps)</text>
+<rect class="window" x="520.0" y="155" width="120.0" height="34"/>
+<rect class="window" x="190.0" y="155" width="155.0" height="34"/>
+<text class="num" x="108" y="18" text-anchor="end">time (ps)</text>
 <text class="num" x="150.0" y="18" text-anchor="middle">0</text>
 <line class="axis" x1="150.0" y1="24" x2="150.0" y2="31"/>
 <text class="num" x="190.0" y="18" text-anchor="middle">10</text>
@@ -31,11 +31,11 @@
 <text class="num" x="640.0" y="18" text-anchor="middle">510</text>
 <line class="axis" x1="640.0" y1="24" x2="640.0" y2="31"/>
 <line class="axis" x1="120" y1="31" x2="750.0" y2="31"/>
-<text class="sig" x="108" y="57.0" text-anchor="end">clock at A</text>
+<text class="" x="108" y="57.0" text-anchor="end">clock at A</text>
 <path class="wave" d="M120.0 64H146.0L154.0 40H391.0L399.0 64H596.0L604.0 40H750.0"/>
-<text class="sig" x="108" y="117.0" text-anchor="end">clock at B</text>
+<text class="" x="108" y="117.0" text-anchor="end">clock at B</text>
 <path class="wave" d="M120.0 124H186.0L194.0 100H426.0L434.0 124H636.0L644.0 100H750.0"/>
-<text class="sig" x="108" y="177.0" text-anchor="end">D of FF B</text>
+<text class="" x="108" y="177.0" text-anchor="end">D of FF B</text>
 <line class="wave" x1="120.0" y1="160" x2="305.0" y2="160"/>
 <line class="wave" x1="120.0" y1="184" x2="305.0" y2="184"/>
 <rect class="changing" x="305.0" y="160" width="175.0" height="24"/>
@@ -43,25 +43,33 @@
 <line class="wave" x1="480.0" y1="160" x2="750.0" y2="160"/>
 <line class="wave" x1="480.0" y1="184" x2="750.0" y2="184"/>
 <line class="wave" x1="480.0" y1="160" x2="480.0" y2="184"/>
-<text class="val" x="412.5" y="177.0" text-anchor="middle">may be changing</text>
-<text class="val" x="247.5" y="177.0" text-anchor="middle">old value</text>
-<text class="val" x="695.0" y="177.0" text-anchor="middle">new value</text>
-<line class="hold" x1="190.0" y1="228" x2="345.0" y2="228"/>
-<line class="hold" x1="190.0" y1="223" x2="190.0" y2="233"/>
-<line class="hold" x1="345.0" y1="223" x2="345.0" y2="233"/>
-<text class="hold" x="267.5" y="220" text-anchor="middle">hold 28 ps</text>
-<line class="setup" x1="520.0" y1="228" x2="640.0" y2="228"/>
-<line class="setup" x1="520.0" y1="223" x2="520.0" y2="233"/>
-<line class="setup" x1="640.0" y1="223" x2="640.0" y2="233"/>
-<text class="setup" x="580.0" y="220" text-anchor="middle">setup 30 ps</text>
-<line class="bad" x1="305.0" y1="256" x2="345.0" y2="256"/>
-<line class="bad" x1="305.0" y1="251" x2="305.0" y2="261"/>
-<line class="bad" x1="345.0" y1="251" x2="345.0" y2="261"/>
-<text class="bad" x="297.0" y="261" text-anchor="end">3 ps too early</text>
+<text class="" x="412.5" y="177.0" text-anchor="middle">may be changing</text>
+<text class="" x="247.5" y="177.0" text-anchor="middle">old value</text>
+<text class="" x="695.0" y="177.0" text-anchor="middle">new value</text>
+<line class="dimline" x1="190.0" y1="228" x2="345.0" y2="228"/>
+<line class="dimline" x1="190.0" y1="223" x2="190.0" y2="233"/>
+<line class="dimline" x1="345.0" y1="223" x2="345.0" y2="233"/>
+<path class="dot" d="M190 228 L199 224.2 L199 231.8 Z"/>
+<path class="dot" d="M345 228 L336 231.8 L336 224.2 Z"/>
+<text class="num" x="267.5" y="220" text-anchor="middle">hold 28 ps</text>
+<line class="dimline" x1="520.0" y1="228" x2="640.0" y2="228"/>
+<line class="dimline" x1="520.0" y1="223" x2="520.0" y2="233"/>
+<line class="dimline" x1="640.0" y1="223" x2="640.0" y2="233"/>
+<path class="dot" d="M520 228 L529 224.2 L529 231.8 Z"/>
+<path class="dot" d="M640 228 L631 231.8 L631 224.2 Z"/>
+<text class="num" x="580.0" y="220" text-anchor="middle">setup 30 ps</text>
+<line class="dimline" x1="305.0" y1="256" x2="345.0" y2="256"/>
+<line class="dimline" x1="305.0" y1="251" x2="305.0" y2="261"/>
+<line class="dimline" x1="345.0" y1="251" x2="345.0" y2="261"/>
+<path class="dot" d="M305 256 L314 252.2 L314 259.8 Z"/>
+<path class="dot" d="M345 256 L336 259.8 L336 252.2 Z"/>
+<text class="num" x="297.0" y="261" text-anchor="end">3 ps too early</text>
 <line class="dimline" x1="480.0" y1="256" x2="520.0" y2="256"/>
 <line class="dimline" x1="480.0" y1="251" x2="480.0" y2="261"/>
 <line class="dimline" x1="520.0" y1="251" x2="520.0" y2="261"/>
-<text class="dimline" x="528.0" y="261" text-anchor="start">5 ps to spare</text>
+<path class="dot" d="M480 256 L489 252.2 L489 259.8 Z"/>
+<path class="dot" d="M520 256 L511 259.8 L511 252.2 Z"/>
+<text class="num" x="528.0" y="261" text-anchor="start">5 ps to spare</text>
 </svg>
-<figcaption>Not to scale; use the times. Grey: the value may be changing. Shaded: where D must be stable.</figcaption>
+<figcaption>Not to scale; use the times. Grey: the value may be changing. Dotted boxes: where D must be stable.</figcaption>
 </figure>

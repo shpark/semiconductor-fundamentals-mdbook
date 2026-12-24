@@ -1,34 +1,47 @@
-<figure class="diagram" style="--min:520px">
-<svg class="dia" viewBox="0 0 600 400" style="max-width:600px" role="img" aria-labelledby="correlation-plot-t correlation-plot-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:502px">
+<svg class="dia" viewBox="16 12 561 376" style="max-width:561px" role="img" aria-labelledby="correlation-plot-t correlation-plot-d" xmlns="http://www.w3.org/2000/svg">
 <title id="correlation-plot-t">Silicon delay against model delay for six paths</title>
 <desc id="correlation-plot-d">Horizontal axis: model delay from 0 to 600 ps. Vertical axis: silicon delay from 0 to 600 ps. A dashed line shows perfect agreement. A solid line shows 25 ps plus 1.05 times the model. Paths A, B, C, D and F lie on or close to the solid line. Path E, with a model value of 400 ps, lies at 530 ps, far above it.</desc>
-<path class="axis" fill="none" d="M 80 330 L 560 330 M 80 330 L 80 20"/>
-<path class="guide" fill="none" d="M 80 330 L 530 30"/>
-<path class="wave" d="M 80 317.5 L 455 55"/>
-<circle fill="currentColor" cx="155" cy="265" r="5"/>
-<circle fill="currentColor" cx="230" cy="214" r="5"/>
-<circle fill="currentColor" cx="305" cy="160" r="5"/>
-<circle fill="currentColor" cx="342.5" cy="132" r="5"/>
-<circle fill="currentColor" cx="455" cy="55" r="5"/>
-<circle class="unknown" cx="380" cy="65" r="6"/>
-<text class="sig" x="164" y="282">A</text>
-<text class="sig" x="239" y="231">D</text>
-<text class="sig" x="314" y="177">B</text>
-<text class="sig" x="351" y="149">F</text>
-<text class="sig" x="464" y="50">C</text>
-<text class="bad" x="366" y="62" text-anchor="end">E</text>
-<text class="num" x="80" y="350" text-anchor="middle">0</text>
-<text class="num" x="230" y="350" text-anchor="middle">200</text>
-<text class="num" x="380" y="350" text-anchor="middle">400</text>
-<text class="num" x="530" y="350" text-anchor="middle">600</text>
-<text class="num" x="72" y="334" text-anchor="end">0</text>
-<text class="num" x="72" y="234" text-anchor="end">200</text>
-<text class="num" x="72" y="134" text-anchor="end">400</text>
-<text class="num" x="72" y="34" text-anchor="end">600</text>
-<text x="310" y="380" text-anchor="middle">Model delay (ps)</text>
-<text x="22" y="180" text-anchor="middle" transform="rotate(-90 22 180)">Silicon delay (ps)</text>
-<text class="note" x="452" y="118">dashed: silicon</text>
-<text class="note" x="452" y="136">equals model</text>
+<path class="grid" fill="none" d="M 230 330 L 230 20"/>
+<path class="grid" fill="none" d="M 380 330 L 380 20"/>
+<path class="grid" fill="none" d="M 530 330 L 530 20"/>
+<path class="grid" fill="none" d="M 80 230 L 560 230"/>
+<path class="grid" fill="none" d="M 80 130 L 560 130"/>
+<path class="grid" fill="none" d="M 80 30 L 560 30"/>
+<path class="wave" fill="none" d="M 80 20 L 80 330 L 560 330"/>
+<path class="axis" fill="none" d="M 80 330 L 80 335"/>
+<text class="num" x="80" y="351" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 230 330 L 230 335"/>
+<text class="num" x="230" y="351" text-anchor="middle">200</text>
+<path class="axis" fill="none" d="M 380 330 L 380 335"/>
+<text class="num" x="380" y="351" text-anchor="middle">400</text>
+<path class="axis" fill="none" d="M 530 330 L 530 335"/>
+<text class="num" x="530" y="351" text-anchor="middle">600</text>
+<path class="axis" fill="none" d="M 75 330 L 80 330"/>
+<text class="num" x="70" y="335" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 75 230 L 80 230"/>
+<text class="num" x="70" y="235" text-anchor="end">200</text>
+<path class="axis" fill="none" d="M 75 130 L 80 130"/>
+<text class="num" x="70" y="135" text-anchor="end">400</text>
+<path class="axis" fill="none" d="M 75 30 L 80 30"/>
+<text class="num" x="70" y="35" text-anchor="end">600</text>
+<text x="320" y="375" text-anchor="middle">Model delay (ps)</text>
+<text x="35.8" y="175" text-anchor="middle" transform="rotate(-90 35.8 175)">Silicon delay (ps)</text>
+<path class="wave second" fill="none" d="M 80 330 L 530 30"/>
+<path class="wave" fill="none" d="M 80 317.5 L 455 55"/>
+<circle class="dot" cx="155" cy="265" r="4"/>
+<text class="lab" x="143" y="257" text-anchor="middle">A</text>
+<circle class="dot" cx="230" cy="214" r="4"/>
+<text class="lab" x="218" y="206" text-anchor="middle">D</text>
+<circle class="dot" cx="305" cy="160" r="4"/>
+<text class="lab" x="293" y="152" text-anchor="middle">B</text>
+<circle class="dot" cx="342.5" cy="132" r="4"/>
+<text class="lab" x="330.5" y="124" text-anchor="middle">F</text>
+<circle class="dot" cx="455" cy="55" r="4"/>
+<text class="lab" x="443" y="47" text-anchor="middle">C</text>
+<circle class="dot" cx="380" cy="65" r="4"/>
+<text class="lab" x="366" y="62" text-anchor="middle">E</text>
+<text class="lab" x="420" y="150" text-anchor="start">silicon equals model</text>
 </svg>
 <figcaption>Invented data. The solid line is 25 ps + 1.05 x model. Five paths follow it. Path E does not.</figcaption>
 </figure>

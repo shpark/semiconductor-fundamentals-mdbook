@@ -66,26 +66,37 @@ Our single capacitance pretends that the die and the sink are one body. They are
 | Die to sink | 0.5 K/W | 0.1 J/K | 0.05 s | 10 K |
 | Sink to air | 2.0 K/W | 20 J/K | 40 s | 40 K |
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 330" style="max-width:700px" role="img" aria-labelledby="th-step-t th-step-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:582px">
+<svg class="dia" viewBox="9 22 651 306" style="max-width:651px" role="img" aria-labelledby="th-step-t th-step-d" xmlns="http://www.w3.org/2000/svg">
 <title id="th-step-t">Junction temperature after a step of 20 watts, with one and with two stages</title>
 <desc id="th-step-d">Time from 0 to 200 seconds, temperature from 25 to 75 degrees. The one-stage curve starts at 25 and passes 56.6 at 50 seconds and 68.2 at 100 seconds. The two-stage curve jumps to 35 almost at once, then passes 63.5 at 50 seconds and 71.7 at 100 seconds. Both approach 75.</desc>
-<path class="axis" fill="none" d="M 80 270 L 640 270 M 80 270 L 80 30"/>
-<path class="guide" fill="none" d="M 80 70 L 640 70 M 220 30 L 220 270 M 80 143.6 L 220 143.6"/>
-<polyline class="wave" points="80,270 94,251 108,233.6 122,218.2 150,191.3 185,164.5 220,143.6 255,127.3 290,114.6 360,97.2 430,86.8 500,80 570,76.2 640,73.6"/>
-<polyline class="wave" style="stroke-dasharray:9 5" points="80,270 80,230 94,211.2 108,194.8 122,180 150,155.6 185,132.7 220,115.8 255,103.4 290,94.4 360,83.2 430,77.2 500,73.6 570,72 640,71.2"/>
-<text class="num" x="72" y="274" text-anchor="end">25 °C</text>
-<text class="num" x="72" y="234" text-anchor="end">35 °C</text>
-<text class="num" x="72" y="74" text-anchor="end">75 °C</text>
-<text class="num" x="72" y="148" text-anchor="end">56.6 °C</text>
-<text class="num" x="80" y="290" text-anchor="middle">0</text>
-<text class="num" x="220" y="290" text-anchor="middle">50</text>
-<text class="num" x="360" y="290" text-anchor="middle">100</text>
-<text class="num" x="500" y="290" text-anchor="middle">150</text>
-<text class="num" x="640" y="290" text-anchor="middle">200 s</text>
-<text x="360" y="316" text-anchor="middle">time after the start of the workload</text>
-<text class="num" x="200" y="112" text-anchor="end">two stages</text>
-<text class="num" x="300" y="138">one stage</text>
+<path class="wave" fill="none" d="M 80 30 L 80 270 L 640 270"/>
+<path class="axis" fill="none" d="M 80 270 L 80 275"/>
+<text class="num" x="80" y="291" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 220 270 L 220 275"/>
+<text class="num" x="220" y="291" text-anchor="middle">50</text>
+<path class="axis" fill="none" d="M 360 270 L 360 275"/>
+<text class="num" x="360" y="291" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 500 270 L 500 275"/>
+<text class="num" x="500" y="291" text-anchor="middle">150</text>
+<path class="axis" fill="none" d="M 640 270 L 640 275"/>
+<text class="num" x="640" y="291" text-anchor="middle">200</text>
+<path class="axis" fill="none" d="M 75 270 L 80 270"/>
+<text class="num" x="70" y="275" text-anchor="end">25</text>
+<path class="axis" fill="none" d="M 75 230 L 80 230"/>
+<text class="num" x="70" y="235" text-anchor="end">35</text>
+<path class="axis" fill="none" d="M 75 143.6 L 80 143.6"/>
+<text class="num" x="70" y="148.6" text-anchor="end">56.6</text>
+<path class="axis" fill="none" d="M 75 70 L 80 70"/>
+<text class="num" x="70" y="75" text-anchor="end">75</text>
+<text x="360" y="315" text-anchor="middle">Time after the start of the workload (s)</text>
+<text x="28.4" y="150" text-anchor="middle" transform="rotate(-90 28.4 150)">Temperature (°C)</text>
+<path class="guide" fill="none" d="M 80 70 L 640 70"/>
+<path class="guide" fill="none" d="M 80 143.6 L 220 143.6 L 220 270"/>
+<path class="wave" fill="none" d="M 80 270 L 85.6 262.2 L 91.2 254.6 L 96.8 247.4 L 102.4 240.4 L 108 233.7 L 113.6 227.3 L 119.2 221.2 L 124.8 215.2 L 130.4 209.5 L 136 204.1 L 141.6 198.8 L 147.2 193.8 L 152.8 188.9 L 158.4 184.2 L 164 179.8 L 169.6 175.5 L 175.2 171.3 L 180.8 167.4 L 186.4 163.5 L 192 159.9 L 197.6 156.3 L 203.2 153 L 208.8 149.7 L 214.4 146.6 L 220 143.6 L 225.6 140.7 L 231.2 137.9 L 236.8 135.3 L 242.4 132.7 L 248 130.2 L 253.6 127.9 L 259.2 125.6 L 264.8 123.4 L 270.4 121.3 L 276 119.3 L 281.6 117.4 L 287.2 115.5 L 292.8 113.7 L 298.4 112 L 304 110.4 L 309.6 108.8 L 315.2 107.3 L 320.8 105.8 L 326.4 104.4 L 332 103.1 L 337.6 101.8 L 343.2 100.5 L 348.8 99.3 L 354.4 98.2 L 360 97.1 L 365.6 96 L 371.2 95 L 376.8 94 L 382.4 93.1 L 388 92.2 L 393.6 91.3 L 399.2 90.5 L 404.8 89.7 L 410.4 88.9 L 416 88.1 L 421.6 87.4 L 427.2 86.7 L 432.8 86.1 L 438.4 85.5 L 444 84.9 L 449.6 84.3 L 455.2 83.7 L 460.8 83.2 L 466.4 82.7 L 472 82.2 L 477.6 81.7 L 483.2 81.2 L 488.8 80.8 L 494.4 80.4 L 500 80 L 505.6 79.6 L 511.2 79.2 L 516.8 78.8 L 522.4 78.5 L 528 78.2 L 533.6 77.8 L 539.2 77.5 L 544.8 77.2 L 550.4 76.9 L 556 76.7 L 561.6 76.4 L 567.2 76.2 L 572.8 75.9 L 578.4 75.7 L 584 75.5 L 589.6 75.3 L 595.2 75 L 600.8 74.8 L 606.4 74.7 L 612 74.5 L 617.6 74.3 L 623.2 74.1 L 628.8 74 L 634.4 73.8 L 640 73.7"/>
+<path class="wave second" fill="none" d="M 80 270 L 80 230 L 85.6 222.2 L 91.2 214.8 L 96.8 207.7 L 102.4 201 L 108 194.6 L 113.6 188.5 L 119.2 182.8 L 124.8 177.3 L 130.4 172 L 136 167 L 141.6 162.3 L 147.2 157.8 L 152.8 153.5 L 158.4 149.5 L 164 145.6 L 169.6 141.9 L 175.2 138.4 L 180.8 135.1 L 186.4 131.9 L 192 128.9 L 197.6 126 L 203.2 123.3 L 208.8 120.7 L 214.4 118.2 L 220 115.8 L 225.6 113.6 L 231.2 111.5 L 236.8 109.5 L 242.4 107.5 L 248 105.7 L 253.6 104 L 259.2 102.3 L 264.8 100.7 L 270.4 99.2 L 276 97.8 L 281.6 96.4 L 287.2 95.2 L 292.8 93.9 L 298.4 92.8 L 304 91.7 L 309.6 90.6 L 315.2 89.6 L 320.8 88.6 L 326.4 87.7 L 332 86.9 L 337.6 86 L 343.2 85.3 L 348.8 84.5 L 354.4 83.8 L 360 83.1 L 365.6 82.5 L 371.2 81.9 L 376.8 81.3 L 382.4 80.8 L 388 80.2 L 393.6 79.7 L 399.2 79.3 L 404.8 78.8 L 410.4 78.4 L 416 78 L 421.6 77.6 L 427.2 77.2 L 432.8 76.9 L 438.4 76.5 L 444 76.2 L 449.6 75.9 L 455.2 75.6 L 460.8 75.3 L 466.4 75.1 L 472 74.8 L 477.6 74.6 L 483.2 74.4 L 488.8 74.2 L 494.4 74 L 500 73.8 L 505.6 73.6 L 511.2 73.4 L 516.8 73.2 L 522.4 73.1 L 528 72.9 L 533.6 72.8 L 539.2 72.7 L 544.8 72.5 L 550.4 72.4 L 556 72.3 L 561.6 72.2 L 567.2 72.1 L 572.8 72 L 578.4 71.9 L 584 71.8 L 589.6 71.7 L 595.2 71.6 L 600.8 71.5 L 606.4 71.5 L 612 71.4 L 617.6 71.3 L 623.2 71.3 L 628.8 71.2 L 634.4 71.1 L 640 71.1"/>
+<text class="lab" x="200" y="108" text-anchor="end">two stages</text>
+<text class="lab" x="300" y="140" text-anchor="start">one stage</text>
 </svg>
 <figcaption>Solid: one stage with tau = 50 s. Dashed: two stages with 0.05 s and 40 s. The final values are equal. At the beginning the curves are far apart.</figcaption>
 </figure>

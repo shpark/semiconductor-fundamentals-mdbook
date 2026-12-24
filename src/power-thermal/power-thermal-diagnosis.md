@@ -30,28 +30,44 @@ The formula for the expected power is the invented model of the example chip: 16
 
 ## The order of questions
 
-<figure class="diagram" style="--min:680px">
-<svg class="dia" viewBox="0 0 760 330" role="img" aria-labelledby="pd-tree-t pd-tree-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:624px">
+<svg class="dia" viewBox="12 8 697 305" style="max-width:697px" role="img" aria-labelledby="pd-tree-t pd-tree-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pd-tree-t">Order of questions for a chip that is too hot</title>
 <desc id="pd-tree-d">Five questions in a row. First: steady state and same workload? If not, repeat the test. Second: is the air hotter? Then it is the room or the box. Third: are both resistances wrong by the same factor? Then suspect the power measurement. Fourth: is one resistance too high? Inner means contact, outer means air flow. Fifth: is the power above the expected value? Then separate leakage from dynamic power.</desc>
 <rect class="wave" x="20" y="16" width="400" height="40"/>
+<text x="34" y="41" text-anchor="start">1. Steady state and the same workload?</text>
+<path class="wave" fill="none" d="M 420 36 L 464 36"/>
+<path class="dot" d="M470 36 L461 39.8 L461 32.2 Z"/>
+<text x="478" y="41" text-anchor="start">no: repeat the test</text>
 <rect class="wave" x="20" y="78" width="400" height="40"/>
+<text x="34" y="103" text-anchor="start">2. Is the air hotter than usual?</text>
+<path class="wave" fill="none" d="M 420 98 L 464 98"/>
+<path class="dot" d="M470 98 L461 101.8 L461 94.2 Z"/>
+<text x="478" y="103" text-anchor="start">yes: room, box, neighbours</text>
+<path class="wave" fill="none" d="M 220 56 L 220 72"/>
+<path class="dot" d="M220 78 L216.2 69 L223.8 69 Z"/>
 <rect class="wave" x="20" y="140" width="400" height="40"/>
+<text x="34" y="165" text-anchor="start">3. Are both resistances wrong by one factor?</text>
+<path class="wave" fill="none" d="M 420 160 L 464 160"/>
+<path class="dot" d="M470 160 L461 163.8 L461 156.2 Z"/>
+<text x="478" y="165" text-anchor="start">yes: suspect the power reading</text>
+<path class="wave" fill="none" d="M 220 118 L 220 134"/>
+<path class="dot" d="M220 140 L216.2 131 L223.8 131 Z"/>
 <rect class="wave" x="20" y="202" width="400" height="40"/>
+<text x="34" y="227" text-anchor="start">4. Is one resistance too high?</text>
+<path class="wave" fill="none" d="M 420 222 L 464 222"/>
+<path class="dot" d="M470 222 L461 225.8 L461 218.2 Z"/>
+<text x="478" y="218" text-anchor="start">inner: contact, paste</text>
+<text x="478" y="236" text-anchor="start">outer: fan, dust, air path</text>
+<path class="wave" fill="none" d="M 220 180 L 220 196"/>
+<path class="dot" d="M220 202 L216.2 193 L223.8 193 Z"/>
 <rect class="wave" x="20" y="264" width="400" height="40"/>
-<path class="wave" d="M 220 56 L 220 78 M 220 118 L 220 140 M 220 180 L 220 202 M 220 242 L 220 264"/>
-<path class="guide" fill="none" d="M 420 36 L 470 36 M 420 98 L 470 98 M 420 160 L 470 160 M 420 222 L 470 222 M 420 284 L 470 284"/>
-<text x="34" y="41">1. Steady state and the same workload?</text>
-<text x="34" y="103">2. Is the air hotter than usual?</text>
-<text x="34" y="165">3. Are both resistances wrong by one factor?</text>
-<text x="34" y="227">4. Is one resistance too high?</text>
-<text x="34" y="289">5. Is P above the expected power for this TJ?</text>
-<text class="num" x="478" y="41">no: repeat the test</text>
-<text class="num" x="478" y="103">yes: room, box, neighbours</text>
-<text class="num" x="478" y="165">yes: suspect the power reading</text>
-<text class="num" x="478" y="219">inner: contact, paste</text>
-<text class="num" x="478" y="237">outer: fan, dust, air path</text>
-<text class="num" x="478" y="289">yes: leakage or activity</text>
+<text x="34" y="289" text-anchor="start">5. Is P above the expected power for this T<tspan class="sub" dy="4">J</tspan><tspan dy="-4">?</tspan></text>
+<path class="wave" fill="none" d="M 420 284 L 464 284"/>
+<path class="dot" d="M470 284 L461 287.8 L461 280.2 Z"/>
+<text x="478" y="289" text-anchor="start">yes: leakage or activity</text>
+<path class="wave" fill="none" d="M 220 242 L 220 258"/>
+<path class="dot" d="M220 264 L216.2 255 L223.8 255 Z"/>
 </svg>
 <figcaption>Go from top to bottom. Each answer removes a group of causes. More than one can be true, so do not stop reading the data after the first "yes".</figcaption>
 </figure>

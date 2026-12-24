@@ -46,28 +46,42 @@ warm up   85 -> 95 °C:   80 x ln(28 / 18)  =   35 s
 cool down 95 -> 85 °C:   80 x ln(14 /  4)  =  100 s
 ```
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 320" style="max-width:700px" role="img" aria-labelledby="tc-saw-t tc-saw-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:582px">
+<svg class="dia" viewBox="24 32 650 276" style="max-width:650px" role="img" aria-labelledby="tc-saw-t tc-saw-d" xmlns="http://www.w3.org/2000/svg">
 <title id="tc-saw-t">Temperature with throttling between 95 and 85 degrees</title>
 <desc id="tc-saw-d">Temperature against time from 0 to 271 seconds. It rises from 85 to 95 degrees in 35 seconds at 2 gigahertz, falls back to 85 degrees in 100 seconds at 1 gigahertz, and repeats. A dashed level line at 90 degrees shows a power cap with a steady clock of 1.28 gigahertz.</desc>
-<path class="axis" fill="none" d="M 80 250 L 600 250 M 80 250 L 80 40"/>
-<path class="guide" fill="none" d="M 80 80 L 600 80 M 80 220 L 600 220"/>
-<polyline class="wave" points="80,220 98,174 116,133.3 143.5,80 179.5,123.4 215.5,157.1 251.5,183.5 287.5,203.9 323.9,220 341.9,174 359.9,133.3 387.4,80 423.4,123.4 459.4,157.1 495.4,183.5 531.4,203.9 567.8,220"/>
-<path class="wave" style="stroke-dasharray:9 5" d="M 80 150 L 600 150"/>
-<text class="num" x="72" y="84" text-anchor="end">95 °C</text>
-<text class="num" x="72" y="154" text-anchor="end">90 °C</text>
-<text class="num" x="72" y="224" text-anchor="end">85 °C</text>
-<text class="num" x="80" y="270" text-anchor="middle">0</text>
-<text class="num" x="143.5" y="270" text-anchor="middle">35</text>
-<text class="num" x="323.9" y="270" text-anchor="middle">136</text>
-<text class="num" x="387.4" y="270" text-anchor="middle">171</text>
-<text class="num" x="567.8" y="270" text-anchor="middle">271 s</text>
-<text x="340" y="298" text-anchor="middle">time</text>
-<text class="num" x="110" y="66" text-anchor="middle">2 GHz</text>
-<text class="num" x="236" y="66" text-anchor="middle">1 GHz</text>
-<text class="num" x="355" y="66" text-anchor="middle">2 GHz</text>
-<text class="num" x="480" y="66" text-anchor="middle">1 GHz</text>
-<text class="num" x="604" y="154">1.28 GHz</text>
+<path class="grid" fill="none" d="M 80 220 L 600 220"/>
+<path class="grid" fill="none" d="M 80 150 L 600 150"/>
+<path class="grid" fill="none" d="M 80 80 L 600 80"/>
+<path class="wave" fill="none" d="M 80 40 L 80 250 L 600 250"/>
+<path class="axis" fill="none" d="M 80 250 L 80 255"/>
+<text class="num" x="80" y="271" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 143.5 250 L 143.5 255"/>
+<text class="num" x="143.5" y="271" text-anchor="middle">35</text>
+<path class="axis" fill="none" d="M 323.9 250 L 323.9 255"/>
+<text class="num" x="323.9" y="271" text-anchor="middle">136</text>
+<path class="axis" fill="none" d="M 387.4 250 L 387.4 255"/>
+<text class="num" x="387.4" y="271" text-anchor="middle">171</text>
+<path class="axis" fill="none" d="M 567.8 250 L 567.8 255"/>
+<text class="num" x="567.8" y="271" text-anchor="middle">271</text>
+<path class="axis" fill="none" d="M 75 220 L 80 220"/>
+<text class="num" x="70" y="225" text-anchor="end">85</text>
+<path class="axis" fill="none" d="M 75 150 L 80 150"/>
+<text class="num" x="70" y="155" text-anchor="end">90</text>
+<path class="axis" fill="none" d="M 75 80 L 80 80"/>
+<text class="num" x="70" y="85" text-anchor="end">95</text>
+<text x="340" y="295" text-anchor="middle">Time (s)</text>
+<text x="43.2" y="145" text-anchor="middle" transform="rotate(-90 43.2 145)">Temperature (°C)</text>
+<path class="wave" d="M 80 220 C 86 204.7 92 188.4 98 174 C 104 159.6 110 145.8 116 133.3 C 125.2 114.2 134.3 97.8 143.5 80"/>
+<path class="wave" d="M 143.5 80 C 155.5 94.5 167.5 110.8 179.5 123.4 C 191.5 136 203.5 147.2 215.5 157.1 C 227.5 167 239.5 175.8 251.5 183.5 C 263.5 191.2 275.5 197.9 287.5 203.9 C 299.6 209.9 311.8 214.6 323.9 220"/>
+<path class="wave" d="M 323.9 220 C 329.9 204.7 335.9 188.4 341.9 174 C 347.9 159.6 353.9 145.8 359.9 133.3 C 369.1 114.2 378.2 97.8 387.4 80"/>
+<path class="wave" d="M 387.4 80 C 399.4 94.5 411.4 110.8 423.4 123.4 C 435.4 136 447.4 147.2 459.4 157.1 C 471.4 167 483.4 175.8 495.4 183.5 C 507.4 191.2 519.4 197.9 531.4 203.9 C 543.5 209.9 555.7 214.6 567.8 220"/>
+<path class="wave second" fill="none" d="M 80 150 L 600 150"/>
+<text x="112" y="64" text-anchor="middle">2 GHz</text>
+<text x="236" y="64" text-anchor="middle">1 GHz</text>
+<text x="355" y="64" text-anchor="middle">2 GHz</text>
+<text x="480" y="64" text-anchor="middle">1 GHz</text>
+<text x="606" y="155" text-anchor="start">1.28 GHz</text>
 </svg>
 <figcaption>Solid: throttling with two thresholds. Dashed: a power cap that holds 90 °C with a constant clock. All values are invented.</figcaption>
 </figure>

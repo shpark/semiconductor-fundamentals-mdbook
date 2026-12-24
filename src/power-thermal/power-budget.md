@@ -75,36 +75,44 @@ C) 1.0 GHz, 0.60 V:    4.5 + 1.7  =  6.2 W   for 4 s  =  25 J
 
 For C, dynamic power is 12.5 x 0.36 x 1.0 = 4.5 W, and leakage is $4 \times (0.60 / 0.80)^3$ = 4 x 0.42 = 1.7 W.
 
-<figure class="diagram" style="--min:560px">
-<svg class="dia" viewBox="0 0 640 300" style="max-width:640px" role="img" aria-labelledby="pb-bars-t pb-bars-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:514px">
+<svg class="dia" viewBox="34 12 575 281" style="max-width:575px" role="img" aria-labelledby="pb-bars-t pb-bars-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pb-bars-t">Power and energy of three ways to run one task</title>
 <desc id="pb-bars-d">Three bars for power. A has 16 watts dynamic and 4 watts leakage. B has 8 and 4 watts. C has 4.5 and 1.7 watts. Below the bars, the energy is 40 joules for A, 48 for B and 25 for C.</desc>
-<path class="axis" fill="none" d="M 90 220 L 600 220 M 90 220 L 90 20"/>
-<path class="guide" fill="none" d="M 90 130 L 600 130 M 90 40 L 600 40"/>
-<text class="num" x="82" y="224" text-anchor="end">0 W</text>
-<text class="num" x="82" y="134" text-anchor="end">10 W</text>
-<text class="num" x="82" y="44" text-anchor="end">20 W</text>
+<path class="grid" fill="none" d="M 90 130 L 600 130"/>
+<path class="grid" fill="none" d="M 90 40 L 600 40"/>
+<path class="wave" fill="none" d="M 90 20 L 90 220 L 600 220"/>
+<path class="axis" fill="none" d="M 85 220 L 90 220"/>
+<text class="num" x="80" y="225" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 85 130 L 90 130"/>
+<text class="num" x="80" y="135" text-anchor="end">10</text>
+<path class="axis" fill="none" d="M 85 40 L 90 40"/>
+<text class="num" x="80" y="45" text-anchor="end">20</text>
+<text x="53.2" y="120" text-anchor="middle" transform="rotate(-90 53.2 120)">Power (W)</text>
+<rect class="blank" x="130" y="40" width="90" height="180"/>
 <rect class="changing" x="130" y="76" width="90" height="144"/>
 <rect class="wave" x="130" y="40" width="90" height="36"/>
+<text x="175" y="153" text-anchor="middle">dynamic 16</text>
+<text x="175" y="63" text-anchor="middle">leakage 4</text>
+<text class="name" x="175" y="242" text-anchor="middle">A</text>
+<text x="175" y="261" text-anchor="middle">2.0 GHz, 0.80 V</text>
+<text x="175" y="280" text-anchor="middle">2 s: 40 J</text>
+<rect class="blank" x="300" y="112" width="90" height="108"/>
 <rect class="changing" x="300" y="148" width="90" height="72"/>
 <rect class="wave" x="300" y="112" width="90" height="36"/>
+<text x="345" y="189" text-anchor="middle">dynamic 8</text>
+<text x="345" y="135" text-anchor="middle">leakage 4</text>
+<text class="name" x="345" y="242" text-anchor="middle">B</text>
+<text x="345" y="261" text-anchor="middle">1.0 GHz, 0.80 V</text>
+<text x="345" y="280" text-anchor="middle">4 s: 48 J</text>
+<rect class="blank" x="470" y="164.2" width="90" height="55.8"/>
 <rect class="changing" x="470" y="179.5" width="90" height="40.5"/>
 <rect class="wave" x="470" y="164.2" width="90" height="15.3"/>
-<text class="num" x="175" y="152" text-anchor="middle">dynamic 16</text>
-<text class="num" x="175" y="62" text-anchor="middle">leakage 4</text>
-<text class="num" x="345" y="188" text-anchor="middle">dynamic 8</text>
-<text class="num" x="345" y="125" text-anchor="middle">leakage 4</text>
-<text class="num" x="515" y="204" text-anchor="middle">4.5</text>
-<text class="num" x="568" y="176">1.7</text>
-<text class="sig" x="175" y="242" text-anchor="middle">A</text>
-<text class="sig" x="345" y="242" text-anchor="middle">B</text>
-<text class="sig" x="515" y="242" text-anchor="middle">C</text>
-<text class="num" x="175" y="262" text-anchor="middle">2.0 GHz, 0.80 V</text>
-<text class="num" x="345" y="262" text-anchor="middle">1.0 GHz, 0.80 V</text>
-<text class="num" x="515" y="262" text-anchor="middle">1.0 GHz, 0.60 V</text>
-<text class="sig" x="175" y="284" text-anchor="middle">2 s: 40 J</text>
-<text class="sig" x="345" y="284" text-anchor="middle">4 s: 48 J</text>
-<text class="sig" x="515" y="284" text-anchor="middle">4 s: 25 J</text>
+<text x="515" y="204.8" text-anchor="middle">4.5</text>
+<text class="name" x="515" y="242" text-anchor="middle">C</text>
+<text x="515" y="261" text-anchor="middle">1.0 GHz, 0.60 V</text>
+<text x="515" y="280" text-anchor="middle">4 s: 25 J</text>
+<text class="lab" x="568" y="177" text-anchor="start">1.7</text>
 </svg>
 <figcaption>Filled: dynamic power. Empty: leakage power. B has less power than A but needs more energy, because it leaks for twice as long. All values are invented.</figcaption>
 </figure>

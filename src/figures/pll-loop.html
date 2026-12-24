@@ -1,21 +1,38 @@
-<figure class="diagram">
-<svg class="dia" viewBox="0 0 760 240" role="img" aria-labelledby="pll-loop-t pll-loop-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:659px">
+<svg class="dia" viewBox="2 42 737 167" style="max-width:737px" role="img" aria-labelledby="pll-loop-t pll-loop-d" xmlns="http://www.w3.org/2000/svg">
 <title id="pll-loop-t">Block diagram of a phase-locked loop</title>
 <desc id="pll-loop-d">The reference clock, divided by M, enters a phase detector. Its output goes to a loop filter, then to a controlled oscillator, whose output is the fast clock. The fast clock also goes back through a divider by N to the second input of the phase detector.</desc>
-<g class="wave"><rect x="90" y="50" width="70" height="50"/><rect x="210" y="50" width="110" height="50"/><rect x="370" y="50" width="100" height="50"/><rect x="520" y="50" width="110" height="50"/><rect x="370" y="160" width="100" height="50"/></g>
-<path class="wave" d="M 30 75 L 90 75 M 83 70 L 90 75 L 83 80 M 160 75 L 210 75 M 203 70 L 210 75 L 203 80 M 320 75 L 370 75 M 363 70 L 370 75 L 363 80 M 470 75 L 520 75 M 513 70 L 520 75 L 513 80 M 630 75 L 730 75 M 723 70 L 730 75 L 723 80"/>
-<path class="wave" d="M 670 75 L 670 185 L 470 185 M 477 180 L 470 185 L 477 190 M 370 185 L 265 185 L 265 100 M 260 107 L 265 100 L 270 107"/>
-<circle fill="currentColor" cx="670" cy="75" r="4"/>
-<g text-anchor="middle">
-<text x="125" y="80">÷ M</text>
-<text x="265" y="72">phase</text><text x="265" y="90">detector</text>
-<text x="420" y="72">loop</text><text x="420" y="90">filter</text>
-<text x="575" y="72">controlled</text><text x="575" y="90">oscillator</text>
-<text x="420" y="190">÷ N</text>
-</g>
-<text class="sig" x="20" y="40">reference</text>
-<text class="sig" x="680" y="60">output</text>
-<text class="note" x="276" y="150">feedback</text>
+<rect class="wave" x="90" y="50" width="70" height="50"/>
+<text x="125" y="80" text-anchor="middle">÷ M</text>
+<rect class="wave" x="210" y="50" width="110" height="50"/>
+<text x="265" y="71" text-anchor="middle">phase</text>
+<text x="265" y="89" text-anchor="middle">detector</text>
+<rect class="wave" x="370" y="50" width="100" height="50"/>
+<text x="420" y="71" text-anchor="middle">loop</text>
+<text x="420" y="89" text-anchor="middle">filter</text>
+<rect class="wave" x="520" y="50" width="110" height="50"/>
+<text x="575" y="71" text-anchor="middle">controlled</text>
+<text x="575" y="89" text-anchor="middle">oscillator</text>
+<rect class="wave" x="370" y="150" width="100" height="50"/>
+<text x="420" y="180" text-anchor="middle">÷ N</text>
+<path class="wave" fill="none" d="M 10 75 L 84 75"/>
+<path class="dot" d="M90 75 L81 78.8 L81 71.2 Z"/>
+<path class="wave" fill="none" d="M 160 75 L 204 75"/>
+<path class="dot" d="M210 75 L201 78.8 L201 71.2 Z"/>
+<path class="wave" fill="none" d="M 320 75 L 364 75"/>
+<path class="dot" d="M370 75 L361 78.8 L361 71.2 Z"/>
+<path class="wave" fill="none" d="M 470 75 L 514 75"/>
+<path class="dot" d="M520 75 L511 78.8 L511 71.2 Z"/>
+<path class="wave" fill="none" d="M 630 75 L 724 75"/>
+<path class="dot" d="M730 75 L721 78.8 L721 71.2 Z"/>
+<circle class="dot" cx="670" cy="75" r="3"/>
+<path class="wave" fill="none" d="M 670 75 L 670 175 L 476 175"/>
+<path class="dot" d="M470 175 L479 171.2 L479 178.8 Z"/>
+<path class="wave" fill="none" d="M 370 175 L 265 175 L 265 106"/>
+<path class="dot" d="M265 100 L268.8 109 L261.2 109 Z"/>
+<text x="10" y="63" text-anchor="start">reference</text>
+<text x="682" y="63" text-anchor="start">output</text>
+<text x="276" y="145" text-anchor="start">feedback</text>
 </svg>
 <figcaption>A PLL compares the slow reference with a divided copy of its own output, and corrects its oscillator until both arrive together.</figcaption>
 </figure>

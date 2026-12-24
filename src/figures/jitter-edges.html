@@ -1,18 +1,28 @@
-<figure class="diagram">
-<svg class="dia" viewBox="0 0 760 240" role="img" aria-labelledby="jitter-edges-t jitter-edges-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:656px">
+<svg class="dia" viewBox="16 32 733 207" style="max-width:733px" role="img" aria-labelledby="jitter-edges-t jitter-edges-d" xmlns="http://www.w3.org/2000/svg">
 <title id="jitter-edges-t">Ideal and real clock edges</title>
 <desc id="jitter-edges-d">The ideal clock has rising edges at 0, 500, 1000, 1500 and 2000 picoseconds. The real clock has rising edges at 0, 510, 1005, 1490 and 2000 picoseconds. Its periods are 510, 495, 485 and 510 picoseconds. The drawing makes the errors three times larger so that they can be seen.</desc>
-<g class="guide"><path fill="none" d="M 130 30 L 130 170 M 270 30 L 270 170 M 410 30 L 410 170 M 550 30 L 550 170 M 690 30 L 690 170"/></g>
-<path class="wave" d="M 110 70 L 126 70 L 134 46 L 196 46 L 204 70 L 266 70 L 274 46 L 336 46 L 344 70 L 406 70 L 414 46 L 476 46 L 484 70 L 546 70 L 554 46 L 616 46 L 624 70 L 686 70 L 694 46 L 740 46"/>
-<path class="wave" d="M 110 140 L 126 140 L 134 116 L 200 116 L 208 140 L 274.4 140 L 282.4 116 L 342 116 L 350 140 L 410.2 140 L 418.2 116 L 474 116 L 482 140 L 537.6 140 L 545.6 116 L 612 116 L 620 140 L 686 140 L 694 116 L 740 116"/>
-<text class="sig" x="8" y="64">ideal</text>
-<text class="sig" x="8" y="134">real</text>
-<g text-anchor="middle">
-<text class="num" x="204" y="164">510 ps</text><text class="num" x="346" y="164">495 ps</text><text class="num" x="478" y="164">485 ps</text><text class="num" x="616" y="164">510 ps</text>
-<text class="num" x="130" y="194">0</text><text class="num" x="270" y="194">+10</text><text class="num" x="410" y="194">+5</text><text class="num" x="550" y="194">-10</text><text class="num" x="690" y="194">0</text>
-</g>
-<text class="note" x="8" y="194">error (ps)</text>
-<text class="note" x="410" y="224" text-anchor="middle">edge errors are drawn three times too large</text>
+<path class="guide" fill="none" d="M 130 40 L 130 182"/>
+<path class="guide" fill="none" d="M 270 40 L 270 182"/>
+<path class="guide" fill="none" d="M 410 40 L 410 182"/>
+<path class="guide" fill="none" d="M 550 40 L 550 182"/>
+<path class="guide" fill="none" d="M 690 40 L 690 182"/>
+<path class="wave" fill="none" d="M 110 70 L 126 70 L 134 46 L 196 46 L 204 70 L 266 70 L 274 46 L 336 46 L 344 70 L 406 70 L 414 46 L 476 46 L 484 70 L 546 70 L 554 46 L 616 46 L 624 70 L 686 70 L 694 46 L 740 46"/>
+<path class="wave" fill="none" d="M 110 140 L 126 140 L 134 116 L 200 116 L 208 140 L 274.4 140 L 282.4 116 L 342 116 L 350 140 L 410.2 140 L 418.2 116 L 474 116 L 482 140 L 537.6 140 L 545.6 116 L 612 116 L 620 140 L 686 140 L 694 116 L 740 116"/>
+<text x="98" y="64" text-anchor="end">ideal</text>
+<text x="98" y="134" text-anchor="end">real</text>
+<text x="98" y="164" text-anchor="end">period</text>
+<text x="98" y="200" text-anchor="end">error (ps)</text>
+<text class="num" x="204" y="164" text-anchor="middle">510 ps</text>
+<text class="num" x="346" y="164" text-anchor="middle">495 ps</text>
+<text class="num" x="478" y="164" text-anchor="middle">485 ps</text>
+<text class="num" x="616" y="164" text-anchor="middle">510 ps</text>
+<text class="num" x="130" y="200" text-anchor="middle">0</text>
+<text class="num" x="270" y="200" text-anchor="middle">+10</text>
+<text class="num" x="410" y="200" text-anchor="middle">+5</text>
+<text class="num" x="550" y="200" text-anchor="middle">-10</text>
+<text class="num" x="690" y="200" text-anchor="middle">0</text>
+<text x="410" y="226" text-anchor="middle">edge errors are drawn three times too large</text>
 </svg>
 <figcaption>An invented 2 GHz clock. The middle row of numbers shows each real period. The lower row shows how late (+) or early (-) each edge is, compared with the ideal clock.</figcaption>
 </figure>

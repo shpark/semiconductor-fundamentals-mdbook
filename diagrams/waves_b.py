@@ -15,7 +15,7 @@ class W(Wave):
         """Guide from the time axis down to a chosen height, so that it never crosses a label."""
         self.o.insert(0, f'<line class="guide" x1="{self.x(t)}" y1="{y1}" x2="{self.x(t)}" y2="{y2}"/>')
 
-    def label(self, row, a, b, s, cls="val", dy=AMP / 2 + 5):
+    def label(self, row, a, b, s, cls="", dy=AMP / 2 + 5):
         """Text inside a row, centred between two times."""
         self.text(round((self.x(a) + self.x(b)) / 2, 1), self.rows[row] + dy, s, "middle", cls)
 
@@ -57,16 +57,16 @@ def ch05_slacks():
           ticks=[0, 28, 35, 470, 475, 500])
     w.bit("CLK", 0, [0, 250, 500])
     data_row(w, "D of FF B", 35, 475, 0, 500, grey=(35, 470))
-    w.band("D of FF B", 0, 28, "hold")
-    w.band("D of FF B", 470, 500, "setup")
+    w.band("D of FF B", 0, 28, "window")
+    w.band("D of FF B", 470, 500, "window")
     w.strip(12)
     y1 = w.y - 4
-    w.span(0, 28, "hold 28 ps", "hold")
-    w.span(470, 500, "setup 30 ps", "setup")
+    w.span(0, 28, "hold 28 ps")
+    w.span(470, 500, "setup 30 ps")
     w.strip(28)
     y2 = w.y - 4
     w.span(28, 35, "7 ps to spare", side="right")
-    w.span(470, 475, "5 ps too late", "bad", side="right")
+    w.span(470, 475, "5 ps too late", side="right")
     for t in (0, 500):
         w.drop(t, y1)
     for t in (28, 35, 470):
@@ -74,7 +74,7 @@ def ch05_slacks():
     w.drop(475, w.bottom("D of FF B"))
     w.drop(475, y2, y1)
     w.strip(8)
-    w.save(f"{NTS} {GREY} Shaded: where D must be stable.")
+    w.save(f"{NTS} {GREY} Dotted boxes: where D must be stable.")
 
 
 def ch06_skew():
@@ -90,15 +90,15 @@ def ch06_skew():
     w.bit("clock at B", 0, [10, 260, 510])
     d = "D of FF B"
     data_row(w, d, 35, 475, 10, 510, grey=(38, 475))
-    w.band(d, 10, 38, "hold")
-    w.band(d, 480, 510, "setup")
+    w.band(d, 10, 38, "window")
+    w.band(d, 480, 510, "window")
     w.strip(12)
     y1 = w.y - 4
-    w.span(10, 38, "hold 28 ps", "hold")
-    w.span(480, 510, "setup 30 ps", "setup")
+    w.span(10, 38, "hold 28 ps")
+    w.span(480, 510, "setup 30 ps")
     w.strip(28)
     y2 = w.y - 4
-    w.span(35, 38, "3 ps too early", "bad", side="left")
+    w.span(35, 38, "3 ps too early", side="left")
     w.span(475, 480, "5 ps to spare", side="right")
     for t in (0, 500):
         w.drop(t, w.bottom("clock at A"))
@@ -109,7 +109,7 @@ def ch06_skew():
     w.drop(35, w.bottom(d))
     w.drop(35, y2, y1)
     w.strip(8)
-    w.save(f"{NTS} {GREY} Shaded: where D must be stable.")
+    w.save(f"{NTS} {GREY} Dotted boxes: where D must be stable.")
 
 
 def question(name, title, clocks, d, change, stable, scale, desc):
@@ -163,14 +163,14 @@ def ch08_undecided():
     w.y = 12
     w.bit("CLK", 0, [22, 62])
     w.bit("D", 0, [18])
-    w.band("D", 12, 27, "bad")
-    w.label("D", 27, 100, "changes inside the forbidden window (shaded)", "note")
+    w.band("D", 12, 27, "shade")
+    w.label("D", 27, 100, "changes inside the forbidden window (shaded)")
     w.bit("Q, normal", 0, [32])
-    w.label("Q, normal", 58, 100, "new value, on time", "note")
+    w.label("Q, normal", 58, 100, "new value, on time")
     w.settle("Q, ends at 1", 32, 58, 1)
-    w.label("Q, ends at 1", 58, 100, "new value, but late", "note")
+    w.label("Q, ends at 1", 58, 100, "new value, but late")
     w.settle("Q, ends at 0", 32, 58, 0)
-    w.label("Q, ends at 0", 58, 100, "back to the old value", "note")
+    w.label("Q, ends at 0", 58, 100, "back to the old value")
     w.drop(22, w.bottom("D"), 12)
     w.drop(32, w.bottom("Q, ends at 0"), w.rows["Q, normal"] - 8)
     w.strip(-16)

@@ -6,10 +6,35 @@ Edges are sloped: a signal change is drawn SLOPE units to each side of its time,
 labelled time is the middle of the edge. The slope itself is not to scale.
 Say "not to scale" in the caption when the knots are not on one straight line.
 """
+import math
+import re
 from html import escape
 
 LEFT, ROW, GAP, AMP = 120, 34, 26, 24      # label column, row height, gap, signal swing
 SLOPE = 4       # half the width of a rising or falling edge
+
+
+
+def rich(s):
+    """Escape a label. {V_DD} becomes V with the subscript DD."""
+    out, low = "", False
+    for part in re.split(r"(\{[^}]+\})", s):
+        m = re.fullmatch(r"\{([^_}]+)_([^}]+)\}", part)
+        if m:
+            out += (f'<tspan dy="-4">{escape(m[1])}</tspan>' if low else escape(m[1])) + f'<tspan class="sub" dy="4">{escape(m[2])}</tspan>'
+            low = True
+        elif part:
+            out += f'<tspan dy="-4">{escape(part)}</tspan>' if low else escape(part)
+            low = False
+    return out
+
+
+def tip(x, y, dx, dy):
+    """Filled arrowhead with its point at (x, y), looking in the direction (dx, dy)."""
+    n = math.hypot(dx, dy)
+    u, v = dx / n, dy / n
+    p = [(x, y), (x - 9 * u - 3.8 * v, y - 9 * v + 3.8 * u), (x - 9 * u + 3.8 * v, y - 9 * v - 3.8 * u)]
+    return '<path class="dot" d="M' + " L".join(f"{round(a, 1):g} {round(b, 1):g}" for a, b in p) + ' Z"/>'
 
 
 class Wave:
@@ -20,7 +45,7 @@ class Wave:
         self.rows, self.t0, self.t1 = {}, scale[0][0], scale[-1][0]
         if ticks:
             self.y = 40
-            self.text(LEFT - 12, 18, f"{axis} ({unit})", "end", "dim")
+            self.text(LEFT - 12, 18, f"{axis} ({unit})", "end", "num")
             for t in ticks:
                 t, lab = t if isinstance(t, tuple) else (t, f"{t:,}")
                 self.text(self.x(t), 18, lab, "middle", "num")
@@ -38,12 +63,12 @@ class Wave:
         self.o.append(f'<line class="{cls}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
 
     def text(self, x, y, s, anchor="middle", cls=""):
-        self.o.append(f'<text class="{cls}" x="{x}" y="{y}" text-anchor="{anchor}">{escape(s)}</text>')
+        self.o.append(f'<text class="{cls}" x="{x}" y="{y}" text-anchor="{anchor}">{rich(s)}</text>')
 
     def _row(self, label):
         y = self.y
         self.rows[label] = y
-        self.text(LEFT - 12, y + AMP / 2 + 5, label, "end", "sig")
+        self.text(LEFT - 12, y + AMP / 2 + 5, label, "end")
         self.y += ROW + GAP
         return y
 
@@ -77,7 +102,7 @@ class Wave:
             else:
                 self.o.append(f'<rect class="{kind}" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
             if s:
-                self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "val")
+                self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "lab" if kind == "stable" else "")
             if a > self.t0 and not cross:
                 self.line(xa, y, xa, y + AMP, "wave")
 
@@ -87,28 +112,30 @@ class Wave:
         self.o.insert(0, f'<line class="{cls}" x1="{self.x(t)}" y1="31" x2="{self.x(t)}" y2="{self.y - GAP + 2}"/>')
 
     def band(self, label, a, b, cls):
-        """Tinted interval behind one row. cls: 'setup', 'hold', 'bad' or 'good'."""
+        """Interval behind one row. cls: 'window' (setup or hold time) or 'shade'."""
         y = self.rows[label]
-        self.o.insert(0, f'<rect class="band {cls}" x="{self.x(a)}" y="{y - 5}" width="{round(self.x(b) - self.x(a), 1)}" height="{AMP + 10}"/>')
+        self.o.insert(0, f'<rect class="{cls}" x="{self.x(a)}" y="{y - 5}" width="{round(self.x(b) - self.x(a), 1)}" height="{AMP + 10}"/>')
 
     def span(self, a, b, s, cls="dimline", side=None):
-        """Dimension line with end bars in its own strip below the last row. side: None, 'left' or 'right'."""
+        """Dimension line with end bars, and arrows if there is room, in its own strip below the last row. side: None, 'left' or 'right'."""
         y, xa, xb = self.y - 4, self.x(a), self.x(b)
         self.line(xa, y, xb, y, cls)
         for v in (xa, xb):
             self.line(v, y - 5, v, y + 5, cls)
+        if xb - xa >= 36:
+            self.o += [tip(xa, y, -1, 0), tip(xb, y, 1, 0)]
         if side == "right":
-            self.text(xb + 8, y + 5, s, "start", cls)
+            self.text(xb + 8, y + 5, s, "start", "num")
         elif side == "left":
-            self.text(xa - 8, y + 5, s, "end", cls)
+            self.text(xa - 8, y + 5, s, "end", "num")
         else:
-            self.text(round((xa + xb) / 2, 1), y - 8, s, "middle", cls)
+            self.text(round((xa + xb) / 2, 1), y - 8, s, "middle", "num")
 
     def strip(self, h=26):
         """Move down, to make room for the next span or note."""
         self.y += h
 
-    def note(self, t, s, anchor="middle", cls="note"):
+    def note(self, t, s, anchor="middle", cls=""):
         self.text(self.x(t), self.y, s, anchor, cls)
         self.y += 20
 

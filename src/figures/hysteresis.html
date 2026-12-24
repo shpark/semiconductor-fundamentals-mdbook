@@ -1,17 +1,19 @@
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 720 300" style="max-width:720px" role="img" aria-labelledby="hysteresis-t hysteresis-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:593px">
+<svg class="dia" viewBox="36 17 663 266" style="max-width:663px" role="img" aria-labelledby="hysteresis-t hysteresis-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hysteresis-t">A noisy slow edge at a comparator, with and without hysteresis</title>
 <desc id="hysteresis-d">The input rises slowly with noise. It crosses the single level of 500 millivolts five times, so the plain output toggles five times. With hysteresis the output rises once, when the input reaches 520 millivolts, and does not fall, because the input never goes below 480 millivolts afterwards.</desc>
-<path class="guide" fill="none" d="M 130 60 L 690 60 M 130 90 L 690 90 M 130 120 L 690 120"/>
-<path class="wave" d="M 130 165 L 180 140 L 210 148 L 260 105 L 290 80 L 320 100 L 350 76 L 380 98 L 420 50 L 450 62 L 500 35 L 560 42 L 620 25 L 690 28"/>
-<text class="sig" x="10" y="150">input</text>
-<text class="num" x="124" y="64" text-anchor="end">520 mV</text>
-<text class="num" x="124" y="94" text-anchor="end">500 mV</text>
-<text class="num" x="124" y="124" text-anchor="end">480 mV</text>
-<path class="wave" d="M 130 220 L 278 220 L 278 196 L 305 196 L 305 220 L 332.5 220 L 332.5 196 L 369 196 L 369 220 L 386.7 220 L 386.7 196 L 690 196"/>
-<text class="sig" x="10" y="213">one level</text>
-<path class="wave" d="M 130 274 L 411.7 274 L 411.7 250 L 690 250"/>
-<text class="sig" x="10" y="267">hysteresis</text>
+<path class="guide" fill="none" d="M 130 60 L 690 60"/>
+<text class="num" x="118" y="65" text-anchor="end">520 mV</text>
+<path class="guide" fill="none" d="M 130 90 L 690 90"/>
+<text class="num" x="118" y="95" text-anchor="end">500 mV</text>
+<path class="guide" fill="none" d="M 130 120 L 690 120"/>
+<text class="num" x="118" y="125" text-anchor="end">480 mV</text>
+<path class="wave" fill="none" d="M 130 165 L 180 140 L 210 148 L 260 105 L 290 80 L 320 100 L 350 76 L 380 98 L 420 50 L 450 62 L 500 35 L 560 42 L 620 25 L 690 28"/>
+<text x="118" y="160" text-anchor="end">input</text>
+<path class="wave" fill="none" d="M 130 220 L 274 220 L 282 196 L 301 196 L 309 220 L 328.5 220 L 336.5 196 L 365 196 L 373 220 L 382.7 220 L 390.7 196 L 690 196"/>
+<text x="118" y="213" text-anchor="end">one level</text>
+<path class="wave" fill="none" d="M 130 274 L 407.7 274 L 415.7 250 L 690 250"/>
+<text x="118" y="267" text-anchor="end">hysteresis</text>
 </svg>
 <figcaption>The same input for two comparators. With one level at 500 mV, the output changes five times. With levels at 520 mV (rising) and 480 mV (falling), it changes once, but later.</figcaption>
 </figure>

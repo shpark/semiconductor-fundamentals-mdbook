@@ -1,16 +1,49 @@
-<figure class="diagram">
-<svg class="dia" viewBox="0 0 760 250" role="img" aria-labelledby="bin-flow-t bin-flow-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:660px">
+<svg class="dia" viewBox="12 32 738 180" style="max-width:738px" role="img" aria-labelledby="bin-flow-t bin-flow-d" xmlns="http://www.w3.org/2000/svg">
 <title id="bin-flow-t">A simple binning flow for 1000 parts</title>
 <desc id="bin-flow-d">1000 parts enter. 60 fail a basic test and are rejected. 940 pass it. Of these, 420 pass at 2.0 gigahertz and go to bin 1. 520 fail it. Of these, 440 pass at 1.8 gigahertz and go to bin 2. The last 80 fail and are rejected as too slow.</desc>
-<g class="wave"><rect x="20" y="40" width="110" height="50"/><rect x="190" y="40" width="120" height="50"/><rect x="370" y="40" width="120" height="50"/><rect x="550" y="40" width="120" height="50"/></g>
-<path class="wave" d="M 130 65 L 190 65 M 183 60 L 190 65 L 183 70 M 310 65 L 370 65 M 363 60 L 370 65 L 363 70 M 490 65 L 550 65 M 543 60 L 550 65 L 543 70 M 250 90 L 250 160 M 245 153 L 250 160 L 255 153 M 430 90 L 430 160 M 425 153 L 430 160 L 435 153 M 610 90 L 610 160 M 605 153 L 610 160 L 615 153 M 670 65 L 720 65 L 720 160 M 715 153 L 720 160 L 725 153"/>
-<g text-anchor="middle"><text x="75" y="70">1,000 parts</text><text x="250" y="70">basic test</text><text x="430" y="70">2.0 GHz test</text><text x="610" y="70">1.8 GHz test</text>
-<text class="num" x="340" y="54">940</text><text class="num" x="520" y="54">520</text><text class="num" x="696" y="54">80</text>
-<text class="num" x="272" y="130">60</text><text class="num" x="456" y="130">420</text><text class="num" x="636" y="130">440</text>
-<text class="note" x="338" y="84">pass</text><text class="note" x="518" y="84">fail</text><text class="note" x="694" y="84">fail</text>
-<text class="note" x="272" y="114">fail</text><text class="note" x="456" y="114">pass</text><text class="note" x="636" y="114">pass</text>
-<text class="sig" x="250" y="182">reject</text><text class="sig" x="430" y="182">bin 1</text><text class="sig" x="610" y="182">bin 2</text><text class="sig" x="712" y="182">reject</text>
-<text class="note" x="250" y="202">broken</text><text class="note" x="430" y="202">fast</text><text class="note" x="610" y="202">standard</text><text class="note" x="712" y="202">too slow</text></g>
+<rect class="wave" x="20" y="40" width="110" height="50"/>
+<text x="75" y="70" text-anchor="middle">1,000 parts</text>
+<rect class="wave" x="190" y="40" width="120" height="50"/>
+<text x="250" y="70" text-anchor="middle">basic test</text>
+<rect class="wave" x="370" y="40" width="120" height="50"/>
+<text x="430" y="70" text-anchor="middle">2.0 GHz test</text>
+<rect class="wave" x="550" y="40" width="120" height="50"/>
+<text x="610" y="70" text-anchor="middle">1.8 GHz test</text>
+<path class="wave" fill="none" d="M 130 65 L 184 65"/>
+<path class="dot" d="M190 65 L181 68.8 L181 61.2 Z"/>
+<path class="wave" fill="none" d="M 310 65 L 364 65"/>
+<path class="dot" d="M370 65 L361 68.8 L361 61.2 Z"/>
+<path class="wave" fill="none" d="M 490 65 L 544 65"/>
+<path class="dot" d="M550 65 L541 68.8 L541 61.2 Z"/>
+<path class="wave" fill="none" d="M 250 90 L 250 154"/>
+<path class="dot" d="M250 160 L246.2 151 L253.8 151 Z"/>
+<path class="wave" fill="none" d="M 430 90 L 430 154"/>
+<path class="dot" d="M430 160 L426.2 151 L433.8 151 Z"/>
+<path class="wave" fill="none" d="M 610 90 L 610 154"/>
+<path class="dot" d="M610 160 L606.2 151 L613.8 151 Z"/>
+<path class="wave" fill="none" d="M 670 65 L 720 65 L 720 154"/>
+<path class="dot" d="M720 160 L716.2 151 L723.8 151 Z"/>
+<text x="338" y="56" text-anchor="middle">940</text>
+<text x="338" y="83" text-anchor="middle">pass</text>
+<text x="518" y="56" text-anchor="middle">520</text>
+<text x="518" y="83" text-anchor="middle">fail</text>
+<text x="697" y="56" text-anchor="middle">80</text>
+<text x="697" y="83" text-anchor="middle">fail</text>
+<text x="258" y="117" text-anchor="start">fail</text>
+<text x="258" y="135" text-anchor="start">60</text>
+<text x="438" y="117" text-anchor="start">pass</text>
+<text x="438" y="135" text-anchor="start">420</text>
+<text x="618" y="117" text-anchor="start">pass</text>
+<text x="618" y="135" text-anchor="start">440</text>
+<text class="name" x="250" y="180" text-anchor="middle">reject</text>
+<text x="250" y="199" text-anchor="middle">broken</text>
+<text class="name" x="430" y="180" text-anchor="middle">bin 1</text>
+<text x="430" y="199" text-anchor="middle">fast</text>
+<text class="name" x="610" y="180" text-anchor="middle">bin 2</text>
+<text x="610" y="199" text-anchor="middle">standard</text>
+<text class="name" x="712" y="180" text-anchor="middle">reject</text>
+<text x="712" y="199" text-anchor="middle">too slow</text>
 </svg>
 <figcaption>An invented flow. Bins are decided by tests and limits, not directly by a process corner.</figcaption>
 </figure>

@@ -1,30 +1,40 @@
-<figure class="diagram" style="--min:560px">
-<svg class="dia" viewBox="0 0 640 420" style="max-width:640px" role="img" aria-labelledby="corner-map-t corner-map-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:521px">
+<svg class="dia" viewBox="17 22 582 386" style="max-width:582px" role="img" aria-labelledby="corner-map-t corner-map-d" xmlns="http://www.w3.org/2000/svg">
 <title id="corner-map-t">Map of the five common process corners</title>
 <desc id="corner-map-d">The horizontal direction shows NMOS speed, from slow on the left to fast on the right. The vertical direction shows PMOS speed, from slow at the bottom to fast at the top. TT is in the centre, SS at the lower left, FF at the upper right, SF at the upper left and FS at the lower right. A long shaded area along the line from SS to FF shows where most of the example dies are.</desc>
-<path class="axis" fill="none" d="M 110 350 L 590 350 M 110 350 L 110 30"/>
-<path class="axis" fill="none" d="M 584 346 L 590 350 L 584 354 M 106 36 L 110 30 L 114 36"/>
-<ellipse class="band good" cx="340" cy="190" rx="175" ry="70" transform="rotate(-35 340 190)"/>
-<path class="guide" fill="none" d="M 180 302 L 500 302 L 500 78 L 180 78 Z"/>
-<path class="guide" fill="none" d="M 340 30 L 340 350 M 110 190 L 590 190"/>
-<circle fill="currentColor" cx="180" cy="302" r="5"/>
-<circle fill="currentColor" cx="500" cy="78" r="5"/>
-<circle fill="currentColor" cx="340" cy="190" r="5"/>
-<circle fill="currentColor" cx="180" cy="78" r="5"/>
-<circle fill="currentColor" cx="500" cy="302" r="5"/>
-<text class="sig" x="180" y="326" text-anchor="middle">SS</text>
-<text class="sig" x="500" y="64" text-anchor="middle">FF</text>
-<text class="sig" x="352" y="182">TT</text>
-<text class="sig" x="180" y="64" text-anchor="middle">SF</text>
-<text class="sig" x="500" y="326" text-anchor="middle">FS</text>
-<text class="num" x="180" y="372" text-anchor="middle">slow</text>
-<text class="num" x="340" y="372" text-anchor="middle">typical</text>
-<text class="num" x="500" y="372" text-anchor="middle">fast</text>
-<text x="340" y="400" text-anchor="middle">NMOS speed</text>
+<path class="grid" fill="none" d="M 180 350 L 180 30"/>
+<path class="grid" fill="none" d="M 340 350 L 340 30"/>
+<path class="grid" fill="none" d="M 500 350 L 500 30"/>
+<path class="grid" fill="none" d="M 110 302 L 590 302"/>
+<path class="grid" fill="none" d="M 110 190 L 590 190"/>
+<path class="grid" fill="none" d="M 110 78 L 590 78"/>
+<path class="wave" fill="none" d="M 110 30 L 110 350 L 590 350"/>
+<path class="axis" fill="none" d="M 180 350 L 180 355"/>
+<text class="num" x="180" y="371" text-anchor="middle">slow</text>
+<path class="axis" fill="none" d="M 340 350 L 340 355"/>
+<text class="num" x="340" y="371" text-anchor="middle">typical</text>
+<path class="axis" fill="none" d="M 500 350 L 500 355"/>
+<text class="num" x="500" y="371" text-anchor="middle">fast</text>
+<path class="axis" fill="none" d="M 105 302 L 110 302"/>
 <text class="num" x="100" y="307" text-anchor="end">slow</text>
+<path class="axis" fill="none" d="M 105 190 L 110 190"/>
 <text class="num" x="100" y="195" text-anchor="end">typical</text>
+<path class="axis" fill="none" d="M 105 78 L 110 78"/>
 <text class="num" x="100" y="83" text-anchor="end">fast</text>
-<text x="28" y="190" text-anchor="middle" transform="rotate(-90 28 190)">PMOS speed</text>
+<text x="350" y="395" text-anchor="middle">NMOS speed</text>
+<text x="36.2" y="190" text-anchor="middle" transform="rotate(-90 36.2 190)">PMOS speed</text>
+<ellipse class="shade" cx="340" cy="190" rx="175" ry="70" transform="rotate(-35 340 190)"/>
+<path class="guide" d="M 180 302 L 500 302 L 500 78 L 180 78 Z"/>
+<circle class="dot" cx="180" cy="302" r="4"/>
+<text class="lab" x="180" y="326" text-anchor="middle">SS</text>
+<circle class="dot" cx="500" cy="78" r="4"/>
+<text class="lab" x="500" y="64" text-anchor="middle">FF</text>
+<circle class="dot" cx="340" cy="190" r="4"/>
+<text class="lab" x="358" y="180" text-anchor="middle">TT</text>
+<circle class="dot" cx="180" cy="78" r="4"/>
+<text class="lab" x="180" y="64" text-anchor="middle">SF</text>
+<circle class="dot" cx="500" cy="302" r="4"/>
+<text class="lab" x="500" y="326" text-anchor="middle">FS</text>
 </svg>
 <figcaption>Names here use the order NMOS, then PMOS. The shaded area is an invented example of where real dies are. They follow the line from SS to FF more than the other diagonal, because many causes change both transistor types together.</figcaption>
 </figure>

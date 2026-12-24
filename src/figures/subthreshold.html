@@ -1,25 +1,48 @@
-<figure class="diagram" style="--min:520px">
-<svg class="dia" viewBox="0 0 620 340" style="max-width:620px" role="img" aria-labelledby="subthreshold-t subthreshold-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:488px">
+<svg class="dia" viewBox="4 12 545 336" style="max-width:545px" role="img" aria-labelledby="subthreshold-t subthreshold-d" xmlns="http://www.w3.org/2000/svg">
 <title id="subthreshold-t">Drain current below and above the threshold</title>
 <desc id="subthreshold-d">The vertical scale multiplies by ten at each line, from 1 nanoampere to 100 microamperes. The standard transistor starts at 1 nanoampere at zero gate voltage, rises in a straight line by a factor of ten for each 90 millivolts, and bends to a flatter curve near 0.35 volts. The low threshold transistor has the same curve moved 90 millivolts to the left and starts at 10 nanoamperes.</desc>
-<path class="guide" fill="none" d="M 90 280 L 540 280 M 90 230 L 540 230 M 90 180 L 540 180 M 90 130 L 540 130 M 90 80 L 540 80 M 90 30 L 540 30"/>
-<path class="axis" fill="none" d="M 90 290 L 540 290 M 90 290 L 90 20"/>
-<path class="wave" d="M 90 280 L 270 100 L 300 80 L 340 65 L 400 52 L 465 43 L 540 36"/>
-<path class="wave" stroke-dasharray="8 5" d="M 90 230 L 220 100 L 250 80 L 290 65 L 350 52 L 415 43 L 490 36 L 540 33"/>
-<text class="num" x="82" y="284" text-anchor="end">1 nA</text>
-<text class="num" x="82" y="234" text-anchor="end">10 nA</text>
-<text class="num" x="82" y="184" text-anchor="end">100 nA</text>
-<text class="num" x="82" y="134" text-anchor="end">1 µA</text>
-<text class="num" x="82" y="84" text-anchor="end">10 µA</text>
-<text class="num" x="82" y="34" text-anchor="end">100 µA</text>
-<text class="num" x="90" y="308" text-anchor="middle">0</text>
-<text class="num" x="190" y="308" text-anchor="middle">0.18</text>
-<text class="num" x="290" y="308" text-anchor="middle">0.36</text>
-<text class="num" x="390" y="308" text-anchor="middle">0.54</text>
-<text class="num" x="490" y="308" text-anchor="middle">0.72</text>
-<text x="315" y="332" text-anchor="middle">VGS (V)</text>
-<text class="sig" x="250" y="160">standard Vt</text>
-<text class="sig" x="146" y="120" text-anchor="middle">low Vt</text>
+<path class="grid" fill="none" d="M 190 290 L 190 20"/>
+<path class="grid" fill="none" d="M 290 290 L 290 20"/>
+<path class="grid" fill="none" d="M 390 290 L 390 20"/>
+<path class="grid" fill="none" d="M 490 290 L 490 20"/>
+<path class="grid" fill="none" d="M 90 280 L 540 280"/>
+<path class="grid" fill="none" d="M 90 230 L 540 230"/>
+<path class="grid" fill="none" d="M 90 180 L 540 180"/>
+<path class="grid" fill="none" d="M 90 130 L 540 130"/>
+<path class="grid" fill="none" d="M 90 80 L 540 80"/>
+<path class="grid" fill="none" d="M 90 30 L 540 30"/>
+<path class="wave" fill="none" d="M 90 20 L 90 290 L 540 290"/>
+<path class="axis" fill="none" d="M 90 290 L 90 295"/>
+<text class="num" x="90" y="311" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 190 290 L 190 295"/>
+<text class="num" x="190" y="311" text-anchor="middle">0.18</text>
+<path class="axis" fill="none" d="M 290 290 L 290 295"/>
+<text class="num" x="290" y="311" text-anchor="middle">0.36</text>
+<path class="axis" fill="none" d="M 390 290 L 390 295"/>
+<text class="num" x="390" y="311" text-anchor="middle">0.54</text>
+<path class="axis" fill="none" d="M 490 290 L 490 295"/>
+<text class="num" x="490" y="311" text-anchor="middle">0.72</text>
+<path class="axis" fill="none" d="M 85 280 L 90 280"/>
+<text class="num" x="80" y="285" text-anchor="end">1 nA</text>
+<path class="axis" fill="none" d="M 85 230 L 90 230"/>
+<text class="num" x="80" y="235" text-anchor="end">10 nA</text>
+<path class="axis" fill="none" d="M 85 180 L 90 180"/>
+<text class="num" x="80" y="185" text-anchor="end">100 nA</text>
+<path class="axis" fill="none" d="M 85 130 L 90 130"/>
+<text class="num" x="80" y="135" text-anchor="end">1 µA</text>
+<path class="axis" fill="none" d="M 85 80 L 90 80"/>
+<text class="num" x="80" y="85" text-anchor="end">10 µA</text>
+<path class="axis" fill="none" d="M 85 30 L 90 30"/>
+<text class="num" x="80" y="35" text-anchor="end">100 µA</text>
+<text x="315" y="335" text-anchor="middle">V<tspan class="sub" dy="4">GS</tspan><tspan dy="-4"> (V)</tspan></text>
+<text x="23.6" y="155" text-anchor="middle" transform="rotate(-90 23.6 155)">I<tspan class="sub" dy="4">D</tspan></text>
+<path class="wave" fill="none" d="M 90 280 L 270 100"/>
+<path class="wave" d="M 270 100 C 280 93.3 290 84.8 300 80 C 313.3 73.6 326.7 68.7 340 65 C 360 59.5 380 55.4 400 52 C 421.7 48.3 443.3 45.4 465 43 C 490 40.2 515 38.3 540 36"/>
+<path class="wave second" fill="none" d="M 90 230 L 220 100"/>
+<path class="wave second" d="M 220 100 C 230 93.3 240 84.8 250 80 C 263.3 73.6 276.7 68.7 290 65 C 310 59.5 330 55.4 350 52 C 371.7 48.3 393.3 45.4 415 43 C 440 40.2 465 37.8 490 36 C 506.7 34.8 523.3 34 540 33"/>
+<text class="lab" x="246" y="160" text-anchor="start">standard V<tspan class="sub" dy="4">t</tspan></text>
+<text class="lab" x="146" y="120" text-anchor="middle">low V<tspan class="sub" dy="4">t</tspan></text>
 </svg>
 <figcaption>Sketch with a multiplying scale: each horizontal line is ten times the one below. "Off" at 0 V still means 1 nA for the standard transistor and 10 nA for the low-threshold one.</figcaption>
 </figure>

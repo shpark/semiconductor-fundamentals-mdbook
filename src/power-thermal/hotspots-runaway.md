@@ -76,31 +76,49 @@ The steps become *larger*. There is no steady state. This is **thermal runaway**
 
 ### The picture
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 360" style="max-width:700px" role="img" aria-labelledby="hr-bal-t hr-bal-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:550px">
+<svg class="dia" viewBox="24 22 615 336" style="max-width:615px" role="img" aria-labelledby="hr-bal-t hr-bal-d" xmlns="http://www.w3.org/2000/svg">
 <title id="hr-bal-t">Heat produced and heat removed against junction temperature</title>
 <desc id="hr-bal-d">Horizontal axis: junction temperature from 25 to 135 degrees. Vertical axis: power from 0 to 45 watts. The curve of the heat produced starts at 17 watts and bends upwards to 37 watts. The straight line for 2.5 kelvin per watt starts at zero and crosses the curve at 75 degrees and 20 watts. The straight line for 4 kelvin per watt is less steep and always stays below the curve.</desc>
-<path class="axis" fill="none" d="M 80 300 L 630 300 M 80 300 L 80 30"/>
-<path class="guide" fill="none" d="M 80 240 L 630 240 M 80 180 L 630 180 M 80 120 L 630 120 M 80 60 L 630 60 M 330 180 L 330 300"/>
-<polyline class="wave" points="80,198 205,192 330,180 405,167.6 455,156 505,140.6 555,120.4 605,93.7 630,77.4"/>
-<path class="wave" style="stroke-dasharray:10 5" d="M 80 300 L 630 36"/>
-<path class="wave" style="stroke-dasharray:3 5" d="M 80 300 L 630 135"/>
-<circle fill="currentColor" cx="330" cy="180" r="5"/>
-<text class="num" x="72" y="304" text-anchor="end">0</text>
-<text class="num" x="72" y="244" text-anchor="end">10 W</text>
-<text class="num" x="72" y="184" text-anchor="end">20 W</text>
-<text class="num" x="72" y="124" text-anchor="end">30 W</text>
-<text class="num" x="72" y="64" text-anchor="end">40 W</text>
-<text class="num" x="80" y="320" text-anchor="middle">25</text>
-<text class="num" x="205" y="320" text-anchor="middle">50</text>
-<text class="num" x="330" y="320" text-anchor="middle">75</text>
-<text class="num" x="455" y="320" text-anchor="middle">100</text>
-<text class="num" x="580" y="320" text-anchor="middle">125 °C</text>
-<text x="355" y="346" text-anchor="middle">junction temperature</text>
-<text class="num" x="96" y="172">heat produced</text>
-<text class="num" x="482" y="92" text-anchor="end">removed, 2.5 K/W</text>
-<text class="num" x="500" y="204">removed, 4 K/W</text>
-<text class="num" x="322" y="168" text-anchor="end">balance</text>
+<path class="grid" fill="none" d="M 205 300 L 205 30"/>
+<path class="grid" fill="none" d="M 330 300 L 330 30"/>
+<path class="grid" fill="none" d="M 455 300 L 455 30"/>
+<path class="grid" fill="none" d="M 580 300 L 580 30"/>
+<path class="grid" fill="none" d="M 80 240 L 630 240"/>
+<path class="grid" fill="none" d="M 80 180 L 630 180"/>
+<path class="grid" fill="none" d="M 80 120 L 630 120"/>
+<path class="grid" fill="none" d="M 80 60 L 630 60"/>
+<path class="wave" fill="none" d="M 80 30 L 80 300 L 630 300"/>
+<path class="axis" fill="none" d="M 80 300 L 80 305"/>
+<text class="num" x="80" y="321" text-anchor="middle">25</text>
+<path class="axis" fill="none" d="M 205 300 L 205 305"/>
+<text class="num" x="205" y="321" text-anchor="middle">50</text>
+<path class="axis" fill="none" d="M 330 300 L 330 305"/>
+<text class="num" x="330" y="321" text-anchor="middle">75</text>
+<path class="axis" fill="none" d="M 455 300 L 455 305"/>
+<text class="num" x="455" y="321" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 580 300 L 580 305"/>
+<text class="num" x="580" y="321" text-anchor="middle">125</text>
+<path class="axis" fill="none" d="M 75 300 L 80 300"/>
+<text class="num" x="70" y="305" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 75 240 L 80 240"/>
+<text class="num" x="70" y="245" text-anchor="end">10</text>
+<path class="axis" fill="none" d="M 75 180 L 80 180"/>
+<text class="num" x="70" y="185" text-anchor="end">20</text>
+<path class="axis" fill="none" d="M 75 120 L 80 120"/>
+<text class="num" x="70" y="125" text-anchor="end">30</text>
+<path class="axis" fill="none" d="M 75 60 L 80 60"/>
+<text class="num" x="70" y="65" text-anchor="end">40</text>
+<text x="355" y="345" text-anchor="middle">Junction temperature (°C)</text>
+<text x="43.2" y="165" text-anchor="middle" transform="rotate(-90 43.2 165)">Power (W)</text>
+<path class="wave" d="M 80 198 C 121.7 196 163.3 194.7 205 192 C 246.7 189.3 288.3 185.1 330 180 C 355 177 380 172.4 405 167.6 C 421.7 164.4 438.3 160.4 455 156 C 471.7 151.6 488.3 146.4 505 140.6 C 521.7 134.8 538.3 128.1 555 120.4 C 571.7 112.7 588.3 103.5 605 93.7 C 613.3 88.8 621.7 82.8 630 77.4"/>
+<path class="wave second" fill="none" d="M 80 300 L 630 36"/>
+<path class="wave third" fill="none" d="M 80 300 L 630 135"/>
+<circle class="dot" cx="330" cy="180" r="4"/>
+<text class="lab" x="96" y="170" text-anchor="start">heat produced</text>
+<text class="lab" x="470" y="88" text-anchor="end">removed, 2.5 K/W</text>
+<text class="lab" x="490" y="204" text-anchor="start">removed, 4 K/W</text>
+<text class="lab" x="322" y="166" text-anchor="end">balance</text>
 </svg>
 <figcaption>Curve: heat produced, 16 W plus leakage. Straight lines: heat that the cooling removes, (TJ - 25) / R. A crossing is a steady state. With 4 K/W there is none. All values are invented.</figcaption>
 </figure>

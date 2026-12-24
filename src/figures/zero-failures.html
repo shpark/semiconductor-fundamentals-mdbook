@@ -1,12 +1,46 @@
-<figure class="diagram" style="--min:540px">
-<svg class="dia" viewBox="0 0 640 320" style="max-width:640px" role="img" aria-labelledby="zero-failures-t zero-failures-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:548px">
+<svg class="dia" viewBox="45 22 613 296" style="max-width:613px" role="img" aria-labelledby="zero-failures-t zero-failures-d" xmlns="http://www.w3.org/2000/svg">
 <title id="zero-failures-t">What zero failures can exclude</title>
 <desc id="zero-failures-d">Horizontal bars show the highest failure share that is still possible with 95 percent confidence after zero failures. 5 parts: 45 percent. 10 parts: 26 percent. 30 parts: 9.5 percent. 100 parts: 3.0 percent. 300 parts: 1.0 percent.</desc>
-<path class="axis" fill="none" d="M 130 30 L 130 260 L 600 260"/>
-<g class="changing" style="stroke-width:1"><rect x="130" y="42" width="405" height="28"/><rect x="130" y="86" width="233" height="28"/><rect x="130" y="130" width="86" height="28"/><rect x="130" y="174" width="27" height="28"/><rect x="130" y="218" width="9" height="28"/></g>
-<g text-anchor="end"><text x="120" y="61">5 parts</text><text x="120" y="105">10 parts</text><text x="120" y="149">30 parts</text><text x="120" y="193">100 parts</text><text x="120" y="237">300 parts</text></g>
-<g><text class="num" x="545" y="61">45 %</text><text class="num" x="373" y="105">26 %</text><text class="num" x="226" y="149">9.5 %</text><text class="num" x="167" y="193">3.0 %</text><text class="num" x="149" y="237">1.0 %</text></g>
-<text x="365" y="290" text-anchor="middle">Highest failure share that still fits with zero failures (95 %)</text>
+<path class="grid" fill="none" d="M 220 260 L 220 30"/>
+<path class="grid" fill="none" d="M 310 260 L 310 30"/>
+<path class="grid" fill="none" d="M 400 260 L 400 30"/>
+<path class="grid" fill="none" d="M 490 260 L 490 30"/>
+<path class="grid" fill="none" d="M 580 260 L 580 30"/>
+<path class="wave" fill="none" d="M 130 30 L 130 260 L 600 260"/>
+<path class="axis" fill="none" d="M 130 260 L 130 265"/>
+<text class="num" x="130" y="281" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 220 260 L 220 265"/>
+<text class="num" x="220" y="281" text-anchor="middle">10</text>
+<path class="axis" fill="none" d="M 310 260 L 310 265"/>
+<text class="num" x="310" y="281" text-anchor="middle">20</text>
+<path class="axis" fill="none" d="M 400 260 L 400 265"/>
+<text class="num" x="400" y="281" text-anchor="middle">30</text>
+<path class="axis" fill="none" d="M 490 260 L 490 265"/>
+<text class="num" x="490" y="281" text-anchor="middle">40</text>
+<path class="axis" fill="none" d="M 580 260 L 580 265"/>
+<text class="num" x="580" y="281" text-anchor="middle">50</text>
+<text x="365" y="305" text-anchor="middle">Highest failure share that still fits with zero failures (%, 95 % confidence)</text>
+<rect class="blank" x="130" y="42" width="405" height="28"/>
+<rect class="changing" x="130" y="42" width="405" height="28"/>
+<text x="120" y="61" text-anchor="end">5 parts</text>
+<text class="lab" x="545" y="61" text-anchor="start">45 %</text>
+<rect class="blank" x="130" y="86" width="233" height="28"/>
+<rect class="changing" x="130" y="86" width="233" height="28"/>
+<text x="120" y="105" text-anchor="end">10 parts</text>
+<text class="lab" x="373" y="105" text-anchor="start">26 %</text>
+<rect class="blank" x="130" y="130" width="86" height="28"/>
+<rect class="changing" x="130" y="130" width="86" height="28"/>
+<text x="120" y="149" text-anchor="end">30 parts</text>
+<text class="lab" x="226" y="149" text-anchor="start">9.5 %</text>
+<rect class="blank" x="130" y="174" width="27" height="28"/>
+<rect class="changing" x="130" y="174" width="27" height="28"/>
+<text x="120" y="193" text-anchor="end">100 parts</text>
+<text class="lab" x="167" y="193" text-anchor="start">3.0 %</text>
+<rect class="blank" x="130" y="218" width="9" height="28"/>
+<rect class="changing" x="130" y="218" width="9" height="28"/>
+<text x="120" y="237" text-anchor="end">300 parts</text>
+<text class="lab" x="149" y="237" text-anchor="start">1.0 %</text>
 </svg>
 <figcaption>After zero failures in the test, the true share can still be anywhere inside the bar. The parts must be a random sample of all parts.</figcaption>
 </figure>

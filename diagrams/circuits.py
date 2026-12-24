@@ -24,7 +24,7 @@ OUT = Path(__file__).resolve().parent.parent / "src" / "diagrams"
 NS = "{http://www.w3.org/2000/svg}"
 PAD = 8
 # Schemdraw has colours but no CSS classes. These marker colours carry the class of a text.
-CLASS = {"#000001": "sig", "#000002": "note", "#000003": ""}
+CLASS = {"#000001": "name", "#000003": ""}
 MARK = {v: k for k, v in CLASS.items()}
 
 
@@ -55,10 +55,10 @@ class Circuit:
     def wire(self, *pts, arrow=False):
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             last = arrow and i == len(pts) - 2
-            self.add((elm.Arrow(arrowwidth=.24, arrowlength=.34) if last else elm.Line()).at(a).to(b))
+            self.add((elm.Arrow(arrowwidth=.21, arrowlength=.25) if last else elm.Line()).at(a).to(b))
 
     def dot(self, x, y):
-        self.add(elm.Dot(radius=.08).at((x, y)))
+        self.add(elm.Dot(radius=.083).at((x, y)))
 
     def box(self, x, y, w, h, name, pins=()):
         """Rectangle with its lower left corner at (x, y). pins: (label, side, slot[, invert]).
@@ -73,7 +73,7 @@ class Circuit:
     def flipflop(self, x, y, name):
         """Edge-triggered flip-flop, 2 x 2. D and Q at y + 1.5, clock triangle at y + 0.5."""
         self.box(x, y, 2, 2, "", [("D", "left", "2/2"), (">", "left", "1/2"), ("Q", "right", "2/2")])
-        self.text(x + 1.1, y + .5, name, cls="sig")
+        self.text(x + 1.1, y + .5, name, cls="name")
 
     def fet(self, kind, x, y):
         """Transistor channel from (x, y) down to (x, y - 1.5); its gate is at (x - 1.37, y - 0.75)."""
@@ -111,13 +111,12 @@ class Circuit:
                 continue
             st = css(a["style"])
             solid = st["fill"] != "none"
-            look = 'fill="currentColor" stroke="none"' if solid else 'class="wave" stroke-linecap="round"'
+            look = 'class="dot"' if solid else 'class="wave" stroke-linecap="round"'
             dash = st.get("stroke-dasharray", "-")
             if dash not in ("-", "none"):
-                look += ' stroke-dasharray="5 5"'
+                look += ' stroke-dasharray="7 4"'
             if tag == "circle":
                 cx, cy, r = (float(a[k]) for k in ("cx", "cy", "r"))
-                r += solid
                 xs += [cx - r, cx + r]
                 ys += [cy - r, cy + r]
                 body.append(f'<circle {look} cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}"/>')
@@ -166,10 +165,10 @@ def inverter():
     c.wire((gx, gp), (bus, gp), (bus, gn), (gx, gn))
     c.wire((bus - 1, mid), (bus, mid))
     c.dot(bus, mid)
-    c.text(bus - 1.15, mid, "in", "right", "sig")
+    c.text(bus - 1.15, mid, "in", "right")
     c.dot(0, mid)
     c.wire((0, mid), (2, mid))
-    c.text(2.15, mid, "out", "left", "sig")
+    c.text(2.15, mid, "out", "left")
     c.text(.4, gp, "PMOS: on when in = 0", "left")
     c.text(.4, gn, "NMOS: on when in = 1", "left")
     return c
@@ -185,7 +184,7 @@ def nand():
     for x, s in ((0, "A"), (4.4, "B")):
         c.supply(x, 0)
         gx, gy = c.fet("P", x, 0)
-        c.text(gx - .15, gy, s, "right", "sig")
+        c.text(gx - .15, gy, s, "right")
         c.text(x + .35, gy, "PMOS " + s, "left")
     bar, n = -1.9, 2
     c.wire((0, -1.5), (0, bar), (n, bar))
@@ -194,17 +193,17 @@ def nand():
     c.wire((4.4, bar), (6.2, bar))
     c.dot(n, bar)
     c.dot(4.4, bar)
-    c.text(6.35, bar, "out", "left", "sig")
+    c.text(6.35, bar, "out", "left")
     c.wire((n, bar), (n, -2.3))
     for y, s in ((-2.3, "A"), (-3.8, "B")):
         gx, gy = c.fet("N", n, y)
-        c.text(gx - .15, gy, s, "right", "sig")
+        c.text(gx - .15, gy, s, "right")
         c.text(n + .35, gy, "NMOS " + s, "left")
     c.ground(n, -5.3)
-    c.text(7, -.55, "one of the two is enough", "left", "note")
-    c.text(7, -.95, "to pull the output to 1", "left", "note")
-    c.text(4.6, -3.6, "both are needed", "left", "note")
-    c.text(4.6, -4.0, "to pull the output to 0", "left", "note")
+    c.text(7, -.5, "one of the two is enough", "left")
+    c.text(7, -1.0, "to pull the output to 1", "left")
+    c.text(4.6, -3.55, "both are needed", "left")
+    c.text(4.6, -4.05, "to pull the output to 0", "left")
     return c
 
 
@@ -214,7 +213,7 @@ def reconvergent():
                 "through two inverters, one after the other, to the second input. The output of the XOR gate is Y.",
                 "INV is an inverter. The triangle with a small circle is its symbol.")
     top, low = 0, -1.6
-    c.text(-.15, top, "A", "right", "sig")
+    c.text(-.15, top, "A", "right")
     c.wire((0, top), (1, top))
     c.dot(1, top)
     x = 8.2
@@ -227,11 +226,11 @@ def reconvergent():
     c.add(logic.Xor().anchor("in1").at((x, -.55)).right())
     c.text(x + .95, -1.6, "XOR")
     c.wire((x + 1.9, -.8), (x + 2.7, -.8), arrow=True)
-    c.text(x + 2.85, -.8, "Y", "left", "sig")
+    c.text(x + 2.85, -.8, "Y", "left")
     c.text(2.4, low - .8, "INV")
     c.text(4.8, low - .8, "INV")
-    c.text(4.2, top + .35, "short route", cls="note")
-    c.text(6.55, low + .35, "long route", cls="note")
+    c.text(4.2, top + .35, "short route")
+    c.text(6.7, low - .4, "long route")
     return c
 
 
@@ -249,8 +248,8 @@ def loop():
     c.wire((1.2, b), (l, b))
     c.wire((.5, t), (1.2, t), arrow=True)
     c.wire((3.9, b), (3.2, b), arrow=True)
-    c.text(l - .2, -.9, "left", "right", "sig")
-    c.text(r + .2, -.9, "right", "left", "sig")
+    c.text(l - .2, -.9, "left", "right")
+    c.text(r + .2, -.9, "right", "left")
     return c
 
 
@@ -261,19 +260,19 @@ def flipflop():
                 "first latch has an inverting circle, so this latch is open while CLK = 0. The second latch is open while CLK = 1.",
                 "The small circle at the first EN inverts the clock. So the two latches are never open together.")
     rail = -.8
-    c.text(-1.75, 1.5, "D", "right", "sig")
+    c.text(-1.75, 1.5, "D", "right")
     c.wire((-1.6, 1.5), (0, 1.5), arrow=True)
     c.box(0, 0, 3.4, 2, "", [("D", "left", "2/2"), ("EN", "left", "1/2", True), ("Q", "right", "2/2")])
-    c.text(1.7, 1, "first latch", cls="sig")
+    c.text(1.7, 1, "first latch", cls="name")
     c.wire((3.4, 1.5), (6.4, 1.5), arrow=True)
-    c.text(4.9, 1.85, "m", cls="sig")
+    c.text(4.9, 1.85, "m")
     c.box(6.4, 0, 3.4, 2, "", [("D", "left", "2/2"), ("EN", "left", "1/2"), ("Q", "right", "2/2")])
-    c.text(8.1, 1, "second latch", cls="sig")
+    c.text(8.1, 1, "second latch", cls="name")
     c.wire((9.8, 1.5), (11.2, 1.5), arrow=True)
-    c.text(11.35, 1.5, "Q", "left", "sig")
+    c.text(11.35, 1.5, "Q", "left")
     c.text(1.7, 2.4, "open while CLK = 0")
     c.text(8.1, 2.4, "open while CLK = 1")
-    c.text(-1.75, rail, "CLK", "right", "sig")
+    c.text(-1.75, rail, "CLK", "right")
     c.wire((-1.6, rail), (-.8, rail))
     c.dot(-.8, rail)
     c.wire((-.8, rail), (-.8, .5), (-.5, .5))
@@ -307,7 +306,7 @@ def path():
     c.wire((9, .5), (xg - .6, .5), (xg - .6, 1.2), (xg, 1.2), arrow=True)
     c.wire((xg + 1.4, 1.5), (xb, 1.5), arrow=True)
     rail = -.9
-    c.text(-1.55, rail, "clock", "right", "sig")
+    c.text(-1.55, rail, "clock", "right")
     c.wire((-1.4, rail), (-.7, rail))
     c.dot(-.7, rail)
     c.wire((-.7, rail), (-.7, .5), (0, .5))
@@ -332,8 +331,8 @@ def buffer():
     c.wire((xg + 1.4, 1.5), (13.6, 1.5))
     c.add(logic.Buf().at((13.6, 1.5)).right().linestyle("--"))
     c.wire((15.6, 1.5), (xb, 1.5), arrow=True)
-    c.text(9.2, -.45, "position 1", cls="sig")
-    c.text(14.6, .55, "position 2", cls="sig")
+    c.text(9.2, -.45, "position 1")
+    c.text(14.6, .55, "position 2")
     return c
 
 
@@ -343,16 +342,16 @@ def synchronizer():
                 "The output s2 of flip-flop 2 goes to the rest of the logic. One clock wire drives both flip-flops.",
                 "FF 1 takes the risk, and FF 2 looks at the result one cycle later. Nothing else may use s1.")
     rail = -.8
-    c.text(-1.75, 1.5, "asynchronous input", "right", "sig")
+    c.text(-1.75, 1.5, "asynchronous input", "right")
     c.wire((-1.6, 1.5), (0, 1.5), arrow=True)
     c.flipflop(0, 0, "FF 1")
     c.wire((2, 1.5), (5.2, 1.5), arrow=True)
-    c.text(3.6, 1.85, "s1", cls="sig")
+    c.text(3.6, 1.85, "s1")
     c.flipflop(5.2, 0, "FF 2")
     c.wire((7.2, 1.5), (9.4, 1.5), arrow=True)
-    c.text(8.3, 1.85, "s2", cls="sig")
+    c.text(8.3, 1.85, "s2")
     c.text(9.55, 1.5, "rest of the logic", "left")
-    c.text(-1.75, rail, "clock", "right", "sig")
+    c.text(-1.75, rail, "clock", "right")
     c.wire((-1.6, rail), (-.8, rail))
     c.dot(-.8, rail)
     c.wire((-.8, rail), (-.8, .5), (0, .5))
@@ -367,27 +366,27 @@ def kelvin():
                 "shunt and go down to a meter, which shows 25 mV.",
                 "The sense wires start directly at the shunt and carry almost no current. If they start further out, the "
                 "meter also sees the voltage lost in solder and copper.")
-    c.text(-.2, .45, "25 A", "center", "sig")
+    c.text(-.2, .45, "25 A", "center")
     c.wire((-1, 0), (.8, 0), arrow=True)
     c.wire((.8, 0), (1.2, 0))
-    c.add(elm.Resistor().at((1.2, 0)).to((3.6, 0)))
+    c.add(elm.ResistorIEC().at((1.2, 0)).to((3.6, 0)))
     c.wire((3.6, 0), (4.8, 0))
-    c.add(elm.Resistor().at((4.8, 0)).to((8, 0)))
+    c.add(elm.ResistorIEC().at((4.8, 0)).to((8, 0)))
     c.wire((8, 0), (9.2, 0))
-    c.add(elm.Resistor().at((9.2, 0)).to((11.6, 0)))
+    c.add(elm.ResistorIEC().at((9.2, 0)).to((11.6, 0)))
     c.wire((11.6, 0), (13.4, 0), arrow=True)
-    c.text(2.4, .85, "solder, copper", cls="note")
-    c.text(6.4, .85, "shunt, 1 mΩ", cls="sig")
-    c.text(10.4, .85, "solder, copper", cls="note")
+    c.text(2.4, .85, "solder, copper")
+    c.text(6.4, .85, "shunt, 1 mΩ")
+    c.text(10.4, .85, "solder, copper")
     c.text(13.6, 0, "to the chip", "left")
     c.dot(4.8, 0)
     c.dot(8, 0)
     c.wire((4.8, 0), (4.8, -2), (5.3, -2))
     c.wire((8, 0), (8, -2), (7.5, -2))
     c.box(5.3, -2.5, 2.2, 1, "25 mV")
-    c.text(6.4, -2.9, "meter", cls="note")
-    c.text(4.6, -1.2, "sense wire", "right", "note")
-    c.text(8.2, -1.2, "sense wire", "left", "note")
+    c.text(6.4, -2.9, "meter")
+    c.text(4.6, -1.2, "sense wire", "right")
+    c.text(8.2, -1.2, "sense wire", "left")
     return c
 
 

@@ -8,33 +8,40 @@ Power travels in steps. A common way is a board input of, for example, 12 V. A *
 
 The complete path from the regulator to the transistors, with all its wires, planes and capacitors, is the **power delivery network (PDN)**.
 
-<figure class="diagram" style="--min:680px">
-<svg class="dia" viewBox="0 0 760 210" role="img" aria-labelledby="rr-path-t rr-path-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:659px">
+<svg class="dia" viewBox="12 10 737 184" style="max-width:737px" role="img" aria-labelledby="rr-path-t rr-path-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rr-path-t">Path of the power from the board input to the transistors</title>
 <desc id="rr-path-d">Four boxes in a row: input 12 volts, regulator, board and package, die. The input delivers 22.2 watts, the regulator turns 2.2 watts into heat, and 20 watts leave it at 0.800 volts. After 0.6 milliohms of wiring, 0.785 volts arrive at the die. A sense line can return from the package to the regulator. Points A, B and C mark the regulator input, its output and the die.</desc>
 <rect class="wave" x="20" y="60" width="110" height="60"/>
+<text class="name" x="75" y="86" text-anchor="middle">Input</text>
+<text x="75" y="104" text-anchor="middle">12 V, 1.85 A</text>
 <rect class="wave" x="210" y="60" width="130" height="60"/>
+<text class="name" x="275" y="86" text-anchor="middle">Regulator</text>
+<text x="275" y="104" text-anchor="middle">90 % efficient</text>
 <rect class="wave" x="430" y="60" width="130" height="60"/>
+<text class="name" x="495" y="86" text-anchor="middle">Board, package</text>
+<text x="495" y="104" text-anchor="middle">0.6 mΩ</text>
 <rect class="wave" x="640" y="60" width="100" height="60"/>
-<path class="wave" d="M 130 90 L 210 90 M 340 90 L 430 90 M 560 90 L 640 90"/>
-<path class="guide" fill="none" d="M 560 110 L 600 110 L 600 160 L 275 160 L 275 120"/>
-<text class="sig" x="75" y="86" text-anchor="middle">Input</text>
-<text class="num" x="75" y="106" text-anchor="middle">12 V, 1.85 A</text>
-<text class="sig" x="275" y="86" text-anchor="middle">Regulator</text>
-<text class="num" x="275" y="106" text-anchor="middle">90 % efficient</text>
-<text class="sig" x="495" y="86" text-anchor="middle">Board, package</text>
-<text class="num" x="495" y="106" text-anchor="middle">0.6 milliohm</text>
-<text class="sig" x="690" y="86" text-anchor="middle">Die</text>
-<text class="num" x="690" y="106" text-anchor="middle">0.785 V</text>
-<text class="num" x="170" y="80" text-anchor="middle">22.2 W</text>
-<text class="num" x="385" y="80" text-anchor="middle">20 W</text>
-<text class="sig" x="170" y="44" text-anchor="middle">A</text>
-<text class="sig" x="385" y="44" text-anchor="middle">B</text>
-<text class="sig" x="690" y="44" text-anchor="middle">C</text>
-<text class="num" x="385" y="138" text-anchor="middle">0.800 V, 25 A</text>
-<text class="num" x="275" y="30" text-anchor="middle">2.2 W of heat</text>
-<path class="wave" d="M 275 58 L 275 38 M 271 44 L 275 38 L 279 44"/>
-<text class="num" x="440" y="180" text-anchor="middle">optional sense line: the regulator measures here instead of at B</text>
+<text class="name" x="690" y="86" text-anchor="middle">Die</text>
+<text x="690" y="104" text-anchor="middle">0.785 V</text>
+<path class="wave" fill="none" d="M 130 90 L 204 90"/>
+<path class="dot" d="M210 90 L201 93.8 L201 86.2 Z"/>
+<path class="wave" fill="none" d="M 340 90 L 424 90"/>
+<path class="dot" d="M430 90 L421 93.8 L421 86.2 Z"/>
+<path class="wave" fill="none" d="M 560 90 L 634 90"/>
+<path class="dot" d="M640 90 L631 93.8 L631 86.2 Z"/>
+<path class="wave second" fill="none" d="M 560 108 L 600 108 L 600 160 L 275 160 L 275 126"/>
+<path class="dot" d="M275 120 L278.8 129 L271.2 129 Z"/>
+<path class="wave" fill="none" d="M 275 60 L 275 44"/>
+<path class="dot" d="M275 38 L278.8 47 L271.2 47 Z"/>
+<text x="170" y="80" text-anchor="middle">22.2 W</text>
+<text x="385" y="80" text-anchor="middle">20 W</text>
+<text x="385" y="138" text-anchor="middle">0.800 V, 25 A</text>
+<text x="275" y="30" text-anchor="middle">2.2 W of heat</text>
+<text x="440" y="181" text-anchor="middle">optional sense line: the regulator measures here instead of at B</text>
+<text class="name" x="170" y="48" text-anchor="middle">A</text>
+<text class="name" x="385" y="48" text-anchor="middle">B</text>
+<text class="name" x="690" y="48" text-anchor="middle">C</text>
 </svg>
 <figcaption>Three places to measure "the power of the chip": A, B and C. Each gives another number, and none of them is wrong. All values are invented.</figcaption>
 </figure>

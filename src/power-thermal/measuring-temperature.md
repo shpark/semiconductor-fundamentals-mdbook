@@ -29,26 +29,32 @@ real change per count  =  (100 - 25) / (93 - 22)  =  75 / 71  =  1.056 K
 true temperature       =  25 + (70 - 22) x 1.056  =  75.7 °C
 ```
 
-<figure class="diagram" style="--min:560px">
-<svg class="dia" viewBox="0 0 640 350" style="max-width:640px" role="img" aria-labelledby="mt-cal-t mt-cal-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:488px">
+<svg class="dia" viewBox="24 22 545 316" style="max-width:545px" role="img" aria-labelledby="mt-cal-t mt-cal-d" xmlns="http://www.w3.org/2000/svg">
 <title id="mt-cal-t">Two-point calibration of a temperature sensor</title>
 <desc id="mt-cal-d">Horizontal axis: true temperature. Vertical axis: sensor reading. A dashed line shows an ideal sensor. The real sensor is a solid line below it, through the calibration points 25 degrees with reading 22, and 100 degrees with reading 93. A guide line goes from reading 70 to the solid line and down to 75.7 degrees.</desc>
-<path class="axis" fill="none" d="M 80 280 L 560 280 M 80 280 L 80 30"/>
-<path class="wave" style="stroke-dasharray:8 5" d="M 130 241 L 505 46"/>
-<path class="wave" d="M 130 248.8 L 505 64.2"/>
+<path class="wave" fill="none" d="M 80 30 L 80 280 L 560 280"/>
+<path class="axis" fill="none" d="M 130 280 L 130 285"/>
+<text class="num" x="130" y="301" text-anchor="middle">25</text>
+<path class="axis" fill="none" d="M 383.5 280 L 383.5 285"/>
+<text class="num" x="383.5" y="301" text-anchor="middle">75.7</text>
+<path class="axis" fill="none" d="M 505 280 L 505 285"/>
+<text class="num" x="505" y="301" text-anchor="middle">100</text>
+<path class="axis" fill="none" d="M 75 248.8 L 80 248.8"/>
+<text class="num" x="70" y="253.8" text-anchor="end">22</text>
+<path class="axis" fill="none" d="M 75 124 L 80 124"/>
+<text class="num" x="70" y="129" text-anchor="end">70</text>
+<path class="axis" fill="none" d="M 75 64.2 L 80 64.2"/>
+<text class="num" x="70" y="69.2" text-anchor="end">93</text>
+<text x="320" y="325" text-anchor="middle">True temperature (°C)</text>
+<text x="43.2" y="155" text-anchor="middle" transform="rotate(-90 43.2 155)">Reading (°C)</text>
+<path class="wave second" fill="none" d="M 130 241 L 505 46"/>
+<path class="wave" fill="none" d="M 130 248.8 L 505 64.2"/>
 <path class="guide" fill="none" d="M 80 124 L 383.5 124 L 383.5 280"/>
-<circle fill="currentColor" cx="130" cy="248.8" r="5"/>
-<circle fill="currentColor" cx="505" cy="64.2" r="5"/>
-<text class="num" x="72" y="253" text-anchor="end">22</text>
-<text class="num" x="72" y="128" text-anchor="end">70</text>
-<text class="num" x="72" y="68" text-anchor="end">93</text>
-<text class="num" x="130" y="300" text-anchor="middle">25 °C</text>
-<text class="num" x="383.5" y="300" text-anchor="middle">75.7 °C</text>
-<text class="num" x="505" y="300" text-anchor="middle">100 °C</text>
-<text x="320" y="330" text-anchor="middle">true temperature</text>
-<text class="num" x="80" y="20" text-anchor="middle">reading</text>
-<text class="num" x="420" y="66" text-anchor="end">ideal sensor</text>
-<text class="num" x="440" y="124">real sensor</text>
+<circle class="dot" cx="130" cy="248.8" r="4"/>
+<circle class="dot" cx="505" cy="64.2" r="4"/>
+<text x="416" y="74" text-anchor="end">ideal sensor</text>
+<text x="436" y="122" text-anchor="start">real sensor</text>
 </svg>
 <figcaption>Dots: the two calibration points. The correction is reliable between them. Outside this range it is only a guess. All values are invented.</figcaption>
 </figure>

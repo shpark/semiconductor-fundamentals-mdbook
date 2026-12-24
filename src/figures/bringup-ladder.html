@@ -1,12 +1,47 @@
-<figure class="diagram" style="--min:560px">
-<svg class="dia" viewBox="0 0 680 350" style="max-width:680px" role="img" aria-labelledby="bringup-ladder-t bringup-ladder-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:554px">
+<svg class="dia" viewBox="12 16 619 327" style="max-width:619px" role="img" aria-labelledby="bringup-ladder-t bringup-ladder-d" xmlns="http://www.w3.org/2000/svg">
 <title id="bringup-ladder-t">Bring-up as a ladder of proofs</title>
 <desc id="bringup-ladder-d">Seven steps from bottom to top: board without chip, supplies and current, clock and reset, debug access and ID, internal memory, processor runs from memory, interfaces and full speed. Each step has a proof on the right.</desc>
-<g class="wave" style="stroke-width:1.5">
-<rect x="20" y="300" width="250" height="34"/><rect x="40" y="254" width="250" height="34"/><rect x="60" y="208" width="250" height="34"/><rect x="80" y="162" width="250" height="34"/><rect x="100" y="116" width="250" height="34"/><rect x="120" y="70" width="250" height="34"/><rect x="140" y="24" width="250" height="34"/>
-</g>
-<g><text x="32" y="322">1  board without the chip</text><text x="52" y="276">2  supplies and current</text><text x="72" y="230">3  clock and reset</text><text x="92" y="184">4  debug access, ID</text><text x="112" y="138">5  internal memory</text><text x="132" y="92">6  processor runs code</text><text x="152" y="46">7  interfaces, full speed</text></g>
-<g class="note"><text class="note" x="290" y="322">right voltages, no short circuit</text><text class="note" x="310" y="276">current is near the expected value</text><text class="note" x="330" y="230">frequency is measured, not assumed</text><text class="note" x="350" y="184">a known number is read 1,000 times</text><text class="note" x="370" y="138">patterns written and read back</text><text class="note" x="390" y="92">a counter grows, a pin toggles</text><text class="note" x="410" y="46">errors counted, margins measured</text></g>
+<rect class="wave" x="20" y="300" width="230" height="34"/>
+<text class="name" x="32" y="322" text-anchor="start">1</text>
+<text x="54" y="322" text-anchor="start">board without the chip</text>
+<text x="266" y="322" text-anchor="start">right voltages, no short circuit</text>
+<rect class="wave" x="40" y="254" width="230" height="34"/>
+<text class="name" x="52" y="276" text-anchor="start">2</text>
+<text x="74" y="276" text-anchor="start">supplies and current</text>
+<text x="286" y="276" text-anchor="start">current is near the expected value</text>
+<path class="wave" fill="none" d="M 150 300 L 150 294"/>
+<path class="dot" d="M150 288 L153.8 297 L146.2 297 Z"/>
+<rect class="wave" x="60" y="208" width="230" height="34"/>
+<text class="name" x="72" y="230" text-anchor="start">3</text>
+<text x="94" y="230" text-anchor="start">clock and reset</text>
+<text x="306" y="230" text-anchor="start">frequency is measured, not assumed</text>
+<path class="wave" fill="none" d="M 170 254 L 170 248"/>
+<path class="dot" d="M170 242 L173.8 251 L166.2 251 Z"/>
+<rect class="wave" x="80" y="162" width="230" height="34"/>
+<text class="name" x="92" y="184" text-anchor="start">4</text>
+<text x="114" y="184" text-anchor="start">debug access, ID</text>
+<text x="326" y="184" text-anchor="start">a known number is read 1,000 times</text>
+<path class="wave" fill="none" d="M 190 208 L 190 202"/>
+<path class="dot" d="M190 196 L193.8 205 L186.2 205 Z"/>
+<rect class="wave" x="100" y="116" width="230" height="34"/>
+<text class="name" x="112" y="138" text-anchor="start">5</text>
+<text x="134" y="138" text-anchor="start">internal memory</text>
+<text x="346" y="138" text-anchor="start">patterns written and read back</text>
+<path class="wave" fill="none" d="M 210 162 L 210 156"/>
+<path class="dot" d="M210 150 L213.8 159 L206.2 159 Z"/>
+<rect class="wave" x="120" y="70" width="230" height="34"/>
+<text class="name" x="132" y="92" text-anchor="start">6</text>
+<text x="154" y="92" text-anchor="start">processor runs code</text>
+<text x="366" y="92" text-anchor="start">a counter grows, a pin toggles</text>
+<path class="wave" fill="none" d="M 230 116 L 230 110"/>
+<path class="dot" d="M230 104 L233.8 113 L226.2 113 Z"/>
+<rect class="wave" x="140" y="24" width="230" height="34"/>
+<text class="name" x="152" y="46" text-anchor="start">7</text>
+<text x="174" y="46" text-anchor="start">interfaces, full speed</text>
+<text x="386" y="46" text-anchor="start">errors counted, margins measured</text>
+<path class="wave" fill="none" d="M 250 70 L 250 64"/>
+<path class="dot" d="M250 58 L253.8 67 L246.2 67 Z"/>
 </svg>
 <figcaption>Start at the bottom. Each step uses only things that a lower step has already proved.</figcaption>
 </figure>

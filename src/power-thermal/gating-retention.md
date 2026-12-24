@@ -56,31 +56,46 @@ power gating instead of clock gating: 0.90 / (0.50 - 0.02)  =   1.9  ms
 power gating instead of retention:    (0.90 - 0.09) / (0.05 - 0.02)  =  27 ms
 ```
 
-<figure class="diagram" style="--min:560px">
-<svg class="dia" viewBox="0 0 640 320" style="max-width:640px" role="img" aria-labelledby="gr-be-t gr-be-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:484px">
+<svg class="dia" viewBox="31 22 541 296" style="max-width:541px" role="img" aria-labelledby="gr-be-t gr-be-d" xmlns="http://www.w3.org/2000/svg">
 <title id="gr-be-t">Energy of three resting states against the length of the rest</title>
 <desc id="gr-be-d">Horizontal axis: rest from 0 to 4 milliseconds. Vertical axis: energy from 0 to 2 millijoules. The clock-gated line starts at 0 and rises steeply to 2.0. The retention line starts at 0.09 and rises to 0.29. The power-gated line starts at 0.90 and rises to 0.98. The clock-gated line crosses retention at 0.2 milliseconds and power gating at 1.9 milliseconds.</desc>
-<path class="axis" fill="none" d="M 80 260 L 560 260 M 80 260 L 80 30"/>
-<path class="guide" fill="none" d="M 80 160 L 560 160 M 80 60 L 560 60 M 305 170 L 305 260"/>
-<path class="wave" d="M 80 260 L 560 60"/>
-<path class="wave" style="stroke-dasharray:10 6" d="M 80 251 L 560 231"/>
-<path class="wave" style="stroke-dasharray:3 5" d="M 80 170 L 560 162"/>
-<circle fill="currentColor" cx="104" cy="250" r="4"/>
-<circle fill="currentColor" cx="305" cy="166.2" r="4"/>
-<text class="num" x="72" y="264" text-anchor="end">0</text>
-<text class="num" x="72" y="164" text-anchor="end">1 mJ</text>
-<text class="num" x="72" y="64" text-anchor="end">2 mJ</text>
-<text class="num" x="80" y="280" text-anchor="middle">0</text>
-<text class="num" x="200" y="280" text-anchor="middle">1</text>
-<text class="num" x="320" y="280" text-anchor="middle">2</text>
-<text class="num" x="440" y="280" text-anchor="middle">3</text>
-<text class="num" x="560" y="280" text-anchor="middle">4 ms</text>
-<text x="320" y="306" text-anchor="middle">length of the rest</text>
-<text class="num" x="440" y="100" text-anchor="end">clock gated</text>
-<text class="num" x="480" y="184" text-anchor="middle">power gated</text>
-<text class="num" x="480" y="226" text-anchor="middle">retention</text>
-<text class="num" x="296" y="158" text-anchor="end">1.9 ms</text>
-<text class="num" x="88" y="224">0.2 ms</text>
+<path class="grid" fill="none" d="M 200 260 L 200 30"/>
+<path class="grid" fill="none" d="M 320 260 L 320 30"/>
+<path class="grid" fill="none" d="M 440 260 L 440 30"/>
+<path class="grid" fill="none" d="M 560 260 L 560 30"/>
+<path class="grid" fill="none" d="M 80 160 L 560 160"/>
+<path class="grid" fill="none" d="M 80 60 L 560 60"/>
+<path class="wave" fill="none" d="M 80 30 L 80 260 L 560 260"/>
+<path class="axis" fill="none" d="M 80 260 L 80 265"/>
+<text class="num" x="80" y="281" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 200 260 L 200 265"/>
+<text class="num" x="200" y="281" text-anchor="middle">1</text>
+<path class="axis" fill="none" d="M 320 260 L 320 265"/>
+<text class="num" x="320" y="281" text-anchor="middle">2</text>
+<path class="axis" fill="none" d="M 440 260 L 440 265"/>
+<text class="num" x="440" y="281" text-anchor="middle">3</text>
+<path class="axis" fill="none" d="M 560 260 L 560 265"/>
+<text class="num" x="560" y="281" text-anchor="middle">4</text>
+<path class="axis" fill="none" d="M 75 260 L 80 260"/>
+<text class="num" x="70" y="265" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 75 160 L 80 160"/>
+<text class="num" x="70" y="165" text-anchor="end">1</text>
+<path class="axis" fill="none" d="M 75 60 L 80 60"/>
+<text class="num" x="70" y="65" text-anchor="end">2</text>
+<text x="320" y="305" text-anchor="middle">Length of the rest (ms)</text>
+<text x="50.6" y="145" text-anchor="middle" transform="rotate(-90 50.6 145)">Energy (mJ)</text>
+<path class="guide" fill="none" d="M 305 166 L 305 260"/>
+<path class="wave" fill="none" d="M 80 260 L 560 60"/>
+<path class="wave second" fill="none" d="M 80 251 L 560 231"/>
+<path class="wave third" fill="none" d="M 80 170 L 560 162"/>
+<circle class="dot" cx="104" cy="250" r="4"/>
+<circle class="dot" cx="305" cy="166.2" r="4"/>
+<text class="lab" x="440" y="98" text-anchor="end">clock gated</text>
+<text class="lab" x="480" y="186" text-anchor="middle">power gated</text>
+<text class="lab" x="480" y="224" text-anchor="middle">retention</text>
+<text class="lab" x="294" y="152" text-anchor="end">1.9 ms</text>
+<text class="lab" x="92" y="226" text-anchor="start">0.2 ms</text>
 </svg>
 <figcaption>The lowest line is the best choice for that length of rest. Retention and power gating cross much later, at 27 ms, outside this figure.</figcaption>
 </figure>

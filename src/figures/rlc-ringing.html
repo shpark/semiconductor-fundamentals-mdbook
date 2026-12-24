@@ -1,22 +1,30 @@
-<figure class="diagram" style="--min:540px">
-<svg class="dia" viewBox="0 0 660 300" style="max-width:660px" role="img" aria-labelledby="rlc-ringing-t rlc-ringing-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:499px">
+<svg class="dia" viewBox="31 22 558 286" style="max-width:558px" role="img" aria-labelledby="rlc-ringing-t rlc-ringing-d" xmlns="http://www.w3.org/2000/svg">
 <title id="rlc-ringing-t">Step response with ringing and without</title>
 <desc id="rlc-ringing-d">Two curves go from 0 to 1 volt. The solid one overshoots to 1.5 volts, falls to 0.75 volts, rises to 1.125 volts and settles near 1 volt. The dashed one approaches 1 volt slowly without overshoot.</desc>
-<path class="axis" fill="none" d="M 80 250 L 580 250 M 80 250 L 80 30"/>
+<path class="wave" fill="none" d="M 80 30 L 80 250 L 580 250"/>
+<path class="axis" fill="none" d="M 80 250 L 80 255"/>
+<text class="num" x="80" y="271" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 160 250 L 160 255"/>
+<text class="num" x="160" y="271" text-anchor="middle">1</text>
+<path class="axis" fill="none" d="M 320 250 L 320 255"/>
+<text class="num" x="320" y="271" text-anchor="middle">3</text>
+<path class="axis" fill="none" d="M 480 250 L 480 255"/>
+<text class="num" x="480" y="271" text-anchor="middle">5</text>
+<path class="axis" fill="none" d="M 75 250 L 80 250"/>
+<text class="num" x="70" y="255" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 75 130 L 80 130"/>
+<text class="num" x="70" y="135" text-anchor="end">1</text>
+<text x="330" y="295" text-anchor="middle">Time (ns)</text>
+<text x="50.6" y="140" text-anchor="middle" transform="rotate(-90 50.6 140)">Voltage (V)</text>
 <path class="guide" fill="none" d="M 80 130 L 580 130"/>
 <path class="wave" d="M 80 250 C 96 250 108 215 118 160 C 128 105 140 70 160 70 C 180 70 188 100 200 130 C 212 156 222 160 240 160 C 258 160 268 142 280 130 C 292 118 304 115 320 115 C 340 115 348 124 360 130 C 372 136 384 137.5 400 137.5 C 420 137.5 440 126 480 126.3 C 520 127 540 131 580 130"/>
-<path class="wave" stroke-dasharray="7 5" d="M 80 250 C 130 240 160 185 220 158 C 290 134 380 131 580 130"/>
-<text class="num" x="72" y="254" text-anchor="end">0 V</text>
-<text class="num" x="72" y="134" text-anchor="end">1 V</text>
-<text class="num" x="160" y="58" text-anchor="middle">1.5 V</text>
-<text class="num" x="240" y="180" text-anchor="middle">0.75 V</text>
-<text class="num" x="320" y="104" text-anchor="middle">1.125 V</text>
-<text class="num" x="160" y="270" text-anchor="middle">1</text>
-<text class="num" x="320" y="270" text-anchor="middle">3</text>
-<text class="num" x="480" y="270" text-anchor="middle">5</text>
-<text class="num" x="588" y="270" text-anchor="middle">ns</text>
-<text class="sig" x="430" y="100">little damping</text>
-<text class="sig" x="430" y="172">more damping (dashed)</text>
+<path class="wave second" d="M 80 250 C 130 240 160 185 220 158 C 290 134 380 131 580 130"/>
+<text class="lab" x="160" y="60" text-anchor="middle">1.5</text>
+<text class="lab" x="240" y="182" text-anchor="middle">0.75</text>
+<text class="lab" x="320" y="105" text-anchor="middle">1.125</text>
+<text class="lab" x="445" y="108" text-anchor="middle">little damping</text>
+<text class="lab" x="445" y="162" text-anchor="middle">more damping</text>
 </svg>
 <figcaption>Sketch. The solid curve rings: each extreme has half the distance from 1 V of the one before. Its peaks are 2 ns apart, so it rings at 500 MHz.</figcaption>
 </figure>

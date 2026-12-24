@@ -88,29 +88,33 @@ In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
 
 **Spreading resistance** appears where heat goes from a small area into a large one. The outer parts of the sink are far away, so they help less. The simple formula for a flat layer does not work here. Engineers use longer approximate formulas, a simulation or a measurement.
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 250" style="max-width:700px" role="img" aria-labelledby="ht-stack-t ht-stack-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:541px">
+<svg class="dia" viewBox="42 22 605 207" style="max-width:605px" role="img" aria-labelledby="ht-stack-t ht-stack-d" xmlns="http://www.w3.org/2000/svg">
 <title id="ht-stack-t">Temperature along the heat path of the example chip</title>
 <desc id="ht-stack-d">Three points joined by two resistances. Junction at 75 degrees, then 0.5 kelvin per watt, then the heat sink at 65 degrees, then 2.0 kelvin per watt, then the air at 25 degrees. A bar below shows that 10 of the 50 kelvin are inside, and 40 are between the sink and the air.</desc>
-<circle fill="currentColor" cx="80" cy="80" r="5"/>
-<circle fill="currentColor" cx="330" cy="80" r="5"/>
-<circle fill="currentColor" cx="620" cy="80" r="5"/>
-<path class="wave" d="M 80 80 L 150 80 L 156 70 L 168 90 L 180 70 L 192 90 L 204 70 L 216 90 L 228 70 L 234 80 L 330 80"/>
-<path class="wave" d="M 330 80 L 420 80 L 426 70 L 438 90 L 450 70 L 462 90 L 474 70 L 486 90 L 498 70 L 504 80 L 620 80"/>
-<text class="sig" x="80" y="38" text-anchor="middle">Junction</text>
-<text class="num" x="80" y="58" text-anchor="middle">75 °C</text>
-<text class="sig" x="330" y="38" text-anchor="middle">Heat sink</text>
-<text class="num" x="330" y="58" text-anchor="middle">65 °C</text>
-<text class="sig" x="620" y="38" text-anchor="middle">Air</text>
-<text class="num" x="620" y="58" text-anchor="middle">25 °C</text>
-<text class="num" x="192" y="114" text-anchor="middle">0.5 K/W</text>
-<text class="num" x="462" y="114" text-anchor="middle">2.0 K/W</text>
-<text class="num" x="350" y="140" text-anchor="middle">heat flow 20 W, from left to right</text>
-<rect class="changing" x="80" y="165" width="108" height="34"/>
-<rect class="wave" x="188" y="165" width="432" height="34"/>
-<text class="num" x="134" y="187" text-anchor="middle">10 K</text>
-<text class="num" x="404" y="187" text-anchor="middle">40 K</text>
-<text class="num" x="350" y="224" text-anchor="middle">share of the total difference of 50 K</text>
+<circle class="dot" cx="80" cy="80" r="4"/>
+<text class="name" x="80" y="42" text-anchor="middle">Junction</text>
+<text x="80" y="61" text-anchor="middle">75 °C</text>
+<circle class="dot" cx="330" cy="80" r="4"/>
+<text class="name" x="330" y="42" text-anchor="middle">Heat sink</text>
+<text x="330" y="61" text-anchor="middle">65 °C</text>
+<circle class="dot" cx="620" cy="80" r="4"/>
+<text class="name" x="620" y="42" text-anchor="middle">Air</text>
+<text x="620" y="61" text-anchor="middle">25 °C</text>
+<path class="wave" fill="none" d="M 80 80 L 181 80"/>
+<rect class="wave" x="181" y="71" width="48" height="18"/>
+<path class="wave" fill="none" d="M 229 80 L 330 80"/>
+<text x="205" y="110" text-anchor="middle">0.5 K/W</text>
+<path class="wave" fill="none" d="M 330 80 L 451 80"/>
+<rect class="wave" x="451" y="71" width="48" height="18"/>
+<path class="wave" fill="none" d="M 499 80 L 620 80"/>
+<text x="475" y="110" text-anchor="middle">2.0 K/W</text>
+<text x="350" y="138" text-anchor="middle">heat flow 20 W, from left to right</text>
+<rect class="changing" x="80" y="160" width="108" height="34"/>
+<rect class="wave" x="188" y="160" width="432" height="34"/>
+<text x="134" y="182" text-anchor="middle">10 K</text>
+<text x="404" y="182" text-anchor="middle">40 K</text>
+<text x="350" y="216" text-anchor="middle">share of the total difference of 50 K</text>
 </svg>
 <figcaption>A thermal circuit. The largest resistance takes the largest part of the temperature difference. Here it is the step from the fins to the air.</figcaption>
 </figure>

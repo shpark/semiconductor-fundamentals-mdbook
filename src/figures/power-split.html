@@ -1,26 +1,41 @@
-<figure class="diagram" style="--min:520px">
-<svg class="dia" viewBox="0 0 600 310" style="max-width:600px" role="img" aria-labelledby="power-split-t power-split-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:465px">
+<svg class="dia" viewBox="19 0 520 298" style="max-width:520px" role="img" aria-labelledby="power-split-t power-split-d" xmlns="http://www.w3.org/2000/svg">
 <title id="power-split-t">Supply current against clock frequency</title>
 <desc id="power-split-d">Three measured points at 500, 1000 and 1500 megahertz with 0.70, 1.10 and 1.50 amperes lie on a straight line. Extended to zero frequency, the line meets the axis at 0.30 amperes.</desc>
-<rect class="band hold" x="90" y="195" width="430" height="45"/>
-<path class="axis" fill="none" d="M 90 240 L 530 240 M 90 240 L 90 10"/>
-<path class="guide" fill="none" d="M 90 195 L 520 195"/>
-<path class="wave" d="M 220 135 L 480 15"/>
-<path class="wave" stroke-dasharray="6 5" d="M 90 195 L 220 135"/>
-<circle fill="currentColor" cx="220" cy="135" r="5"/>
-<circle fill="currentColor" cx="350" cy="75" r="5"/>
-<circle fill="currentColor" cx="480" cy="15" r="5"/>
-<text class="num" x="82" y="199" text-anchor="end">0.30 A</text>
-<text class="num" x="82" y="139" text-anchor="end">0.70 A</text>
-<text class="num" x="82" y="79" text-anchor="end">1.10 A</text>
-<text class="num" x="82" y="19" text-anchor="end">1.50 A</text>
-<text class="num" x="90" y="260" text-anchor="middle">0</text>
-<text class="num" x="220" y="260" text-anchor="middle">500</text>
-<text class="num" x="350" y="260" text-anchor="middle">1,000</text>
-<text class="num" x="480" y="260" text-anchor="middle">1,500</text>
-<text x="300" y="290" text-anchor="middle">Clock frequency (MHz)</text>
+<rect class="shade" x="90" y="195" width="440" height="45"/>
+<path class="grid" fill="none" d="M 220 240 L 220 10"/>
+<path class="grid" fill="none" d="M 350 240 L 350 10"/>
+<path class="grid" fill="none" d="M 480 240 L 480 10"/>
+<path class="grid" fill="none" d="M 90 195 L 530 195"/>
+<path class="grid" fill="none" d="M 90 135 L 530 135"/>
+<path class="grid" fill="none" d="M 90 75 L 530 75"/>
+<path class="grid" fill="none" d="M 90 15 L 530 15"/>
+<path class="wave" fill="none" d="M 90 10 L 90 240 L 530 240"/>
+<path class="axis" fill="none" d="M 90 240 L 90 245"/>
+<text class="num" x="90" y="261" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 220 240 L 220 245"/>
+<text class="num" x="220" y="261" text-anchor="middle">500</text>
+<path class="axis" fill="none" d="M 350 240 L 350 245"/>
+<text class="num" x="350" y="261" text-anchor="middle">1,000</text>
+<path class="axis" fill="none" d="M 480 240 L 480 245"/>
+<text class="num" x="480" y="261" text-anchor="middle">1,500</text>
+<path class="axis" fill="none" d="M 85 195 L 90 195"/>
+<text class="num" x="80" y="200" text-anchor="end">0.30</text>
+<path class="axis" fill="none" d="M 85 135 L 90 135"/>
+<text class="num" x="80" y="140" text-anchor="end">0.70</text>
+<path class="axis" fill="none" d="M 85 75 L 90 75"/>
+<text class="num" x="80" y="80" text-anchor="end">1.10</text>
+<path class="axis" fill="none" d="M 85 15 L 90 15"/>
+<text class="num" x="80" y="20" text-anchor="end">1.50</text>
+<text x="310" y="285" text-anchor="middle">Clock frequency (MHz)</text>
+<text x="38.4" y="125" text-anchor="middle" transform="rotate(-90 38.4 125)">Current (A)</text>
+<path class="wave" fill="none" d="M 220 135 L 480 15"/>
+<path class="wave second" fill="none" d="M 90 195 L 220 135"/>
+<circle class="dot" cx="220" cy="135" r="4"/>
+<circle class="dot" cx="350" cy="75" r="4"/>
+<circle class="dot" cx="480" cy="15" r="4"/>
 <text x="420" y="223" text-anchor="middle">static part</text>
-<text x="420" y="150" text-anchor="middle">dynamic part</text>
+<text class="lab" x="420" y="160" text-anchor="middle">dynamic part</text>
 </svg>
 <figcaption>Measured points (dots) and the line through them. The dashed part is extended, not measured.</figcaption>
 </figure>

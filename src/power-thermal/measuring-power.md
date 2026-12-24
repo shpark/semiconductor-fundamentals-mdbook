@@ -65,36 +65,54 @@ Dynamic power is proportional to the clock, and leakage is not. So measure at se
 
 We do this twice with the example chip. First, a temperature control holds the junction at 75 °C. Second, a colleague uses only the fan and lets the temperature do what it wants.
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 360" style="max-width:700px" role="img" aria-labelledby="mp-line-t mp-line-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:523px">
+<svg class="dia" viewBox="24 22 585 316" style="max-width:585px" role="img" aria-labelledby="mp-line-t mp-line-d" xmlns="http://www.w3.org/2000/svg">
 <title id="mp-line-t">Power against clock frequency, with and without temperature control</title>
 <desc id="mp-line-d">Horizontal axis: clock from 0 to 2 gigahertz. Vertical axis: power from 0 to 20 watts. With the junction held at 75 degrees, the points lie on a line from 4 watts at 0 to 20 watts at 2 gigahertz. Without control, the points are 1.1, 5.5, 10, 14.8 and 20 watts, with temperatures from 28 to 75 degrees.</desc>
-<path class="axis" fill="none" d="M 80 280 L 600 280 M 80 280 L 80 30"/>
-<path class="guide" fill="none" d="M 80 220 L 600 220 M 80 160 L 600 160 M 80 100 L 600 100 M 80 40 L 600 40"/>
-<path class="wave" d="M 80 232 L 520 40"/>
-<polyline class="wave" style="stroke-dasharray:8 5" points="80,267 190,214.5 300,160 410,102.4 520,40"/>
-<circle fill="currentColor" cx="80" cy="267" r="4"/>
-<circle fill="currentColor" cx="190" cy="214.5" r="4"/>
-<circle fill="currentColor" cx="300" cy="160" r="4"/>
-<circle fill="currentColor" cx="410" cy="102.4" r="4"/>
-<circle fill="currentColor" cx="520" cy="40" r="4"/>
-<text class="num" x="72" y="284" text-anchor="end">0</text>
-<text class="num" x="72" y="224" text-anchor="end">5 W</text>
-<text class="num" x="72" y="164" text-anchor="end">10 W</text>
-<text class="num" x="72" y="104" text-anchor="end">15 W</text>
-<text class="num" x="72" y="44" text-anchor="end">20 W</text>
-<text class="num" x="80" y="300" text-anchor="middle">0</text>
-<text class="num" x="190" y="300" text-anchor="middle">0.5</text>
-<text class="num" x="300" y="300" text-anchor="middle">1.0</text>
-<text class="num" x="410" y="300" text-anchor="middle">1.5</text>
-<text class="num" x="520" y="300" text-anchor="middle">2.0 GHz</text>
-<text x="300" y="330" text-anchor="middle">clock frequency</text>
-<text class="num" x="236" y="130" text-anchor="end">held at 75 °C</text>
-<text class="num" x="104" y="275">28 °C</text>
-<text class="num" x="204" y="238">39 °C</text>
-<text class="num" x="310" y="176">50 °C</text>
-<text class="num" x="420" y="118">62 °C</text>
-<text class="num" x="530" y="56">75 °C</text>
+<path class="grid" fill="none" d="M 190 280 L 190 30"/>
+<path class="grid" fill="none" d="M 300 280 L 300 30"/>
+<path class="grid" fill="none" d="M 410 280 L 410 30"/>
+<path class="grid" fill="none" d="M 520 280 L 520 30"/>
+<path class="grid" fill="none" d="M 80 220 L 600 220"/>
+<path class="grid" fill="none" d="M 80 160 L 600 160"/>
+<path class="grid" fill="none" d="M 80 100 L 600 100"/>
+<path class="grid" fill="none" d="M 80 40 L 600 40"/>
+<path class="wave" fill="none" d="M 80 30 L 80 280 L 600 280"/>
+<path class="axis" fill="none" d="M 80 280 L 80 285"/>
+<text class="num" x="80" y="301" text-anchor="middle">0</text>
+<path class="axis" fill="none" d="M 190 280 L 190 285"/>
+<text class="num" x="190" y="301" text-anchor="middle">0.5</text>
+<path class="axis" fill="none" d="M 300 280 L 300 285"/>
+<text class="num" x="300" y="301" text-anchor="middle">1.0</text>
+<path class="axis" fill="none" d="M 410 280 L 410 285"/>
+<text class="num" x="410" y="301" text-anchor="middle">1.5</text>
+<path class="axis" fill="none" d="M 520 280 L 520 285"/>
+<text class="num" x="520" y="301" text-anchor="middle">2.0</text>
+<path class="axis" fill="none" d="M 75 280 L 80 280"/>
+<text class="num" x="70" y="285" text-anchor="end">0</text>
+<path class="axis" fill="none" d="M 75 220 L 80 220"/>
+<text class="num" x="70" y="225" text-anchor="end">5</text>
+<path class="axis" fill="none" d="M 75 160 L 80 160"/>
+<text class="num" x="70" y="165" text-anchor="end">10</text>
+<path class="axis" fill="none" d="M 75 100 L 80 100"/>
+<text class="num" x="70" y="105" text-anchor="end">15</text>
+<path class="axis" fill="none" d="M 75 40 L 80 40"/>
+<text class="num" x="70" y="45" text-anchor="end">20</text>
+<text x="340" y="325" text-anchor="middle">Clock frequency (GHz)</text>
+<text x="43.2" y="155" text-anchor="middle" transform="rotate(-90 43.2 155)">Power (W)</text>
+<path class="wave" fill="none" d="M 80 232 L 520 40"/>
+<path class="wave second" fill="none" d="M 80 267 L 190 214.5 L 300 160 L 410 102.4 L 520 40"/>
+<circle class="dot" cx="80" cy="267" r="4"/>
+<text class="lab" x="94" y="275" text-anchor="start">28 °C</text>
+<circle class="dot" cx="190" cy="214.5" r="4"/>
+<text class="lab" x="204" y="234.5" text-anchor="start">39 °C</text>
+<circle class="dot" cx="300" cy="160" r="4"/>
+<text class="lab" x="314" y="180" text-anchor="start">50 °C</text>
+<circle class="dot" cx="410" cy="102.4" r="4"/>
+<text class="lab" x="424" y="122.4" text-anchor="start">62 °C</text>
+<circle class="dot" cx="520" cy="40" r="4"/>
+<text class="lab" x="534" y="60" text-anchor="start">75 °C</text>
+<text class="lab" x="230" y="134" text-anchor="end">held at 75 °C</text>
 </svg>
 <figcaption>Solid: junction held at 75 °C. Dashed: temperature free, with the junction temperature at each point. Values are calculated from the invented model of the example chip.</figcaption>
 </figure>

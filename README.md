@@ -23,7 +23,7 @@ mdbook serve     # local preview
 
 ## Diagrams
 
-The figures in `src/diagrams/` are generated. Do not edit them by hand. Change the scripts in `diagrams/`, then run:
+All figures are generated. Do not edit the drawings by hand. Change the scripts in `diagrams/`, then run:
 
 ```sh
 pip install -r diagrams/requirements.txt   # only needed for the circuits
@@ -32,8 +32,15 @@ python3 diagrams/build.py
 
 - **Waveforms** (`waves_a.py`, `waves_b.py`, `waves_c.py`) are drawn from real edge times by `svgkit.py`, with the Python standard library only.
 - **Circuits** (`circuits.py`) use [Schemdraw](https://schemdraw.readthedocs.io/). Without it, `build.py` skips them and keeps the existing files.
+- **Plots, block diagrams and sketches** (`figures.py`, with the shared parts in `plain.py`) are drawn into `src/figures/` and into the chapters in `src/power-thermal/`. Only the drawing is replaced: edit titles, descriptions and captions in those files. They must not contain blank lines, because Markdown would end the HTML block there.
 
-The figures in `src/figures/` are written by hand, one SVG in each file. Edit them directly. A file must not contain blank lines, because Markdown would end the HTML block there.
+All figures share one plain style, like a datasheet. Keep to it:
+
+- Black and grey only. Letters are 14 px, lines 1.6 px, and axes, guides and dimension lines 1 px.
+- One filled arrowhead. Names of blocks and states may be bold; nothing else is.
+- Plots: axis lines at the left and bottom, ticks outside, a pale grid, and titles like "Clock frequency (GHz)". The first curve is solid, the second dashed, the third dotted.
+- Waveforms: signal names at the left, time axis on top, sloped edges. Grey: may be changing. Dark grey: undecided. Dotted box: setup or hold time.
+- Resistors are rectangles. A dot marks joined wires.
 
 All figures are inline SVG and follow the light or dark theme (`theme/diagrams.css`).
 
@@ -52,7 +59,7 @@ python3 -I tools/check.py .
 node tools/check-experiment.mjs
 ```
 
-`check.py` looks at the chapter list, links, page fragments, `<details>` tags, code fences, local paths and remote files. `check-experiment.mjs` compares the model in `timing.html` with its 12 hand-calculated cases. The other four experiments show their own self-test at the bottom of the page; they are not yet part of the script. GitHub Actions builds the book, runs both checks, and confirms that the figures in `src/diagrams/` match their scripts on every push. It does not deploy.
+`check.py` looks at the chapter list, links, page fragments, `<details>` tags, code fences, local paths and remote files. `check-experiment.mjs` compares the model in `timing.html` with its 12 hand-calculated cases. The other four experiments show their own self-test at the bottom of the page; they are not yet part of the script. GitHub Actions builds the book, runs both checks, and confirms that the figures match their scripts on every push. It does not deploy.
 
 ## Deploy
 
@@ -74,7 +81,7 @@ mdbook build && wrangler pages deploy --branch main
 | `src/experiment.md` | Tasks for the timing experiment |
 | `src/experiment/` | The interactive pages: one HTML file each, also working offline |
 | `src/exit-check.md`, `src/glossary.md`, `src/references.md` | Final questions, terms and sources |
-| `src/diagrams/`, `src/figures/` | Generated figures, and hand-written figures |
+| `src/diagrams/`, `src/figures/` | Generated figures |
 | `diagrams/`, `theme/diagrams.css` | Scripts and styles for the figures |
 | `theme/math.css` | Style for the formulas |
 | `tools/` | The two check scripts, and the formula converter |

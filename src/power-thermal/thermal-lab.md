@@ -10,23 +10,29 @@ It is one page that runs in your browser and needs no internet connection. If yo
 
 You choose the workload, supply voltage, clock, air temperature and cooling. The page calculates power and junction temperature in small time steps and draws both against time.
 
-<figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 220" style="max-width:700px" role="img" aria-labelledby="tl-loop-t tl-loop-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:591px">
+<svg class="dia" viewBox="28 14 661 192" style="max-width:661px" role="img" aria-labelledby="tl-loop-t tl-loop-d" xmlns="http://www.w3.org/2000/svg">
 <title id="tl-loop-t">The loop that the experiment calculates</title>
 <desc id="tl-loop-d">Three boxes in a row: power, thermal RC and junction temperature. Workload, voltage and clock enter the power box. Air temperature and cooling enter the thermal box. An arrow returns from the junction temperature to the power box and is labelled leakage.</desc>
 <rect class="wave" x="50" y="80" width="150" height="50"/>
+<text x="125" y="110" text-anchor="middle">Power</text>
 <rect class="wave" x="290" y="80" width="150" height="50"/>
+<text x="365" y="110" text-anchor="middle">Thermal RC</text>
 <rect class="wave" x="530" y="80" width="150" height="50"/>
-<path class="wave" d="M 200 105 L 290 105 M 282 100 L 290 105 L 282 110 M 440 105 L 530 105 M 522 100 L 530 105 L 522 110"/>
-<path class="wave" d="M 125 44 L 125 80 M 120 72 L 125 80 L 130 72 M 365 44 L 365 80 M 360 72 L 365 80 L 370 72"/>
-<path class="wave" style="stroke-dasharray:8 5" d="M 605 130 L 605 180 L 125 180 L 125 138"/>
-<path class="wave" d="M 120 140 L 125 131 L 130 140"/>
-<text class="sig" x="125" y="110" text-anchor="middle">Power</text>
-<text class="sig" x="365" y="110" text-anchor="middle">Thermal RC</text>
-<text class="sig" x="605" y="110" text-anchor="middle">Junction</text>
-<text class="num" x="125" y="34" text-anchor="middle">workload, voltage, clock</text>
-<text class="num" x="365" y="34" text-anchor="middle">air, cooling</text>
-<text class="num" x="365" y="202" text-anchor="middle">leakage grows with temperature</text>
+<text x="605" y="110" text-anchor="middle">Junction</text>
+<path class="wave" fill="none" d="M 200 105 L 284 105"/>
+<path class="dot" d="M290 105 L281 108.8 L281 101.2 Z"/>
+<path class="wave" fill="none" d="M 440 105 L 524 105"/>
+<path class="dot" d="M530 105 L521 108.8 L521 101.2 Z"/>
+<path class="wave" fill="none" d="M 125 44 L 125 74"/>
+<path class="dot" d="M125 80 L121.2 71 L128.8 71 Z"/>
+<path class="wave" fill="none" d="M 365 44 L 365 74"/>
+<path class="dot" d="M365 80 L361.2 71 L368.8 71 Z"/>
+<path class="wave second" fill="none" d="M 605 130 L 605 172 L 125 172 L 125 136"/>
+<path class="dot" d="M125 130 L128.8 139 L121.2 139 Z"/>
+<text x="125" y="34" text-anchor="middle">workload, voltage, clock</text>
+<text x="365" y="34" text-anchor="middle">air, cooling</text>
+<text x="365" y="193" text-anchor="middle">leakage grows with temperature</text>
 </svg>
 <figcaption>The dashed arrow closes the loop. If you set leakage to "fixed", you cut it. Then the power stays constant, and the simple rules for one RC are exact.</figcaption>
 </figure>
