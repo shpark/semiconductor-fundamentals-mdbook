@@ -63,18 +63,23 @@ This one line explains much of this book. More load: slower. More current: faste
 
 *Illustrative numbers.* $V_{\text{t}}$ = 0.35 V. The supply is 0.80 V, and a turned-on NMOS has $V_{\text{GS}}$ = 0.80 V. Use the square law.
 
-```text
-at 0.80 V:   overdrive 0.45 V    0.45² = 0.2025
-at 0.72 V:   overdrive 0.37 V    0.37² = 0.1369
+| Supply | Overdrive | Squared |
+|---|---|---|
+| 0.80 V | 0.45 V | $0.45^2 = 0.2025$ |
+| 0.72 V | 0.37 V | $0.37^2 = 0.1369$ |
 
-current ratio  =  0.1369 / 0.2025  =  0.676
-```
+$$
+\text{current ratio} = \frac{0.1369}{0.2025} = 0.676
+$$
 
 The voltage fell by 10 %. The current fell by 32 %. Now the delay, $C\,V / I$:
 
-```text
-delay ratio  =  (0.72 / 0.80) / 0.676  =  0.90 / 0.676  =  1.33
-```
+$$
+\begin{aligned}
+\text{delay ratio} &= \frac{0.72 / 0.80}{0.676} \\[4pt]
+&= \frac{0.90}{0.676} = 1.33
+\end{aligned}
+$$
 
 33 % slower. With the more modern power of 1.3:
 
@@ -104,18 +109,25 @@ $$
 
 **Explain.** The NMOS is on, and $V_{\text{DS}}$ is small. It works in the linear region, like a resistor:
 
-```text
-cold:  0.12 V / 4 mA  =  30 ohms
-hot:   0.17 V / 4 mA  =  42.5 ohms
-```
+$$
+\begin{aligned}
+\text{cold:}\quad \frac{0.12\ \text{V}}{4\ \text{mA}} &= 30\ \text{ohms} \\[4pt]
+\text{hot:}\quad \frac{0.17\ \text{V}}{4\ \text{mA}} &= 42.5\ \text{ohms}
+\end{aligned}
+$$
 
 The resistance rises by 42 %. Mobility falls with temperature (chapter 10), so a rise is expected.
 
 **Questions before we say "pass".** Is 4 mA the largest current that the product will use? What was the supply voltage? At the lowest allowed supply, the overdrive is smaller and the resistance higher. If it rises by another 20 %:
 
-```text
-42.5 x 1.2 x 4 mA  =  51 ohms x 4 mA  =  0.204 V       above the limit
-```
+$$
+\begin{aligned}
+42.5 \times 1.2 \times 4\ \text{mA} &= 51\ \text{ohms} \times 4\ \text{mA} \\
+&= 0.204\ \text{V}
+\end{aligned}
+$$
+
+This is above the limit.
 
 **Statement.** "Passes at nominal supply, with 30 mV of margin when hot. The case hot, low supply and slow NMOS has not been measured, and a simple estimate puts it slightly above the limit. This is the next measurement."
 
@@ -155,12 +167,20 @@ The square law gives $0.8^2 / 0.4^2 = 0.64 / 0.16$ = **4**. The figure shows 160
 
 <details><summary>Solution</summary>
 
-```text
-charge  =  2 fF x 0.75 V   =  1.5 fC   (femtocoulomb)
-time    =  1.5 fC / 50 µA  =  0.03 ns  =  30 ps
+$$
+\begin{aligned}
+\text{charge} &= 2\ \text{fF} \times 0.75\ \text{V} \\
+&= 1.5\ \text{fC} \\[4pt]
+\text{time} &= \frac{1.5\ \text{fC}}{50\ \text{µA}} \\[4pt]
+&= 0.03\ \text{ns} = 30\ \text{ps}
+\end{aligned}
+$$
 
-5 fF:      3.75 fC / 50 µA =  75 ps
-```
+The unit fC is the femtocoulomb. With 5 fF, the charge is 3.75 fC:
+
+$$
+\text{time} = \frac{3.75\ \text{fC}}{50\ \text{µA}} = 75\ \text{ps}
+$$
 
 The time grows with the load, 2.5 times.
 

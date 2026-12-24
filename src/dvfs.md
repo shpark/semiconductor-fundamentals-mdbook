@@ -37,10 +37,12 @@ $$
 
 *Illustrative numbers.* From 0.70 V to 0.80 V. The regulator changes 5 mV per µs. The command takes 8 µs on the bus. Settling takes 10 µs.
 
-```text
-100 mV / 5 mV per µs  =  20 µs
-8 + 20 + 10           =  38 µs
-```
+$$
+\begin{aligned}
+\frac{100\ \text{mV}}{5\ \text{mV per µs}} &= 20\ \text{µs} \\[4pt]
+8 + 20 + 10 &= 38\ \text{µs}
+\end{aligned}
+$$
 
 A fixed wait of 40 µs is just enough here. If another board uses a regulator with 2.5 mV per µs, the ramp takes 40 µs, and the total is 58 µs. The same firmware then switches the clock while the voltage is still rising. It may work on fast chips and fail on slow ones. A "voltage ready" signal or a reading of the voltage is better than a fixed time.
 
@@ -48,22 +50,38 @@ A fixed wait of 40 µs is just enough here. If another board uses a regulator wi
 
 A job needs 1.6 billion clock cycles. $a\,C$ = 1 nF (activity factor times capacitance, chapter 14). Leakage power is 0.10 W at 0.80 V and 0.06 W at 0.70 V.
 
-```text
-High:    dynamic  1 nF x 0.80² x 1.6 GHz  =  1.024 W      time 1.0 s
-         energy   (1.024 + 0.10) x 1.0    =  1.124 J
+**High**, time 1.0 s:
 
-Middle:  dynamic  1 nF x 0.70² x 1.0 GHz  =  0.490 W      time 1.6 s
-         energy   (0.490 + 0.06) x 1.6    =  0.880 J
-```
+$$
+\begin{aligned}
+\text{dynamic} &= 1\ \text{nF} \times 0.80^2 \times 1.6\ \text{GHz} \\
+&= 1.024\ \text{W} \\[4pt]
+\text{energy} &= (1.024 + 0.10) \times 1.0 \\
+&= 1.124\ \text{J}
+\end{aligned}
+$$
+
+**Middle**, time 1.6 s:
+
+$$
+\begin{aligned}
+\text{dynamic} &= 1\ \text{nF} \times 0.70^2 \times 1.0\ \text{GHz} \\
+&= 0.490\ \text{W} \\[4pt]
+\text{energy} &= (0.490 + 0.06) \times 1.6 \\
+&= 0.880\ \text{J}
+\end{aligned}
+$$
 
 Middle saves 22 % of the energy and takes 60 % longer.
 
 Now add another part of the system, a display or memory of 0.5 W, that must stay on until the job is done:
 
-```text
-High:    1.124 + 0.5 x 1.0  =  1.624 J
-Middle:  0.880 + 0.5 x 1.6  =  1.680 J
-```
+$$
+\begin{aligned}
+\text{High} &= 1.124 + 0.5 \times 1.0 = 1.624\ \text{J} \\[4pt]
+\text{Middle} &= 0.880 + 0.5 \times 1.6 = 1.680\ \text{J}
+\end{aligned}
+$$
 
 Now High wins. "Finish quickly and sleep" is called **race to idle**. The right choice depends on the *whole* system.
 
@@ -134,11 +152,14 @@ From 30 to 40 µs: **10 µs**. At 20 µs the voltage is halfway, 0.75 V. The clo
 
 <details><summary>Solution</summary>
 
-```text
-power:   0.60² x 0.6  =  0.216        0.80² x 1.6  =  1.024
-ratio:   1.024 / 0.216  =  4.7
-energy per cycle:  0.64 / 0.36  =  1.8
-```
+$$
+\begin{aligned}
+\text{power, Low} &= 0.60^2 \times 0.6 = 0.216 \\[4pt]
+\text{power, High} &= 0.80^2 \times 1.6 = 1.024 \\[4pt]
+\text{ratio} &= \frac{1.024}{0.216} = 4.7 \\[4pt]
+\text{energy per cycle} &= \frac{0.64}{0.36} = 1.8
+\end{aligned}
+$$
 
 High uses 4.7 times the power, but it also does 2.7 times the work each second. For each cycle it needs 1.8 times the energy.
 

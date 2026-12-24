@@ -175,10 +175,14 @@ The expected power at 90.3 °C is 22.1 W. Find the cause for each board.
 
 <details><summary>Solution</summary>
 
-```text
-F:  inner (90.3 - 77.2) / 26.1  =  0.50     outer (77.2 - 25) / 26.1  =  2.0
-G:  inner (90.3 - 79.2) / 22.1  =  0.50     outer (79.2 - 35) / 22.1  =  2.0
-```
+$$
+\begin{aligned}
+\text{F, inner:}\quad &\frac{90.3 - 77.2}{26.1} = 0.50 \\[4pt]
+\text{F, outer:}\quad &\frac{77.2 - 25}{26.1} = 2.0 \\[4pt]
+\text{G, inner:}\quad &\frac{90.3 - 79.2}{22.1} = 0.50 \\[4pt]
+\text{G, outer:}\quad &\frac{79.2 - 35}{22.1} = 2.0
+\end{aligned}
+$$
 
 **G:** question 2 is "yes": the air is 10 K hotter. Everything else is healthy.
 
@@ -190,14 +194,17 @@ G:  inner (90.3 - 79.2) / 22.1  =  0.50     outer (79.2 - 35) / 22.1  =  2.0
 
 <details><summary>Solution</summary>
 
-```text
-inner    = (80.5 - 58) / 21.0  =  1.07 K/W
-outer    = (58 - 25) / 21.0    =  1.57 K/W
-sum      = 55.5 / 21.0         =  2.64 K/W
-expected = 16 + 4 x 1.165      =  20.7 W       fits
-```
+$$
+\begin{aligned}
+\text{inner} &= \frac{80.5 - 58}{21.0} = 1.07\ \text{K/W} \\[4pt]
+\text{outer} &= \frac{58 - 25}{21.0} = 1.57\ \text{K/W} \\[4pt]
+\text{sum} &= \frac{55.5}{21.0} = 2.64\ \text{K/W} \\[4pt]
+\text{expected} &= 16 + 4 \times 1.165\\
+&= 20.7\ \text{W}
+\end{aligned}
+$$
 
-The inner value is far too high, and the outer value is *better* than healthy. The sum is only slightly high. A bad contact would not improve the fan. So perhaps **TS is wrong**: a thermocouple with bad contact reads too low. This moves a part of the difference from the outer to the inner resistance. Check the sensor before you touch the paste. After correction, only a small excess of about 0.1 K/W remains.
+The power fits the expectation. The inner value is far too high, and the outer value is *better* than healthy. The sum is only slightly high. A bad contact would not improve the fan. So perhaps **TS is wrong**: a thermocouple with bad contact reads too low. This moves a part of the difference from the outer to the inner resistance. Check the sensor before you touch the paste. After correction, only a small excess of about 0.1 K/W remains.
 
 </details>
 

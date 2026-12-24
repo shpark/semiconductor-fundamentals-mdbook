@@ -48,12 +48,14 @@ The complete path from the regulator to the transistors, with all its wires, pla
 
 ## Two kinds of regulator
 
-**Linear regulator.** It behaves like a resistor that adjusts itself. The extra voltage is turned into heat. A type that works with a small difference between input and output is called an **LDO** (low-dropout regulator). It is simple and quiet. Its efficiency cannot be better than output voltage divided by input voltage:
+**Linear regulator.** It behaves like a resistor that adjusts itself. The extra voltage is turned into heat. A type that works with a small difference between input and output is called an **LDO** (low-dropout regulator). It is simple and quiet. Its efficiency cannot be better than output voltage divided by input voltage. So the best possible values are:
 
-```text
-from 1.2 V to 0.8 V:   at best 0.8 / 1.2  =  67 %
-from 12 V to 0.8 V:    at best 0.8 / 12   =   7 %
-```
+$$
+\begin{aligned}
+\text{from 1.2 V to 0.8 V:}\quad &\frac{0.8}{1.2} = 67\ \% \\[4pt]
+\text{from 12 V to 0.8 V:}\quad &\frac{0.8}{12} = 7\ \%
+\end{aligned}
+$$
 
 **Switching regulator.** It connects the input for a short time, disconnects it, and repeats this many thousand times per second. A coil and capacitors smooth the result. The common type that lowers a voltage is the **buck converter**. If it loses nothing, the output is input voltage x on-time share: 0.80 / 12 = 6.7 % on-time. Real ones reach high efficiency, but leave a small regular wave on the output, called **ripple**.
 
@@ -98,11 +100,16 @@ After a protection event some regulators try again, and others stay off until a 
 
 The example chip takes 20 W and 25 A at the regulator output (point B).
 
-```text
-point A:  20 / 0.90            =  22.2 W    input current 22.2 / 12 = 1.85 A
-point B:  0.800 V x 25 A       =  20.0 W
-point C:  (0.800 - 0.015) x 25 =  19.6 W
-```
+$$
+\begin{aligned}
+\text{point A:}\quad &\frac{20}{0.90} = 22.2\ \text{W} \\[4pt]
+\text{input current:}\quad &\frac{22.2}{12} = 1.85\ \text{A} \\[4pt]
+\text{point B:}\quad &0.800\ \text{V} \times 25\ \text{A}\\
+&\quad = 20.0\ \text{W} \\[4pt]
+\text{point C:}\quad &(0.800 - 0.015) \times 25\\
+&\quad = 19.6\ \text{W}
+\end{aligned}
+$$
 
 Between A and C are 2.6 W, about 12 % of the input. If one laboratory measures at A and another at C, they will argue about a difference that is not in the chip. (The book gives 20 W as the chip's power and neglects the small part in the wiring.)
 
@@ -173,11 +180,13 @@ From the sense point to the die: 25 x 0.2 milliohm = 5 mV. The die gets **0.795 
 
 <details><summary>Solution</summary>
 
-```text
-chip      = 0.80 x 0.5  =  0.4 W
-input     = 0.4 + 0.6   =  1.0 W
-efficiency = 0.4 / 1.0  =  40 %
-```
+$$
+\begin{aligned}
+\text{chip} &= 0.80 \times 0.5 = 0.4\ \text{W} \\[4pt]
+\text{input} &= 0.4 + 0.6 = 1.0\ \text{W} \\[4pt]
+\text{efficiency} &= \frac{0.4}{1.0} = 40\ \%
+\end{aligned}
+$$
 
 The input shows 1.0 W, which is 2.5 times the power of the chip. Measure at the output of the regulator for this question. For the battery life of the product, however, 1.0 W is the correct number.
 

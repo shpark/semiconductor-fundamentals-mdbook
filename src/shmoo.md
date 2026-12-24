@@ -145,12 +145,18 @@ Shape 1: the row at 0.70 V has 4 shaded cells: 1.0, 1.2, 1.4 and **1.6 GHz**. Sh
 
 <details><summary>Solution</summary>
 
-```text
-one shmoo:      17 x 21 = 357 points x 5 s  =  1,785 s  =  about 30 minutes
-10 parts x 3:   30 x 1,785 s                =  53,550 s =  14.9 hours
-temperature:    3 x 0.5 h                   =  1.5 hours
-total                                       =  about 16.4 hours
-```
+$$
+\begin{aligned}
+\text{points} &= 17 \times 21 = 357 \\[4pt]
+\text{one shmoo} &= 357 \times 5\ \text{s} = 1{,}785\ \text{s} \\
+&\approx 30\ \text{minutes} \\[4pt]
+\text{all shmoos} &= 10\ \text{parts} \times 3 = 30 \\[4pt]
+\text{test time} &= 30 \times 1{,}785\ \text{s} \\
+&= 53{,}550\ \text{s} = 14.9\ \text{hours} \\[4pt]
+\text{temperature} &= 3 \times 0.5\ \text{h} = 1.5\ \text{hours} \\[4pt]
+\text{total} &\approx 16.4\ \text{hours}
+\end{aligned}
+$$
 
 Save time: a coarse grid first (every second step in both directions gives 9 x 11 = 99 points, 28 %), then fine steps only along the boundary. But keep some points in the interior, or holes will be missed.
 

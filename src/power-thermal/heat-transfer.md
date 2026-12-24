@@ -19,9 +19,9 @@ $$
 
 For example:
 
-```text
-10 K  =  20 W x 0.5 K/W
-```
+$$
+10\ \text{K} = 20\ \text{W} \times 0.5\ \text{K/W}
+$$
 
 It says how many degrees are needed for each watt. **K** means kelvin. A difference of 1 K is the same as a difference of 1 °C. Only the zero point is different: 0 °C is 273.15 K.
 
@@ -62,12 +62,12 @@ Here $P$ is the heat flow in watts, and the area is in m².
 
 Take a surface of 0.01 m² (10 cm x 10 cm) at 75 °C in a room at 25 °C. These are 348 K and 298 K.
 
-```text
-radiation, matt black (0.9):   about 3.5 W
-radiation, shiny (0.05):       about 0.2 W
-natural convection (h = 5):    5 x 0.01 x 50  =  2.5 W
-forced convection (h = 50):   50 x 0.01 x 50  =  25 W
-```
+| Way | Calculation | Heat flow |
+|---|---|---:|
+| Radiation, matt black (0.9) | formula above | about 3.5 W |
+| Radiation, shiny (0.05) | formula above | about 0.2 W |
+| Natural convection ($h = 5$) | $5 \times 0.01 \times 50$ | 2.5 W |
+| Forced convection ($h = 50$) | $50 \times 0.01 \times 50$ | 25 W |
 
 Without a fan, radiation from a surface with high emissivity is as important as the air. From shiny metal it is small. With a strong fan, it can be neglected. Fins do not help it much, because they mostly shine on each other.
 
@@ -173,10 +173,12 @@ Now let the fan stop, so that $h$ falls to 5. The last step becomes 8.0 K/W, and
 
 <details><summary>Solution</summary>
 
-```text
-sink      = 25 + 30 x 2.0  =  85 °C
-junction  = 85 + 30 x 0.5  =  100 °C
-```
+$$
+\begin{aligned}
+\text{sink} &= 25 + 30 \times 2.0 = 85\ \text{°C} \\[4pt]
+\text{junction} &= 85 + 30 \times 0.5 = 100\ \text{°C}
+\end{aligned}
+$$
 
 Resistances stay, and all differences grow in proportion to the power. (The 30 W must be the *total* power at the new temperature, including the higher leakage.)
 
@@ -186,13 +188,17 @@ Resistances stay, and all differences grow in proportion to the power. (The 30 W
 
 <details><summary>Solution</summary>
 
-```text
-R = 0.001 / (5 x 0.0001)  =  2.0 K/W        (paste: 0.125)
-sum = 2.5 - 0.125 + 2.0   =  4.375 K/W
-junction = 25 + 20 x 4.375  =  112.5 °C
-```
+$$
+\begin{aligned}
+R &= \frac{0.001}{5 \times 0.0001} = 2.0\ \text{K/W} \\[4pt]
+\text{sum} &= 2.5 - 0.125 + 2.0\\
+&= 4.375\ \text{K/W} \\[4pt]
+\text{junction} &= 25 + 20 \times 4.375\\
+&= 112.5\ \text{°C}
+\end{aligned}
+$$
 
-The pad has a better $k$ than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.
+The paste had only 0.125 K/W. The pad has a better $k$ than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.
 
 </details>
 

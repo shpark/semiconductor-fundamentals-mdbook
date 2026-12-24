@@ -47,12 +47,18 @@ This may be the most useful question of the chapter. "800 mV" can mean:
 
 *Illustrative numbers.* The set value is 800 mV with a tolerance of ±1 %. The path has 2 mΩ, and there is no remote sensing. The current is 12 A. The droop below the steady level is 40 mV.
 
-```text
-regulator, lowest       800 - 8            =  792 mV
-static loss             12 A x 2 mΩ        =   24 mV
-steady at the chip      792 - 24           =  768 mV
-during the droop        768 - 40           =  728 mV
-```
+$$
+\begin{aligned}
+\text{regulator, lowest} &= 800 - 8 \\
+&= 792\ \text{mV} \\[4pt]
+\text{static loss} &= 12\ \text{A} \times 2\ \text{mΩ} \\
+&= 24\ \text{mV} \\[4pt]
+\text{steady at the chip} &= 792 - 24 \\
+&= 768\ \text{mV} \\[4pt]
+\text{during the droop} &= 768 - 40 \\
+&= 728\ \text{mV}
+\end{aligned}
+$$
 
 The logic needs at least 740 mV at its clock frequency. The steady voltage is good, and a meter would show "768 mV, pass". For some nanoseconds, the logic gets 12 mV too little.
 
@@ -114,11 +120,18 @@ What helps?
 
 <details><summary>Solution</summary>
 
-```text
-2 A x 2 mΩ  =   4 mV   ->  796 mV     correct
-12 A x 2 mΩ =  24 mV   ->  776 mV     correct
-droop:  776 - 736      =  40 mV
-```
+$$
+\begin{aligned}
+2\ \text{A} \times 2\ \text{mΩ} &= 4\ \text{mV} \\
+12\ \text{A} \times 2\ \text{mΩ} &= 24\ \text{mV}
+\end{aligned}
+$$
+
+This gives 796 mV and 776 mV. Both values in the figure are correct. The droop is:
+
+$$
+776 - 736 = 40\ \text{mV}
+$$
 
 </details>
 
@@ -126,11 +139,14 @@ droop:  776 - 736      =  40 mV
 
 <details><summary>Solution</summary>
 
-```text
-charge  =  10 A x 1 ns        =  10 nC
-dip     =  10 nC / 200 nF     =  0.05 V  =  50 mV
-needed  =  10 nC / 0.030 V    =  333 nF
-```
+$$
+\begin{aligned}
+\text{charge} &= 10\ \text{A} \times 1\ \text{ns} = 10\ \text{nC} \\[4pt]
+\text{dip} &= \frac{10\ \text{nC}}{200\ \text{nF}} \\[4pt]
+&= 0.05\ \text{V} = 50\ \text{mV} \\[4pt]
+\text{needed} &= \frac{10\ \text{nC}}{0.030\ \text{V}} = 333\ \text{nF}
+\end{aligned}
+$$
 
 </details>
 
@@ -140,10 +156,12 @@ needed  =  10 nC / 0.030 V    =  333 nF
 
 At the chip both need the same 770 mV. So the chips are alike, and the paths differ:
 
-```text
-board A:  20 mV / 10 A  =  2.0 mΩ
-board B:  45 mV / 10 A  =  4.5 mΩ
-```
+$$
+\begin{aligned}
+\text{board A:}\quad \frac{20\ \text{mV}}{10\ \text{A}} &= 2.0\ \text{mΩ} \\[4pt]
+\text{board B:}\quad \frac{45\ \text{mV}}{10\ \text{A}} &= 4.5\ \text{mΩ}
+\end{aligned}
+$$
 
 Board B has 2.5 mΩ too much. Look for a bad contact in the socket, a poor solder joint or a wrong part. Measure the voltage step by step along the path, at the same current. The section with the unexpected drop is the place. "Chip B has a higher Vmin" would have been the wrong report.
 

@@ -130,10 +130,14 @@ The **early failures**. It makes weak parts fail before shipping. Wear-out happe
 
 <details><summary>Solution</summary>
 
-```text
-device-hours  =  500,000 x 8,760          =  4.38 x 10^9
-failures      =  4.38 x 20                =  about 88 in a year
-```
+$$
+\begin{aligned}
+\text{device-hours} &= 500{,}000 \times 8{,}760 \\
+&= 4.38 \times 10^9 \\[4pt]
+\text{failures} &= 4.38 \times 20 \\
+&\approx 88\ \text{in a year}
+\end{aligned}
+$$
 
 For one device this is 0.018 % a year. For the service team, it is one or two parcels every week.
 

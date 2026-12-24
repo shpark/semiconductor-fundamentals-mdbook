@@ -76,10 +76,13 @@ Many failures need *two* conditions at once, for example low voltage and cold. A
 
 *Illustrative example:* 30 parts all pass at 0.70 V. The rule of three says only: fewer than about 10 % bad. But each part's Vmin was measured: mean 640 mV, sigma 9 mV.
 
-```text
-distance to the limit:  700 - 640  =  60 mV
-60 / 9                             =  6.7 sigma
-```
+$$
+\begin{aligned}
+\text{distance to the limit} &= 700 - 640 \\
+&= 60\ \text{mV} \\[4pt]
+\frac{60}{9} &= 6.7\ \text{sigma}
+\end{aligned}
+$$
 
 This is far better evidence. It has a price: we must believe that the bell curve continues beyond 30 parts, and that no second group with another mechanism exists. A look at a **histogram** (how many parts have each value) can show a second hump.
 

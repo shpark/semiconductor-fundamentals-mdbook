@@ -63,9 +63,12 @@ $$
 
 *Illustrative numbers.* A reset pin has a pull-up of 10 kΩ to 1.8 V. A capacitor of 100 nF to ground should delay the reset. The chip sees "1" when the voltage passes 1.26 V, which is 70 %.
 
-```text
-time constant  =  10,000 Ω x 100 nF  =  1 ms
-```
+$$
+\begin{aligned}
+\text{time constant} &= 10{,}000\ \text{Ω} \times 100\ \text{nF} \\
+&= 1\ \text{ms}
+\end{aligned}
+$$
 
 When is 70 % reached? The table shows that it is between $1\,RC$ (63 %) and $2\,RC$ (86 %). In general, the time to reach a part $p$ of the final voltage is
 
@@ -73,20 +76,29 @@ $$
 t = R\,C \times \ln\frac{1}{1 - p}
 $$
 
-where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$.
-
-```text
-reset ends after 1.2 ms
-```
+where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$. The reset ends after 1.2 ms.
 
 This counts from a supply that rises at once. If the supply rises slowly, the capacitor follows it, and reset can end before the supply is valid. A supervisor chip, which measures the supply, is safer.
 
 Tolerances: the resistor may differ by 5 % and the capacitor by 20 %, each in both directions:
 
-```text
-0.95 x 0.80 = 0.76     0.76 x 1.2 ms = 0.91 ms      (both low: earliest)
-1.05 x 1.20 = 1.26     1.26 x 1.2 ms = 1.51 ms      (both high: latest)
-```
+Both low (the earliest end of reset):
+
+$$
+\begin{aligned}
+0.95 \times 0.80 &= 0.76 \\
+0.76 \times 1.2\ \text{ms} &= 0.91\ \text{ms}
+\end{aligned}
+$$
+
+Both high (the latest end of reset):
+
+$$
+\begin{aligned}
+1.05 \times 1.20 &= 1.26 \\
+1.26 \times 1.2\ \text{ms} &= 1.51\ \text{ms}
+\end{aligned}
+$$
 
 Here we assume that the input switches at exactly 1.26 V. A data sheet usually gives two limits instead: surely 0 below one voltage, surely 1 above another. A real chip may switch anywhere between them. For the earliest end of reset, use the lower limit. With 30 % it is 0.357 x 0.76 ms = 0.27 ms.
 
@@ -174,10 +186,12 @@ As a rough rule, a loose wire has about 1 nH for each millimetre. 20 nH suggests
 
 <details><summary>Solution</summary>
 
-```text
-RC  =  1.0 ns / 1.61      =  0.62 ns
-R   =  0.62 ns / 5 pF     =  124 Ω
-```
+$$
+\begin{aligned}
+RC &= \frac{1.0\ \text{ns}}{1.61} = 0.62\ \text{ns} \\[4pt]
+R &= \frac{0.62\ \text{ns}}{5\ \text{pF}} = 124\ \text{Ω}
+\end{aligned}
+$$
 
 120 Ω fits, but with almost no margin: 1.61 x 0.6 = 0.97 ns. **80 Ω** gives 1.61 x 0.4 = 0.64 ns and leaves room for variation. 60 Ω is faster still, but it has less damping and larger current pulses. Confirm the choice with a measurement at the load.
 

@@ -24,12 +24,18 @@ People often say "it throttled" for every kind of slowdown. But there are three 
 
 Suppose that throttling starts at 95 °C and ends at 95 °C. At this temperature the clock would jump up and down all the time. So we use two values: slow down at 95 °C, and return to full speed only below 85 °C. The gap is called **hysteresis**.
 
-Take the example chip with a weak fan. The total resistance is 4 K/W, and $\tau$ is 4 x 20 = 80 s. To keep the calculation short, leakage is held at 6 W:
+Take the example chip with a weak fan. The total resistance is 4 K/W, and $\tau$ is 4 x 20 = 80 s. To keep the calculation short, leakage is held at 6 W. For each clock, the formula gives the power, and the temperature at which the chip would end:
 
-```text
-full speed, 2 GHz:   16 + 6 = 22 W     would end at  25 + 4 x 22 = 113 °C
-throttled, 1 GHz:     8 + 6 = 14 W     would end at  25 + 4 x 14 =  81 °C
-```
+$$
+\begin{aligned}
+&\text{full speed, 2 GHz:} \\
+&\quad 16 + 6 = 22\ \text{W} \\
+&\quad \text{end: }25 + 4 \times 22 = 113\ \text{°C} \\[4pt]
+&\text{throttled, 1 GHz:} \\
+&\quad 8 + 6 = 14\ \text{W} \\
+&\quad \text{end: }25 + 4 \times 14 = 81\ \text{°C}
+\end{aligned}
+$$
 
 One end is above 95 °C, the other below 85 °C. So the chip swings between them for ever.
 
@@ -41,10 +47,14 @@ $$
 
 where both distances are measured from the final value. ($\ln$ is the natural logarithm, a key on most calculators.)
 
-```text
-warm up   85 -> 95 °C:   80 x ln(28 / 18)  =   35 s
-cool down 95 -> 85 °C:   80 x ln(14 /  4)  =  100 s
-```
+$$
+\begin{aligned}
+&\text{warm up from 85 to 95 °C:}\\
+&\quad 80 \times \ln(28 / 18) = 35\ \text{s} \\[4pt]
+&\text{cool down from 95 to 85 °C:}\\
+&\quad 80 \times \ln(14 / 4) = 100\ \text{s}
+\end{aligned}
+$$
 
 <figure class="diagram" style="--min:582px">
 <svg class="dia" viewBox="24 32 650 276" style="max-width:650px" role="img" aria-labelledby="tc-saw-t tc-saw-d" xmlns="http://www.w3.org/2000/svg">
@@ -90,9 +100,12 @@ cool down 95 -> 85 °C:   80 x ln(14 /  4)  =  100 s
 
 The average clock of the swinging chip is
 
-```text
-(35.3 s x 2 GHz + 100.2 s x 1 GHz) / 135.5 s  =  1.26 GHz
-```
+$$
+\begin{aligned}
+&\frac{35.3\ \text{s} \times 2\ \text{GHz} + 100.2\ \text{s} \times 1\ \text{GHz}}{135.5\ \text{s}}\\
+&\quad = 1.26\ \text{GHz}
+\end{aligned}
+$$
 
 Now use a cap that holds the chip at 90 °C instead. The power may be (90 - 25) / 4 = 16.25 W. Without 6 W of leakage, 10.25 W remain for switching. The chip needs 8 W per GHz, so the clock is 10.25 / 8 = **1.28 GHz**.
 
@@ -102,14 +115,13 @@ The average speed is almost the same. But the second chip has a *constant* speed
 
 The limit applies to the hottest transistor. The guard sees only a sensor. Between them are several gaps:
 
-```text
-limit of the junction                             105 °C
-sensor may read too low by                         -2 K
-hotspot may be hotter than the sensor's place      -6 K
-further rise before the reaction takes effect      -2 K
-                                                  -------
-start to throttle at a reading of                  95 °C or lower
-```
+| Step | Temperature |
+|---|---:|
+| Limit of the junction | 105 °C |
+| Sensor may read too low by | -2 K |
+| Hotspot may be hotter than the sensor's place | -6 K |
+| Further rise before the reaction takes effect | -2 K |
+| **Start to throttle at a reading of** | **95 °C or lower** |
 
 Every kelvin of uncertainty costs performance. So a better calibrated sensor is not a luxury. It allows a higher threshold with the same safety.
 
@@ -191,10 +203,14 @@ The chip spends more time at full speed, so the average clock **goes up**: (71 x
 
 <details><summary>Solution</summary>
 
-```text
-overshoot = 100 K/s x 0.020 s  =  2 K
-threshold = 110 - 5 - 10 - 2   =  93 °C
-```
+$$
+\begin{aligned}
+\text{overshoot} &= 100\ \text{K/s} \times 0.020\ \text{s}\\
+&= 2\ \text{K} \\[4pt]
+\text{threshold} &= 110 - 5 - 10 - 2\\
+&= 93\ \text{°C}
+\end{aligned}
+$$
 
 With ±2 K, the threshold is **96 °C**, 3 K higher. At 2.5 K/W, this means 1.2 W more steady power.
 

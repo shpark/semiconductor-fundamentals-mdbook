@@ -50,11 +50,16 @@ All values are invented. While it waits, the block has:
 
 Milliwatt-seconds and millijoules are the same, so W x ms = mJ.
 
-```text
-retention instead of clock gating:    0.09 / (0.50 - 0.05)  =   0.20 ms
-power gating instead of clock gating: 0.90 / (0.50 - 0.02)  =   1.9  ms
-power gating instead of retention:    (0.90 - 0.09) / (0.05 - 0.02)  =  27 ms
-```
+$$
+\begin{aligned}
+&\text{retention instead of clock gating:}\\
+&\quad \frac{0.09}{0.50 - 0.05} = 0.20\ \text{ms} \\[4pt]
+&\text{power gating instead of clock gating:}\\
+&\quad \frac{0.90}{0.50 - 0.02} = 1.9\ \text{ms} \\[4pt]
+&\text{power gating instead of retention:}\\
+&\quad \frac{0.90 - 0.09}{0.05 - 0.02} = 27\ \text{ms}
+\end{aligned}
+$$
 
 <figure class="diagram" style="--min:484px">
 <svg class="dia" viewBox="31 22 541 296" style="max-width:541px" role="img" aria-labelledby="gr-be-t gr-be-d" xmlns="http://www.w3.org/2000/svg">
@@ -108,10 +113,12 @@ Two warnings. First, the numbers change with temperature. A hot block leaks more
 
 When the power switches are turned on, the empty capacitance of the block fills. The charge is capacitance x voltage. For 100 nF and 0.80 V this is 80 nC (nanocoulomb). Current is charge divided by time.
 
-```text
-in  20 ns:   80 nC /  20 ns  =  4.0 A
-in 400 ns:   80 nC / 400 ns  =  0.2 A
-```
+$$
+\begin{aligned}
+\text{in 20 ns:}\quad &\frac{80\ \text{nC}}{20\ \text{ns}} = 4.0\ \text{A} \\[4pt]
+\text{in 400 ns:}\quad &\frac{80\ \text{nC}}{400\ \text{ns}} = 0.2\ \text{A}
+\end{aligned}
+$$
 
 This **inrush current** can pull down the voltage of *neighbours* that are working. Therefore the switches are turned on in groups, one after the other. The price is a longer wake-up time.
 
@@ -170,11 +177,13 @@ A wrong order acts on every entry and exit, so the length should not matter. Thi
 
 <details><summary>Solution</summary>
 
-```text
-clock gated:  0.50 x 3         =  1.50 mJ
-retention:    0.05 x 3 + 0.09  =  0.24 mJ
-power gated:  0.02 x 3 + 0.90  =  0.96 mJ
-```
+$$
+\begin{aligned}
+\text{clock gated:}\quad &0.50 \times 3 = 1.50\ \text{mJ} \\[4pt]
+\text{retention:}\quad &0.05 \times 3 + 0.09 = 0.24\ \text{mJ} \\[4pt]
+\text{power gated:}\quad &0.02 \times 3 + 0.90 = 0.96\ \text{mJ}
+\end{aligned}
+$$
 
 Retention is best and saves **1.26 mJ**.
 
@@ -184,10 +193,14 @@ Retention is best and saves **1.26 mJ**.
 
 <details><summary>Solution</summary>
 
-```text
-against clock gating:  0.90 / (1.00 - 0.04)           =  0.94 ms
-against retention:     (0.90 - 0.09) / (0.10 - 0.04)  =  13.5 ms
-```
+$$
+\begin{aligned}
+&\text{against clock gating:}\\
+&\quad \frac{0.90}{1.00 - 0.04} = 0.94\ \text{ms} \\[4pt]
+&\text{against retention:}\\
+&\quad \frac{0.90 - 0.09}{0.10 - 0.04} = 13.5\ \text{ms}
+\end{aligned}
+$$
 
 Both are half as long as before. A sleep policy that was adjusted on a cold laboratory table is not the best one for a hot product.
 

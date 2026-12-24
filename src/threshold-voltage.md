@@ -49,9 +49,12 @@ For validation this has a consequence. Each kind may need its own manufacturing 
 
 Compare $V_{\text{t}}$ = 0.35 V with $V_{\text{t}}$ = 0.26 V.
 
-```text
-overdrive:   0.75 - 0.35 = 0.40 V        0.75 - 0.26 = 0.49 V
-```
+$$
+\begin{aligned}
+\text{overdrive:}\quad 0.75 - 0.35 &= 0.40\ \text{V} \\
+0.75 - 0.26 &= 0.49\ \text{V}
+\end{aligned}
+$$
 
 $$
 \begin{aligned}
@@ -60,18 +63,25 @@ $$
 \end{aligned}
 $$
 
-```text
-delay:       1 / 1.36           =  0.74            26 % shorter
-leakage:     90 mV / 90 mV      =  1 step of ten   10 times more
-```
+$$
+\begin{aligned}
+\text{delay ratio} &= \frac{1}{1.36} = 0.74 \\[4pt]
+\text{leakage steps} &= \frac{90\ \text{mV}}{90\ \text{mV}} = 1
+\end{aligned}
+$$
+
+The delay is 26 % shorter. One step means 10 times more leakage.
 
 26 % less delay for 10 times the leakage. This is why low-$V_{\text{t}}$ gates are used only where they are needed.
 
 **How many?** A block has 1,000 gates, and each leaks 1 unit. If 5 % are changed to low $V_{\text{t}}$:
 
-```text
-950 x 1 + 50 x 10  =  950 + 500  =  1,450 units
-```
+$$
+\begin{aligned}
+950 \times 1 + 50 \times 10 &= 950 + 500 \\
+&= 1{,}450\ \text{units}
+\end{aligned}
+$$
 
 Only 5 % of the gates add 45 % more leakage.
 
@@ -97,9 +107,12 @@ Only 5 % of the gates add 45 % more leakage.
 
 Laboratory 2 used a high drain voltage. DIBL lowers the result. If the shift is 45 mV for each volt of drain voltage:
 
-```text
-0.70 V x 45 mV/V  =  31.5 mV        and   0.342 - 0.311  =  31 mV
-```
+$$
+\begin{aligned}
+0.70\ \text{V} \times 45\ \text{mV/V} &= 31.5\ \text{mV} \\[4pt]
+0.342\ \text{V} - 0.311\ \text{V} &= 31\ \text{mV}
+\end{aligned}
+$$
 
 The two results agree. The limit was written for the low drain voltage.
 

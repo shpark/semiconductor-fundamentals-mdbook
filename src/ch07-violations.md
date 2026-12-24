@@ -30,17 +30,28 @@ Return to the +10 ps case of chapter 6: setup slack +5 ps, hold slack -3 ps. Add
 
 *Position 1.* The fastest delay rises by 5 ps. The slowest route does not contain the buffer.
 
-```text
-hold slack   = (25 + 10 + 5) - (28 + 10)   = 40 - 38   = +2 ps    pass
-setup slack  = 510 - (50 + 425 + 30)       = 510 - 505 = +5 ps    pass
-```
+$$
+\begin{aligned}
+\text{hold slack} &= (25 + 10 + 5) - (28 + 10) \\
+&= 40 - 38 \\
+&= +2\ \text{ps} \quad \text{pass} \\[4pt]
+\text{setup slack} &= 510 - (50 + 425 + 30) \\
+&= 510 - 505 \\
+&= +5\ \text{ps} \quad \text{pass}
+\end{aligned}
+$$
 
 *Position 2.* Both routes get slower.
 
-```text
-hold slack   = 40 - 38                     = +2 ps    pass
-setup slack  = 510 - (50 + 425 + 9 + 30)   = 510 - 514 = -4 ps    VIOLATION
-```
+$$
+\begin{aligned}
+\text{hold slack} &= 40 - 38 \\
+&= +2\ \text{ps} \quad \text{pass} \\[4pt]
+\text{setup slack} &= 510 - (50 + 425 + 9 + 30) \\
+&= 510 - 514 \\
+&= -4\ \text{ps} \quad \text{VIOLATION}
+\end{aligned}
+$$
 
 The same buffer is a repair in one place and a new fault in the other. Hold gains only its *minimum* delay, while setup pays its *maximum*. (We assume that the short route stays the fastest and the long route the slowest.)
 
@@ -105,11 +116,16 @@ The shortest period is 540 + 30 = **570 ps**. The hold slack stays +4 ps at any 
 
 Each stage needs 50 + (its logic) + 30 ps.
 
-```text
-(a)  500 - (50 + 900 + 30)  =  500 - 980  =  -480 ps
-(b)  500 - (50 + 450 + 30)  =  500 - 530  =   -30 ps
-(c)  500 - (50 + 300 + 30)  =  500 - 380  =  +120 ps
-```
+$$
+\begin{aligned}
+\text{(a)}\quad &500 - (50 + 900 + 30) \\
+&\quad = 500 - 980 = -480\ \text{ps} \\[4pt]
+\text{(b)}\quad &500 - (50 + 450 + 30) \\
+&\quad = 500 - 530 = -30\ \text{ps} \\[4pt]
+\text{(c)}\quad &500 - (50 + 300 + 30) \\
+&\quad = 500 - 380 = +120\ \text{ps}
+\end{aligned}
+$$
 
 (d) Three parts need two additional flip-flop stages, so the result comes **2 cycles later** than with a single stage.
 

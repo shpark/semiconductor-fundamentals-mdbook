@@ -161,10 +161,14 @@ The right one: the loop is smaller, so it adds less ringing. It is not free of e
 
 <details><summary>Solution</summary>
 
-```text
-without:  2.2 x 200 x 2 pF    =  0.88 ns
-with:     2.2 x 200 x 12 pF   =  5.28 ns
-```
+$$
+\begin{aligned}
+\text{without} &= 2.2 \times 200 \times 2\ \text{pF} \\
+&= 0.88\ \text{ns} \\[4pt]
+\text{with} &= 2.2 \times 200 \times 12\ \text{pF} \\
+&= 5.28\ \text{ns}
+\end{aligned}
+$$
 
 The probe makes the edge six times slower. We measure mainly the probe. Use an active probe with, for example, 0.5 pF: 1.1 ns. Or observe the signal at a stronger buffer.
 

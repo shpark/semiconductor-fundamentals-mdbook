@@ -112,19 +112,47 @@ You measure the high time on a clock test output. Good parts: 50 % of the period
 
 (a) $T$ = 1 / 1.6 GHz = 625 ps.
 
-```text
-good:     0.50 x 625 = 312.5      slack = 312.5 - 285   = +27.5 ps
-part 17:  0.43 x 625 = 268.75     slack = 268.75 - 285  = -16.25 ps
-```
+Good part:
+
+$$
+\begin{aligned}
+\text{high time} &= 0.50 \times 625 = 312.5\ \text{ps} \\[4pt]
+\text{slack} &= 312.5 - 285 = +27.5\ \text{ps}
+\end{aligned}
+$$
+
+Part 17:
+
+$$
+\begin{aligned}
+\text{high time} &= 0.43 \times 625 = 268.75\ \text{ps} \\[4pt]
+\text{slack} &= 268.75 - 285 = -16.25\ \text{ps}
+\end{aligned}
+$$
 
 {{#include diagrams/capstone-half-cycle.html}}
 
-(b) At 1.6 GHz, part 17 loses 312.5 - 268.75 = 43.75 ps of high time. The clock buffers take away about the same *time* at any frequency (chapter 17), so the percentage changes a little with the clock. The high time must be at least 285 ps:
+(b) At 1.6 GHz, part 17 loses 312.5 - 268.75 = 43.75 ps of high time. The clock buffers take away about the same *time* at any frequency (chapter 17), so the percentage changes a little with the clock. The high time must be at least 285 ps.
 
-```text
-good:     T / 2 = 285                     T = 570 ps       1.75 GHz
-part 17:  T / 2 = 285 + 43.75 = 328.75    T = 657.5 ps     1.52 GHz
-```
+Good part:
+
+$$
+\begin{aligned}
+\frac{T}{2} &= 285\ \text{ps} \\[4pt]
+T &= 570\ \text{ps} \\[4pt]
+\frac{1}{T} &= 1.75\ \text{GHz}
+\end{aligned}
+$$
+
+Part 17:
+
+$$
+\begin{aligned}
+\frac{T}{2} &= 285 + 43.75 = 328.75\ \text{ps} \\[4pt]
+T &= 657.5\ \text{ps} \\[4pt]
+\frac{1}{T} &= 1.52\ \text{GHz}
+\end{aligned}
+$$
 
 (c) Yes. In the row at 0.70 V, the good part passes at 1.6 and fails at 1.8 GHz. Part 17 passes at 1.4 and fails at 1.6 GHz.
 
@@ -235,10 +263,23 @@ At 1.8 GHz the period is 556 ps. The high time is 278 ps for the good part and a
 
 <details><summary>Solution</summary>
 
-```text
-low time:    0.43 x 625  =  268.75 ps       slack  +8.75 ps
-corrected:   0.50 x 625  =  312.5  ps       slack +52.5  ps
-```
+With the high time of 57 %, the low time is 43 %:
+
+$$
+\begin{aligned}
+\text{low time} &= 0.43 \times 625 = 268.75\ \text{ps} \\[4pt]
+\text{slack} &= 268.75 - 260 = +8.75\ \text{ps}
+\end{aligned}
+$$
+
+With the corrected clock:
+
+$$
+\begin{aligned}
+\text{low time} &= 0.50 \times 625 = 312.5\ \text{ps} \\[4pt]
+\text{slack} &= 312.5 - 260 = +52.5\ \text{ps}
+\end{aligned}
+$$
 
 It passes, but with little margin. If only pass and fail are recorded, nobody sees it.
 

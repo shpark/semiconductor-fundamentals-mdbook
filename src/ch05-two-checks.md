@@ -48,15 +48,27 @@ Illustrative values, used again in chapters 6 to 9:
 | $t_{\text{logic,min}}$ / $t_{\text{logic,max}}$ | 10 / 425 ps |
 | $t_{\text{setup}}$, $t_{\text{hold}}$ | 30, 28 ps |
 
-```text
-latest arrival at FF B     50 + 425       =  475 ps
-needed at the latest       500 - 30       =  470 ps
-setup slack                470 - 475      =   -5 ps      VIOLATION
+Setup check at FF B:
 
-earliest arrival at FF B   25 + 10        =   35 ps
-old value needed until     0 + 28         =   28 ps
-hold slack                 35 - 28        =   +7 ps      pass
-```
+$$
+\begin{aligned}
+\text{latest arrival} &= 50 + 425 = 475\ \text{ps} \\[4pt]
+\text{needed at the latest} &= 500 - 30 = 470\ \text{ps} \\[4pt]
+\text{setup slack} &= 470 - 475 \\
+&= -5\ \text{ps} \quad \text{VIOLATION}
+\end{aligned}
+$$
+
+Hold check at FF B:
+
+$$
+\begin{aligned}
+\text{earliest arrival} &= 25 + 10 = 35\ \text{ps} \\[4pt]
+\text{old value needed until} &= 0 + 28 = 28\ \text{ps} \\[4pt]
+\text{hold slack} &= 35 - 28 \\
+&= +7\ \text{ps} \quad \text{pass}
+\end{aligned}
+$$
 
 As a picture:
 
@@ -70,10 +82,14 @@ The shortest period that this path allows is 50 + 425 + 30 = 505 ps, so the high
 
 Double the period to 1,000 ps:
 
-```text
-setup slack = 1,000 - 505 = +495 ps
-hold slack  =    35 -  28 =   +7 ps      unchanged
-```
+$$
+\begin{aligned}
+\text{setup slack} &= 1{,}000 - 505 = +495\ \text{ps} \\[4pt]
+\text{hold slack} &= 35 - 28 = +7\ \text{ps}
+\end{aligned}
+$$
+
+The hold slack is unchanged.
 
 Setup compares an edge with the *next* edge, so $T$ matters. Hold compares things that happen around the *same* edge, so $T$ does not matter. A hold violation cannot be repaired with a slower clock. A chip that has one may fail at every frequency.
 

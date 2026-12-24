@@ -15,10 +15,14 @@ E &= P \times t
 \end{aligned}
 $$
 
-```text
-power:   0.80 V x 25 A  =  20 W
-energy:  20 W x 3 s     =  60 J
-```
+For example, a chip at 0.80 V takes 25 A, for 3 s:
+
+$$
+\begin{aligned}
+P &= 0.80\ \text{V} \times 25\ \text{A} = 20\ \text{W} \\
+E &= 20\ \text{W} \times 3\ \text{s} = 60\ \text{J}
+\end{aligned}
+$$
 
 Both matter, but to different people. A battery holds energy. A cooler must remove power. A regulator, the circuit that makes the supply voltage, must deliver current. "The chip is efficient" can mean any of the three, so always ask which.
 
@@ -67,11 +71,11 @@ Look at the clock. It has only 5 % of the capacitance (4 of 77 nF), but it uses 
 
 A task needs 4 billion clock cycles. We compare three ways to run it. To keep it simple, leakage is taken at 75 °C in all three, and it is assumed to change with $V^3$.
 
-```text
-A) 2.0 GHz, 0.80 V:   16.0 + 4.0  = 20.0 W   for 2 s  =  40 J
-B) 1.0 GHz, 0.80 V:    8.0 + 4.0  = 12.0 W   for 4 s  =  48 J
-C) 1.0 GHz, 0.60 V:    4.5 + 1.7  =  6.2 W   for 4 s  =  25 J
-```
+| Way | Dynamic + leakage | Energy |
+|---|---|---|
+| A) 2.0 GHz, 0.80 V | 16.0 + 4.0 = 20.0 W | for 2 s: 40 J |
+| B) 1.0 GHz, 0.80 V | 8.0 + 4.0 = 12.0 W | for 4 s: 48 J |
+| C) 1.0 GHz, 0.60 V | 4.5 + 1.7 = 6.2 W | for 4 s: 25 J |
 
 For C, dynamic power is 12.5 x 0.36 x 1.0 = 4.5 W, and leakage is $4 \times (0.60 / 0.80)^3$ = 4 x 0.42 = 1.7 W.
 
@@ -195,11 +199,15 @@ Before using C, check that the chip works at 0.60 V and 1.0 GHz, including the s
 
 <details><summary>Solution</summary>
 
-```text
-dynamic = 15 x 0.75² x 1.8  =  15 x 0.5625 x 1.8  =  15.19 W
-total   = 15.19 + 3.3       =  18.49 W
-current = 18.49 / 0.75      =  24.7 A
-```
+$$
+\begin{aligned}
+\text{dynamic} &= 15 \times 0.75^2 \times 1.8 \\
+&= 15 \times 0.5625 \times 1.8 \\
+&= 15.19\ \text{W} \\[4pt]
+\text{total} &= 15.19 + 3.3 = 18.49\ \text{W} \\[4pt]
+\text{current} &= \frac{18.49}{0.75} = 24.7\ \text{A}
+\end{aligned}
+$$
 
 The power is lower than the 20 W of the first example, but the current is almost the same. For the wires of the supply, this chip is as difficult as before.
 

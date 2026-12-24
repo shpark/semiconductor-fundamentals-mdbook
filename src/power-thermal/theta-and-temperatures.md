@@ -93,11 +93,13 @@ It looks like a resistance, but it is not one, because $P$ is not the heat that 
 
 A small chip uses 2 W. Its data sheet gives theta-JA 40 K/W, theta-JC 10 K/W and psi-JT 2 K/W. On *our* board, the air is at 25 °C, and a sensor on the top of the package shows 80 °C. All values are invented.
 
-```text
-with theta-JA:   25 + 2 x 40  =  105 °C
-with theta-JC:   80 + 2 x 10  =  100 °C
-with psi-JT:     80 + 2 x 2   =   84 °C
-```
+$$
+\begin{aligned}
+\text{with }\theta_{\text{JA}}\text{:}\quad &25 + 2 \times 40 = 105\ \text{°C} \\[4pt]
+\text{with }\theta_{\text{JC}}\text{:}\quad &80 + 2 \times 10 = 100\ \text{°C} \\[4pt]
+\text{with }\psi_{\text{JT}}\text{:}\quad &80 + 2 \times 2 = 84\ \text{°C}
+\end{aligned}
+$$
 
 Which one is best here? There is no heat sink, and we measured the top. **84 °C** has the best basis. The theta-JC result adds a difference that would exist only if all 2 W went through the top. The theta-JA result describes the test board and not ours.
 
@@ -169,10 +171,12 @@ The way up now has a much lower resistance, so most of the heat goes through the
 
 <details><summary>Solution</summary>
 
-```text
-without reserve:  (105 - 45) / 2.5       =  24 W
-with 10 K:        (105 - 10 - 45) / 2.5  =  20 W
-```
+$$
+\begin{aligned}
+\text{without reserve:}\quad &\frac{105 - 45}{2.5} = 24\ \text{W} \\[4pt]
+\text{with 10 K:}\quad &\frac{105 - 10 - 45}{2.5} = 20\ \text{W}
+\end{aligned}
+$$
 
 The power is the total, including leakage at the high temperature. The example chip uses 16 W for switching and 4 W of leakage at 75 °C. If the leakage doubles every 25 °C, it is about 7 W at 95 °C. Then only 13 W remain for switching. For the same workload, this needs a clock that is about 19 % lower, or a lower voltage if the timing allows it.
 

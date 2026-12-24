@@ -35,13 +35,13 @@ The **mean** is the sum divided by the number: 500 / 5 = 100 ps. The mean says w
 
 The **standard deviation**, written **sigma** ($\sigma$ in formulas), measures the width:
 
-```text
-1. distance from the mean:   -6   -2    0   +2   +6
-2. square each distance:     36    4    0    4   36
-3. add them:                 80
-4. divide by (number - 1):   80 / 4 = 20
-5. take the square root:     sigma = about 4.5 ps
-```
+| Step | Result |
+|---|---|
+| 1. Distance from the mean | -6, -2, 0, +2, +6 |
+| 2. Square each distance | 36, 4, 0, 4, 36 |
+| 3. Add them | 80 |
+| 4. Divide by (number - 1) | 80 / 4 = 20 |
+| 5. Take the square root | sigma = about 4.5 ps |
 
 Squaring makes all distances positive and gives far values more weight. In step 4 we divide by 4 and not by 5, because five samples show a little less than the full spread of the whole production.
 
@@ -73,11 +73,14 @@ Why? It is unlikely that all the errors are bad in the same chip at once. Some e
 
 **Part 1: the levels.** A path has a mean delay of 100 ps. The sigmas are 4 ps for lots, 2 ps for wafers, 2 ps for dies, and 1 ps for local variation.
 
-```text
-squares:  16 + 4 + 4 + 1  =  25
-total sigma  =  5 ps
-mean + 3 sigma  =  100 + 15  =  115 ps
-```
+$$
+\begin{aligned}
+\text{squares:}\quad 16 + 4 + 4 + 1 &= 25 \\[4pt]
+\text{total sigma} &= 5\ \text{ps} \\[4pt]
+\text{mean} + 3\ \text{sigma} &= 100 + 15 \\
+&= 115\ \text{ps}
+\end{aligned}
+$$
 
 The simple sum would be 9 ps. Now remove the *smallest* source completely: $\sqrt{24} = 4.9$ ps. Almost nothing changes. Halve the *largest* one instead: 4 + 4 + 4 + 1 = 13, and the square root is 3.6 ps. **Work on the largest contribution first.**
 
@@ -180,10 +183,10 @@ Compare the columns: about 92, 96, 100, 104 and 108 ps. A random spread would mi
 
 <details><summary>Solution</summary>
 
-```text
-before:  36 + 64 = 100      total sigma = 10 ps      200 + 30   = 230 ps
-after:   36 + 16 =  52      total sigma = 7.2 ps     200 + 21.6 = 221.6 ps
-```
+| | Squares | Total sigma | Mean + 3 sigma |
+|---|---|---|---|
+| Before | 36 + 64 = 100 | 10 ps | 200 + 30 = 230 ps |
+| After | 36 + 16 = 52 | 7.2 ps | 200 + 21.6 = 221.6 ps |
 
 The local part was the larger one, so the change helped. A second halving of the local sigma, to 2 ps, gives $\sqrt{40} = 6.3$ ps. The benefit becomes small, because the global part now dominates.
 

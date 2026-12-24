@@ -8,10 +8,14 @@ A pot of water does not boil at once. The stove must first bring energy into it.
 
 **Thermal capacitance**, $C_{\text{th}}$, is the energy needed to warm a body by one kelvin, in joules per kelvin (J/K). It is the mass multiplied by a number for the material, the *specific heat*. Rounded values, in joules per gram and kelvin: copper 0.39, aluminium 0.90, silicon 0.70.
 
-```text
-52 g of copper:             52 x 0.39    =  about 20 J/K
-die of 10 x 10 x 0.7 mm:    0.16 g x 0.70  =  about 0.1 J/K
-```
+$$
+\begin{aligned}
+&\text{52 g of copper:}\\
+&\quad 52 \times 0.39 \approx 20\ \text{J/K} \\[4pt]
+&\text{die of }10 \times 10 \times 0.7\ \text{mm:}\\
+&\quad 0.16\ \text{g} \times 0.70 \approx 0.1\ \text{J/K}
+\end{aligned}
+$$
 
 The heat sink can store 200 times more energy per degree than the die. This will be important.
 
@@ -44,14 +48,20 @@ Two things are easy to miss:
 
 ## Worked example: warm up and cool down
 
-The example chip starts at 25 °C, the temperature of the air. At time 0 a constant 20 W begins. (We hold leakage constant here. The next chapter lets it change.)
+The example chip starts at 25 °C, the temperature of the air. At time 0 a constant 20 W begins. (We hold leakage constant here. The next chapter lets it change.) From the start to the final value, the change is 50 K.
 
-```text
-final value:      25 + 20 x 2.5        =  75 °C      change: 50 K
-after 50 s:       25 + 0.632 x 50      =  56.6 °C
-after 100 s:      25 + 0.865 x 50      =  68.2 °C
-after 250 s:      25 + 0.993 x 50      =  74.7 °C
-```
+$$
+\begin{aligned}
+&\text{final value:}\\
+&\quad 25 + 20 \times 2.5 = 75\ \text{°C} \\[4pt]
+&\text{after 50 s:}\\
+&\quad 25 + 0.632 \times 50 = 56.6\ \text{°C} \\[4pt]
+&\text{after 100 s:}\\
+&\quad 25 + 0.865 \times 50 = 68.2\ \text{°C} \\[4pt]
+&\text{after 250 s:}\\
+&\quad 25 + 0.993 \times 50 = 74.7\ \text{°C}
+\end{aligned}
+$$
 
 Now the power is switched off at 75 °C. After 50 s, 63.2 % of the way down is done: 75 - 31.6 = 43.4 °C.
 
@@ -107,11 +117,16 @@ After 1 second, one stage says 26.0 °C and two stages say about 36 °C. If you 
 
 The chip is in steady state. For 10 ms, an *extra* 60 W is switched on. The sink cannot react in this time. Only the first stage counts:
 
-```text
-final rise of this stage:    60 x 0.5              =  30 K
-part done after 10 ms:       1 - e^(-0.010/0.05)   =  18 %
-rise after 10 ms:            0.18 x 30             =  5.4 K
-```
+$$
+\begin{aligned}
+&\text{final rise of this stage:}\\
+&\quad 60 \times 0.5 = 30\ \text{K} \\[4pt]
+&\text{part done after 10 ms:}\\
+&\quad 1 - e^{-0.010/0.05} = 18\ \% \\[4pt]
+&\text{rise after 10 ms:}\\
+&\quad 0.18 \times 30 = 5.4\ \text{K}
+\end{aligned}
+$$
 
 The averaged temperature hardly changes, but the junction is 5.4 K hotter for a moment. A log with one value per second would probably not show it.
 

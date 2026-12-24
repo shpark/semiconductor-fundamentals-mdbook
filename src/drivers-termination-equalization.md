@@ -122,10 +122,14 @@ This error is very general. A measurement that is easy to improve is not always 
 
 <details><summary>Solution</summary>
 
-```text
-slow:  56 Ω     reflection (56 - 50) / 106  =  +0.06
-fast:  47 Ω     reflection (47 - 50) / 97   =  -0.03
-```
+Driver and resistor together have 56 Ω in the slow corner and 47 Ω in the fast corner. The reflections are:
+
+$$
+\begin{aligned}
+\text{slow} &= \frac{56 - 50}{106} = +0.06 \\[4pt]
+\text{fast} &= \frac{47 - 50}{97} = -0.03
+\end{aligned}
+$$
 
 The exact external 40 Ω dominate. The driver changes by a large percentage, but the sum changes only a little.
 
@@ -135,11 +139,13 @@ The exact external 40 Ω dominate. The driver changes by a large percentage, but
 
 <details><summary>Solution</summary>
 
-```text
-high level  =  1.1 x 50 / 90   =  0.611 V
-Vref        =  0.611 / 2       =  0.306 V
-current     =  1.1 V / 90 Ω    =  12.2 mA
-```
+$$
+\begin{aligned}
+\text{high level} &= 1.1 \times \frac{50}{90} = 0.611\ \text{V} \\[4pt]
+V_{\text{ref}} &= \frac{0.611}{2} = 0.306\ \text{V} \\[4pt]
+\text{current} &= \frac{1.1\ \text{V}}{90\ \text{Ω}} = 12.2\ \text{mA}
+\end{aligned}
+$$
 
 "Half of the supply", 0.55 V, would leave only 0.06 V of margin for a 1.
 

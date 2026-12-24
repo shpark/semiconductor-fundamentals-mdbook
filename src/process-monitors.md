@@ -27,12 +27,16 @@ The frequency may be too high to count directly. A **divider** produces one edge
 
 *Illustrative numbers.* A ring has 101 gates with 10 ps for each edge. The divider is 16, and the window is 10 microseconds (µs).
 
-```text
-period            =  101 x (10 + 10)       =  2,020 ps
-frequency         =  1 / 2,020 ps          =  about 495 MHz
-after the divider =  495 / 16              =  about 30.9 MHz
-count in 10 µs    =  30.9 million x 0.00001 =  about 309
-```
+$$
+\begin{aligned}
+\text{period} &= 101 \times (10 + 10) \\
+&= 2{,}020\ \text{ps} \\[4pt]
+\text{frequency} &= \frac{1}{2{,}020\ \text{ps}} \approx 495\ \text{MHz} \\[4pt]
+\text{after the divider} &= \frac{495}{16} \approx 30.9\ \text{MHz} \\[4pt]
+\text{count in 10 µs} &= 30.9\ \text{million} \times 0.00001 \\
+&\approx 309
+\end{aligned}
+$$
 
 (1 MHz is one million cycles in a second. In 1 µs, a 1 MHz signal has one cycle.)
 
@@ -113,9 +117,9 @@ The exchange separates the first idea from the other two. It costs one afternoon
 
 **Result.** The low values stay at site 2. The next measurement is the voltage at the chip: 799 mV and 798 mV. The difference of 1 mV explains only about 0.2 %. The temperature is equal too. Finally, the engineers measure the window: site 2 uses a clock divider setting that gives 9.7 µs instead of 10 µs.
 
-```text
-309 x 9.7 / 10 = 299.7, so about 300
-```
+$$
+\frac{309 \times 9.7}{10} = 299.7 \approx 300
+$$
 
 **Lesson.** The chips were equal, and even the voltage was right. The *ruler* was shorter. A count has a meaning only together with its window.
 
@@ -153,11 +157,38 @@ The exchange separates the first idea from the other two. It costs one afternoon
 
 Use $P = A / 50 - N$, where $A$ is the period of ring A, and put it into B.
 
-```text
-die 1:  P = 2.4 - N;  80 N + 48 - 20 N = 120;  60 N = 72;  N = 1.2, P = 1.2   -> SS
-die 2:  P = 2.0 - N;  80 N + 40 - 20 N =  88;  60 N = 48;  N = 0.8, P = 1.2   -> FS
-die 3:  P = 2.0 - N;  80 N + 40 - 20 N = 100;  60 N = 60;  N = 1.0, P = 1.0   -> TT
-```
+Die 1 is **SS**:
+
+$$
+\begin{aligned}
+P &= 2.4 - N \\[4pt]
+80N + 48 - 20N &= 120 \\
+60N &= 72 \\[4pt]
+N &= 1.2, \quad P = 1.2
+\end{aligned}
+$$
+
+Die 2 is **FS**:
+
+$$
+\begin{aligned}
+P &= 2.0 - N \\[4pt]
+80N + 40 - 20N &= 88 \\
+60N &= 48 \\[4pt]
+N &= 0.8, \quad P = 1.2
+\end{aligned}
+$$
+
+Die 3 is **TT**:
+
+$$
+\begin{aligned}
+P &= 2.0 - N \\[4pt]
+80N + 40 - 20N &= 100 \\
+60N &= 60 \\[4pt]
+N &= 1.0, \quad P = 1.0
+\end{aligned}
+$$
 
 A factor above 1 means more delay, so slow. Dies 2 and 3 have the same ring A.
 
@@ -167,11 +198,14 @@ A factor above 1 means more delay, so slow. Dies 2 and 3 have the same ring A.
 
 <details><summary>Solution</summary>
 
-```text
-fastest clock      =  30.9 x 1.4      =  43.26 MHz
-counts in 10 µs    =  432.6
-4,095 / 432.6      =  9.47
-```
+$$
+\begin{aligned}
+\text{fastest clock} &= 30.9 \times 1.4 \\
+&= 43.26\ \text{MHz} \\[4pt]
+\text{counts in 10 µs} &= 432.6 \\[4pt]
+\frac{4{,}095}{432.6} &= 9.47
+\end{aligned}
+$$
 
 Nine steps of 10 µs fit: **90 µs**, with about 3,893 counts. A window of 100 µs would give 4,326. The counter would start again and show 4,326 - 4,096 = 230. This looks like an extremely slow die.
 

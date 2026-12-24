@@ -24,10 +24,15 @@ They measure close to the transistors, and they are fast. Their limits:
 
 **Worked example.** At a known 25.0 °C, the sensor reads 22. At a known 100.0 °C, it reads 93. What is the true temperature when it reads 70?
 
-```text
-real change per count  =  (100 - 25) / (93 - 22)  =  75 / 71  =  1.056 K
-true temperature       =  25 + (70 - 22) x 1.056  =  75.7 °C
-```
+$$
+\begin{aligned}
+&\text{real change per count:}\\
+&\quad \frac{100 - 25}{93 - 22} = \frac{75}{71} = 1.056\ \text{K} \\[4pt]
+&\text{true temperature:}\\
+&\quad 25 + (70 - 22) \times 1.056\\
+&\quad = 75.7\ \text{°C}
+\end{aligned}
+$$
 
 <figure class="diagram" style="--min:488px">
 <svg class="dia" viewBox="24 22 545 316" style="max-width:545px" role="img" aria-labelledby="mt-cal-t mt-cal-d" xmlns="http://www.w3.org/2000/svg">
@@ -98,9 +103,9 @@ $$
 T_{\text{J}} = \text{chamber air} + P \times \text{resistance}
 $$
 
-```text
-85 °C + 8 W x 2.5 K/W  =  105 °C
-```
+$$
+85\ \text{°C} + 8\ \text{W} \times 2.5\ \text{K/W} = 105\ \text{°C}
+$$
 
 The resistance is not that of the laboratory table, because the fan in the chamber moves the air.
 
@@ -195,10 +200,14 @@ The error is -3 K at 25 °C and -7 K at 100 °C. It is largest where it matters 
 
 <details><summary>Solution</summary>
 
-```text
-per count = (90 - 30) / (91 - 34)  =  60 / 57  =  1.053 K
-true      = 30 + (80 - 34) x 1.053 =  78.4 °C
-```
+$$
+\begin{aligned}
+\text{per count} &= \frac{90 - 30}{91 - 34} = \frac{60}{57}\\
+&= 1.053\ \text{K} \\[4pt]
+\text{true} &= 30 + (80 - 34) \times 1.053\\
+&= 78.4\ \text{°C}
+\end{aligned}
+$$
 
 If the chip was 1 K hotter at both points, the real points are 31 and 91 °C. The slope stays, and every result moves up by 1 K: **79.4 °C**. An equal error at both points becomes an offset.
 

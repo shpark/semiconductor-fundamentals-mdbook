@@ -58,10 +58,10 @@ Fast parts often leak more. A product has a speed limit *and* a power limit. So 
 
 **Limit at 2.05 GHz** (guardband 0.05). This is 1 sigma below the mean. About 16 % fall below.
 
-```text
-yield loss without guardband:   2.3 %
-yield loss with guardband:     16   %
-```
+| Limit | Yield loss |
+|---|---|
+| Without guardband | 2.3 % |
+| With guardband | 16 % |
 
 About 13.6 % of all parts are rejected although they are better than 2.0 GHz at the time of the test. That is expensive. Is it wrong? It depends on why the guardband exists. If aging costs 0.03 GHz and the tester's error is ±0.02 GHz, it is needed.
 
@@ -130,12 +130,18 @@ One place makes nearly all failures. The parts come from the same lots everywher
 
 <details><summary>Solution</summary>
 
-```text
-bad, found:         18          bad, shipped:      2
-good, rejected:      9.8        good, shipped:   970.2
-shipped:           972.2
-DPPM  =  2 / 972.2  =  0.00206  =  about 2,060 DPPM
-```
+| Parts | Rejected | Shipped |
+|---|---|---|
+| Bad | 18 (found) | 2 |
+| Good | 9.8 (wrongly) | 970.2 |
+| **Total shipped** | | **972.2** |
+
+$$
+\begin{aligned}
+\text{bad share} &= \frac{2}{972.2} = 0.00206 \\[4pt]
+&\approx 2{,}060\ \text{DPPM}
+\end{aligned}
+$$
 
 90 % detection sounds good, and 2,000 DPPM is far too many for most products.
 

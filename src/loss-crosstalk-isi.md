@@ -53,31 +53,34 @@ A useful test: change only the *neighbours'* data and keep the victim's data the
 
 **A lonely 1 after many 0s:**
 
-```text
-0 + 0.60 x (1 - 0)       =  0.60 V       margin 0.10 V
-```
+$$
+\begin{aligned}
+\text{voltage} &= 0 + 0.60 \times (1 - 0) = 0.60\ \text{V} \\
+\text{margin} &= 0.10\ \text{V}
+\end{aligned}
+$$
 
 **A 1 after a 1:**
 
-```text
-0.60 + 0.60 x (1 - 0.60) =  0.84 V       margin 0.34 V
-```
+$$
+\begin{aligned}
+\text{voltage} &= 0.60 + 0.60 \times (1 - 0.60) = 0.84\ \text{V} \\
+\text{margin} &= 0.34\ \text{V}
+\end{aligned}
+$$
 
 **A lonely 0 after many 1s:**
 
-```text
-1 - 0.60 x (1 - 0)       =  0.40 V       margin 0.10 V
-```
+$$
+\begin{aligned}
+\text{voltage} &= 1 - 0.60 \times (1 - 0) = 0.40\ \text{V} \\
+\text{margin} &= 0.10\ \text{V}
+\end{aligned}
+$$
 
 The worst margin is 0.10 V, although the driver sends a full volt. Now add crosstalk of 0.04 V and a Vref error of 0.03 V: 0.03 V remain for noise. With 5 mV RMS, this is 6 sigma: about one error in a billion of such worst-case bits (chapter 23).
 
-**Faster by one third.** The bit becomes shorter, and now only 50 % is covered:
-
-```text
-lonely 1:  0.50 V       margin 0
-```
-
-The link fails completely. In this model, a data rate about 32 % higher lowers the covered part from 60 % to 50 %, and the whole margin is gone.
+**Faster by one third.** The bit becomes shorter, and now only 50 % is covered. A lonely 1 then reaches 0.50 V, and its margin is 0. The link fails completely. In this model, a data rate about 32 % higher lowers the covered part from 60 % to 50 %, and the whole margin is gone.
 
 ## Official term or teaching label?
 
@@ -143,11 +146,11 @@ Five distant lanes cause no error, although they use more power than two near on
 
 <details><summary>Solution</summary>
 
-```text
-lonely 1:  0.70 V     margin 0.20 V
-lonely 0:  0.30 V     margin 0.20 V
-level 0.56:  lonely 1:  0.14 V     lonely 0:  0.26 V
-```
+| | Lonely 1 | Lonely 0 |
+|---|---|---|
+| Voltage | 0.70 V | 0.30 V |
+| Margin, level at 0.50 V | 0.20 V | 0.20 V |
+| Margin, level at 0.56 V | 0.14 V | 0.26 V |
 
 The lonely 1 suffers. The better margin of the 0 does not help, because the worse one decides.
 

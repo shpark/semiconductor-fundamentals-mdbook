@@ -119,13 +119,25 @@ Repair: at least 8 ps of additional *minimum* delay in this path, for example an
 
 <details><summary>Solution</summary>
 
-```text
-slow:  1.1 x (50 + 425)  =  522.5 ps
-       510 - (522.5 + 30)  =  510 - 552.5  =  -42.5 ps
+Slow corner:
 
-fast:  0.8 x (25 + 10)   =  28 ps
-       28 - (28 + 10)      =  28 - 38      =  -10 ps
-```
+$$
+\begin{aligned}
+1.1 \times (50 + 425) &= 522.5\ \text{ps} \\[4pt]
+510 - (522.5 + 30) &= 510 - 552.5 \\
+&= -42.5\ \text{ps}
+\end{aligned}
+$$
+
+Fast corner:
+
+$$
+\begin{aligned}
+0.8 \times (25 + 10) &= 28\ \text{ps} \\[4pt]
+28 - (28 + 10) &= 28 - 38 \\
+&= -10\ \text{ps}
+\end{aligned}
+$$
 
 With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. The normal values hide the setup violation completely, and they show a hold violation of only 3 ps instead of 10.
 
@@ -135,10 +147,23 @@ With the normal values the slacks were +5 and -3 ps. Each check has its own dang
 
 <details><summary>Solution</summary>
 
-```text
-two cycles:  1,000 - 30 - (50 + 620)  =  970 - 670  =  +300 ps
-one cycle:     500 - 30 - (50 + 620)  =  470 - 670  =  -200 ps
-```
+Two cycles:
+
+$$
+\begin{aligned}
+1{,}000 - 30 - (50 + 620) &= 970 - 670 \\
+&= +300\ \text{ps}
+\end{aligned}
+$$
+
+One cycle:
+
+$$
+\begin{aligned}
+500 - 30 - (50 + 620) &= 470 - 670 \\
+&= -200\ \text{ps}
+\end{aligned}
+$$
 
 The exception is right only if the result is really used after two cycles. Suspect that in the failing mode it is used after *one* cycle. Then the true slack is -200 ps, and the tool was told not to look.
 

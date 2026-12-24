@@ -51,10 +51,12 @@ Vref is a signal like any other. It needs a capacitor against noise, a quiet rou
 
 The error-free range that we saw reaches from 420 to 540 mV.
 
-```text
-width   =  540 - 420       =  120 mV
-centre  =  (420 + 540) / 2 =  480 mV
-```
+$$
+\begin{aligned}
+\text{width} &= 540 - 420 = 120\ \text{mV} \\[4pt]
+\text{centre} &= \frac{420 + 540}{2} = 480\ \text{mV}
+\end{aligned}
+$$
 
 The rule "half of the supply" would give 500 mV for a supply of 1.0 V. That works too, but the margins are 80 and 40 mV instead of 60 and 60 mV.
 
@@ -120,11 +122,11 @@ It rises when the input reaches **520 mV**. At 490 mV it stays 1, because the fa
 
 <details><summary>Solution</summary>
 
-```text
-common range:   340 to 430 mV    centre 385 mV   margin 45 mV
-cold alone:     centre 370 mV    margin 60 mV
-hot alone:      centre 395 mV    margin 55 mV
-```
+| | Centre | Margin |
+|---|---|---|
+| Common range, 340 to 430 mV | 385 mV | 45 mV |
+| Cold alone | 370 mV | 60 mV |
+| Hot alone | 395 mV | 55 mV |
 
 Adjustment gives 10 to 15 mV more. In exchange, firmware must track the temperature and change Vref safely.
 

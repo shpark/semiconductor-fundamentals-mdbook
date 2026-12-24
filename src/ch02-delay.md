@@ -61,13 +61,12 @@ Signal A goes to an XOR directly, and also through two inverters.
 
 Two inversions cancel, so both XOR inputs carry the same value. Y should always be 0. But look at the times.
 
-```text
-short route:  XOR only               minimum  12 ps      maximum  20 ps
-long route:   INV + INV + XOR        minimum  5+5+12 = 22 ps
-                                     maximum  8+8+20 = 36 ps
+| Route | Gates | Minimum | Maximum |
+|---|---|---|---|
+| Short | XOR | 12 ps | 20 ps |
+| Long | INV + INV + XOR | 5 + 5 + 12 = 22 ps | 8 + 8 + 20 = 36 ps |
 
-block:        contamination delay = 12 ps      propagation delay = 36 ps
-```
+For the block, the contamination delay is 12 ps and the propagation delay is 36 ps.
 
 Let A rise at 100 ps, and let every gate have its maximum delay. The direct input tells the XOR first: "A is 1". The other input still says 0. The inputs are different, so Y becomes 1. Then the slow route arrives and Y returns to 0.
 
@@ -119,12 +118,10 @@ So glitches are normal. The answer is not to remove them. It is to **look at the
 
 <details><summary>Solution</summary>
 
-```text
-route P   minimum   8 + 12          = 20 ps
-          maximum  14 + 20          = 34 ps
-route Q   minimum   5 + 8 + 12 + 5  = 30 ps
-          maximum   8 + 14 + 20 + 8 = 50 ps
-```
+| Route | Minimum | Maximum |
+|---|---|---|
+| P | 8 + 12 = 20 ps | 14 + 20 = 34 ps |
+| Q | 5 + 8 + 12 + 5 = 30 ps | 8 + 14 + 20 + 8 = 50 ps |
 
 Block: contamination delay = $\min(20, 30)$ = 20 ps. Propagation delay = $\max(34, 50)$ = 50 ps. The two numbers come from *different* routes. This is common, and it means that you can often change one without the other.
 

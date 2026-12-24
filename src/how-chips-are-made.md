@@ -59,10 +59,13 @@ A chip version has a **stepping** or revision name, such as A0, A1 or B0. A chan
 
 *Illustrative numbers.* A die is 10 mm x 10 mm. The wafer has a diameter of 300 mm.
 
-```text
-wafer area       =  3.14 x 150 x 150  =  70,650 mm²
-divided by 100   =  about 706 positions
-```
+$$
+\begin{aligned}
+\text{wafer area} &= 3.14 \times 150 \times 150 \\
+&= 70{,}650\ \text{mm}^2 \\[4pt]
+\frac{70{,}650}{100} &\approx 706\ \text{positions}
+\end{aligned}
+$$
 
 But dies are square and the wafer is round, so many at the edge are not complete. Suppose that 640 are complete.
 

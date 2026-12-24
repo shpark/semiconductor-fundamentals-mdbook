@@ -153,10 +153,12 @@ The errors follow **board 2**, for both chips. It does not follow that board 2 i
 
 <details><summary>Solution</summary>
 
-```text
-5 %:  3   x 4 hours  =  12 hours
-1 %:  4.6 x 4 hours  =  18.4 hours
-```
+$$
+\begin{aligned}
+\text{below 5 \%:}\quad 3 \times 4\ \text{hours} &= 12\ \text{hours} \\[4pt]
+\text{below 1 \%:}\quad 4.6 \times 4\ \text{hours} &= 18.4\ \text{hours}
+\end{aligned}
+$$
 
 If several repairs were tried, demand the stricter value. Better: find a stress that makes the original failure frequent, and test the repair there.
 

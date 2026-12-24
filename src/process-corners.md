@@ -92,14 +92,13 @@ $$
 \end{aligned}
 $$
 
-```text
-        start              end                change of width = end - start
-TT   30.0 + 10.0 = 40   30.0 + 10.0 = 40           0 ps
-SS   36.0 + 12.0 = 48   36.0 + 12.0 = 48           0 ps
-FF   24.0 +  8.0 = 32   24.0 +  8.0 = 32           0 ps
-SF   36.0 +  8.0 = 44   24.0 + 12.0 = 36          -8 ps
-FS   24.0 + 12.0 = 36   36.0 +  8.0 = 44          +8 ps
-```
+| Corner | Start (ps) | End (ps) | Change of width = end - start |
+|---|---|---|---|
+| TT | 30.0 + 10.0 = 40 | 30.0 + 10.0 = 40 | 0 ps |
+| SS | 36.0 + 12.0 = 48 | 36.0 + 12.0 = 48 | 0 ps |
+| FF | 24.0 + 8.0 = 32 | 24.0 + 8.0 = 32 | 0 ps |
+| SF | 36.0 + 8.0 = 44 | 24.0 + 12.0 = 36 | -8 ps |
+| FS | 24.0 + 12.0 = 36 | 36.0 + 8.0 = 44 | +8 ps |
 
 At SF the pulse starts later and ends earlier. It loses 8 ps in each buffer. Ten equal buffers take away 80 ps. A clock with $T$ = 500 ps should be high for 250 ps. At the end of the chain it is high for only 170 ps, which is 34 % of the period instead of 50 %.
 
@@ -181,13 +180,15 @@ Die A lies outside the shaded area, which holds most of the dies, so it is rarer
 
 <details><summary>Solution</summary>
 
-```text
-TT:  5 x (10 + 10)  =  100 ps
-SS:  5 x (12 + 12)  =  120 ps
-FF:  5 x ( 8 +  8)  =   80 ps
-SF:  5 x ( 8 + 12)  =  100 ps
-FS:  5 x (12 +  8)  =  100 ps
-```
+$$
+\begin{aligned}
+\text{TT:} & & 5 \times (10 + 10) &= 100\ \text{ps} \\
+\text{SS:} & & 5 \times (12 + 12) &= 120\ \text{ps} \\
+\text{FF:} & & 5 \times (8 + 8) &= 80\ \text{ps} \\
+\text{SF:} & & 5 \times (8 + 12) &= 100\ \text{ps} \\
+\text{FS:} & & 5 \times (12 + 8) &= 100\ \text{ps}
+\end{aligned}
+$$
 
 TT, SF and FS give the same period. The ring cannot separate them. A second monitor is needed that depends mostly on one transistor type.
 

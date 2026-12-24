@@ -63,11 +63,18 @@ $$
 \text{silicon} = \text{offset} + \text{slope} \times \text{model}
 $$
 
-```text
-slope   =  (550 - 130) / (500 - 100)  =  420 / 400  =  1.05
-offset  =  130 - 1.05 x 100           =  25 ps
-check B:   25 + 1.05 x 300            =  340 ps      correct
-```
+$$
+\begin{aligned}
+\text{slope} &= \frac{550 - 130}{500 - 100} = \frac{420}{400} = 1.05 \\[4pt]
+\text{offset} &= 130 - 1.05 \times 100 = 25\ \text{ps}
+\end{aligned}
+$$
+
+Check with path B. The result is correct:
+
+$$
+25 + 1.05 \times 300 = 340\ \text{ps}
+$$
 
 Two separate stories: everything is 5 % slower, *and* there are 25 ps that do not depend on the path. If somebody "corrects" the model by one factor of 1.10, path C is right, and path A is wrong by 20 ps.
 
@@ -95,12 +102,17 @@ Two points always fit a line exactly. The third point is what makes the result b
 
 For this circuit the model itself predicts how the delay reacts: +1.5 % for 10 mV less, and +2.5 % for 20 °C more.
 
-```text
-process      x 1.030
-voltage      x 1.015
-temperature  x 1.025
-together:    1.030 x 1.015 x 1.025  =  1.0716, so about 7.2 %
-```
+| Cause | Factor |
+|---|---|
+| Process | 1.030 |
+| Voltage | 1.015 |
+| Temperature | 1.025 |
+
+Together, this is about 7.2 %:
+
+$$
+1.030 \times 1.015 \times 1.025 = 1.0716
+$$
 
 The corrected model predicts 7.2 %. The bench shows 8 %. Only 0.8 % is left, and the measurement itself repeats to within 1 %.
 
@@ -172,11 +184,14 @@ Path E. It lies far above the line that describes all the others. The longest pa
 
 <details><summary>Solution</summary>
 
-```text
-slope      =  (634 - 214) / (600 - 200)  =  420 / 400  =  1.05
-offset     =  214 - 1.05 x 200           =  4 ps
-prediction =  4 + 1.05 x 400             =  424 ps
-```
+$$
+\begin{aligned}
+\text{slope} &= \frac{634 - 214}{600 - 200} = \frac{420}{400} = 1.05 \\[4pt]
+\text{offset} &= 214 - 1.05 \times 200 = 4\ \text{ps} \\[4pt]
+\text{prediction} &= 4 + 1.05 \times 400 \\
+&= 424\ \text{ps}
+\end{aligned}
+$$
 
 The measured 455 ps is 31 ps above the prediction. This path does not follow the common line. Repeat the measurement first, then look for a special cause in this path. Do not change the model for all paths.
 

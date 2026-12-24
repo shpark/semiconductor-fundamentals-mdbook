@@ -27,12 +27,14 @@ If the requirement is kept, the promise holds. If D changes inside the window, *
 
 Use this illustrative flip-flop in the whole book: $t_{\text{setup}}$ = 30 ps, $t_{\text{hold}}$ = 28 ps, $t_{\text{cq,min}}$ = 25 ps, $t_{\text{cq,max}}$ = 50 ps. The clock edge arrives at 1,000 ps.
 
-```text
-D must be stable from   1,000 - 30  =    970 ps
-                 until  1,000 + 28  =  1,028 ps      window: 58 ps
-Q keeps the old value until at least  1,000 + 25  =  1,025 ps
-Q shows the new value at the latest   1,000 + 50  =  1,050 ps
-```
+| What | Time |
+|---|---|
+| D must be stable from | 1,000 - 30 = 970 ps |
+| D must be stable until | 1,000 + 28 = 1,028 ps |
+| Q keeps the old value until at least | 1,000 + 25 = 1,025 ps |
+| Q shows the new value at the latest | 1,000 + 50 = 1,050 ps |
+
+The window in which D must be stable is 58 ps wide.
 
 Now test three single changes of D:
 

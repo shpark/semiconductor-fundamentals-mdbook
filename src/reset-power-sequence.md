@@ -59,17 +59,32 @@ Isolation normally ends only when the outputs of the block are correct, so after
 
 In the figure: supplies valid (power good) at 5 ms, clock stable at 6 ms, reset released at 8 ms. The clock has 25 MHz.
 
-```text
-after power good:     8 - 5  =  3 ms                 needed 1 ms       OK
-after stable clock:   8 - 6  =  2 ms
-100 cycles of 40 ns          =  4 µs                 needed 0.004 ms   OK
-```
+After power good, at least 1 ms is needed:
+
+$$
+8 - 5 = 3\ \text{ms} \quad \text{(OK)}
+$$
+
+After the stable clock, 100 cycles of 40 ns are needed:
+
+$$
+\begin{aligned}
+\text{needed} &= 100 \times 40\ \text{ns} = 4\ \text{µs} \\
+&= 0.004\ \text{ms} \\[4pt]
+\text{real} &= 8 - 6 = 2\ \text{ms} \quad \text{(OK)}
+\end{aligned}
+$$
 
 Another board has a slower crystal circuit. Its clock is stable at 7.999 ms in cold conditions:
 
-```text
-8.000 - 7.999  =  0.001 ms  =  1 µs  =  25 cycles     needed 100        VIOLATION
-```
+$$
+\begin{aligned}
+8.000 - 7.999 &= 0.001\ \text{ms} = 1\ \text{µs} \\
+&= 25\ \text{cycles}
+\end{aligned}
+$$
+
+The rule needs 100 cycles, so this is a **violation**.
 
 The board will *mostly* start. A few flip-flops may not be cleared correctly. The result is a rare, cold-only, first-start-only failure: one of the hardest kinds to find later. The timing diagram shows it in one minute.
 
@@ -132,11 +147,13 @@ The last condition is the **stable clock at 6 ms**. Reset could be released at 7
 
 <details><summary>Solution</summary>
 
-```text
-charge  =  20 nF x 0.8 V    =  16 nC
-10 ns:     16 nC / 10 ns    =  1.6 A
-2 µs:      16 nC / 2 µs     =  0.008 A  =  8 mA
-```
+$$
+\begin{aligned}
+\text{charge} &= 20\ \text{nF} \times 0.8\ \text{V} = 16\ \text{nC} \\[4pt]
+\text{in 10 ns:}\quad \frac{16\ \text{nC}}{10\ \text{ns}} &= 1.6\ \text{A} \\[4pt]
+\text{in 2 µs:}\quad \frac{16\ \text{nC}}{2\ \text{µs}} &= 0.008\ \text{A} = 8\ \text{mA}
+\end{aligned}
+$$
 
 1.6 A in 10 ns could disturb the neighbours. Turn the switches on slowly, and wait before using the block.
 

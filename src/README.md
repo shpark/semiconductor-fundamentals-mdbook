@@ -92,17 +92,23 @@ For the failing path, $t_{\text{cq,max}} + t_{\text{logic,max}}$ is 560 ps with 
 
 **1. Slack.**
 
-```text
-board 3:  625 - (560 + 30)  =  +35 ps    pass
-board 7:  625 - (600 + 30)  =   -5 ps    VIOLATION
-```
+$$
+\begin{aligned}
+\text{slack, board 3} &= 625 - (560 + 30) \\
+&= +35\ \text{ps} \quad \text{pass} \\[4pt]
+\text{slack, board 7} &= 625 - (600 + 30) \\
+&= -5\ \text{ps} \quad \text{VIOLATION}
+\end{aligned}
+$$
 
 **2. Resistance.**
 
-```text
-board 3:  (770 - 750) mV / 10 A  =  2 mΩ
-board 7:  (770 - 720) mV / 10 A  =  5 mΩ
-```
+$$
+\begin{aligned}
+\text{board 3:}\quad \frac{(770 - 750)\ \text{mV}}{10\ \text{A}} &= 2\ \text{mΩ} \\[4pt]
+\text{board 7:}\quad \frac{(770 - 720)\ \text{mV}}{10\ \text{A}} &= 5\ \text{mΩ}
+\end{aligned}
+$$
 
 **3. Explanations.**
 

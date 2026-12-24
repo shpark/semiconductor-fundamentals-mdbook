@@ -77,14 +77,26 @@ $T$ is a temperature here, not a clock period. $R_{\text{th}}$ is the **thermal 
 
 Each step of 500 MHz adds 0.40 A. The line continues to zero frequency:
 
-```text
-current at 0 MHz  =  0.70 - 0.40  =  0.30 A        <- static part
-dynamic current at 1,000 MHz  =  1.10 - 0.30  =  0.80 A
+$$
+\begin{aligned}
+\text{current at 0 MHz} &= 0.70 - 0.40 \\
+&= 0.30\ \text{A}
+\end{aligned}
+$$
 
-static power   =  0.80 V x 0.30 A  =  0.24 W
-dynamic power  =  0.80 V x 0.80 A  =  0.64 W
-total                               =  0.88 W
-```
+This is the static part. The rest is dynamic. At 1,000 MHz:
+
+$$
+\begin{aligned}
+\text{dynamic current} &= 1.10 - 0.30 \\
+&= 0.80\ \text{A} \\[4pt]
+\text{static power} &= 0.80\ \text{V} \times 0.30\ \text{A} \\
+&= 0.24\ \text{W} \\[4pt]
+\text{dynamic power} &= 0.80\ \text{V} \times 0.80\ \text{A} \\
+&= 0.64\ \text{W} \\[4pt]
+\text{total} &= 0.88\ \text{W}
+\end{aligned}
+$$
 
 The dynamic part also gives $a\,C$, the capacitance that is really switched in each clock period:
 
@@ -166,10 +178,12 @@ It is the current at zero frequency: the static part, 0.30 A. A chip with twice 
 
 <details><summary>Solution</summary>
 
-```text
-25 + 3 x 15       =  70 °C
-(95 - 50) / 15    =  3 W
-```
+$$
+\begin{aligned}
+25 + 3 \times 15 &= 70\ \text{°C} \\[4pt]
+\frac{95 - 50}{15} &= 3\ \text{W}
+\end{aligned}
+$$
 
 At 50 °C air, 3 W is exactly the limit, with no margin. And at a higher chip temperature the leakage is higher, so the chip that used 3 W in cool air uses *more* in warm air. It will exceed the limit.
 
@@ -181,10 +195,15 @@ At 50 °C air, 3 W is exactly the limit, with no margin. And at a higher chip te
 
 1 mW during 1 ms is 1 µJ (microjoule).
 
-```text
-A:  100 mW x 1 ms  +  5 mW x 99 ms  =  100 + 495  =  595 µJ
-B:  100 mW x 1 ms  +  50 µJ         =  100 +  50  =  150 µJ
-```
+$$
+\begin{aligned}
+\text{A:}\quad &100\ \text{mW} \times 1\ \text{ms} \\
+&\quad + 5\ \text{mW} \times 99\ \text{ms} \\
+&= 100 + 495 = 595\ \text{µJ} \\[4pt]
+\text{B:}\quad &100\ \text{mW} \times 1\ \text{ms} + 50\ \text{µJ} \\
+&= 100 + 50 = 150\ \text{µJ}
+\end{aligned}
+$$
 
 **B** uses about a quarter. If the work came every 5 ms, A would use 100 + 5 x 4 = 120 µJ, and B still 150 µJ. The answer depends on the waiting time.
 

@@ -54,10 +54,14 @@ A sensor measures *its own place*. A large chip can have differences of tens of 
 | 200 mV | 208 |
 | 800 mV | 826 |
 
-```text
-gain    =  (826 - 208) / (800 - 200)  =  618 / 600   =  1.03 codes per mV
-offset  =  208 - 1.03 x 200           =  208 - 206   =  2 codes
-```
+$$
+\begin{aligned}
+\text{gain} &= \frac{826 - 208}{800 - 200} = \frac{618}{600} \\[4pt]
+&= 1.03\ \text{codes per mV} \\[4pt]
+\text{offset} &= 208 - 1.03 \times 200 \\
+&= 208 - 206 = 2\ \text{codes}
+\end{aligned}
+$$
 
 $$
 \text{voltage in mV} = \frac{\text{code} - 2}{1.03}
@@ -131,10 +135,12 @@ Ideal: **4** (400 to 500 mV). With the offset, code 4 starts at 450 mV, so 430 m
 
 There are 64 codes, 0 to 63, and therefore 63 steps between the ends:
 
-```text
-step  =  (615 - 300) / 63  =  5 mV
-code  =  (480 - 300) / 5   =  36
-```
+$$
+\begin{aligned}
+\text{step} &= \frac{615 - 300}{63} = 5\ \text{mV} \\[4pt]
+\text{code} &= \frac{480 - 300}{5} = 36
+\end{aligned}
+$$
 
 Dividing by 64 would give 4.92 mV and a small growing error. Always ask whether the last code reaches the end of the range.
 

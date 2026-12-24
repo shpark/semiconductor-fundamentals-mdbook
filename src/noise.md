@@ -68,19 +68,24 @@ where $D$ is the sum of the worst known disturbances and $\sigma$ is the random 
 
 *Illustrative numbers.* A receiver decides between 0 and 1. The signal is 60 mV away from the decision level. Known disturbances: crosstalk (disturbance from a neighbouring wire, chapter 33) 15 mV worst case, supply ripple (a small regular movement of the supply voltage) 10 mV worst case. Random noise: 3 mV RMS from the input, 4 mV RMS from the reference.
 
-```text
-random together       =  5 mV RMS
-margin after the known part  =  60 - 15 - 10  =  35 mV
-35 / 5                =  7 sigma
-```
+The random parts together are 5 mV RMS. The margin after the known part is:
+
+$$
+\begin{aligned}
+60 - 15 - 10 &= 35\ \text{mV} \\[4pt]
+\frac{35}{5} &= 7\ \text{sigma}
+\end{aligned}
+$$
 
 7 sigma is far. Errors from this cause are very rare, about 1 in $10^{12}$.
 
 Now the signal shrinks by 15 mV at a slow, cold corner:
 
-```text
-(45 - 25) / 5  =  4 sigma   ->   about 1 in 32,000
-```
+$$
+\frac{45 - 25}{5} = 4\ \text{sigma}
+$$
+
+This means about 1 error in 32,000.
 
 25 % less signal made errors about 25 million times more frequent. This **cliff** is typical for noise-limited systems. A test at room temperature shows "no errors at all", and nothing warns you.
 
@@ -140,10 +145,21 @@ The averages lie around 502 mV, so the offset is **2 mV**. With 1,600 readings, 
 
 <details><summary>Solution</summary>
 
-```text
-4 + 9 + 36 = 49      ->  7 mV RMS
-halve the 6 mV:  4 + 9 + 9 = 22  ->  about 4.7 mV RMS
-```
+$$
+\begin{aligned}
+\sqrt{4 + 9 + 36} &= \sqrt{49} \\
+&= 7\ \text{mV RMS}
+\end{aligned}
+$$
+
+With the 6 mV source halved:
+
+$$
+\begin{aligned}
+\sqrt{4 + 9 + 9} &= \sqrt{22} \\
+&\approx 4.7\ \text{mV RMS}
+\end{aligned}
+$$
 
 Attack the 6 mV source. Removing the 2 mV source completely would only give $\sqrt{45} = 6.7$ mV.
 

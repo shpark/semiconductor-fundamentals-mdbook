@@ -161,9 +161,9 @@ At 0.7 V: hot 1.35, cold 1.10. **Hot is slower by 1.35 / 1.10 = 1.23.** To find 
 
 Overdrive: 0.65 - 0.30 = 0.35 V, and 0.65 - 0.20 = 0.45 V.
 
-```text
-1.54 x 0.686 = 1.06
-```
+$$
+1.54 \times 0.686 = 1.06
+$$
 
 Hot is still about 6 % slower. The crossing between 25 and 125 °C is a little lower, near 0.60 V in this model.
 
@@ -175,11 +175,11 @@ Hot is still about 6 % slower. The crossing between 25 and 125 °C is a little l
 
 One plan: temperatures cold and hot (2) x voltages at both operating points with their lower limit for setup and upper limit for hold (2).
 
-```text
-SS, setup test:  2 voltages x 2 temperatures  =  4
-FF, hold test:   2 voltages x 2 temperatures  =  4
-TT, both tests at 25 °C, both voltages        =  4
-```
+| Parts and test | Number of measurements |
+|---|---|
+| SS, setup test | 2 voltages × 2 temperatures = 4 |
+| FF, hold test | 2 voltages × 2 temperatures = 4 |
+| TT, both tests at 25 °C, both voltages | 4 |
 
 Left out: SF and FS parts, points in the middle, several parts for each group, aging. Write this list into the report. A gap that is written down can be judged by others.
 

@@ -17,9 +17,14 @@ Before you choose an instrument, answer four questions:
 
 **Shunt.** A small, exact resistor in the current path. Measure the small voltage across it, and divide by the resistance.
 
-```text
-1 milliohm at 25 A:   voltage 25 mV     lost in the shunt: 25 x 0.025 = 0.63 W
-```
+$$
+\begin{aligned}
+&\text{voltage at 25 A:}\\
+&\quad 25\ \text{A} \times 1\ \text{milliohm} = 25\ \text{mV} \\[4pt]
+&\text{lost in the shunt:}\\
+&\quad 25 \times 0.025 = 0.63\ \text{W}
+\end{aligned}
+$$
 
 A larger shunt gives a larger signal, but it also lowers the voltage of the chip and becomes hot. A hot shunt changes its resistance a little.
 
@@ -41,19 +46,25 @@ The two sense wires must be connected directly at the resistor, separate from th
 
 **Offset and gain.** An offset adds the same value everywhere. A gain error multiplies. Take an amplifier with an offset of 50 microvolt and a 1 milliohm shunt. This is an error of 0.05 A:
 
-```text
-at 25 A:   0.05 / 25  =  0.2 %
-at  1 A:   0.05 / 1   =  5 %
-```
+$$
+\begin{aligned}
+\text{at 25 A:}\quad &\frac{0.05}{25} = 0.2\ \% \\[4pt]
+\text{at 1 A:}\quad &\frac{0.05}{1} = 5\ \%
+\end{aligned}
+$$
 
 The same equipment is good for full load and bad for idle.
 
 **Average of the product.** Assume that a chip switches between two states of equal length: 40 A at 0.76 V, and 10 A at 0.82 V.
 
-```text
-right:   (40 x 0.76 + 10 x 0.82) / 2   =  19.3 W
-wrong:   average I x average V = 25 x 0.79  =  19.75 W
-```
+$$
+\begin{aligned}
+&\text{right:}\\
+&\quad \frac{40 \times 0.76 + 10 \times 0.82}{2} = 19.3\ \text{W} \\[4pt]
+&\text{wrong, average }I \times \text{average }V\text{:}\\
+&\quad 25 \times 0.79 = 19.75\ \text{W}
+\end{aligned}
+$$
 
 Multiply first, then average. Or make sure that the voltage is really constant.
 
@@ -117,13 +128,10 @@ We do this twice with the example chip. First, a temperature control holds the j
 <figcaption>Solid: junction held at 75 °C. Dashed: temperature free, with the junction temperature at each point. Values are calculated from the invented model of the example chip.</figcaption>
 </figure>
 
-```text
-held at 75 °C:      1 GHz: 12 W      2 GHz: 20 W
-    slope 8 W/GHz        value at zero:  12 - 8  =  4 W      correct
-
-free temperature:   1 GHz: 10 W      2 GHz: 20 W
-    slope 10 W/GHz       value at zero:  10 - 10 =  0 W      wrong!
-```
+| Junction | 1 GHz | 2 GHz | Slope | Value at zero |
+|---|---|---|---|---|
+| Held at 75 °C | 12 W | 20 W | 8 W/GHz | $12 - 8 = 4$ W, correct |
+| Free temperature | 10 W | 20 W | 10 W/GHz | $10 - 10 = 0$ W, **wrong!** |
 
 In the second series, the leakage **has vanished**. The chip did not change. It was cooler at 1 GHz, so it leaked less. The method calls everything that grows with the clock "dynamic", also the additional leakage.
 
@@ -131,11 +139,7 @@ The points themselves give a warning. With the clock stopped, 1.1 W are measured
 
 ## How sure are we?
 
-Every result needs an **uncertainty**. If the error sources are independent of each other, add their squares and take the root (*root sum square*):
-
-```text
-shunt 1.0 %,  amplifier gain 0.5 %,  voltage 0.3 %
-```
+Every result needs an **uncertainty**. If the error sources are independent of each other, add their squares and take the root (*root sum square*). Here the shunt has 1.0 %, the amplifier gain 0.5 % and the voltage 0.3 %:
 
 $$
 \begin{aligned}
@@ -212,10 +216,14 @@ A repeated reading shows only the *random* part. If you read ten times and alway
 
 <details><summary>Solution</summary>
 
-```text
-slope     = (17.4 - 10.6) / (1.8 - 1.0)  =  8.5 W/GHz
-constant  = 10.6 - 8.5 x 1.0             =  2.1 W
-```
+$$
+\begin{aligned}
+\text{slope} &= \frac{17.4 - 10.6}{1.8 - 1.0}\\
+&= 8.5\ \text{W/GHz} \\[4pt]
+\text{constant} &= 10.6 - 8.5 \times 1.0\\
+&= 2.1\ \text{W}
+\end{aligned}
+$$
 
 $$
 C_{\text{eff}} = \frac{8.5}{0.80^2} = 13.3\ \text{nF}

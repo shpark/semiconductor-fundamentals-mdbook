@@ -70,24 +70,35 @@ This explains why a voltmeter can show a perfect supply while the chip fails. Th
 
 **Resistance**, after the step:
 
-```text
-0.002 Ω x 15 A = 0.030 V = 30 mV
-```
+$$
+\begin{aligned}
+0.002\ \text{Ω} \times 15\ \text{A} &= 0.030\ \text{V} \\
+&= 30\ \text{mV}
+\end{aligned}
+$$
 
 **Inductance**, during the step:
 
-```text
-change in current / time = 10 A / 20 ns = 0.5 A for each ns
-0.1 nH x 0.5 A/ns        = 0.05 V = 50 mV
-```
+$$
+\begin{aligned}
+\frac{\text{change in current}}{\text{time}} &= \frac{10\ \text{A}}{20\ \text{ns}} \\[4pt]
+&= 0.5\ \text{A for each ns} \\[4pt]
+0.1\ \text{nH} \times 0.5\ \text{A/ns} &= 0.05\ \text{V} \\
+&= 50\ \text{mV}
+\end{aligned}
+$$
 
 The fast part is larger than the steady part, and it exists only for 20 ns.
 
 **A capacitor helps.** Place $C$ = 4 µF near the chip. Suppose that it must deliver the missing 10 A alone for 20 ns:
 
-```text
-change in voltage = 10 A x 20 ns / 4 µF = 200 nC / 4 µF = 0.05 V = 50 mV
-```
+$$
+\begin{aligned}
+\text{change in voltage} &= \frac{10\ \text{A} \times 20\ \text{ns}}{4\ \text{µF}} \\[4pt]
+&= \frac{200\ \text{nC}}{4\ \text{µF}} \\[4pt]
+&= 0.05\ \text{V} = 50\ \text{mV}
+\end{aligned}
+$$
 
 (200 nC means 200 nanocoulombs of charge.) A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small $R$ and $L$ of its own, which limit the first moments.
 
@@ -105,17 +116,26 @@ change in voltage = 10 A x 20 ns / 4 µF = 200 nC / 4 µF = 0.05 V = 50 mV
 
 **Calculate.** The probe has an input resistance of 1 MΩ. Divider:
 
-```text
-1.8 V x 1,000 / (100 + 1,000) = 1.64 V
-```
+$$
+1.8\ \text{V} \times \frac{1{,}000}{100 + 1{,}000} = 1.64\ \text{V}
+$$
 
 This is still a good 1. So the probe's resistance alone does not explain it. Now suppose that the line has an additional leakage to ground through dirt on the board, 150 kΩ:
 
-```text
-without probe:  1.8 x 150 / (100 + 150)                       =  1.08 V
-150 kΩ and 1 MΩ in parallel:  150 x 1,000 / 1,150             =  130.4 kΩ
-with probe:     1.8 x 130.4 / (100 + 130.4)                   =  1.02 V
-```
+Without the probe:
+
+$$
+1.8 \times \frac{150}{100 + 150} = 1.08\ \text{V}
+$$
+
+With the probe, 150 kΩ and 1 MΩ are in parallel:
+
+$$
+\begin{aligned}
+\frac{150 \times 1{,}000}{1{,}150} &= 130.4\ \text{kΩ} \\[4pt]
+1.8 \times \frac{130.4}{100 + 130.4} &= 1.02\ \text{V}
+\end{aligned}
+$$
 
 If the input decides near 1.05 V, the line is just above it without the probe, and just below with it.
 
@@ -156,11 +176,17 @@ $V_{\text{out}}$ = 1.2 x 90 / 120 = **0.90 V**. In the steady state nothing chan
 
 <details><summary>Solution</summary>
 
-```text
-change:    8 x 10 mA = 80 mA in 0.5 ns  =  0.16 A/ns
-voltage:   1 nH x 0.16 A/ns             =  0.16 V = 160 mV
-four pins: 0.25 nH x 0.16 A/ns          =  40 mV
-```
+$$
+\begin{aligned}
+\text{change} &= 8 \times 10\ \text{mA} \\
+&= 80\ \text{mA in 0.5 ns} \\
+&= 0.16\ \text{A/ns} \\[4pt]
+\text{voltage} &= 1\ \text{nH} \times 0.16\ \text{A/ns} \\
+&= 0.16\ \text{V} = 160\ \text{mV} \\[4pt]
+\text{four pins} &= 0.25\ \text{nH} \times 0.16\ \text{A/ns} \\
+&= 40\ \text{mV}
+\end{aligned}
+$$
 
 The chip's own ground moves by 160 mV against the board. This is called **ground bounce**, or simultaneous switching noise.
 
@@ -170,9 +196,12 @@ The chip's own ground moves by 160 mV against the board. This is called **ground
 
 <details><summary>Solution</summary>
 
-```text
-0.06 V / 6 A = 10 mΩ        0.03 V / 3 A = 10 mΩ
-```
+$$
+\begin{aligned}
+\frac{0.06\ \text{V}}{6\ \text{A}} &= 10\ \text{mΩ} \\[4pt]
+\frac{0.03\ \text{V}}{3\ \text{A}} &= 10\ \text{mΩ}
+\end{aligned}
+$$
 
 Both agree: a resistance of 10 mΩ. A capacitor does not help against a steady loss, because it blocks steady current. Use a better connection, more metal, or regulate the voltage at the chip (chapter 29). The capacitor helps only for fast changes.
 

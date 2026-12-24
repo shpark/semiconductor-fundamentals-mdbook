@@ -53,9 +53,12 @@ Board 1 shows 41 mA. That is inside the range: go on. Board 2 shows 260 mA.
 
 What could it be? Calculate the resistance that would take the difference:
 
-```text
-260 - 41 = about 220 mA         0.80 V / 0.22 A = 3.6 Ω
-```
+$$
+\begin{aligned}
+260 - 41 &\approx 220\ \text{mA} \\[4pt]
+\frac{0.80\ \text{V}}{0.22\ \text{A}} &= 3.6\ \text{Ω}
+\end{aligned}
+$$
 
 A solder bridge usually has far less than 1 Ω, and it would take the current up to the limit of the supply. A leaky fast part would be at most 90 mA. A block with a running clock could take 200 mA.
 
@@ -124,10 +127,23 @@ Step 5, the **internal memory**. The test program and its data are in this memor
 
 <details><summary>Solution</summary>
 
-```text
-without limit:  0.80 V / 0.2 Ω  =  4 A       power  0.80 x 4       =  3.2 W
-with limit:     0.5 A x 0.2 Ω   =  0.10 V    power  0.10 x 0.5     =  0.05 W
-```
+Without the limit:
+
+$$
+\begin{aligned}
+\text{current} &= \frac{0.80\ \text{V}}{0.2\ \text{Ω}} = 4\ \text{A} \\[4pt]
+\text{power} &= 0.80 \times 4 = 3.2\ \text{W}
+\end{aligned}
+$$
+
+With the limit:
+
+$$
+\begin{aligned}
+\text{voltage} &= 0.5\ \text{A} \times 0.2\ \text{Ω} = 0.10\ \text{V} \\[4pt]
+\text{power} &= 0.10 \times 0.5 = 0.05\ \text{W}
+\end{aligned}
+$$
 
 You see 0.10 V instead of 0.80 V, and the current at its limit. Only 0.05 W is turned into heat at the short, so little is damaged, and you can search calmly.
 

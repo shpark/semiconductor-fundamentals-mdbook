@@ -69,11 +69,13 @@ So any skew from +5 to +7 ps passes. This book calls the range the **safe skew w
 
 Notice the sum of the two slacks:
 
-```text
-skew  0:   -5 + 7  =  2 ps
-skew +6:   +1 + 1  =  2 ps
-skew +10:  +5 - 3  =  2 ps
-```
+$$
+\begin{aligned}
+\text{skew } 0\text{:}& &{-5} + 7 &= 2\ \text{ps} \\[4pt]
+\text{skew } {+6}\text{:}& &{+1} + 1 &= 2\ \text{ps} \\[4pt]
+\text{skew } {+10}\text{:}& &{+5} - 3 &= 2\ \text{ps}
+\end{aligned}
+$$
 
 The sum is always 2 ps, because skew takes from one side exactly what it gives to the other. The sum is also the width of the window. If it is negative, *no* skew can save the path.
 

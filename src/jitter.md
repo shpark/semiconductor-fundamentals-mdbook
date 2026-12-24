@@ -64,17 +64,22 @@ In this model, DJ is a value that the instrument fits, often written DJ(δδ). I
 
 Take 7 sigma for the random part on the early side:
 
-```text
-early side  =  6 / 2 + 7 x 1.2  =  3 + 8.4  =  11.4 ps
-slack       =  15 - 11.4        =  +3.6 ps
-```
+$$
+\begin{aligned}
+\text{early side} &= \frac{6}{2} + 7 \times 1.2 \\[4pt]
+&= 3 + 8.4 = 11.4\ \text{ps} \\[4pt]
+\text{slack} &= 15 - 11.4 = +3.6\ \text{ps}
+\end{aligned}
+$$
 
 The path passes. If a noisy supply doubles both parts:
 
-```text
-early side  =  6 + 16.8   =  22.8 ps
-slack       =  15 - 22.8  =  -7.8 ps
-```
+$$
+\begin{aligned}
+\text{early side} &= 6 + 16.8 = 22.8\ \text{ps} \\[4pt]
+\text{slack} &= 15 - 22.8 = -7.8\ \text{ps}
+\end{aligned}
+$$
 
 And hold? The slack is 25 + 10 - 28 - 0 = +7 ps in both cases, if all the jitter comes from the common source.
 
@@ -141,10 +146,17 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 
 <details><summary>Solution</summary>
 
-```text
-12 + 14 x 1.5  =  33 ps      remaining  67 ps
-12 + 14 x 3.0  =  54 ps      remaining  46 ps
-```
+For an RJ of 1.5 ps, 67 ps remain:
+
+$$
+12 + 14 \times 1.5 = 33\ \text{ps}
+$$
+
+For an RJ of 3 ps, 46 ps remain:
+
+$$
+12 + 14 \times 3.0 = 54\ \text{ps}
+$$
 
 1.5 ps more RMS costs 21 ps of opening. Small RMS numbers matter.
 

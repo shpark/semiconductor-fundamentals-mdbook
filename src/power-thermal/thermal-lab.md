@@ -55,12 +55,16 @@ If one of them reports a problem, do not trust the page.
 
 <details><summary>Solution</summary>
 
-```text
-power        = 16 + 4                 =  20 W
-steady state = 25 + 2.5 x 20          =  75 °C
-tau          = 2.5 x 20               =  50 s
-after 50 s   = 25 + 0.632 x 50        =  56.6 °C
-```
+$$
+\begin{aligned}
+\text{power} &= 16 + 4 = 20\ \text{W} \\[4pt]
+\text{steady state} &= 25 + 2.5 \times 20\\
+&= 75\ \text{°C} \\[4pt]
+\tau &= 2.5 \times 20 = 50\ \text{s} \\[4pt]
+\text{after 50 s} &= 25 + 0.632 \times 50\\
+&= 56.6\ \text{°C}
+\end{aligned}
+$$
 
 With real leakage, the cold chip uses only 17 W at the beginning. The last watts come only when it is hot. So it warms up more slowly and reaches the same 75 °C later.
 
@@ -80,10 +84,12 @@ The rise falls from 50 to 25 K, which is exactly half. But this is a coincidence
 
 <details><summary>Solution</summary>
 
-```text
-12.5 x 0.64   x 1.25  =  10.0 W
-12.5 x 0.3969 x 2.0   =   9.9 W
-```
+$$
+\begin{aligned}
+12.5 \times 0.64 \times 1.25 &= 10.0\ \text{W} \\[4pt]
+12.5 \times 0.3969 \times 2.0 &= 9.9\ \text{W}
+\end{aligned}
+$$
 
 The dynamic power is almost equal, but the lower voltage also cuts leakage: $(0.63 / 0.80)^3$ = 0.49. So **0.63 V** ends cooler. (The page has clock steps of 0.1 GHz. Use 1.2 and 1.3 GHz, and look at the values between them.)
 

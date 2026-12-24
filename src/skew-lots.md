@@ -65,14 +65,19 @@ A split can also bring side effects. The changed step may alter leakage or match
 
 The SS model corner of this process lies at -10 %. We have only -8.5 %. Use the slope between TT and SS:
 
-```text
-change in current:   0.5 - (-8.5)  =  9.0 %
-change in Vmin:      691 - 664     =  27 mV
-slope:               27 / 9.0      =  3.0 mV for each percent
-
-missing distance:    10 - 8.5      =  1.5 %
-estimate at -10 %:   691 + 1.5 x 3.0  =  695.5 mV
-```
+$$
+\begin{aligned}
+\text{change in current} &= 0.5 - (-8.5) \\
+&= 9.0\ \% \\[4pt]
+\text{change in Vmin} &= 691 - 664 \\
+&= 27\ \text{mV} \\[4pt]
+\text{slope} &= \frac{27}{9.0} \\
+&= 3.0\ \text{mV for each }\% \\[4pt]
+\text{missing distance} &= 10 - 8.5 = 1.5\ \% \\[4pt]
+\text{estimate at }{-10}\ \% &= 691 + 1.5 \times 3.0 \\
+&= 695.5\ \text{mV}
+\end{aligned}
+$$
 
 The margin at the corner is 720 - 695.5 = 24.5 mV, *for the mean*. Single dies vary around the mean. If their sigma is 6 mV, a die at 3 sigma is at 695.5 + 18 = 713.5 mV. Only 6.5 mV remain. This is the number to discuss, and not the comfortable first difference of 720 - 664 = 56 mV.
 
@@ -130,9 +135,12 @@ Going a little beyond the measured data is called **extrapolation**. A step of 1
 
 The missing distances, NMOS and PMOS, in percent points:
 
-```text
-SS: 2 and 1      FF: 1 and 2      SF: 6 and 4      FS: 1 and 2
-```
+| Corner | Missing, NMOS | Missing, PMOS |
+|---|---|---|
+| SS | 2 | 1 |
+| FF | 1 | 2 |
+| SF | 6 | 4 |
+| FS | 1 | 2 |
 
 SS, FF and FS are equally near: each misses by 1 and 2. **SF is least near**, with 6 and 4. A report about SF needs this fact beside the result.
 
@@ -142,10 +150,13 @@ SS, FF and FS are equally near: each misses by 1 and 2. **SF is least near**, wi
 
 <details><summary>Solution</summary>
 
-```text
-slope = (72 - 40) / 8 = 4 mA for each percent
-at +10 %:  72 + 2 x 4 = 80 mA
-```
+$$
+\begin{aligned}
+\text{slope} &= \frac{72 - 40}{8} \\
+&= 4\ \text{mA for each percent} \\[4pt]
+\text{at }{+10}\ \% &= 72 + 2 \times 4 = 80\ \text{mA}
+\end{aligned}
+$$
 
 The value is probably **too low**. Leakage usually grows by *multiplication* and not by addition: equal steps in the threshold voltage multiply it. Here it was multiplied by 1.8 over 8 %. The same factor for each percent gives $72 \times 1.8^{2/8}$, which is about 72 x 1.16 = 83 mA. The difference is small for 2 % and becomes large for longer steps. Say which rule you used.
 

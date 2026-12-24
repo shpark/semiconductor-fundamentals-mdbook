@@ -47,17 +47,25 @@ At a constant current, the forward voltage of a silicon diode falls by roughly 2
 
 *Illustrative values.* A small constant current flows through a diode on the chip. At 25 °C, the voltage is 650 mV. The slope is -2 mV for each degree. The voltage is now 540 mV.
 
-```text
-change in voltage      =  540 - 650    =  -110 mV
-change in temperature  =  -110 / -2    =  +55 degrees
-temperature            =  25 + 55      =  80 °C
-```
+$$
+\begin{aligned}
+\text{change in voltage} &= 540 - 650 \\
+&= -110\ \text{mV} \\[4pt]
+\text{change in temperature} &= \frac{-110}{-2} \\
+&= +55\ \text{degrees} \\[4pt]
+\text{temperature} &= 25 + 55 = 80\ \text{°C}
+\end{aligned}
+$$
 
 What if the real slope of this diode is -1.8 mV per degree?
 
-```text
--110 / -1.8  =  +61.1 degrees     ->   86.1 °C
-```
+$$
+\begin{aligned}
+\text{change in temperature} &= \frac{-110}{-1.8} \\
+&= +61.1\ \text{degrees} \\[4pt]
+\text{temperature} &= 86.1\ \text{°C}
+\end{aligned}
+$$
 
 An error of 6 degrees, from a small error in one constant. If we calibrate at 25 °C only, the error is zero there and grows with distance. A second calibration point at a high temperature removes most of it.
 

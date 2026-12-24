@@ -17,9 +17,9 @@ T_{\text{hotspot}} &= T_{\text{average}} \\
 \end{aligned}
 $$
 
-```text
-75 °C + 1 W x 8 K/W  =  83 °C
-```
+$$
+75\ \text{°C} + 1\ \text{W} \times 8\ \text{K/W} = 83\ \text{°C}
+$$
 
 The local resistance of 8 K/W is invented. In real chips it is simulated or measured. It depends on the size of the unit, on the thickness of the die and on the time.
 
@@ -49,28 +49,28 @@ This is **positive feedback**. It does not always end in a disaster. It depends 
 
 ## Worked example: does the loop settle?
 
-Dynamic power is 16 W, the air is at 25 °C, and the resistance is 2.5 K/W. We begin with the leakage of a cold chip and go around the loop.
+Dynamic power is 16 W, the air is at 25 °C, and the resistance is 2.5 K/W. We begin with the leakage of a cold chip and go around the loop. In round 1, the new temperature T is $25 + 2.5 \times 17.0 = 67.5$ °C.
 
-```text
-round 1:  leakage at 25.0 °C = 1.0 W    total 17.0 W    T = 25 + 2.5 x 17.0 = 67.5 °C
-round 2:  leakage at 67.5 °C = 3.2 W    total 19.2 W    T = 73.1 °C
-round 3:  leakage at 73.1 °C = 3.8 W    total 19.8 W    T = 74.5 °C
-round 4:  leakage at 74.5 °C = 3.9 W    total 19.9 W    T = 74.9 °C
-...                                                     T = 75.0 °C
-```
+| Round | Leakage | Total (W) | T (°C) |
+|---|---|---:|---:|
+| 1 | 1.0 W at 25.0 °C | 17.0 | 67.5 |
+| 2 | 3.2 W at 67.5 °C | 19.2 | 73.1 |
+| 3 | 3.8 W at 73.1 °C | 19.8 | 74.5 |
+| 4 | 3.9 W at 74.5 °C | 19.9 | 74.9 |
+| ... | | | 75.0 |
 
 Each step is smaller than the one before. The loop settles at **75 °C and 20 W**.
 
 Now the air path is partly blocked, and the resistance is 4 K/W:
 
-```text
-round 1:  leakage  1.0 W    total 17.0 W    T =  93 °C
-round 2:  leakage  6.6 W    total 22.6 W    T = 115 °C
-round 3:  leakage 12.2 W    total 28.2 W    T = 138 °C
-round 4:  leakage 22.9 W    total 38.9 W    T = 181 °C
-```
+| Round | Leakage | Total (W) | T (°C) |
+|---|---:|---:|---:|
+| 1 | 1.0 W | 17.0 | 93 |
+| 2 | 6.6 W | 22.6 | 115 |
+| 3 | 12.2 W | 28.2 | 138 |
+| 4 | 22.9 W | 38.9 | 181 |
 
-The steps become *larger*. There is no steady state. This is **thermal runaway**. A real chip would be switched off or damaged long before the last line.
+The steps become *larger*. There is no steady state. This is **thermal runaway**. A real chip would be switched off or damaged long before the last row.
 
 (The rounds are a way to calculate. They are not moments in time. The real rise is a smooth curve, slowed by the thermal capacitance.)
 

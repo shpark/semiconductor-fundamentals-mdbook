@@ -47,16 +47,18 @@ And while it was not locked, the output may have been *too fast*. Logic that run
 
 *Illustrative numbers.* Reference 25 MHz, target 2,000 MHz, $M$ = 1. The oscillator must run between 1,500 and 3,000 MHz.
 
-```text
-N  =  2,000 / 25  =  80        oscillator at 2,000 MHz: in range
-```
+$$
+N = \frac{2{,}000}{25} = 80
+$$
+
+The oscillator runs at 2,000 MHz, which is in range.
 
 Now a target of 800 MHz. $N$ = 32 would need the oscillator at 800 MHz, which is out of range. Use an output divider $P$:
 
-```text
-P = 2:  oscillator = 1,600 MHz    N = 64    in range
-P = 3:  oscillator = 2,400 MHz    N = 96    in range
-```
+| $P$ | Oscillator | $N$ | In range? |
+|---|---|---|---|
+| 2 | 1,600 MHz | 64 | yes |
+| 3 | 2,400 MHz | 96 | yes |
 
 Both work. The manual or a jitter measurement decides which is better.
 

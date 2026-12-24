@@ -48,11 +48,18 @@ The echo travels back to the driver. If the driver's resistance is not equal to 
 
 **Start.** The driver and the wire form a divider:
 
-```text
-first wave = 1.00 x 50 / (25 + 50) = 0.667 V
-reflection at the load:    +1
-reflection at the driver:  (25 - 50) / (25 + 50) = -0.333
-```
+$$
+\begin{aligned}
+\text{first wave} &= 1.00 \times \frac{50}{25 + 50} \\
+&= 0.667\ \text{V}
+\end{aligned}
+$$
+
+The reflection is +1 at the load. At the driver it is:
+
+$$
+\frac{25 - 50}{25 + 50} = -0.333
+$$
 
 **At the load:** ($T_{\text{d}}$ is the time that the wave needs for the wire in one direction. The drawing writes Td.)
 
@@ -85,10 +92,14 @@ Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end t
 
 **Where?** The time covers the way forth *and* back. With 6.5 ps per mm:
 
-```text
-0.60 ns / 2     =  300 ps one way
-300 / 6.5       =  about 46 mm from the start
-```
+$$
+\begin{aligned}
+\text{one way} &= \frac{0.60\ \text{ns}}{2} = 300\ \text{ps} \\[4pt]
+\text{distance} &= \frac{300}{6.5} \approx 46\ \text{mm}
+\end{aligned}
+$$
+
+The distance counts from the start of the line.
 
 **How large?** The step is +10 % of the arriving wave:
 
@@ -169,12 +180,14 @@ The overshoot is **0.333 V, or 33 %**. The step at $3\,T_{\text{d}}$ is 11 % too
 
 <details><summary>Solution</summary>
 
-```text
-first wave   =  1.2 x 50 / 100        =  0.60 V
-reflection   =  (75 - 50) / 125       =  0.20
-at the load  =  0.60 x 1.20           =  0.72 V
-divider      =  1.2 x 75 / (75 + 50)  =  0.72 V
-```
+$$
+\begin{aligned}
+\text{first wave} &= 1.2 \times \frac{50}{100} = 0.60\ \text{V} \\[4pt]
+\text{reflection} &= \frac{75 - 50}{125} = 0.20 \\[4pt]
+\text{at the load} &= 0.60 \times 1.20 = 0.72\ \text{V} \\[4pt]
+\text{divider} &= 1.2 \times \frac{75}{75 + 50} = 0.72\ \text{V}
+\end{aligned}
+$$
 
 They are equal at once, because the driver is matched and absorbs the echo.
 
@@ -184,10 +197,12 @@ They are equal at once, because the driver is matched and absorbs the echo.
 
 <details><summary>Solution</summary>
 
-```text
-one way:         25 x 6.5  =  163 ps
-forth and back:               325 ps
-```
+$$
+\begin{aligned}
+\text{one way} &= 25 \times 6.5 = 163\ \text{ps} \\[4pt]
+\text{forth and back} &= 325\ \text{ps}
+\end{aligned}
+$$
 
 1.5 ns is more than four times 325 ps. By the simple rule, the wire is short. The stricter "one sixth" rule gives 1.5 ns / 6 = 250 ps. One way is 163 ps, so the wire is short by this rule too.
 
