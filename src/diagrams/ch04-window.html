@@ -1,0 +1,52 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 262" role="img" aria-labelledby="ch04-window-t ch04-window-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ch04-window-t">Setup time, hold time and clock-to-Q around one rising clock edge</title>
+<desc id="ch04-window-d">D must be stable from the time tsetup before the clock edge until the time thold after it. Outside this interval, D may change. Q keeps its old value until tcq_min after the clock edge. Then it may be changing. From tcq_max after the clock edge, Q shows the new value.</desc>
+<line class="guide" x1="620.0" y1="178" x2="620.0" y2="252"/>
+<line class="guide" x1="520.0" y1="178" x2="520.0" y2="218"/>
+<line class="guide" x1="420.0" y1="118" x2="420.0" y2="252"/>
+<line class="guide" x1="420.0" y1="43" x2="420.0" y2="94"/>
+<rect class="band hold" x="420.0" y="9" width="112.0" height="34"/>
+<rect class="band setup" x="300.0" y="9" width="120.0" height="34"/>
+<text class="sig" x="108" y="31.0" text-anchor="end">D</text>
+<rect class="changing" x="120.0" y="14" width="180.0" height="24"/>
+<text class="val" x="210.0" y="31.0" text-anchor="middle">may change</text>
+<line class="wave" x1="300.0" y1="14" x2="532.0" y2="14"/>
+<line class="wave" x1="300.0" y1="38" x2="532.0" y2="38"/>
+<text class="val" x="416.0" y="31.0" text-anchor="middle">must be stable</text>
+<line class="wave" x1="300.0" y1="14" x2="300.0" y2="38"/>
+<rect class="changing" x="532.0" y="14" width="208.0" height="24"/>
+<text class="val" x="636.0" y="31.0" text-anchor="middle">may change</text>
+<line class="wave" x1="532.0" y1="14" x2="532.0" y2="38"/>
+<line class="setup" x1="300.0" y1="72" x2="420.0" y2="72"/>
+<line class="setup" x1="300.0" y1="67" x2="300.0" y2="77"/>
+<line class="setup" x1="420.0" y1="67" x2="420.0" y2="77"/>
+<text class="setup" x="360.0" y="64" text-anchor="middle">tsetup</text>
+<line class="hold" x1="420.0" y1="72" x2="532.0" y2="72"/>
+<line class="hold" x1="420.0" y1="67" x2="420.0" y2="77"/>
+<line class="hold" x1="532.0" y1="67" x2="532.0" y2="77"/>
+<text class="hold" x="476.0" y="64" text-anchor="middle">thold</text>
+<text class="sig" x="108" y="111.0" text-anchor="end">CLK</text>
+<path class="wave" d="M120.0 118H420.0V94H740.0"/>
+<text class="sig" x="108" y="171.0" text-anchor="end">Q</text>
+<line class="wave" x1="120.0" y1="154" x2="520.0" y2="154"/>
+<line class="wave" x1="120.0" y1="178" x2="520.0" y2="178"/>
+<text class="val" x="320.0" y="171.0" text-anchor="middle">old value</text>
+<rect class="changing" x="520.0" y="154" width="100.0" height="24"/>
+<text class="val" x="570.0" y="171.0" text-anchor="middle">may change</text>
+<line class="wave" x1="520.0" y1="154" x2="520.0" y2="178"/>
+<line class="wave" x1="620.0" y1="154" x2="740.0" y2="154"/>
+<line class="wave" x1="620.0" y1="178" x2="740.0" y2="178"/>
+<text class="val" x="680.0" y="171.0" text-anchor="middle">new value</text>
+<line class="wave" x1="620.0" y1="154" x2="620.0" y2="178"/>
+<line class="dimline" x1="420.0" y1="214" x2="520.0" y2="214"/>
+<line class="dimline" x1="420.0" y1="209" x2="420.0" y2="219"/>
+<line class="dimline" x1="520.0" y1="209" x2="520.0" y2="219"/>
+<text class="dimline" x="470.0" y="206" text-anchor="middle">tcq_min</text>
+<line class="dimline" x1="420.0" y1="248" x2="620.0" y2="248"/>
+<line class="dimline" x1="420.0" y1="243" x2="420.0" y2="253"/>
+<line class="dimline" x1="620.0" y1="243" x2="620.0" y2="253"/>
+<text class="dimline" x="520.0" y="240" text-anchor="middle">tcq_max</text>
+</svg>
+<figcaption>Grey boxes: the signal may change there. The dashed line in the middle is the clock edge.</figcaption>
+</figure>

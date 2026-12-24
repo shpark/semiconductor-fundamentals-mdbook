@@ -37,16 +37,9 @@ Take the path of chapter 5: T = 500, clock-to-Q 25/50, logic 10/425, setup 30, h
 
 The setup problem is repaired and a hold problem has appeared. **Skew did not create time. It moved 10 ps from the hold side to the setup side.**
 
-The same result as a waveform (not to scale; use the times):
+The same result as a waveform:
 
-```text
-time (ps)     0    10        35   38           475  480  500  510
-              |    |         |    |            |    |    |    |
-clock at A  __~~~~~~~~~~~~~~~~~~~~_______________________~~~~~~~~~~
-clock at B  _______~~~~~~~~~~~~~~~~~~~~_______________________~~~~~
-D of FF B   == old value ====XXXXXXXXXXXXXXXXXX= new value ========
-                   |<--- hold --->|                 |<-setup->|
-```
+{{#include diagrams/ch06-skew.html}}
 
 1. FF B captures the *old* value at 10 ps and needs it until 10 + 28 = **38 ps**.
 2. The new value may arrive at 25 + 10 = **35 ps**. That is 3 ps too early.
@@ -98,19 +91,13 @@ Designers do sometimes add skew on purpose. It is called **useful skew**. FF B a
 
 ## Exercises
 
-**1. Read the waveform.** A different path: tsetup = 20 ps, thold = 20 ps. Find the clock period, the skew and both slacks. Not to scale; use the times.
+**1. Read the waveform.** A different path: tsetup = 20 ps, thold = 20 ps. Find the clock period, the skew and both slacks.
 
-```text
-time (ps)     0     15        40                590 600   615
-              |     |         |                 |   |     |
-clock at A  __~~~~~~~~~~~~~~~~~~____________________~~~~~~~~~~~~
-clock at B  ________~~~~~~~~~~~~~~~~~~____________________~~~~~~
-D of FF B   == old value =====XXXXXXXXXXXXXXXXXX= new value ====
-```
+{{#include diagrams/ch06-ex-skew.html}}
 
 <details><summary>Solution</summary>
 
-*Period:* clock A rises at 0 and 600, so T = **600 ps**. *Skew:* 15 - 0 = **+15 ps**.
+*Period:* the clock at A rises at 0 and 600, so T = **600 ps**. *Skew:* 15 - 0 = **+15 ps**.
 
 *Setup:* the capture edge is at 615. D must be stable from 615 - 20 = 595 ps. It is stable from 590. Slack = **+5 ps**.
 

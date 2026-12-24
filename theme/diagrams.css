@@ -1,0 +1,34 @@
+/* Diagrams are inline SVG and follow the mdBook theme through currentColor. */
+/* --min: smallest readable width of the figure. A narrower column scrolls; circuits set their own --min. */
+.diagram { --min: 680px; container-type: inline-size; --setup: #1f5fbf; --hold: #8f4300; --bad: #b00020; --good: #0a6b3a; margin: 1.5em 0; overflow-x: auto; }
+.navy .diagram, .coal .diagram, .ayu .diagram { --setup: #8ab6ff; --hold: #ffb070; --bad: #ff8a93; --good: #6fd39a; }
+.diagram svg { display: block; width: 100%; min-width: var(--min); height: auto; color: inherit; }
+.diagram figcaption { font-size: .85em; opacity: .85; margin-top: .4em; position: sticky; left: 0; }
+/* Scroll hint. Its height is 0 unless the column (100cqw) is narrower than --min. */
+.diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
+  display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
+  max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
+.dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
+.dia .sig, .dia .val { font-weight: 600; }
+.dia .num { font-size: 13px; font-variant-numeric: tabular-nums; }
+.dia .dim, .dia .note { opacity: .8; font-size: 13px; }
+.dia .wave { stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; }
+.dia .axis { stroke: currentColor; opacity: .5; }
+.dia .guide { stroke: currentColor; opacity: .45; stroke-dasharray: 4 4; }
+.dia .changing { fill: currentColor; fill-opacity: .16; stroke: currentColor; stroke-width: 2; }
+.dia .unknown { fill: var(--bad); fill-opacity: .2; stroke: var(--bad); stroke-width: 2; }
+.dia .band { opacity: .22; }
+.dia .band.setup { fill: var(--setup); } .dia .band.hold { fill: var(--hold); }
+.dia .band.bad { fill: var(--bad); } .dia .band.good { fill: var(--good); }
+.dia line.dimline { stroke: currentColor; }
+.dia line.setup { stroke: var(--setup); stroke-width: 2; } .dia text.setup { fill: var(--setup); font-weight: 600; }
+.dia line.hold { stroke: var(--hold); stroke-width: 2; } .dia text.hold { fill: var(--hold); font-weight: 600; }
+.dia line.bad { stroke: var(--bad); stroke-width: 2; } .dia text.bad { fill: var(--bad); font-weight: 600; }
+/* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
+@media (prefers-color-scheme: dark) {
+  html:not(.js) .diagram { --setup: #8ab6ff; --hold: #ffb070; --bad: #ff8a93; --good: #6fd39a; }
+}
+@media print {
+  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color: #000; background: #fff; --setup: #1f5fbf; --hold: #8f4300; --bad: #b00020; --good: #0a6b3a; overflow: visible; break-inside: avoid; }
+  .diagram::before { display: none; }
+}

@@ -4,15 +4,9 @@
 
 ## The race between two flip-flops
 
-Nearly all digital logic has this form:
+Nearly all digital logic has this form (FF means flip-flop):
 
-```text
-              +-------------- long route (slowest) ----+
-              |                                        |
- [FF A] Q ----+-------------- short route (fastest) ---+--> D [FF B]
-   ^                                                            ^
-   +------------------------- clock ----------------------------+
-```
+{{#include diagrams/ch05-path.html}}
 
 At a clock edge, FF A **launches** a new value. It runs through the logic to FF B, which **captures** it at the *next* edge. In this chapter the clock reaches both flip-flops at the same moment. Chapter 6 removes this simplification.
 
@@ -61,15 +55,9 @@ old value needed until     0 + 28         =   28 ps
 hold slack                 35 - 28        =   +7 ps      pass
 ```
 
-As a picture (not to scale):
+As a picture:
 
-```text
-time (ps)     0        28   35                    470  475     500
-              |        |    |                     |    |       |
-CLK        ___~~~~~~~~~~~~~~~~~~~______________________________~~~~~~~~
-D of FF B  == old value ====XXXXXXXXXXXXXXXXXXXXXXXXXXX= new value ====
-              |< hold >|                          |<- setup -->|
-```
+{{#include diagrams/ch05-slacks.html}}
 
 The new value should be stable from 470 ps, but it can be late until 475 ps.
 
@@ -110,14 +98,9 @@ Setup compares an edge with the *next* edge, so T matters. Hold compares things 
 
 ## Exercises
 
-**1. Read the waveform.** The drawing shows the clock and the D input of the capturing flip-flop for another path. tsetup = 40 ps, thold = 45 ps. Not to scale. Find both slacks.
+**1. Read the waveform.** The drawing shows the clock and the D input of the capturing flip-flop for another path. tsetup = 40 ps, thold = 45 ps. Find both slacks.
 
-```text
-time (ps)     0             60                      730           800
-              |             |                       |             |
-CLK        ___~~~~~~~~~~~~~~~~~~~~________________________________~~~~~~~
-D          == old value ====XXXXXXXXXXXXXXXXXXXXXXXX= new value =========
-```
+{{#include diagrams/ch05-ex-slacks.html}}
 
 <details><summary>Solution</summary>
 

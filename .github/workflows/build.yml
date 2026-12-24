@@ -27,6 +27,12 @@ jobs:
           mkdir "$RUNNER_TEMP/mdbook"
           tar -xzf "$tarball" -C "$RUNNER_TEMP/mdbook"
           echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
+      - name: Check that the figures match their scripts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r diagrams/requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" diagrams/build.py
+          git diff --exit-code -- src/diagrams
       - name: Build
         run: mdbook build
       - name: Check the book

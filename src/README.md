@@ -37,7 +37,7 @@ About 5 hours: 20 minutes for each chapter, and the rest for the exercises. **Do
 | tsetup, thold | Setup time and hold time | 4 |
 | tskew | Capture clock arrival minus launch clock arrival | 6 |
 
-Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In drawings, `_` is low and `~` is high.
+Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. A vertical bar between them marks a change. A grey box means that the value may be changing. Thin dashed lines help you to compare times.
 
 ## How facts are labelled
 

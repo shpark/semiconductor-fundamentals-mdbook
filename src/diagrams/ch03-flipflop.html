@@ -1,0 +1,40 @@
+<figure class="diagram" style="--min:464px">
+<svg class="dia" viewBox="-94 -104 519 150" style="max-width:519px" role="img" aria-labelledby="ch03-flipflop-t ch03-flipflop-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ch03-flipflop-t">A flip-flop made from two latches</title>
+<desc id="ch03-flipflop-d">Input D goes to the first latch. Its output is the wire m, which goes to the second latch. The output of the second latch is Q. One clock wire, CLK, drives the enable input EN of both latches. The enable of the first latch has an inverting circle, so this latch is open while CLK = 0. The second latch is open while CLK = 1.</desc>
+<circle class="wave" stroke-linecap="round" cx="-5.4" cy="-18" r="5.4"/>
+<path class="wave" stroke-linecap="round" d="M -57.6 -54 L -28.8 -54 L -12.2 -54"/>
+<path fill="currentColor" stroke="none" d="M -2 -54 L -12.2 -49.7 L -12.2 -58.3 Z"/>
+<path class="wave" stroke-linecap="round" d="M 0 0 L 122.4 0 L 122.4 -72 L 0 -72 L 0 0"/>
+<path class="wave" stroke-linecap="round" d="M 0 -54 L -18 -54"/>
+<path class="wave" stroke-linecap="round" d="M -10.8 -18 L -18 -18"/>
+<path class="wave" stroke-linecap="round" d="M 122.4 -54 L 140.4 -54"/>
+<path class="wave" stroke-linecap="round" d="M 122.4 -54 L 176.4 -54 L 218.2 -54"/>
+<path fill="currentColor" stroke="none" d="M 228.4 -54 L 218.2 -49.7 L 218.2 -58.3 Z"/>
+<path class="wave" stroke-linecap="round" d="M 230.4 0 L 352.8 0 L 352.8 -72 L 230.4 -72 L 230.4 0"/>
+<path class="wave" stroke-linecap="round" d="M 352.8 -54 L 378 -54 L 391 -54"/>
+<path fill="currentColor" stroke="none" d="M 401.2 -54 L 391 -49.7 L 391 -58.3 Z"/>
+<path class="wave" stroke-linecap="round" d="M -57.6 28.8 L -43.2 28.8 L -28.8 28.8"/>
+<path class="wave" stroke-linecap="round" d="M -28.8 28.8 L -28.8 5.4 L -28.8 -18"/>
+<path class="wave" stroke-linecap="round" d="M -28.8 -18 L -23.4 -18 L -18 -18"/>
+<path class="wave" stroke-linecap="round" d="M -28.8 28.8 L 86.4 28.8 L 201.6 28.8"/>
+<path class="wave" stroke-linecap="round" d="M 201.6 28.8 L 201.6 5.4 L 201.6 -18"/>
+<path class="wave" stroke-linecap="round" d="M 201.6 -18 L 216 -18 L 230.4 -18"/>
+<text class="sig" x="-63" y="-49" text-anchor="end">D</text>
+<text x="5.4" y="-49" text-anchor="start">D</text>
+<text x="5.4" y="-13" text-anchor="start">EN</text>
+<text x="117" y="-49" text-anchor="end">Q</text>
+<text class="sig" x="61.2" y="-31" text-anchor="middle">first latch</text>
+<text class="sig" x="176.4" y="-61.6" text-anchor="middle">m</text>
+<text x="235.8" y="-49" text-anchor="start">D</text>
+<text x="235.8" y="-13" text-anchor="start">EN</text>
+<text x="347.4" y="-49" text-anchor="end">Q</text>
+<text class="sig" x="291.6" y="-31" text-anchor="middle">second latch</text>
+<text class="sig" x="408.6" y="-49" text-anchor="start">Q</text>
+<text x="61.2" y="-81.4" text-anchor="middle">open while CLK = 0</text>
+<text x="291.6" y="-81.4" text-anchor="middle">open while CLK = 1</text>
+<text class="sig" x="-63" y="33.8" text-anchor="end">CLK</text>
+<circle fill="currentColor" stroke="none" cx="-28.8" cy="28.8" r="3.9"/>
+</svg>
+<figcaption>The small circle at the first EN inverts the clock. So the two latches are never open together.</figcaption>
+</figure>

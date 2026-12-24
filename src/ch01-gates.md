@@ -15,17 +15,7 @@ Modern logic is **CMOS** (complementary metal-oxide-semiconductor). "Complementa
 
 Put one of each between supply and ground, and connect both controls to the same input:
 
-```text
-        supply                 input 0: PMOS on, NMOS off  -> output 1
-          |                    input 1: PMOS off, NMOS on  -> output 0
-   +---[PMOS]
-   |      |
-in-+      +------ out          This is an inverter, also called NOT.
-   |      |
-   +---[NMOS]
-          |
-        ground
-```
+{{#include diagrams/ch01-inverter.html}}
 
 In a steady state exactly one switch conducts. So the output is always tied firmly to 1 or to 0. That is why CMOS signals are clean.
 
@@ -33,19 +23,7 @@ In a steady state exactly one switch conducts. So the output is always tied firm
 
 Now use two NMOS switches **in series**, one after the other, and two PMOS switches **in parallel**, side by side.
 
-```text
-        supply      supply
-          |           |
-       [PMOS A]    [PMOS B]         one of them is enough to pull the output to 1
-          |           |
-          +-----+-----+------ out
-                |
-             [NMOS A]
-                |                   both are needed to pull the output to 0
-             [NMOS B]
-                |
-              ground
-```
+{{#include diagrams/ch01-nand.html}}
 
 | A | B | Path to ground | Path to supply | Output |
 |---|---|---|---|---|
@@ -108,14 +86,9 @@ Software that controls hardware directly is called **firmware**. It talks to har
 
 ## Exercises
 
-**1. Read the waveform.** A and B are the inputs of a NAND gate. One character is 20 ps. A is high from 100 to 400 ps, and B is high from 200 to 500 ps. (a) When is the output low, if the gate has no delay? (b) When is it low, if every output change comes 10 ps after its cause?
+**1. Read the waveform.** A and B are the inputs of a NAND gate. A is high from 100 to 400 ps, and B is high from 200 to 500 ps. (a) When is the output low, if the gate has no delay? (b) When is it low, if every output change comes 10 ps after its cause?
 
-```text
-time (ps)  0    100  200  300  400  500  600
-           |    |    |    |    |    |    |
-A          _____~~~~~~~~~~~~~~~__________
-B          __________~~~~~~~~~~~~~~~_____
-```
+{{#include diagrams/ch01-ex-nand.html}}
 
 <details><summary>Solution</summary>
 

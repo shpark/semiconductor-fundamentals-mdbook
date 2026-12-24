@@ -6,11 +6,7 @@
 
 The gates of chapter 1 forget. When the input changes, the output follows. To remember, a circuit must feed its output back to its own input.
 
-```text
-      +--->[ INV ]---+
-      |              |          Left wire 1 -> right wire 0 -> left wire 1 ...
-      +---[ INV ]<---+          The loop confirms itself for as long as it has power.
-```
+{{#include diagrams/ch03-loop.html}}
 
 This loop has two stable states: left = 1, or left = 0. That is one bit. What is missing is a door to put a new value in.
 
@@ -29,12 +25,9 @@ A latch reacts to a **level**. If D changes three times while the door is open, 
 
 Often we want exactly one decision per clock cycle. Take two latches with opposite doors:
 
-```text
-            open while CLK = 0            open while CLK = 1
-  D ------->[ first latch  ]---- m ------>[ second latch ]-------> Q
-```
+{{#include diagrams/ch03-flipflop.html}}
 
-- While CLK is 0, the first latch follows D. The second is closed, so Q is steady.
+- While CLK is 0, the first latch follows D, and its output m follows too. The second is closed, so Q is steady.
 - When CLK rises, the first latch closes and keeps the last D. The second opens and shows it at Q.
 - While CLK is 1, changes at D are stopped at the first door.
 
@@ -44,16 +37,9 @@ CLK is the **clock**: a signal that switches between 0 and 1 at a steady rhythm.
 
 ## Worked example: one waveform, two readings
 
-One character is 1 ns. Q starts at 0. We ignore all delays in this example, so that only the *rule* is visible.
+Q starts at 0. We ignore all delays in this example, so that only the *rule* is visible.
 
-```text
-time (ns)  0         10        20        30        40        50        60
-           |         |         |         |         |         |         |
-CLK / EN   __________~~~~~~~~~~__________~~~~~~~~~~__________~~~~~~~~~~
-D          ______________~~~_________~~~~~~~~~~~~~~~~~~________________
-Q latch    ______________~~~_____________~~~~~~~~~~~~~~~~~~~~__________
-Q flop     ______________________________~~~~~~~~~~~~~~~~~~~~__________
-```
+{{#include diagrams/ch03-latch-vs-flop.html}}
 
 D is high from 14 to 17 ns and from 26 to 44 ns.
 
@@ -99,12 +85,7 @@ A **register** in hardware is a group of flip-flops with the same clock. A 32-bi
 
 **1. Read the waveform.** D is high from 8 to 13, from 18 to 35, and from 55 ns onwards. Ignore delays. Q starts at 0. Give all changes of Q for (a) a latch that is transparent while CLK is 1, and (b) a rising-edge flip-flop.
 
-```text
-time (ns)  0         10        20        30        40        50        60
-           |         |         |         |         |         |         |
-CLK / EN   __________~~~~~~~~~~__________~~~~~~~~~~__________~~~~~~~~~~
-D          ________~~~~~_____~~~~~~~~~~~~~~~~~____________________~~~~~
-```
+{{#include diagrams/ch03-ex-question.html}}
 
 <details><summary>Solution</summary>
 
@@ -112,12 +93,7 @@ D          ________~~~~~_____~~~~~~~~~~~~~~~~~____________________~~~~~
 
 (b) Flip-flop. Look only at the edges. At 10, D = 1. At 30, D = 1. At 50, D = 0. **Q rises at 10 and falls at 50.**
 
-```text
-time (ns)  0         10        20        30        40        50        60
-           |         |         |         |         |         |         |
-Q latch    __________~~~_____~~~~~~~~~~~~~~~~~____________________~~~~~
-Q flop     __________~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~__________
-```
+{{#include diagrams/ch03-ex-answer.html}}
 
 </details>
 

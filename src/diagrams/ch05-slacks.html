@@ -1,0 +1,59 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 212" role="img" aria-labelledby="ch05-slacks-t ch05-slacks-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ch05-slacks-t">Worked example: setup and hold at FF B</title>
+<desc id="ch05-slacks-d">CLK rises at 0 and 500 ps. D of FF B holds the old value until 35 ps, may change from 35 to 475 ps, and holds the new value from 475 ps. Hold needs the old value from 0 to 28 ps, so there are 7 ps to spare. Setup needs the new value from 470 to 500 ps, so the data is 5 ps too late.</desc>
+<line class="guide" x1="560.0" y1="168" x2="560.0" y2="196"/>
+<line class="guide" x1="560.0" y1="31" x2="560.0" y2="129"/>
+<line class="guide" x1="515.0" y1="31" x2="515.0" y2="196"/>
+<line class="guide" x1="335.0" y1="31" x2="335.0" y2="196"/>
+<line class="guide" x1="290.0" y1="31" x2="290.0" y2="196"/>
+<line class="guide" x1="660.0" y1="31" x2="660.0" y2="168"/>
+<line class="guide" x1="170.0" y1="31" x2="170.0" y2="168"/>
+<rect class="band setup" x="515.0" y="95" width="145.0" height="34"/>
+<rect class="band hold" x="170.0" y="95" width="120.0" height="34"/>
+<text class="dim" x="108" y="18" text-anchor="end">time (ps)</text>
+<text class="num" x="170.0" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="170.0" y1="24" x2="170.0" y2="31"/>
+<text class="num" x="290.0" y="18" text-anchor="middle">28</text>
+<line class="axis" x1="290.0" y1="24" x2="290.0" y2="31"/>
+<text class="num" x="335.0" y="18" text-anchor="middle">35</text>
+<line class="axis" x1="335.0" y1="24" x2="335.0" y2="31"/>
+<text class="num" x="515.0" y="18" text-anchor="middle">470</text>
+<line class="axis" x1="515.0" y1="24" x2="515.0" y2="31"/>
+<text class="num" x="560.0" y="18" text-anchor="middle">475</text>
+<line class="axis" x1="560.0" y1="24" x2="560.0" y2="31"/>
+<text class="num" x="660.0" y="18" text-anchor="middle">500</text>
+<line class="axis" x1="660.0" y1="24" x2="660.0" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="750.0" y2="31"/>
+<text class="sig" x="108" y="57.0" text-anchor="end">CLK</text>
+<path class="wave" d="M120.0 64H170.0V40H424.0V64H660.0V40H750.0"/>
+<text class="sig" x="108" y="117.0" text-anchor="end">D of FF B</text>
+<line class="wave" x1="120.0" y1="100" x2="335.0" y2="100"/>
+<line class="wave" x1="120.0" y1="124" x2="335.0" y2="124"/>
+<rect class="changing" x="335.0" y="100" width="225.0" height="24"/>
+<line class="wave" x1="335.0" y1="100" x2="335.0" y2="124"/>
+<line class="wave" x1="560.0" y1="100" x2="750.0" y2="100"/>
+<line class="wave" x1="560.0" y1="124" x2="750.0" y2="124"/>
+<line class="wave" x1="560.0" y1="100" x2="560.0" y2="124"/>
+<text class="val" x="425.0" y="117.0" text-anchor="middle">may be changing</text>
+<text class="val" x="252.5" y="117.0" text-anchor="middle">old value</text>
+<text class="val" x="705.0" y="117.0" text-anchor="middle">new value</text>
+<line class="hold" x1="170.0" y1="168" x2="290.0" y2="168"/>
+<line class="hold" x1="170.0" y1="163" x2="170.0" y2="173"/>
+<line class="hold" x1="290.0" y1="163" x2="290.0" y2="173"/>
+<text class="hold" x="230.0" y="160" text-anchor="middle">hold 28 ps</text>
+<line class="setup" x1="515.0" y1="168" x2="660.0" y2="168"/>
+<line class="setup" x1="515.0" y1="163" x2="515.0" y2="173"/>
+<line class="setup" x1="660.0" y1="163" x2="660.0" y2="173"/>
+<text class="setup" x="587.5" y="160" text-anchor="middle">setup 30 ps</text>
+<line class="dimline" x1="290.0" y1="196" x2="335.0" y2="196"/>
+<line class="dimline" x1="290.0" y1="191" x2="290.0" y2="201"/>
+<line class="dimline" x1="335.0" y1="191" x2="335.0" y2="201"/>
+<text class="dimline" x="343.0" y="201" text-anchor="start">7 ps to spare</text>
+<line class="bad" x1="515.0" y1="196" x2="560.0" y2="196"/>
+<line class="bad" x1="515.0" y1="191" x2="515.0" y2="201"/>
+<line class="bad" x1="560.0" y1="191" x2="560.0" y2="201"/>
+<text class="bad" x="568.0" y="201" text-anchor="start">5 ps too late</text>
+</svg>
+<figcaption>Not to scale; use the times. Grey: the value may be changing. Shaded: where D must be stable.</figcaption>
+</figure>

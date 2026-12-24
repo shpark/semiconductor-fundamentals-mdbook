@@ -1,0 +1,47 @@
+<figure class="diagram" style="--min:604px">
+<svg class="dia" viewBox="-8 -116 675 150" style="max-width:675px" role="img" aria-labelledby="ch07-buffer-t ch07-buffer-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ch07-buffer-t">Two possible positions for one added buffer</title>
+<desc id="ch07-buffer-d">Output Q of flip-flop A splits into a long route and a short route. Both end at one last gate, and the output of this gate goes to input D of flip-flop B. Position 1 is in the short route only, before the two routes meet. Position 2 is after the gate where the routes meet, so both routes pass through it.</desc>
+<path class="wave" stroke-linecap="round" d="M 0 0 L 72 0 L 72 -72 L 0 -72 L 0 0"/>
+<path class="wave" stroke-linecap="round" d="M 0 -24.3 L 12.6 -18 L 0 -11.7"/>
+<path class="wave" stroke-linecap="round" d="M 72 -54 L 86.4 -54 L 100.8 -54"/>
+<path class="wave" stroke-linecap="round" d="M 100.8 -54 L 100.8 -72 L 100.8 -90"/>
+<path class="wave" stroke-linecap="round" d="M 100.8 -90 L 113.4 -90 L 126 -90"/>
+<path class="wave" stroke-linecap="round" d="M 126 -72 L 367.2 -72 L 367.2 -108 L 126 -108 L 126 -72"/>
+<path class="wave" stroke-linecap="round" d="M 367.2 -90 L 381.6 -90 L 396 -90"/>
+<path class="wave" stroke-linecap="round" d="M 396 -90 L 396 -77.4 L 396 -64.8"/>
+<path class="wave" stroke-linecap="round" d="M 396 -64.8 L 406.8 -64.8 L 405.4 -64.8"/>
+<path fill="currentColor" stroke="none" d="M 415.6 -64.8 L 405.4 -60.5 L 405.4 -69.1 Z"/>
+<path class="wave" stroke-linecap="round" d="M 417.6 -32.4 L 468 -32.4 L 468 -75.6 L 417.6 -75.6 L 417.6 -32.4"/>
+<path class="wave" stroke-linecap="round" d="M 586.8 0 L 658.8 0 L 658.8 -72 L 586.8 -72 L 586.8 0"/>
+<path class="wave" stroke-linecap="round" d="M 586.8 -24.3 L 599.4 -18 L 586.8 -11.7"/>
+<path class="wave" stroke-linecap="round" d="M 100.8 -54 L 100.8 -36 L 100.8 -18"/>
+<path class="wave" stroke-linecap="round" d="M 100.8 -18 L 113.4 -18 L 126 -18"/>
+<path class="wave" stroke-linecap="round" d="M 126 0 L 280.8 0 L 280.8 -36 L 126 -36 L 126 0"/>
+<path class="wave" stroke-linecap="round" d="M 280.8 -18 L 288 -18 L 295.2 -18"/>
+<path class="wave" stroke-linecap="round" stroke-dasharray="5 5" d="M 295.2 -18 L 319.5 -18 M 342.9 -18 L 367.2 -18"/>
+<path class="wave" stroke-linecap="round" stroke-dasharray="5 5" d="M 319.5 -36 L 342.9 -18 L 319.5 0 L 319.5 -36"/>
+<path class="wave" stroke-linecap="round" d="M 367.2 -18 L 381.6 -18 L 396 -18"/>
+<path class="wave" stroke-linecap="round" d="M 396 -18 L 396 -30.6 L 396 -43.2"/>
+<path class="wave" stroke-linecap="round" d="M 396 -43.2 L 406.8 -43.2 L 405.4 -43.2"/>
+<path fill="currentColor" stroke="none" d="M 415.6 -43.2 L 405.4 -38.9 L 405.4 -47.5 Z"/>
+<path class="wave" stroke-linecap="round" d="M 468 -54 L 478.8 -54 L 489.6 -54"/>
+<path class="wave" stroke-linecap="round" stroke-dasharray="5 5" d="M 489.6 -54 L 513.9 -54 M 537.3 -54 L 561.6 -54"/>
+<path class="wave" stroke-linecap="round" stroke-dasharray="5 5" d="M 513.9 -72 L 537.3 -54 L 513.9 -36 L 513.9 -72"/>
+<path class="wave" stroke-linecap="round" d="M 561.6 -54 L 574.2 -54 L 574.6 -54"/>
+<path fill="currentColor" stroke="none" d="M 584.8 -54 L 574.6 -49.7 L 574.6 -58.3 Z"/>
+<text x="5.4" y="-49" text-anchor="start">D</text>
+<text x="66.6" y="-49" text-anchor="end">Q</text>
+<text class="sig" x="39.6" y="-13" text-anchor="middle">FF A</text>
+<text x="246.6" y="-85" text-anchor="middle">long route (slowest)</text>
+<text x="442.8" y="-49" text-anchor="middle">gate</text>
+<text x="592.2" y="-49" text-anchor="start">D</text>
+<text x="653.4" y="-49" text-anchor="end">Q</text>
+<text class="sig" x="626.4" y="-13" text-anchor="middle">FF B</text>
+<text x="203.4" y="-13" text-anchor="middle">short route (fastest)</text>
+<text class="sig" x="331.2" y="21.2" text-anchor="middle">position 1</text>
+<text class="sig" x="525.6" y="-14.8" text-anchor="middle">position 2</text>
+<circle fill="currentColor" stroke="none" cx="100.8" cy="-54" r="3.9"/>
+</svg>
+<figcaption>The dashed triangles are the two possible places. Only one buffer is added: at position 1, in the short route only, or at position 2, where both routes pass. The clock wires are not drawn.</figcaption>
+</figure>

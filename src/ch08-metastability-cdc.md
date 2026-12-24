@@ -6,7 +6,7 @@
 
 Until now, data came from a flip-flop with the same clock, so we could calculate its arrival. A person who presses a button does not wait for a clock edge. Sooner or later, the change falls into the forbidden window of chapter 4. No calculation can prevent it.
 
-All flip-flops that share a clock, or have clocks with a known relation, form a **clock domain**. A signal that goes from one domain to an unrelated one makes a **clock domain crossing (CDC)**. Buttons, sensors and other chips with their own clock are all outside your domain. A signal with no fixed relation to your clock is called **asynchronous**.
+All flip-flops that share a clock, or have clocks with a known relation, form a **clock domain**. A signal that goes from one domain to an unrelated one makes a **clock domain crossing (CDC)**. Buttons, sensors and other chips with their own clock are all outside your domain. Their signals are **asynchronous**: they have no fixed relation to your clock.
 
 ## Balanced on a hilltop
 
@@ -14,13 +14,7 @@ The storage loop of chapter 3 has two stable states, like a ball in one of two v
 
 This condition is called **metastability**. While it lasts, Q may have a voltage in the middle, or change late. Two gates that read this Q may even disagree about its value.
 
-```text
-CLK        _____~~~~~~~~~~~~~~~__________
-D          ____~~~~~~~~~~~~~~~~~~~~~~~~~~     changes inside the window
-Q normal   ______~~~~~~~~~~~~~~~~~~~~~~~~     new value, on time
-Q late     ______????????~~~~~~~~~~~~~~~~     undecided for a while, then 1
-Q late     ______????????________________     undecided for a while, then 0
-```
+{{#include diagrams/ch08-undecided.html}}
 
 Both final values are acceptable for a button: this edge or the next one, it does not matter. The danger is the *undecided time*.
 
@@ -28,13 +22,7 @@ Both final values are acceptable for a button: this edge or the next one, it doe
 
 We cannot prevent metastability. We can **wait**. The chance that the loop is still undecided falls very quickly with time. So let one flip-flop take the risk, and let a second one look at the result a full cycle later.
 
-```text
-                  +------+   s1   +------+   s2
- async input ---->| FF 1 |------->| FF 2 |-------> rest of the logic
-                  +------+        +------+
-                     |               |
- clock --------------+---------------+         nothing else may use s1
-```
+{{#include diagrams/ch08-synchronizer.html}}
 
 This is the **two-flip-flop synchronizer**. It makes failure rare. It does not make it impossible. The price is a delay of one to two cycles, and it is not always the same number.
 
@@ -102,16 +90,9 @@ The usual solution: let reset begin immediately, but pass its *release* through 
 
 ## Exercises
 
-**1. Read the waveform.** A 3-bit counter goes from 3 (binary 011) to 4 (binary 100). The three wires have slightly different delays. One character is 1 ps. An unrelated clock captures all three bits at 106 ps, marked with `^`. Ignore setup and hold.
+**1. Read the waveform.** A 3-bit counter goes from 3 (binary 011) to 4 (binary 100). The three wires have slightly different delays. An unrelated clock captures all three bits at 106 ps, marked with a dashed line. Ignore setup and hold.
 
-```text
-time (ps)   95   100 104  109
-            |    |   |    |
-bit 2       _____~~~~~~~~~~~~~~~
-bit 1       ~~~~~~~~~___________
-bit 0       ~~~~~~~~~~~~~~______
-                       ^
-```
+{{#include diagrams/ch08-ex-counter.html}}
 
 (a) Which number is captured? (b) In Gray code, 3 is 010 and 4 is 110. Which numbers could be captured?
 

@@ -26,13 +26,7 @@ A hold violation in a finished chip is serious. There is usually no setting that
 
 Return to the +10 ps case of chapter 6: setup slack +5 ps, hold slack -3 ps. Add a buffer with 5 ps minimum and 9 ps maximum delay (illustrative).
 
-```text
-            +------------- long route -------------+
- FF A  -----+                                      +---(2)---> D of FF B
-            +---(1)------- short route ------------+
-
- (1) buffer in the short route only       (2) buffer where both routes pass
-```
+{{#include diagrams/ch07-buffer.html}}
 
 *Position 1.* The fastest delay rises by 5 ps. The slowest route does not contain the buffer.
 
@@ -90,14 +84,9 @@ Stay within the limits in the data sheet when you change voltage or frequency.
 
 ## Exercises
 
-**1. Read the waveform.** tsetup = 30 ps, thold = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it? Not to scale; use the times.
+**1. Read the waveform.** tsetup = 30 ps, thold = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it?
 
-```text
-time (ps)     0         32                    540   560
-              |         |                     |     |
-CLK         __~~~~~~~~~~~~~~~~~~____________________~~~~~~~~
-D of FF B   = old value XXXXXXXXXXXXXXXXXXXXXX= new value ==
-```
+{{#include diagrams/ch07-ex-setup.html}}
 
 <details><summary>Solution</summary>
 

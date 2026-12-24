@@ -14,15 +14,7 @@ Between them, the output may change, perhaps more than once. The two moments hav
 - **Contamination delay** (tcd): the *minimum* time before the output may *start* to change.
 - **Propagation delay** (tpd): the *maximum* time until the output has *settled*.
 
-```text
-input    ______~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-               |
-output   = old value ===XXXXXXXXXXX= new value ==
-               |<- tcd->|          |
-               |<------ tpd ------>|
-
-XXXX = may be changing; do not trust it
-```
+{{#include diagrams/ch02-two-delays.html}}
 
 Why keep both? They answer two opposite fears. "Is the new value there *yet*?" needs the maximum. "Is the old value *still* there?" needs the minimum. Chapter 5 turns these fears into two checks.
 
@@ -57,11 +49,7 @@ An **XOR** outputs 1 when its two inputs are different.
 
 Signal A goes to an XOR directly, and also through two inverters.
 
-```text
- A ----+-------------------------->[     ]
-       |                           [ XOR ]----> Y
-       +-->[ INV ]-->[ INV ]------>[     ]
-```
+{{#include diagrams/ch02-reconvergent.html}}
 
 Two inversions cancel, so both XOR inputs carry the same value. Y should always be 0. But look at the times.
 
@@ -108,14 +96,9 @@ So glitches are normal. The answer is not to remove them. It is to **look at the
 
 ## Exercises
 
-**1. Read the waveform.** The input changes once, at 0 ps. The output is drawn from one measurement. Not to scale; use the times.
+**1. Read the waveform.** The input changes once, at 0 ps. The output is drawn from one measurement.
 
-```text
-time (ps)       0        18     25     33          47
-                |        |      |      |           |
-input     ______~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-output    _______________~~~~~~~_______~~~~~~~~~~~~_________
-```
+{{#include diagrams/ch02-ex-glitches.html}}
 
 (a) When does the output first change, and when has it settled? (b) How many times does it change? (c) May you write "contamination delay = 18 ps, propagation delay = 47 ps" into a data sheet?
 

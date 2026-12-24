@@ -1,0 +1,107 @@
+"""Timing diagrams as theme-aware inline SVG. Python standard library only.
+
+All positions come from real edge times. `scale` maps time to x: a list of
+(time, x) knots, linear between them, so a long quiet interval can be made short.
+Say "not to scale" in the caption when the knots are not on one straight line.
+"""
+from html import escape
+
+LEFT, ROW, GAP, AMP = 120, 34, 26, 24      # label column, row height, gap, signal swing
+
+
+class Wave:
+    def __init__(self, name, title, desc, scale, unit="ps", ticks=None, width=760, axis="time"):
+        assert all(a[0] < b[0] and a[1] < b[1] for a, b in zip(scale, scale[1:])), "scale must increase"
+        self.name, self.title, self.desc, self.scale = name, title, desc, scale
+        self.width, self.unit, self.o, self.y = width, unit, [], 14
+        self.rows, self.t0, self.t1 = {}, scale[0][0], scale[-1][0]
+        if ticks:
+            self.y = 40
+            self.text(LEFT - 12, 18, f"{axis} ({unit})", "end", "dim")
+            for t in ticks:
+                t, lab = t if isinstance(t, tuple) else (t, f"{t:,}")
+                self.text(self.x(t), 18, lab, "middle", "num")
+                self.line(self.x(t), 24, self.x(t), 31, "axis")
+            self.line(LEFT, 31, self.x(self.t1), 31, "axis")
+
+    def x(self, t):
+        assert self.t0 <= t <= self.t1, f"{self.name}: time {t} is outside the scale"
+        for (a, p), (b, q) in zip(self.scale, self.scale[1:]):
+            if t <= b:
+                return round(LEFT + p + (t - a) * (q - p) / (b - a), 1)
+
+    # primitives
+    def line(self, x1, y1, x2, y2, cls):
+        self.o.append(f'<line class="{cls}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
+
+    def text(self, x, y, s, anchor="middle", cls=""):
+        self.o.append(f'<text class="{cls}" x="{x}" y="{y}" text-anchor="{anchor}">{escape(s)}</text>')
+
+    def _row(self, label):
+        y = self.y
+        self.rows[label] = y
+        self.text(LEFT - 12, y + AMP / 2 + 5, label, "end", "sig")
+        self.y += ROW + GAP
+        return y
+
+    # rows
+    def bit(self, label, start, changes, cls="wave"):
+        """changes: times at which the signal flips; start: 0 or 1."""
+        y, v = self._row(label), start
+        lev = lambda v: y if v else y + AMP
+        d = f"M{self.x(self.t0)} {lev(v)}"
+        for t in changes:
+            v = 1 - v
+            d += f"H{self.x(t)}V{lev(v)}"
+        self.o.append(f'<path class="{cls}" d="{d}H{self.x(self.t1)}"/>')
+
+    def bus(self, label, parts):
+        """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided)."""
+        y = self._row(label)
+        for a, b, kind, s in parts:
+            xa, xb = self.x(a), self.x(b)
+            if kind == "stable":
+                self.line(xa, y, xb, y, "wave"); self.line(xa, y + AMP, xb, y + AMP, "wave")
+            else:
+                self.o.append(f'<rect class="{kind}" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
+            if s:
+                self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "val")
+            if a > self.t0:
+                self.line(xa, y, xa, y + AMP, "wave")
+
+    # annotations
+    def guide(self, t, cls="guide"):
+        """Vertical dashed line through all rows drawn so far."""
+        self.o.insert(0, f'<line class="{cls}" x1="{self.x(t)}" y1="31" x2="{self.x(t)}" y2="{self.y - GAP + 2}"/>')
+
+    def band(self, label, a, b, cls):
+        """Tinted interval behind one row. cls: 'setup', 'hold', 'bad' or 'good'."""
+        y = self.rows[label]
+        self.o.insert(0, f'<rect class="band {cls}" x="{self.x(a)}" y="{y - 5}" width="{round(self.x(b) - self.x(a), 1)}" height="{AMP + 10}"/>')
+
+    def span(self, a, b, s, cls="dimline", side=None):
+        """Dimension line with end bars in its own strip below the last row. side: None, 'left' or 'right'."""
+        y, xa, xb = self.y - 4, self.x(a), self.x(b)
+        self.line(xa, y, xb, y, cls)
+        for v in (xa, xb):
+            self.line(v, y - 5, v, y + 5, cls)
+        if side == "right":
+            self.text(xb + 8, y + 5, s, "start", cls)
+        elif side == "left":
+            self.text(xa - 8, y + 5, s, "end", cls)
+        else:
+            self.text(round((xa + xb) / 2, 1), y - 8, s, "middle", cls)
+
+    def strip(self, h=26):
+        """Move down, to make room for the next span or note."""
+        self.y += h
+
+    def note(self, t, s, anchor="middle", cls="note"):
+        self.text(self.x(t), self.y, s, anchor, cls)
+        self.y += 20
+
+    def svg(self):
+        h = round(self.y + 4)
+        body = "\n".join(self.o)
+        return (f'<svg class="dia" viewBox="0 0 {self.width} {h}" role="img" aria-labelledby="{self.name}-t {self.name}-d" xmlns="http://www.w3.org/2000/svg">\n'
+                f'<title id="{self.name}-t">{escape(self.title)}</title>\n<desc id="{self.name}-d">{escape(self.desc)}</desc>\n{body}\n</svg>\n')

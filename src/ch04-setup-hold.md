@@ -17,20 +17,7 @@ In return it makes a **promise** about its output:
 
 These are the contamination and propagation delay of chapter 2, with the *clock edge* as the starting point, not D.
 
-```text
-                 tsetup      thold
-               |<------->|<------->|
- D     XXXXXXXX= must be stable ===XXXXXXXXXXXXXXXXXX
-                         |
- CLK   __________________~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                         |
- Q     = old value ==============XXXXXXXXXX= new value
-                         |<----->|         |
-                          tcq_min          |
-                         |<---- tcq_max -->|
-
-XXXX = may change
-```
+{{#include diagrams/ch04-window.html}}
 
 This book calls the interval from setup to hold the **forbidden window** for changes at D. *That is a teaching label.*
 
@@ -89,14 +76,9 @@ Separate chips on a board have the same needs. A temperature sensor may be conne
 
 ## Exercises
 
-**1. Read the waveform.** The flip-flop of the worked example gets clock edges at 1,000, 1,500 and 2,000 ps. D starts as value V0 and changes three times. Not to scale; use the times. For each edge, say whether setup and hold are met and what is captured.
+**1. Read the waveform.** The flip-flop of the worked example gets clock edges at 1,000, 1,500 and 2,000 ps. D starts as value V0 and changes three times. For each edge, say whether setup and hold are met and what is captured.
 
-```text
-D       == V0 ====X===== V1 ==========X== V2 ==============X== V3 =====
-                  955                 1480                 2060
-CLK     _______________~~~~~~~__________~~~~~~~~______~~~~~~~~~~_______
-                       1000             1500          2000
-```
+{{#include diagrams/ch04-ex-edges.html}}
 
 <details><summary>Solution</summary>
 

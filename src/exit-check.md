@@ -46,14 +46,9 @@ Setup compares the slowest data with the **next** edge, and a longer period move
 
 ## 5
 
-*Not to scale. tsetup = 25 ps, thold = 30 ps, no skew. Is this path correct?*
+*tsetup = 25 ps, thold = 30 ps, no skew. Is this path correct?*
 
-```text
-time (ps)     0       22                      370   400
-              |       |                       |     |
-CLK         __~~~~~~~~~~~~~~~~~~____________________~~~~~~~~
-D           = old ====XXXXXXXXXXXXXXXXXXXXXXXX= new value ==
-```
+{{#include diagrams/exit-hold.html}}
 
 <details><summary>Answer</summary>
 
