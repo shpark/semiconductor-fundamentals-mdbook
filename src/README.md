@@ -2,6 +2,8 @@
 
 *From Transistors and Timing to Signal Integrity and Silicon Characterization*
 
+> **Please note:** this book was written by AI models and checked by other AI models. No human expert has reviewed it yet. Check important facts against your own documents before you rely on them.
+
 Thirty new chips lie on a table. Twenty-nine pass every test. One fails, but only when it is cold. Is it broken? Is it slow? Is the board to blame, or the test, or one line of software?
 
 This book teaches what you need to answer such questions. It begins with a single logic gate, and explains time, transistors, manufacturing differences, noise, clocks, power and fast signals. It ends in the laboratory, with one failing part and a report that you write yourself.

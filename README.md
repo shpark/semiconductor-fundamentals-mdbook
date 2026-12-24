@@ -6,9 +6,9 @@ A book for people who test real chips, or work with those who do. It starts with
 
 You need basic arithmetic, but no programming or electronics experience. The book has 57 chapters with exercises and worked solutions, five interactive experiments, an exit check and a glossary.
 
-Live: https://digital-logic-and-timing.pages.dev (at the time of the expansion, this site still showed the earlier nine-chapter edition, *Digital Logic and Timing Fundamentals*)
+Live: https://semiconductor-fundamentals.pages.dev (the old address, https://digital-logic-and-timing.pages.dev, redirects there)
 
-**Status:** written by AI models. Not yet reviewed by a human. The expansion (chapters 10 to 57) was written without a build, a browser or web access.
+**Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. Still open: a scripted recalculation of the numbers in chapters 10 to 57, and opening the sources in `references.md`. The first page of the book tells readers that no expert has reviewed it.
 
 **All numbers are illustrative.** They are chosen for easy arithmetic and do not describe a real process, cell library or product. All validation cases are invented.
 
@@ -50,7 +50,7 @@ node tools/check-experiment.mjs
 
 ## Deploy
 
-The site is the Cloudflare Pages project `digital-logic-and-timing`. Run the checks first, then:
+The site is the Cloudflare Pages project `semiconductor-fundamentals`. Run the checks first, then:
 
 ```sh
 mdbook build && wrangler pages deploy --branch main
