@@ -48,7 +48,7 @@ All figures are inline SVG and follow the light or dark theme (`theme/diagrams.c
 
 Formulas are LaTeX: `$...$` in a sentence, and `$$...$$` in its own paragraph. `tools/math.mjs` turns them into MathML during the build, so readers need no script and no internet. It uses [Temml](https://temml.org/) 0.14.1 (MIT licence), stored in `tools/vendor/temml/`. A LaTeX mistake stops the build. Write `\$` for a dollar sign.
 
-Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts. Keep step-by-step sums with aligned columns, reports and logs as plain text. Under a root sign or in brackets, write `L / C` and not a tall fraction: some fonts cannot stretch the signs.
+Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts, and for worked calculations. Write several steps with `aligned`, lined up at the equals sign, one step per line. Put values that are only listed into a table. Keep reports, logs, program output, code and bit patterns as plain text. Under a root sign or in brackets, write `L / C` and not a tall fraction: some fonts cannot stretch the signs.
 
 ## Check
 

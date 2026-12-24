@@ -46,13 +46,15 @@ Here $x$ is only a short name for the exponent. $T$ is absolute temperature, $k 
 
 *Illustrative numbers.* $E_{\text{a}}$ = 0.7 eV. Use at 55 °C (328 K), stress at 125 °C (398 K).
 
-```text
-1 / 328  =  0.003049       1 / 398  =  0.002513
-difference                 =  0.000536
-Ea / k   =  0.7 / 0.0000862 =  8,121
-product                    =  4.35
-AF       =  2.718 ^ 4.35   =  about 78
-```
+$$
+\begin{aligned}
+\frac{1}{328} - \frac{1}{398} &= 0.003049 - 0.002513 \\
+&= 0.000536 \\[4pt]
+\frac{E_{\text{a}}}{k} &= \frac{0.7}{0.0000862} = 8{,}121 \\[4pt]
+x &= 8{,}121 \times 0.000536 = 4.35 \\[4pt]
+\text{AF} &= 2.718^{4.35} \approx 78
+\end{aligned}
+$$
 
 1,000 hours of stress correspond to 78,000 hours of use, almost 9 years.
 
@@ -64,9 +66,9 @@ What if $E_{\text{a}}$ is really 0.5 eV? The product is 5,800 x 0.000536 = 3.11,
 
 If the slowest path becomes 3 % slower over ten years, this must be in the guardband on day one. With a path of 475 ps:
 
-```text
-475 x 0.03  =  14 ps less setup slack
-```
+$$
+475\ \text{ps} \times 0.03 \approx 14\ \text{ps less setup slack}
+$$
 
 Hold can suffer too. If one clock branch ages more than the other, because it was stopped at a constant level for years, the *skew* changes. So "aging only makes things slower, therefore hold is safe" is not always true.
 
