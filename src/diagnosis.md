@@ -98,11 +98,11 @@ The chip temperature is controlled and equal. But the voltage is 7 mV lower.
 
 **Symptom.** A link has an error every 20 minutes on average. An engineer changes the driver setting. For the next hour, no error. "Fixed."
 
-**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about 1 / 2.718³ = 5 %. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
+**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %, where $e$ = 2.718. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
 
-```text
-1 - 0.95^10  =  1 - 0.60  =  40 %
-```
+$$
+1 - 0.95^{10} = 1 - 0.60 = 40\ \%
+$$
 
 So "success" with one of ten settings is no surprise at all.
 
@@ -146,7 +146,7 @@ The errors follow **board 2**, for both chips. It does not follow that board 2 i
 
 </details>
 
-**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? (1 / 2.718³ = 5 %, 1 / 2.718^4.6 = 1 %.)
+**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? ($1 / e^3$ = 5 %, $1 / e^{4.6}$ = 1 %.)
 
 <details><summary>Solution</summary>
 

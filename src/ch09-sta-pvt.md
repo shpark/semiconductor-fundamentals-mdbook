@@ -4,7 +4,7 @@
 
 ## Why not simulate everything?
 
-A simulation shows what happens for *one* set of input values. The slowest path of an adder may need one special pair of numbers. With two 32-bit inputs there are 2^64 pairs, so nobody can try them all.
+A simulation shows what happens for *one* set of input values. The slowest path of an adder may need one special pair of numbers. With two 32-bit inputs there are $2^{64}$ pairs, so nobody can try them all.
 
 **Static timing analysis (STA)** takes another way. It does not use input values. It adds the delays along every path between flip-flops, takes the maximum and the minimum, and calculates the two slacks of chapters 5 and 6. "Static" means that nothing is run.
 
@@ -115,7 +115,7 @@ Repair: at least 8 ps of additional *minimum* delay in this path, for example an
 
 </details>
 
-**2. Calculate two corners.** Take the path of chapter 6 with +10 ps skew: T = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28. In the slow corner, multiply clock-to-Q and logic delays by 1.1. In the fast corner, multiply them by 0.8. Keep setup, hold and skew constant (a simplification; real ones change too). Find the setup slack in the slow corner and the hold slack in the fast corner.
+**2. Calculate two corners.** Take the path of chapter 6 with +10 ps skew: $T$ = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28. In the slow corner, multiply clock-to-Q and logic delays by 1.1. In the fast corner, multiply them by 0.8. Keep setup, hold and skew constant (a simplification; real ones change too). Find the setup slack in the slow corner and the hold slack in the fast corner.
 
 <details><summary>Solution</summary>
 
@@ -131,7 +131,7 @@ With the normal values the slacks were +5 and -3 ps. Each check has its own dang
 
 </details>
 
-**3. Diagnose.** A path has tcq_max = 50 and tlogic_max = 620 ps, with T = 500, tsetup = 30 and no skew or uncertainty. The designer marked it as a multicycle path with two cycles, and the report is clean. The product sometimes calculates wrong sums, but only in one operating mode. Calculate the slack with two cycles and with one. What do you suspect, and what do you ask?
+**3. Diagnose.** A path has $t_{\text{cq,max}}$ = 50 and $t_{\text{logic,max}}$ = 620 ps, with $T$ = 500, $t_{\text{setup}}$ = 30 and no skew or uncertainty. The designer marked it as a multicycle path with two cycles, and the report is clean. The product sometimes calculates wrong sums, but only in one operating mode. Calculate the slack with two cycles and with one. What do you suspect, and what do you ask?
 
 <details><summary>Solution</summary>
 

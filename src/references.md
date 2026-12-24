@@ -35,7 +35,7 @@ These statements vary most between processes, or are rules of thumb. Check them 
 - One set of minimum and maximum delays, except where a chapter says otherwise.
 - Setup and hold time as two fixed numbers. In real cells they depend on each other and on the shape of the edges.
 - The RC delay formula, with one resistance and one capacitance.
-- The MTBF formula, with constant values for tau and Tw.
+- The MTBF formula, with constant values for $\tau$ and $T_{\text{w}}$.
 - One speed factor for NMOS and one for PMOS, equal for all gates.
 - The square law of the transistor, and one threshold for each transistor.
 - Bell curves and independence in all statistics.

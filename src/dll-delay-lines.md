@@ -15,7 +15,7 @@ There are two answers:
 
 {{#include figures/delay-line.html}}
 
-In the figure, the end of the chain is compared with the next clock edge. If it comes too late, all elements are made faster. When both agree, each of the 8 elements has T / 8. A tap after 2 elements gives T / 4.
+In the figure, the end of the chain is compared with the next clock edge. If it comes too late, all elements are made faster. When both agree, each of the 8 elements has $T/8$. A tap after 2 elements gives $T/4$.
 
 ## DLL and PLL
 
@@ -27,15 +27,15 @@ In the figure, the end of the chain is compared with the next clock edge. If it 
 | Jitter of the input | Filters the fast part | Passes it on |
 | Typical wrong lock | Outside the oscillator range | To two periods, or to the shortest delay |
 
-The last line is a real trap. If the chain is 2 x T long, its end also meets a clock edge. A simple detector is satisfied: **harmonic lock**. Every tap is then twice as late as expected. A good design limits the range or checks for it.
+The last line is a real trap. If the chain is $2T$ long, its end also meets a clock edge. A simple detector is satisfied: **harmonic lock**. Every tap is then twice as late as expected. A good design limits the range or checks for it.
 
 ## Finer than one element
 
-A **phase interpolator** mixes two clocks, for example the taps at T/8 and 2T/8. "30 % of the first and 70 % of the second" gives a point between them. The steps can be small, a few picoseconds or less. They are not perfectly equal. The unequal steps are described by DNL and INL, as for converters (chapter 25).
+A **phase interpolator** mixes two clocks, for example the taps at $T/8$ and $2T/8$. "30 % of the first and 70 % of the second" gives a point between them. The steps can be small, a few picoseconds or less. They are not perfectly equal. The unequal steps are described by DNL and INL, as for converters (chapter 25).
 
 ## Worked example: from period to code
 
-*Illustrative numbers.* A delay line has 128 elements. The clock has T = 800 ps. Firmware starts a measurement, and the hardware reports how many elements make one period.
+*Illustrative numbers.* A delay line has 128 elements. The clock has $T$ = 800 ps. Firmware starts a measurement, and the hardware reports how many elements make one period.
 
 | Condition | Elements in one period | Delay of one element |
 |---|---|---|
@@ -57,12 +57,12 @@ If firmware keeps the code 20 while the chip warms up:
 
 **Resolution.** At 25 °C one step is 10 ps. The best code can be wrong by up to 5 ps. If one period had 82 elements, a quarter would be 20.5, and we must choose 20 or 21.
 
-**Range.** In a fast chip at high voltage, an element may have 6 ps. The complete line has 128 x 6 = 768 ps. This is shorter than one period of 800 ps! The measurement cannot find a full period, and it reports the maximum, 128. Firmware that trusts this number calculates 32 elements: 32 x 6 = 192 ps instead of 200 ps. In this case the error is small, but at T = 1,600 ps it would be a factor of two.
+**Range.** In a fast chip at high voltage, an element may have 6 ps. The complete line has 128 x 6 = 768 ps. This is shorter than one period of 800 ps! The measurement cannot find a full period, and it reports the maximum, 128. Firmware that trusts this number calculates 32 elements: 32 x 6 = 192 ps instead of 200 ps. In this case the error is small, but at $T$ = 1,600 ps it would be a factor of two.
 
 ## Official term or teaching label?
 
 - **Common:** delay line, tap, DLL, phase interpolator, harmonic lock, code.
-- **Words that vary:** "coarse" and "fine" delay; "tap" for the output point or for the element; "phase" in degrees, where a full period is 360 degrees and T/4 is 90 degrees.
+- **Words that vary:** "coarse" and "fine" delay; "tap" for the output point or for the element; "phase" in degrees, where a full period is 360 degrees and $T/4$ is 90 degrees.
 - **Illustrative:** all element delays.
 
 ## Silicon validation case
@@ -97,28 +97,28 @@ Test 3 is the strongest. The cause can be switched on and off.
 ## Check yourself
 
 1. Why is "code 20" not a time?
-2. A DLL with 8 elements has locked to 2T. What delay has the tap that should give T/4?
+2. A DLL with 8 elements has locked to $2T$. What delay has the tap that should give $T/4$?
 3. Does a DLL remove jitter of its input clock?
 
 <details><summary>Answer</summary>
 
 1. The delay of one element depends on process, voltage and temperature.
-2. T/2, twice as much.
+2. $T/2$, twice as much.
 3. No, it passes most of it on.
 
 </details>
 
 ## Exercises
 
-**1. Read the figure.** After which element do you take a delay of 3T/4? What does the tap give if the supply voltage changes slowly?
+**1. Read the figure.** After which element do you take a delay of $3T/4$? What does the tap give if the supply voltage changes slowly?
 
 <details><summary>Solution</summary>
 
-After element **6**, because 6 x T/8 = 3T/4. When the voltage changes slowly, the loop corrects all elements, so it stays 3T/4. A fast dip is over before the loop reacts, and the tap moves for this time.
+After element **6**, because $6 \times T/8 = 3T/4$. When the voltage changes slowly, the loop corrects all elements, so it stays $3T/4$. A fast dip is over before the loop reacts, and the tap moves for this time.
 
 </details>
 
-**2. Calculate.** T = 500 ps. A measurement finds 62 elements per period. Which code is nearest to T/4? What is the real delay, and the error?
+**2. Calculate.** $T$ = 500 ps. A measurement finds 62 elements per period. Which code is nearest to $T/4$? What is the real delay, and the error?
 
 <details><summary>Solution</summary>
 

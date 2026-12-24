@@ -8,9 +8,12 @@ Chapter 5 assumed that one clock edge reaches both flip-flops together. But the 
 
 The difference in arrival time is **clock skew**:
 
-```text
-tskew  =  capture clock arrival  -  launch clock arrival
-```
+$$
+\begin{aligned}
+t_{\text{skew}} &=\ \text{capture clock arrival} \\
+&\quad -\ \text{launch clock arrival}
+\end{aligned}
+$$
 
 With this definition, **positive skew means that the capture clock comes later**. Some texts use the opposite sign. Always look for the definition before you use a number.
 
@@ -18,17 +21,20 @@ With this definition, **positive skew means that the capture clock comes later**
 
 A late capture clock moves everything that belongs to FF B: its next capture edge, *and* its hold requirement at the present edge.
 
-```text
-setup slack =  (T + tskew)  -  (tcq_max + tlogic_max + tsetup)
-
-hold slack  =  (tcq_min + tlogic_min)  -  (thold + tskew)
-```
+$$
+\begin{aligned}
+\text{setup slack} &= (T + t_{\text{skew}}) \\
+&\quad - (t_{\text{cq,max}} + t_{\text{logic,max}} + t_{\text{setup}}) \\[4pt]
+\text{hold slack} &= (t_{\text{cq,min}} + t_{\text{logic,min}}) \\
+&\quad - (t_{\text{hold}} + t_{\text{skew}})
+\end{aligned}
+$$
 
 For setup, a later capture is a gift: more time. For hold it is a burden: FF B still needs the old value for longer.
 
 ## Worked example: +10 ps
 
-Take the path of chapter 5: T = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28 (all ps, illustrative). Now the capture clock is 10 ps late.
+Take the path of chapter 5: $T$ = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28 (all ps, illustrative). Now the capture clock is 10 ps late.
 
 | | Setup slack | Hold slack |
 |---|---|---|
@@ -50,10 +56,14 @@ The same result as a waveform:
 
 Write each check as a limit for the skew:
 
-```text
-setup:  tskew - 5 >= 0      ->   tskew >= +5 ps
-hold:   7 - tskew >= 0      ->   tskew <= +7 ps
-```
+$$
+\begin{aligned}
+\text{setup:}\quad t_{\text{skew}} - 5 &\ge 0 \\
+t_{\text{skew}} &\ge +5\ \text{ps} \\[4pt]
+\text{hold:}\quad 7 - t_{\text{skew}} &\ge 0 \\
+t_{\text{skew}} &\le +7\ \text{ps}
+\end{aligned}
+$$
 
 So any skew from +5 to +7 ps passes. This book calls the range the **safe skew window**. *That is a teaching label.* At +6 ps, both slacks are +1 ps.
 
@@ -77,7 +87,7 @@ Designers do sometimes add skew on purpose. It is called **useful skew**. FF B a
 
 ## Check yourself
 
-1. The capture clock arrives earlier than the launch clock. What is the sign of tskew in this book?
+1. The capture clock arrives earlier than the launch clock. What is the sign of $t_{\text{skew}}$ in this book?
 2. Which check improves when the capture clock comes later?
 3. The sum of setup slack and hold slack of a path is -4 ps. Can skew repair it?
 
@@ -91,13 +101,13 @@ Designers do sometimes add skew on purpose. It is called **useful skew**. FF B a
 
 ## Exercises
 
-**1. Read the waveform.** A different path: tsetup = 20 ps, thold = 20 ps. Find the clock period, the skew and both slacks.
+**1. Read the waveform.** A different path: $t_{\text{setup}}$ = 20 ps, $t_{\text{hold}}$ = 20 ps. Find the clock period, the skew and both slacks.
 
 {{#include diagrams/ch06-ex-skew.html}}
 
 <details><summary>Solution</summary>
 
-*Period:* the clock at A rises at 0 and 600, so T = **600 ps**. *Skew:* 15 - 0 = **+15 ps**.
+*Period:* the clock at A rises at 0 and 600, so $T$ = **600 ps**. *Skew:* 15 - 0 = **+15 ps**.
 
 *Setup:* the capture edge is at 615. D must be stable from 615 - 20 = 595 ps. It is stable from 590. Slack = **+5 ps**.
 
@@ -111,13 +121,13 @@ Both slacks are equal, so this skew is exactly in the middle of the safe skew wi
 
 <details><summary>Solution</summary>
 
-(a) tskew = -10. Setup slack = 490 - 505 = **-15 ps**. Hold slack = 35 - (28 - 10) = 35 - 18 = **+17 ps**. The sum is still 2 ps.
+(a) $t_{\text{skew}}$ = -10. Setup slack = 490 - 505 = **-15 ps**. Hold slack = 35 - (28 - 10) = 35 - 18 = **+17 ps**. The sum is still 2 ps.
 
-(b) Setup: 520 + tskew - 505 >= 0, so tskew >= -15 ps. Hold is unchanged: tskew <= +7 ps. The window is **-15 to +7 ps**, 22 ps wide. The 20 ps of extra period all went to the setup side. The hold limit did not move.
+(b) Setup: $520 + t_{\text{skew}} - 505 \ge 0$, so $t_{\text{skew}} \ge -15$ ps. Hold is unchanged: $t_{\text{skew}} \le +7$ ps. The window is **-15 to +7 ps**, 22 ps wide. The 20 ps of extra period all went to the setup side. The hold limit did not move.
 
 </details>
 
-**3. Decide.** Two neighbouring flip-flops of a shift register are connected directly, so tlogic is 0 ps. Clock-to-Q is 25/50 ps and hold is 28 ps. The clock wire runs in the same direction as the data, so it reaches the second flip-flop 5 ps later. (a) Find the hold slack. (b) Compare two repairs: a delay gate in the data wire, or a clock wire that runs in the opposite direction, so that tskew becomes -5 ps.
+**3. Decide.** Two neighbouring flip-flops of a shift register are connected directly, so $t_{\text{logic}}$ is 0 ps. Clock-to-Q is 25/50 ps and hold is 28 ps. The clock wire runs in the same direction as the data, so it reaches the second flip-flop 5 ps later. (a) Find the hold slack. (b) Compare two repairs: a delay gate in the data wire, or a clock wire that runs in the opposite direction, so that $t_{\text{skew}}$ becomes -5 ps.
 
 <details><summary>Solution</summary>
 

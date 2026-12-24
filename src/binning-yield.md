@@ -15,9 +15,9 @@ Two systems often exist side by side:
 
 **Yield** is the share of good parts:
 
-```text
-yield = good parts / tested parts
-```
+$$
+\text{yield} = \frac{\text{good parts}}{\text{tested parts}}
+$$
 
 In the figure: (420 + 440) / 1,000 = 86 %. But "yield" always needs a place: wafer test yield, final test yield, or all together. Yields of steps one after another are *multiplied*: 90 % and 95 % give 85.5 %.
 
@@ -85,7 +85,7 @@ Now improve the *tester* to ±0.005 GHz. The guardband can be 0.035 GHz, the lim
 | Split | Result |
 |---|---|
 | Lot | Similar in all five lots |
-| Tester | Tester 3: 21 %. Testers 1 and 2: 1 % each |
+| Tester | Tester 3: 21 %. Testers 1 and 2: 1 % each. Tester 3 tests about 30 % of the parts |
 | Site on tester 3 | Site 4: 80 %. Other sites: 1 to 2 % |
 
 One place makes nearly all failures. The parts come from the same lots everywhere. So the *equipment* is suspicious, not the chip.

@@ -8,17 +8,17 @@ Inside the chip, an oscillator can run at 2,000 MHz. But alone, its frequency ch
 
 {{#include figures/pll-loop.html}}
 
-1. The fast output is divided by N. For N = 80, one pulse comes for every 80 output cycles.
+1. The fast output is divided by $N$. For $N$ = 80, one pulse comes for every 80 output cycles.
 2. The **phase detector** compares this pulse with the reference. Which one comes first?
 3. If the feedback is late, the oscillator is too slow. The detector says "faster". If it is early: "slower".
 4. The **loop filter** smooths these commands.
 5. The **controlled oscillator** changes its frequency. In analog PLLs it is a VCO, voltage-controlled oscillator. In digital ones it is often a DCO.
 
-After some time, both pulses arrive together, again and again. The PLL is **locked**. Many PLLs first divide the reference by a number M. With M = 1 it is used directly. After lock,
+After some time, both pulses arrive together, again and again. The PLL is **locked**. Many PLLs first divide the reference by a number $M$. With $M$ = 1 it is used directly. After lock,
 
-```text
-output frequency = reference / M x N
-```
+$$
+\text{output frequency} = \frac{\text{reference}}{M} \times N
+$$
 
 Many PLLs have one more divider after the output.
 
@@ -37,7 +37,7 @@ A second limit is the **range** of the oscillator. It may cover, for example, 1,
 
 A **lock detector** is a circuit with a rule, for example: "the phase error was below 200 ps in 100 comparisons one after another". So a lock bit says exactly this, and no more. It does not say:
 
-- that the frequency is the *intended* one: with a wrong N, the PLL locks perfectly to the wrong frequency;
+- that the frequency is the *intended* one: with a wrong $N$, the PLL locks perfectly to the wrong frequency;
 - that jitter is small;
 - that it will stay locked.
 
@@ -45,13 +45,13 @@ And while it was not locked, the output may have been *too fast*. Logic that run
 
 ## Worked example: settings and time
 
-*Illustrative numbers.* Reference 25 MHz, target 2,000 MHz, M = 1. The oscillator must run between 1,500 and 3,000 MHz.
+*Illustrative numbers.* Reference 25 MHz, target 2,000 MHz, $M$ = 1. The oscillator must run between 1,500 and 3,000 MHz.
 
 ```text
 N  =  2,000 / 25  =  80        oscillator at 2,000 MHz: in range
 ```
 
-Now a target of 800 MHz. N = 32 would need the oscillator at 800 MHz, which is out of range. Use an output divider P:
+Now a target of 800 MHz. $N$ = 32 would need the oscillator at 800 MHz, which is out of range. Use an output divider $P$:
 
 ```text
 P = 2:  oscillator = 1,600 MHz    N = 64    in range
@@ -60,13 +60,13 @@ P = 3:  oscillator = 2,400 MHz    N = 96    in range
 
 Both work. The manual or a jitter measurement decides which is better.
 
-**Lock time.** The manual says: "at most 500 cycles of the reference". One cycle of 25 MHz is 40 ns. 500 x 40 ns = **20 µs**. If a board uses a 50 MHz crystal with M = 1, the same rule gives 10 µs. If firmware waits for a fixed number of *processor* cycles instead, its waiting time changes with the processor clock. Poll the lock bit, with a time limit.
+**Lock time.** The manual says: "at most 500 cycles of the reference". One cycle of 25 MHz is 40 ns. 500 x 40 ns = **20 µs**. If a board uses a 50 MHz crystal with $M$ = 1, the same rule gives 10 µs. If firmware waits for a fixed number of *processor* cycles instead, its waiting time changes with the processor clock. Poll the lock bit, with a time limit.
 
 ## Official term or teaching label?
 
 - **Common:** PLL, phase detector, charge pump (turns the detector's commands into small currents), loop filter, VCO, DCO, lock, bandwidth, divider.
-- **Letters vary:** the names M, N and P differ between chips. Some registers hold N - 1 or a coded value. This is a classic source of errors.
-- **Simplified:** a whole-number N. *Fractional-N* PLLs change N in time to reach values between.
+- **Letters vary:** the names $M$, $N$ and $P$ differ between chips. Some registers hold $N - 1$ or a coded value. This is a classic source of errors.
+- **Simplified:** a whole-number $N$. *Fractional-N* PLLs change $N$ in time to reach values between.
 
 ## Silicon validation case
 
@@ -86,7 +86,7 @@ Both work. The manual or a jitter measurement decides which is better.
 - Extend the time limit from 50 µs to 50 ms. Still no lock. Idea 2 is out.
 - Read the oscillator's control code, a register that shows how hard the loop pushes. It is at 255, its maximum. The loop wants to go faster, but cannot.
 
-**Check with a changed target.** With N reduced by 5 %, the PLL locks, and the code is 251. So the oscillator is only slightly too slow.
+**Check with a changed target.** With $N$ reduced by 5 %, the PLL locks, and the code is 251. So the oscillator is only slightly too slow.
 
 **Cause.** The configuration uses a "low range" setting for the oscillator that ends just above the target. On typical chips the code is about 200 at 25 °C. The slowest chips reach the end when cold, because this oscillator slows down at low temperature.
 
@@ -109,7 +109,7 @@ A **sticky** "lock lost" bit keeps the information that lock was lost at some ti
 
 ## Check yourself
 
-1. Reference 40 MHz, M = 2, N = 100. What is the output?
+1. Reference 40 MHz, $M$ = 2, $N$ = 100. What is the output?
 2. The lock bit is 1 and the frequency is wrong. How can this be?
 3. Which PLL value shows an approaching range problem before it fails?
 
@@ -133,11 +133,11 @@ With a broken feedback, no pulse comes. The detector thinks that the oscillator 
 
 </details>
 
-**2. Calculate.** A register NDIV holds N - 1. The reference is 25 MHz, M = 1. A programmer writes 80 for 2,000 MHz. What frequency results? How large is the error in percent? Will the lock bit show it?
+**2. Calculate.** A register NDIV holds $N - 1$. The reference is 25 MHz, $M$ = 1. A programmer writes 80 for 2,000 MHz. What frequency results? How large is the error in percent? Will the lock bit show it?
 
 <details><summary>Solution</summary>
 
-N = 81, so 25 x 81 = **2,025 MHz**, 1.25 % too fast. The lock bit is 1, because the loop works correctly. A frequency counter shows the error. Without it, the error appears as "mysterious" setup failures on a few slow chips.
+$N$ = 81, so 25 x 81 = **2,025 MHz**, 1.25 % too fast. The lock bit is 1, because the loop works correctly. A frequency counter shows the error. Without it, the error appears as "mysterious" setup failures on a few slow chips.
 
 </details>
 

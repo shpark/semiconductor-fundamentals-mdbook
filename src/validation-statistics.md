@@ -8,9 +8,12 @@
 
 Suppose that 26 % of all parts were bad. The chance that 10 random parts are all good is
 
-```text
-0.74 x 0.74 x ... (10 times)  =  0.74^10  =  0.049  =  about 5 %
-```
+$$
+\begin{aligned}
+& 0.74 \times 0.74 \times \dots \ \text{(10 times)} \\
+&\quad = 0.74^{10} = 0.049 \approx 5\ \%
+\end{aligned}
+$$
 
 So even with 26 % bad parts, one of twenty such tests shows ten good parts. Only rates *above* 26 % can be excluded with about 95 % confidence.
 
@@ -18,15 +21,17 @@ So even with 26 % bad parts, one of twenty such tests shows ten good parts. Only
 
 ## The rule of three
 
-For larger numbers, a simple approximation works:
+For larger numbers, a simple approximation works. After zero failures in $n$ tests, the true rate is below about
 
-```text
-zero failures in n tests  ->  the true rate is below about 3 / n   (95 % confidence)
-```
+$$
+\frac{3}{n}
+$$
 
-For n = 100: 3 %. For n = 1,000: 0.3 %. For small n it is too rough: for 10 parts, it gives 30 % instead of 26 %.
+with 95 % confidence.
 
-Where does the 3 come from? If we expect 3 failures on average, the probability to see none is 1 / 2.718³ = 5 %.
+For $n$ = 100: 3 %. For $n$ = 1,000: 0.3 %. For small $n$ it is too rough: for 10 parts, it gives 30 % instead of 26 %.
+
+Where does the 3 come from? If we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %, where $e$ = 2.718.
 
 If failures did appear, the limits are
 
@@ -37,7 +42,7 @@ If failures did appear, the limits are
 | 2 | 6.3 |
 | 3 | 7.8 |
 
-Divide by n to get the rate.
+Divide by $n$ to get the rate.
 
 **"95 % confidence"** describes the *method*: if we always make such statements, they are right in at least 95 of 100 cases. It does not say that this one chip is good with 95 % probability.
 
@@ -82,13 +87,13 @@ This is far better evidence. It has a price: we must believe that the bell curve
 
 *Illustrative numbers.* We want to show with 95 % confidence that fewer than 1 % of start-ups fail. How many start-ups without a failure?
 
-```text
-3 / n  =  0.01      ->  n = 300 start-ups
-```
+$$
+\frac{3}{n} = 0.01 \quad \rightarrow \quad n = 300\ \text{start-ups}
+$$
 
 At 20 s each: 100 minutes. This is easy. Now for 0.01 %: 30,000 start-ups, and 167 hours. With 10 boards in parallel: 17 hours.
 
-But wait: 10 boards x 3,000 starts. If only one board in 30 has the weakness, 10 boards will probably not contain it: (29/30)^10 = 71 %. The number of starts is excellent, and the number of *boards* is weak. A better plan: 60 boards x 500 starts. The chance to miss such a board falls to (29/30)^60 = 13 %.
+But wait: 10 boards x 3,000 starts. If only one board in 30 has the weakness, 10 boards will probably not contain it: $(29/30)^{10}$ = 71 %. The number of starts is excellent, and the number of *boards* is weak. A better plan: 60 boards x 500 starts. The chance to miss such a board falls to $(29/30)^{60}$ = 13 %.
 
 ## Official term or teaching label?
 
@@ -102,7 +107,7 @@ But wait: 10 boards x 3,000 starts. If only one board in 30 has the weakness, 10
 
 **Symptom.** Validation: 40 parts, no failure, "passed". In production, 2 % of the parts fail the same function. "Validation was careless."
 
-**Was it?** If 2 % are bad, the chance that 40 random parts are all good is 0.98^40 = 45 %. Almost a coin toss. The validation did not make a mistake in the *test*. The mistake was in the *sentence*: "passed" was understood as "will not fail". The honest sentence was: "Zero failures in 40 parts. The true rate is below about 7.5 % with 95 % confidence."
+**Was it?** If 2 % are bad, the chance that 40 random parts are all good is $0.98^{40}$ = 45 %. Almost a coin toss. The validation did not make a mistake in the *test*. The mistake was in the *sentence*: "passed" was understood as "will not fail". The honest sentence was: "Zero failures in 40 parts. The true rate is below about 7.5 % with 95 % confidence."
 
 **What could have helped?** Were margins recorded? Yes: a delay code, range 0 to 63. 38 parts were between 20 and 40. Two parts were at 58 and 61. Nobody had looked, because all "passed".
 
@@ -140,16 +145,18 @@ No. The bar for 30 parts ends at 9.5 %. For 5 %: 3 / 0.05 = **60 parts** (exactl
 
 </details>
 
-**2. Calculate.** A lane is tested with 5 x 10^12 bits, and 2 errors appear. What is the measured BER? What is the upper limit with 95 % confidence? Is "below 10^-12" shown?
+**2. Calculate.** A lane is tested with $5 \times 10^{12}$ bits, and 2 errors appear. What is the measured BER? What is the upper limit with 95 % confidence? Is "below $10^{-12}$" shown?
 
 <details><summary>Solution</summary>
 
-```text
-measured:     2   / 5 x 10^12  =  4.0 x 10^-13
-upper limit:  6.3 / 5 x 10^12  =  1.26 x 10^-12
-```
+$$
+\begin{aligned}
+\text{measured} &= \frac{2}{5 \times 10^{12}} = 4.0 \times 10^{-13} \\[4pt]
+\text{upper limit} &= \frac{6.3}{5 \times 10^{12}} = 1.26 \times 10^{-12}
+\end{aligned}
+$$
 
-**Not shown.** The measured value is below 10^-12, but the upper limit is above. About 6.3 x 10^12 bits with 2 errors would have been enough. Decide the length before the test.
+**Not shown.** The measured value is below $10^{-12}$, but the upper limit is above. About $6.3 \times 10^{12}$ bits with 2 errors would have been enough. Decide the length before the test.
 
 </details>
 

@@ -14,15 +14,15 @@ A water picture helps, if we do not take it too far. Voltage is pressure and cur
 
 ## Resistance
 
-**Ohm's law:** V = R x I. The unit of R is the ohm (Ω).
+**Ohm's law:** $V = R\,I$. The unit of $R$ is the ohm (Ω).
 
-A wire's resistance grows with length and falls with width and thickness. In a **series** connection, one after the other, resistances add. In a **parallel** connection, the total is smaller than the smallest one: for two resistors, R1 x R2 / (R1 + R2).
+A wire's resistance grows with length and falls with width and thickness. In a **series** connection, one after the other, resistances add. In a **parallel** connection, the total is smaller than the smallest one: for two resistors, $R_1 R_2 / (R_1 + R_2)$.
 
 **The divider.** Two resistors in series share the voltage in proportion to their resistance:
 
-```text
-Vout = Vin x R2 / (R1 + R2)
-```
+$$
+V_{\text{out}} = V_{\text{in}} \times \frac{R_2}{R_1 + R_2}
+$$
 
 {{#include figures/divider.html}}
 
@@ -30,13 +30,13 @@ You will meet dividers everywhere: a weak driver against a pull-up resistor, a p
 
 ## Capacitance
 
-Two conductors with an insulator between them store charge: Q = C x V. The unit of C is the farad (F). On a chip we meet femtofarads (fF, 10^-15 F). On a board we meet picofarads (pF, 10^-12) to microfarads (µF, 10^-6).
+Two conductors with an insulator between them store charge: $Q = C\,V$. The unit of $C$ is the farad (F). On a chip we meet femtofarads (fF, $10^{-15}$ F). On a board we meet picofarads (pF, $10^{-12}$) to microfarads (µF, $10^{-6}$).
 
 The important rule: **the voltage of a capacitor cannot jump.** To change it, current must flow for some time:
 
-```text
-change in voltage = current x time / C
-```
+$$
+\text{change in voltage} = \frac{\text{current} \times \text{time}}{C}
+$$
 
 A steady voltage needs no current. That is why a CMOS input takes almost no current while it is quiet.
 
@@ -44,11 +44,11 @@ A steady voltage needs no current. That is why a CMOS input takes almost no curr
 
 Current makes a magnetic field. To change the current, the field must change, and this creates a voltage against the change:
 
-```text
-voltage = L x change in current / time
-```
+$$
+\text{voltage} = L \times \frac{\text{change in current}}{\text{time}}
+$$
 
-The unit of L is the henry (H). Wires in a package have roughly nanohenries (nH, 10^-9 H). The rule is the mirror of the capacitor: **the current of an inductor cannot jump.**
+The unit of $L$ is the henry (H). Wires in a package have roughly nanohenries (nH, $10^{-9}$ H). The rule is the mirror of the capacitor: **the current of an inductor cannot jump.**
 
 Current always flows in a *loop*, out and back. The inductance depends on the area of this whole loop. So we make loops small: the return path, usually ground, stays close to the signal.
 
@@ -66,7 +66,7 @@ This explains why a voltmeter can show a perfect supply while the chip fails. Th
 
 ## Worked example: three effects of one wire
 
-*Illustrative numbers.* A supply wire has R = 2 milliohms (0.002 Ω) and L = 0.1 nH. The current of a chip rises from 5 A to 15 A in 20 ns.
+*Illustrative numbers.* A supply wire has $R$ = 2 milliohms (0.002 Ω) and $L$ = 0.1 nH. The current of a chip rises from 5 A to 15 A in 20 ns.
 
 **Resistance**, after the step:
 
@@ -83,18 +83,18 @@ change in current / time = 10 A / 20 ns = 0.5 A for each ns
 
 The fast part is larger than the steady part, and it exists only for 20 ns.
 
-**A capacitor helps.** Place C = 4 µF near the chip. Suppose that it must deliver the missing 10 A alone for 20 ns:
+**A capacitor helps.** Place $C$ = 4 µF near the chip. Suppose that it must deliver the missing 10 A alone for 20 ns:
 
 ```text
 change in voltage = 10 A x 20 ns / 4 µF = 200 nC / 4 µF = 0.05 V = 50 mV
 ```
 
-(200 nC means 200 nanocoulombs of charge.) A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small R and L of its own, which limit the first moments.
+(200 nC means 200 nanocoulombs of charge.) A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small $R$ and $L$ of its own, which limit the first moments.
 
 ## Official term or teaching label?
 
 - **Common:** resistance, capacitance, inductance, impedance, series, parallel, divider, loop.
-- **Parasitic** means an unwanted R, C or L that comes with the real object. **ESR** and **ESL** are the parasitic series resistance and inductance of a capacitor.
+- **Parasitic** means an unwanted $R$, $C$ or $L$ that comes with the real object. **ESR** and **ESL** are the parasitic series resistance and inductance of a capacitor.
 - **Teaching picture:** the water model. It does not explain fields.
 
 ## Silicon validation case
@@ -144,11 +144,11 @@ If the input decides near 1.05 V, the line is just above it without the probe, a
 
 ## Exercises
 
-**1. Read the figure.** In the divider drawing, R1 = 30 Ω, R2 = 90 Ω and Vin = 1.2 V. Find Vout. Then a chip input is connected at Vout that takes no steady current. What changes?
+**1. Read the figure.** In the divider drawing, $R_1$ = 30 Ω, $R_2$ = 90 Ω and $V_{\text{in}}$ = 1.2 V. Find $V_{\text{out}}$. Then a chip input is connected at $V_{\text{out}}$ that takes no steady current. What changes?
 
 <details><summary>Solution</summary>
 
-Vout = 1.2 x 90 / 120 = **0.90 V**. In the steady state nothing changes, because the input takes no current. During an edge, the capacitance of the input must be filled, so the edge becomes slower.
+$V_{\text{out}}$ = 1.2 x 90 / 120 = **0.90 V**. In the steady state nothing changes, because the input takes no current. During an edge, the capacitance of the input must be filled, so the edge becomes slower.
 
 </details>
 

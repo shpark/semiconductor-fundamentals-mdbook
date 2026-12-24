@@ -6,7 +6,7 @@
 
 A modern chip may need 10, 100 or even more amperes at less than one volt. The current starts at a **voltage regulator** on the board. It flows through copper planes, a connector or socket, package wires, solder balls and the thin metal in the chip. Then it returns through ground by a similar way.
 
-Each part has resistance. The loss is V = I x R (chapter 21), and because of the letters it is called **IR drop**. The return path counts too: if ground at the chip rises by 10 mV, the transistors lose 10 mV just the same.
+Each part has resistance. The loss is $V = I\,R$ (chapter 21), and because of the letters it is called **IR drop**. The return path counts too: if ground at the chip rises by 10 mV, the transistors lose 10 mV just the same.
 
 All these parts together are the **power delivery network (PDN)**.
 
@@ -58,7 +58,7 @@ The logic needs at least 740 mV at its clock frequency. The steady voltage is go
 
 What helps?
 
-- 15 mV more at the regulator: 743 mV in the dip. Costs power: (815/800)² = 1.038, about 4 % more dynamic power.
+- 15 mV more at the regulator: 743 mV in the dip. Costs power: $(815/800)^2 = 1.038$, about 4 % more dynamic power.
 - Start the load in steps, so that the droop is smaller. Costs a little time.
 - Slow the clock for the moment of the dip. Some chips do this automatically (*adaptive clocking*).
 

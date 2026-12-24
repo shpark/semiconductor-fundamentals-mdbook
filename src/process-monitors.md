@@ -12,9 +12,14 @@ Connect an odd number of inverting gates in a loop. If the input of the first ga
 
 An edge must travel around twice for one full period, once as a rising and once as a falling edge at each gate:
 
-```text
-period = number of gates x (rising delay + falling delay)
-```
+$$
+\begin{aligned}
+\text{period} &= n \times (\text{rising delay} \\
+&\qquad\ + \text{falling delay})
+\end{aligned}
+$$
+
+Here $n$ is the number of gates.
 
 The frequency may be too high to count directly. A **divider** produces one edge for every 16 periods. A **counter** counts these edges during a known time window, which comes from an accurate clock on the board. The result is a number that software can read.
 
@@ -50,20 +55,24 @@ The opposite use is also possible. After the process of a chip is known, the sam
 
 An ordinary ring adds NMOS and PMOS delays. Chapter 17 showed the result: SF looks like TT. The solution is a second ring in which one transistor type does most of the work. For example, special gates make one edge much slower than the other.
 
-*Illustrative example.* N is the delay factor of the NMOS and P that of the PMOS. Typical is 1.0.
+*Illustrative example.* $N$ is the delay factor of the NMOS and $P$ that of the PMOS. Typical is 1.0.
 
-- Ring A, balanced: period = 50 N + 50 P. Typical: 100 ps.
-- Ring B, mostly NMOS: period = 80 N + 20 P. Typical: 100 ps.
+- Ring A, balanced: period = $50N + 50P$. Typical: 100 ps.
+- Ring B, mostly NMOS: period = $80N + 20P$. Typical: 100 ps.
 
-A die gives A = 100 ps and B = 112 ps. Find N and P.
+A die gives A = 100 ps and B = 112 ps. Find $N$ and $P$.
 
-```text
-from A:   50 N + 50 P = 100        so   P = 2 - N
-in B:     80 N + 20 x (2 - N) = 112
-          80 N + 40 - 20 N   = 112
-          60 N = 72                so   N = 1.2
-          P = 2 - 1.2 = 0.8
-```
+$$
+\begin{aligned}
+\text{from A:}\quad 50N + 50P &= 100 \\
+P &= 2 - N \\[6pt]
+\text{in B:}\quad 80N + 20\,(2 - N) &= 112 \\
+80N + 40 - 20N &= 112 \\
+60N &= 72 \\
+N &= 1.2 \\[6pt]
+P &= 2 - 1.2 = 0.8
+\end{aligned}
+$$
 
 The NMOS is slow and the PMOS is fast: this die lies in the SF direction. Ring A alone says "perfectly typical".
 
@@ -142,7 +151,7 @@ The exchange separates the first idea from the other two. It costs one afternoon
 
 <details><summary>Solution</summary>
 
-Use P = A/50 - N, and put it into B.
+Use $P = A / 50 - N$, where $A$ is the period of ring A, and put it into B.
 
 ```text
 die 1:  P = 2.4 - N;  80 N + 48 - 20 N = 120;  60 N = 72;  N = 1.2, P = 1.2   -> SS

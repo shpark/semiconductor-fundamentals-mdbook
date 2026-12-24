@@ -23,9 +23,9 @@ At room temperature, heat shakes the crystal. Now and then an electron breaks fr
 
 A useful picture is a full row of seats with one empty seat. When the people move one by one to the left, the empty seat moves to the right.
 
-But this is rare. Pure silicon at room temperature has about 10,000,000,000 (10^10) free electrons in a cubic centimetre. That sounds like many. The same volume has about 5 x 10^22 atoms. So only about one atom in 5,000,000,000,000 has given one.
+But this is rare. Pure silicon at room temperature has about 10,000,000,000 ($10^{10}$) free electrons in a cubic centimetre. That sounds like many. The same volume has about $5 \times 10^{22}$ atoms. So only about one atom in 5,000,000,000,000 has given one.
 
-(10^10 means a 1 with ten zeros. 10^22 is a 1 with twenty-two zeros.)
+($10^{10}$ means a 1 with ten zeros. $10^{22}$ is a 1 with twenty-two zeros.)
 
 ## Doping: a few guests change everything
 
@@ -57,32 +57,43 @@ Heat has two effects:
 
 ## Worked example: how little is needed
 
-*Rounded textbook-size numbers.* Add phosphorus at 5 x 10^16 atoms per cubic centimetre.
+*Rounded textbook-size numbers.* Add phosphorus at $5 \times 10^{16}$ atoms per cubic centimetre.
 
-```text
-silicon atoms:      5 x 10^22
-phosphorus atoms:   5 x 10^16
-ratio:              5 x 10^22 / 5 x 10^16  =  10^6
-```
+$$
+\begin{aligned}
+\text{silicon atoms} &= 5 \times 10^{22} \\
+\text{phosphorus atoms} &= 5 \times 10^{16} \\[3pt]
+\text{ratio} &= \frac{5 \times 10^{22}}{5 \times 10^{16}} = 10^6
+\end{aligned}
+$$
 
 One guest for one million silicon atoms. And the free electrons?
 
-```text
-before:  about 10^10
-after:   about 5 x 10^16
-factor:  5 x 10^16 / 10^10  =  5,000,000
-```
+$$
+\begin{aligned}
+\text{before} &\approx 10^{10} \\
+\text{after} &\approx 5 \times 10^{16} \\[3pt]
+\text{factor} &= \frac{5 \times 10^{16}}{10^{10}} = 5{,}000{,}000
+\end{aligned}
+$$
 
 One atom in a million makes five million times more free electrons. This is why the material can be *controlled* so well, and also why purity matters so much.
 
-**Now make it small.** A transistor's active volume may be 100 nm x 20 nm x 10 nm. (1 nm, one nanometre, is a billionth of a metre; 1 cm = 10^7 nm.)
+**Now make it small.** A transistor's active volume may be 100 nm x 20 nm x 10 nm. (1 nm, one nanometre, is a billionth of a metre; 1 cm = $10^7$ nm.)
 
-```text
-volume  =  20,000 nm³
-1 cm³   =  10^7 x 10^7 x 10^7  =  10^21 nm³
-at a doping of 10^18 per cm³:
-atoms   =  20,000 x 10^18 / 10^21  =  20 atoms
-```
+$$
+\begin{aligned}
+\text{volume} &= 20{,}000\ \text{nm}^3 \\
+1\ \text{cm}^3 &= 10^7 \times 10^7 \times 10^7\ \text{nm}^3 \\
+&= 10^{21}\ \text{nm}^3
+\end{aligned}
+$$
+
+At a doping of $10^{18}$ per cm³:
+
+$$
+\text{atoms} = \frac{20{,}000 \times 10^{18}}{10^{21}} = 20
+$$
 
 On average 20 atoms. One transistor gets 16 of them and its neighbour 24, by chance. They have different thresholds, although their masks are equal. This is one source of the *random local variation* in chapter 16. Many modern transistors use a channel with almost no doping, which makes this source smaller.
 
@@ -134,16 +145,18 @@ The atom marked P (phosphorus) is the donor. The extra electron can move away. T
 
 </details>
 
-**2. Calculate.** A volume of 50 nm x 20 nm x 10 nm is doped with 3 x 10^18 atoms per cm³. How many atoms are there on average? For such random counts, sigma is about the square root of the average. How large is it in percent?
+**2. Calculate.** A volume of 50 nm x 20 nm x 10 nm is doped with $3 \times 10^{18}$ atoms per cm³. How many atoms are there on average? For such random counts, sigma ($\sigma$ in formulas) is about the square root of the average. How large is it in percent?
 
 <details><summary>Solution</summary>
 
-```text
-volume  =  10,000 nm³
-atoms   =  10,000 x 3 x 10^18 / 10^21  =  30
-sigma   =  square root of 30  =  about 5.5
-percent =  5.5 / 30  =  about 18 %
-```
+$$
+\begin{aligned}
+\text{volume} &= 10{,}000\ \text{nm}^3 \\[3pt]
+\text{atoms} &= \frac{10{,}000 \times 3 \times 10^{18}}{10^{21}} = 30 \\[3pt]
+\sigma &= \sqrt{30} \approx 5.5 \\[3pt]
+\text{percent} &= 5.5 / 30 \approx 18\ \%
+\end{aligned}
+$$
 
 A volume four times as large would have 120 atoms, a sigma of 11 and only 9 %. Larger transistors match better.
 

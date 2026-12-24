@@ -6,7 +6,7 @@ This experiment is optional. It uses the path of chapters 5 to 7 and lets you mo
 
 It is one page that runs in your browser and needs no internet connection. If you prefer paper, all tasks can be solved without it.
 
-Start values: T = 500 ps, clock-to-Q 25/50, logic 10/425, setup 30, hold 28, skew 0. All values are invented for teaching.
+Start values: $T$ = 500 ps, clock-to-Q 25/50, logic 10/425, setup 30, hold 28, skew 0. All values are invented for teaching.
 
 ## Tasks
 
@@ -24,7 +24,7 @@ Setup slack at zero skew is -5 ps, and each picosecond of skew adds one. So **+5
 
 <details><summary>Solution</summary>
 
-**None.** At T = 1,000 ps, setup slack is +505 ps, but hold slack is still -3 ps. The period is not in the hold equation, because launch and capture belong to the same edge.
+**None.** At $T$ = 1,000 ps, setup slack is +505 ps, but hold slack is still -3 ps. The period is not in the hold equation, because launch and capture belong to the same edge.
 
 </details>
 
@@ -32,7 +32,7 @@ Setup slack at zero skew is -5 ps, and each picosecond of skew adds one. So **+5
 
 <details><summary>Solution</summary>
 
-Setup slack is -5 + tskew, and hold slack is 7 - tskew. They are equal when 2 x tskew = 12, so at **+6 ps**. Both are then **+1 ps**. In the plot, this is the point where the two lines cross.
+Setup slack is $-5 + t_{\text{skew}}$, and hold slack is $7 - t_{\text{skew}}$. They are equal when $2\,t_{\text{skew}} = 12$, so at **+6 ps**. Both are then **+1 ps**. In the plot, this is the point where the two lines cross.
 
 </details>
 

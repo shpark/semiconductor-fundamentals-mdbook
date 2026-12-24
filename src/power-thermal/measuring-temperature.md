@@ -88,8 +88,11 @@ A **thermal chamber** (oven or climate chamber) controls the temperature of its 
 
 The set value is not the junction temperature:
 
+$$
+T_{\text{J}} = \text{chamber air} + P \times \text{resistance}
+$$
+
 ```text
-TJ = chamber air + P x resistance
 85 °C + 8 W x 2.5 K/W  =  105 °C
 ```
 
@@ -103,12 +106,24 @@ When you cool below the dew point of the air, water collects on the board. Use d
 
 We measured TJ = 75 °C ± 2 K, TA = 25 °C ± 1 K and P = 20 W ± 1.2 %.
 
-```text
-difference:      50 K,  uncertainty = root of (2² + 1²) = 2.2 K  =  4.5 %
-power:                                                              1.2 %
-together:        root of (4.5² + 1.2²)  =  4.6 %
-theta = 50 / 20  =  2.5 K/W ± 0.12 K/W
-```
+The difference is 50 K. Its uncertainty is
+
+$$
+\sqrt{2^2 + 1^2} = 2.2\ \text{K}
+$$
+
+This is 4.5 % of 50 K. The power has 1.2 %. Together:
+
+$$
+\sqrt{4.5^2 + 1.2^2} = 4.6\ \%
+$$
+
+$$
+\begin{aligned}
+\theta &= \frac{50}{20} = 2.5\ \text{K/W} \\[4pt]
+&\quad \pm 0.12\ \text{K/W}
+\end{aligned}
+$$
 
 With only 2 W, the difference would be 5 K, and the same 2.2 K would be 45 % of it. **Measure thermal resistance with enough power.**
 

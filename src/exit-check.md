@@ -24,7 +24,7 @@ Setup time is a **requirement of the flip-flop cell**: how long the data must be
 
 ## 3
 
-*T = 800 ps, clock-to-Q 30/60, logic 20/650, setup 40, hold 35, skew +20 (all ps). Calculate both slacks. What is the safe range of skew?*
+*$T$ = 800 ps, clock-to-Q 30/60, logic 20/650, setup 40, hold 35, skew +20 (all ps). Calculate both slacks. What is the safe range of skew?*
 
 <details><summary>Answer</summary>
 
@@ -46,7 +46,7 @@ Setup compares the slowest data with the **next** edge, and a longer period move
 
 ## 5
 
-*tsetup = 25 ps, thold = 30 ps, no skew. Is this path correct?*
+*$t_{\text{setup}}$ = 25 ps, $t_{\text{hold}}$ = 30 ps, no skew. Is this path correct?*
 
 {{#include diagrams/exit-hold.html}}
 
@@ -114,7 +114,7 @@ Yes. An ordinary ring **adds rising and falling delays**. A slow NMOS and a fast
 
 <details><summary>Answer</summary>
 
-The square root of 4 + 9 + 36 = 49 is **7 ps**. Reduce the **largest**, 6 ps. Removing the smallest completely would leave 6.7 ps.
+The total is $\sqrt{4 + 9 + 36} = \sqrt{49}$ = **7 ps**. Reduce the **largest**, 6 ps. Removing the smallest completely would leave 6.7 ps.
 
 </details>
 

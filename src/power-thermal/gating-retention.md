@@ -30,9 +30,11 @@ Entering and leaving a deep state costs energy. Data are saved and restored. The
 
 So there is a shortest rest that is worth it. It is called the **break-even time**:
 
-```text
-break-even time = extra energy for one entry and exit / power saved while resting
-```
+$$
+t_{\text{break-even}} = \frac{E_{\text{extra}}}{P_{\text{saved}}}
+$$
+
+$E_{\text{extra}}$ is the extra energy for one entry and exit. $P_{\text{saved}}$ is the power saved while resting.
 
 For a shorter rest, the deep state *wastes* energy.
 

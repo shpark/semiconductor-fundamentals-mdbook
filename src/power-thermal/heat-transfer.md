@@ -10,10 +10,17 @@ Heat flows from hot to cold. The larger the temperature difference, the more hea
 
 For many heat paths, the flow is proportional to the difference. Then one number is enough, the **thermal resistance**:
 
-```text
-temperature difference = heat flow x thermal resistance
+$$
+\begin{aligned}
+&\text{temperature difference} \\
+&\quad = \text{heat flow} \times \text{thermal resistance}
+\end{aligned}
+$$
 
-        10 K           =   20 W    x     0.5 K/W
+For example:
+
+```text
+10 K  =  20 W x 0.5 K/W
 ```
 
 It says how many degrees are needed for each watt. **K** means kelvin. A difference of 1 K is the same as a difference of 1 °C. Only the zero point is different: 0 °C is 273.15 K.
@@ -22,27 +29,32 @@ This has the same form as Ohm's law, voltage = current x resistance. Temperature
 
 ## Three ways out
 
-**Conduction** is heat flow through a material, or from one body to another that touches it. For a flat layer:
+**Conduction** is heat flow through a material, or from one body to another that touches it. For a flat layer, the thermal resistance $R$ is:
 
-```text
-R = thickness / (conductivity x area)
-```
+$$
+R = \frac{\text{thickness}}{\text{conductivity} \times \text{area}}
+$$
 
-**Thermal conductivity**, k, belongs to the material. Rounded values, in W per metre and kelvin: copper 400, silicon about 120 at chip temperatures, thermal paste 1 to 10, still air 0.03. Air is thousands of times worse than metal. This explains why a gap as thin as a hair matters. A **thermal interface material (TIM)**, such as paste or a pad, fills the gap. It is not a good conductor. It is only much better than air.
+**Thermal conductivity**, $k$, belongs to the material. Rounded values, in W per metre and kelvin: copper 400, silicon about 120 at chip temperatures, thermal paste 1 to 10, still air 0.03. Air is thousands of times worse than metal. This explains why a gap as thin as a hair matters. A **thermal interface material (TIM)**, such as paste or a pad, fills the gap. It is not a good conductor. It is only much better than air.
 
 **Convection** is heat flow from a surface into a moving liquid or gas:
 
-```text
-R = 1 / (h x area)
-```
+$$
+R = \frac{1}{h \times \text{area}}
+$$
 
-The value h says how well the surface gives heat to the air. Hot air rises by itself, which is **natural convection**, with h around 5 W per square metre and kelvin. A fan gives **forced convection**, with h of perhaps 20 to 100. A **heat sink** with fins makes the area larger. That is all it does: it does not destroy heat.
+The value $h$ says how well the surface gives heat to the air. Hot air rises by itself, which is **natural convection**, with $h$ around 5 W per square metre and kelvin. A fan gives **forced convection**, with $h$ of perhaps 20 to 100. A **heat sink** with fins makes the area larger. That is all it does: it does not destroy heat.
 
 **Radiation** is heat sent out as infrared light. It needs no air. It grows with the *fourth power* of the absolute temperature, in kelvin:
 
-```text
-P = emissivity x 5.67e-8 x area x (T_surface⁴ - T_surroundings⁴)
-```
+$$
+\begin{aligned}
+P &= \text{emissivity} \times 5.67 \times 10^{-8} \times \text{area} \\
+&\quad \times \left(T_{\text{surface}}^4 - T_{\text{surroundings}}^4\right)
+\end{aligned}
+$$
+
+Here $P$ is the heat flow in watts, and the area is in m².
 
 **Emissivity** is a number from 0 to 1. It says how well a surface radiates. Matt black paint has about 0.9, and shiny metal can be below 0.1. We will meet it again when we use an infrared camera.
 
@@ -63,13 +75,13 @@ Without a fan, radiation from a surface with high emissivity is as important as 
 
 The die is 10 mm x 10 mm, so its area is 0.0001 m². All values are illustrative.
 
-| Step | Calculation | R in K/W | Difference at 20 W |
+| Step | Calculation | $R$ in K/W | Difference at 20 W |
 |---|---|---|---|
 | Silicon, 0.7 mm | 0.0007 / (120 x 0.0001) | 0.058 | 1.2 K |
-| Paste, 0.05 mm, k = 4 | 0.00005 / (4 x 0.0001) | 0.125 | 2.5 K |
+| Paste, 0.05 mm, $k = 4$ | 0.00005 / (4 x 0.0001) | 0.125 | 2.5 K |
 | Copper, 3 mm | 0.003 / (400 x 0.0001) | 0.075 | 1.5 K |
 | Spreading into a wide sink | given | 0.24 | 4.8 K |
-| Fins to air, 0.025 m², h = 20 | 1 / (20 x 0.025) | 2.0 | 40 K |
+| Fins to air, 0.025 m², $h = 20$ | 1 / (20 x 0.025) | 2.0 | 40 K |
 | **Sum** | | **2.5** | **50 K** |
 
 In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
@@ -103,15 +115,15 @@ In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
 <figcaption>A thermal circuit. The largest resistance takes the largest part of the temperature difference. Here it is the step from the fins to the air.</figcaption>
 </figure>
 
-Where should we improve? A paste that is twice as good saves 1.25 K. A fan with twice the h saves 20 K. **Work on the largest resistance first.**
+Where should we improve? A paste that is twice as good saves 1.25 K. A fan with twice the $h$ saves 20 K. **Work on the largest resistance first.**
 
-Now let the fan stop, so that h falls to 5. The last step becomes 8.0 K/W, and the sum about 8.5 K/W. The calculation gives 25 + 8.5 x 20 = 195 °C. The real chip would not reach this. It would first be switched off by its protection. The number means only: *without the fan, there is no safe steady state at 20 W.*
+Now let the fan stop, so that $h$ falls to 5. The last step becomes 8.0 K/W, and the sum about 8.5 K/W. The calculation gives 25 + 8.5 x 20 = 195 °C. The real chip would not reach this. It would first be switched off by its protection. The number means only: *without the fan, there is no safe steady state at 20 W.*
 
 ## Official term or teaching label?
 
 - **Common:** conduction, convection, radiation, conductivity, emissivity, thermal resistance, heat sink, TIM, spreading resistance.
-- **Differs:** K/W and °C/W are the same unit. Thermal resistance is written R_th or with the Greek letter theta. Two related quantities are different. Thermal *resistivity* is 1/k and belongs to a material. *Resistance times area*, for example in K mm²/W, describes a layer or a contact; data sheets of pastes and pads often give it.
-- **Assumptions:** all dimensions and the values of h. Real h depends on the air speed and on the shape. The heat is assumed to flow only upwards; in reality a part goes into the board.
+- **Differs:** K/W and °C/W are the same unit. Thermal resistance is written $R_{\text{th}}$ or with the Greek letter theta, $\theta$. Two related quantities are different. Thermal *resistivity* is $1/k$ and belongs to a material. *Resistance times area*, for example in K mm²/W, describes a layer or a contact; data sheets of pastes and pads often give it.
+- **Assumptions:** all dimensions and the values of $h$. Real $h$ depends on the air speed and on the shape. The heat is assumed to flow only upwards; in reality a part goes into the board.
 
 ## Silicon validation case
 
@@ -166,7 +178,7 @@ Resistances stay, and all differences grow in proportion to the power. (The 30 W
 
 </details>
 
-**2. Calculate.** A pad of 1 mm thickness and k = 5 is used instead of the paste, on the same 10 mm x 10 mm area. Find its resistance and the new junction temperature at 20 W.
+**2. Calculate.** A pad of 1 mm thickness and $k = 5$ is used instead of the paste, on the same 10 mm x 10 mm area. Find its resistance and the new junction temperature at 20 W.
 
 <details><summary>Solution</summary>
 
@@ -176,7 +188,7 @@ sum = 2.5 - 0.125 + 2.0   =  4.375 K/W
 junction = 25 + 20 x 4.375  =  112.5 °C
 ```
 
-The pad has a better k than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.
+The pad has a better $k$ than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.
 
 </details>
 
@@ -184,7 +196,7 @@ The pad has a better k than the paste, but it is 20 times thicker. Thickness and
 
 <details><summary>Solution</summary>
 
-Choose **matt black paint**. Without a fan, radiation can carry about as much heat as natural convection, and it grows with the emissivity. A thin layer adds very little resistance: 0.05 mm with k = 0.2 on 0.01 m² is 0.00005 / (0.2 x 0.01) = 0.025 K/W.
+Choose **matt black paint**. Without a fan, radiation can carry about as much heat as natural convection, and it grows with the emissivity. A thin layer adds very little resistance: 0.05 mm with $k = 0.2$ on 0.01 m² is 0.00005 / (0.2 x 0.01) = 0.025 K/W.
 
 Check that the case can radiate to something cooler. Next to a hot engine or in strong sunlight, a black surface may *receive* heat. In the infrared range, white paint can also have a high emissivity, so the visible colour alone does not decide.
 

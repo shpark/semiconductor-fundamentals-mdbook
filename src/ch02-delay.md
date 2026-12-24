@@ -11,8 +11,10 @@ Chapter 1 showed that a gate needs time. Imagine that an input changes at time 0
 
 Between them, the output may change, perhaps more than once. The two moments have names:
 
-- **Contamination delay** (tcd): the *minimum* time before the output may *start* to change.
-- **Propagation delay** (tpd): the *maximum* time until the output has *settled*.
+- **Contamination delay** ($t_{\text{cd}}$): the *minimum* time before the output may *start* to change.
+- **Propagation delay** ($t_{\text{pd}}$): the *maximum* time until the output has *settled*.
+
+The drawing writes these names on one line: tcd and tpd.
 
 {{#include diagrams/ch02-two-delays.html}}
 
@@ -30,10 +32,16 @@ Why keep both? They answer two opposite fears. "Is the new value there *yet*?" n
 
 A **path** is one route through the logic. Its delay is a sum.
 
-```text
-                 minimum of the block  =  smallest path sum, using minimum gate delays
-                 maximum of the block  =  largest path sum,  using maximum gate delays
-```
+$$
+\begin{aligned}
+&\text{minimum of the block} \\
+&\quad =\ \text{smallest path sum,} \\
+&\quad \phantom{=}\ \text{using minimum gate delays} \\[4pt]
+&\text{maximum of the block} \\
+&\quad =\ \text{largest path sum,} \\
+&\quad \phantom{=}\ \text{using maximum gate delays}
+\end{aligned}
+$$
 
 These illustrative values are used in the rest of the chapter:
 
@@ -118,7 +126,7 @@ route Q   minimum   5 + 8 + 12 + 5  = 30 ps
           maximum   8 + 14 + 20 + 8 = 50 ps
 ```
 
-Block: contamination delay = min(20, 30) = 20 ps. Propagation delay = max(34, 50) = 50 ps. The two numbers come from *different* routes. This is common, and it means that you can often change one without the other.
+Block: contamination delay = $\min(20, 30)$ = 20 ps. Propagation delay = $\max(34, 50)$ = 50 ps. The two numbers come from *different* routes. This is common, and it means that you can often change one without the other.
 
 </details>
 

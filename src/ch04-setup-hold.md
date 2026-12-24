@@ -8,14 +8,14 @@ Chapter 3 said that a flip-flop looks at D "at the edge". No real circuit can lo
 
 Think of a camera with a short exposure. If the subject moves *just before or just after* the click, the picture is blurred. So the flip-flop has two **requirements** for its input:
 
-- **Setup time** (tsetup): D must already be stable for this time *before* the clock edge.
-- **Hold time** (thold): D must stay stable for this time *after* the clock edge.
+- **Setup time** ($t_{\text{setup}}$): D must already be stable for this time *before* the clock edge.
+- **Hold time** ($t_{\text{hold}}$): D must stay stable for this time *after* the clock edge.
 
 In return it makes a **promise** about its output:
 
-- **Clock-to-Q delay**: after the edge, Q keeps its old value for at least **tcq_min** and shows the new one after at most **tcq_max**.
+- **Clock-to-Q delay**: after the edge, Q keeps its old value for at least **$t_{\text{cq,min}}$** and shows the new one after at most **$t_{\text{cq,max}}$**.
 
-These are the contamination and propagation delay of chapter 2, with the *clock edge* as the starting point, not D.
+These are the contamination and propagation delay of chapter 2, with the *clock edge* as the starting point, not D. The drawing writes the four names on one line, for example tcq_max for $t_{\text{cq,max}}$.
 
 {{#include diagrams/ch04-window.html}}
 
@@ -25,7 +25,7 @@ If the requirement is kept, the promise holds. If D changes inside the window, *
 
 ## Worked example
 
-Use this illustrative flip-flop in the whole book: tsetup = 30 ps, thold = 28 ps, tcq_min = 25 ps, tcq_max = 50 ps. The clock edge arrives at 1,000 ps.
+Use this illustrative flip-flop in the whole book: $t_{\text{setup}}$ = 30 ps, $t_{\text{hold}}$ = 28 ps, $t_{\text{cq,min}}$ = 25 ps, $t_{\text{cq,max}}$ = 50 ps. The clock edge arrives at 1,000 ps.
 
 ```text
 D must be stable from   1,000 - 30  =    970 ps

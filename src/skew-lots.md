@@ -147,7 +147,7 @@ slope = (72 - 40) / 8 = 4 mA for each percent
 at +10 %:  72 + 2 x 4 = 80 mA
 ```
 
-The value is probably **too low**. Leakage usually grows by *multiplication* and not by addition: equal steps in the threshold voltage multiply it. Here it was multiplied by 1.8 over 8 %. The same factor for each percent gives 72 x 1.8^(2/8), which is about 72 x 1.16 = 83 mA. The difference is small for 2 % and becomes large for longer steps. Say which rule you used.
+The value is probably **too low**. Leakage usually grows by *multiplication* and not by addition: equal steps in the threshold voltage multiply it. Here it was multiplied by 1.8 over 8 %. The same factor for each percent gives $72 \times 1.8^{2/8}$, which is about 72 x 1.16 = 83 mA. The difference is small for 2 % and becomes large for longer steps. Say which rule you used.
 
 </details>
 

@@ -84,7 +84,7 @@ Stay within the limits in the data sheet when you change voltage or frequency.
 
 ## Exercises
 
-**1. Read the waveform.** tsetup = 30 ps, thold = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it?
+**1. Read the waveform.** $t_{\text{setup}}$ = 30 ps, $t_{\text{hold}}$ = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it?
 
 {{#include diagrams/ch07-ex-setup.html}}
 
@@ -98,7 +98,7 @@ The shortest period is 540 + 30 = **570 ps**. The hold slack stays +4 ps at any 
 
 </details>
 
-**2. Calculate a pipeline.** A path has tlogic_max = 900 ps. T = 500 ps, tcq_max = 50 ps, tsetup = 30 ps, no skew. The logic can be cut into equal parts with flip-flops between them. (a) What is the setup slack without a cut? (b) With two parts? (c) With three? (d) How many extra cycles does the result need in case (c)?
+**2. Calculate a pipeline.** A path has $t_{\text{logic,max}}$ = 900 ps. $T$ = 500 ps, $t_{\text{cq,max}}$ = 50 ps, $t_{\text{setup}}$ = 30 ps, no skew. The logic can be cut into equal parts with flip-flops between them. (a) What is the setup slack without a cut? (b) With two parts? (c) With three? (d) How many extra cycles does the result need in case (c)?
 
 <details><summary>Solution</summary>
 

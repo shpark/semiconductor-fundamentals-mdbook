@@ -30,9 +30,12 @@ Which kind matters depends on the user:
 
 The setup check uses two *different* edges. If the capture edge comes early, time is lost. So the clock uncertainty (chapter 9) includes jitter:
 
-```text
-setup slack = (T - jitter) + tskew - tcq_max - tlogic_max - tsetup
-```
+$$
+\begin{aligned}
+\text{setup slack} &= (T - \text{jitter}) + t_{\text{skew}} \\
+&\quad - t_{\text{cq,max}} - t_{\text{logic,max}} - t_{\text{setup}}
+\end{aligned}
+$$
 
 The ordinary hold check uses the *same* edge at both flip-flops. If the common source is late, launch and capture are late together, and it cancels. What does not cancel is jitter that is added in the *separate* branches of the clock tree after they split. Designers therefore use a smaller uncertainty for hold.
 
@@ -44,15 +47,18 @@ The ordinary hold check uses the *same* edge at both flip-flops. If the common s
 
 They must be combined with care. A usual model is
 
-```text
-total jitter (peak-to-peak) = DJ + n x RJ(RMS)
-```
+$$
+\begin{aligned}
+&\text{total jitter (peak-to-peak)} \\
+&\quad = \text{DJ} + n \times \text{RJ (RMS)}
+\end{aligned}
+$$
 
-*n* depends on the error rate that we accept. For 1 error in 10^12 bits, n is about 14, because both sides count 7 sigma. **An RMS value and a peak-to-peak value must never be added directly.**
+$n$ depends on the error rate that we accept. For 1 error in $10^{12}$ bits, $n$ is about 14, because both sides count 7 sigma. **An RMS value and a peak-to-peak value must never be added directly.**
 
 ## Worked example: how much jitter fits?
 
-*Illustrative numbers.* The path of chapter 5 at T = 520 ps and zero skew has a setup slack of 520 - 50 - 425 - 30 = +15 ps. The clock has a random period jitter of 1.2 ps RMS and a deterministic part of 6 ps peak-to-peak. A period can be shorter by half of the peak-to-peak value.
+*Illustrative numbers.* The path of chapter 5 at $T$ = 520 ps and zero skew has a setup slack of 520 - 50 - 425 - 30 = +15 ps. The clock has a random period jitter of 1.2 ps RMS and a deterministic part of 6 ps peak-to-peak. A period can be shorter by half of the peak-to-peak value.
 
 Take 7 sigma for the random part on the early side:
 
@@ -129,7 +135,7 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 
 </details>
 
-**2. Calculate.** A link has a bit time of 100 ps. DJ is 12 ps peak-to-peak and RJ is 1.5 ps RMS. Use n = 14. Find the total jitter and the part of the bit time that remains. What if RJ is 3 ps?
+**2. Calculate.** A link has a bit time of 100 ps. DJ is 12 ps peak-to-peak and RJ is 1.5 ps RMS. Use $n$ = 14. Find the total jitter and the part of the bit time that remains. What if RJ is 3 ps?
 
 <details><summary>Solution</summary>
 

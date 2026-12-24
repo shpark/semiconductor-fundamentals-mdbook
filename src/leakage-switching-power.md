@@ -37,7 +37,7 @@ A smaller part is **short-circuit power**. While the input passes through the mi
 
 Several currents flow in an "off" transistor:
 
-- **Subthreshold leakage** from drain to source. It is usually the largest one when hot. It multiplies when Vt falls (chapter 13).
+- **Subthreshold leakage** from drain to source. It is usually the largest one when hot. It multiplies when the threshold voltage $V_{\text{t}}$ falls (chapter 13).
 - **Gate leakage** through the very thin insulator.
 - **Junction leakage** in the PN junctions (chapter 11).
 

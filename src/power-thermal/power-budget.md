@@ -6,11 +6,18 @@
 
 **Energy** is what a job costs. It is measured in joules (J). **Power** is how fast the energy is used. One watt (W) is one joule per second.
 
-**Current**, I, is the charge that flows per second. Its unit is the ampere (A). For electricity, power is voltage times current:
+**Current**, $I$, is the charge that flows per second. Its unit is the ampere (A). For electricity, power $P$ is voltage $V$ times current. Energy $E$ is power times time $t$:
+
+$$
+\begin{aligned}
+P &= V \times I \\
+E &= P \times t
+\end{aligned}
+$$
 
 ```text
-P = V x I        0.80 V x 25 A = 20 W
-energy = power x time        20 W x 3 s = 60 J
+power:   0.80 V x 25 A  =  20 W
+energy:  20 W x 3 s     =  60 J
 ```
 
 Both matter, but to different people. A battery holds energy. A cooler must remove power. A regulator, the circuit that makes the supply voltage, must deliver current. "The chip is efficient" can mean any of the three, so always ask which.
@@ -19,15 +26,15 @@ Both matter, but to different people. A battery holds energy. A cooler must remo
 
 The chapter on [leakage and switching power](../leakage-switching-power.md) looks at one gate. Here we need only its results, and we apply them to a whole chip.
 
-**1. Dynamic (switching) power.** Every wire has capacitance: it needs charge to reach a voltage. When a gate output goes from 0 to 1 and later back to 0, the supply has delivered an energy of C x V². All of it becomes heat, half on the way up and half on the way down. If this happens f times per second:
+**1. Dynamic (switching) power.** Every wire has capacitance, $C$: it needs charge to reach a voltage. When a gate output goes from 0 to 1 and later back to 0, the supply has delivered an energy of $C V^2$. All of it becomes heat, half on the way up and half on the way down. If this happens $f$ times per second:
 
-```text
-P_dynamic = a x C x V² x f
-```
+$$
+P_{\text{dynamic}} = a\,C\,V^2 f
+$$
 
-Here *a* is the **activity factor**: the average share of the capacitance that makes one full up-and-down cycle per clock cycle. A clock wire does it every cycle, so its a is 1. Most logic is far below. (Some texts count single changes instead of full cycles and write a factor of 1/2. Check before you compare numbers.)
+Here $a$ is the **activity factor**: the average share of the capacitance that makes one full up-and-down cycle per clock cycle. A clock wire does it every cycle, so its $a$ is 1. Most logic is far below. (Some texts count single changes instead of full cycles and write a factor of $\tfrac{1}{2}$. Check before you compare numbers.)
 
-It is often convenient to use one number, the **effective capacitance** C_eff = a x C, added over the whole chip.
+It is often convenient to use one number, the **effective capacitance** $C_{\text{eff}} = a\,C$, added over the whole chip.
 
 **2. Short-circuit power.** While an input moves between 0 and 1, both transistors of a gate conduct for a moment. A little current then flows directly from supply to ground. It is usually a small part when edges are sharp, and grows when edges are slow. It appears only with switching, so many tools report it together with other energy *inside* the cell as "internal power".
 
@@ -41,9 +48,9 @@ It is often convenient to use one number, the **effective capacitance** C_eff = 
 
 The next chapters use one invented chip. It runs at 0.80 V and 2.0 GHz.
 
-First V² x f = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by C_eff in nF to get watts, because *nano* (n, one billionth) and *giga* (G, one billion) cancel.
+First $V^2 f$ = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by $C_{\text{eff}}$ in nF to get watts, because *nano* (n, one billionth) and *giga* (G, one billion) cancel.
 
-| Part | C | a | C_eff | Power |
+| Part | $C$ | $a$ | $C_{\text{eff}}$ | Power |
 |---|---|---|---|---|
 | Clock network | 4 nF | 1.0 | 4.0 nF | 5.12 W |
 | Logic | 60 nF | 0.12 | 7.2 nF | 9.22 W |
@@ -52,13 +59,13 @@ First V² x f = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by C_eff in nF to ge
 | Leakage at 75 °C | | | | 4.0 W |
 | **Total** | | | | **20.0 W** |
 
-The model puts the short-circuit part into C_eff. The current is 20 / 0.80 = 25 A.
+The model puts the short-circuit part into $C_{\text{eff}}$. The current is 20 / 0.80 = 25 A.
 
 Look at the clock. It has only 5 % of the capacitance (4 of 77 nF), but it uses 32 % of the dynamic power, because it never rests.
 
 ### Lower power, more energy
 
-A task needs 4 billion clock cycles. We compare three ways to run it. To keep it simple, leakage is taken at 75 °C in all three, and it is assumed to change with V³.
+A task needs 4 billion clock cycles. We compare three ways to run it. To keep it simple, leakage is taken at 75 °C in all three, and it is assumed to change with $V^3$.
 
 ```text
 A) 2.0 GHz, 0.80 V:   16.0 + 4.0  = 20.0 W   for 2 s  =  40 J
@@ -66,7 +73,7 @@ B) 1.0 GHz, 0.80 V:    8.0 + 4.0  = 12.0 W   for 4 s  =  48 J
 C) 1.0 GHz, 0.60 V:    4.5 + 1.7  =  6.2 W   for 4 s  =  25 J
 ```
 
-For C, dynamic power is 12.5 x 0.36 x 1.0 = 4.5 W, and leakage is 4 x (0.60/0.80)³ = 4 x 0.42 = 1.7 W.
+For C, dynamic power is 12.5 x 0.36 x 1.0 = 4.5 W, and leakage is $4 \times (0.60 / 0.80)^3$ = 4 x 0.42 = 1.7 W.
 
 <figure class="diagram" style="--min:560px">
 <svg class="dia" viewBox="0 0 640 300" style="max-width:640px" role="img" aria-labelledby="pb-bars-t pb-bars-d" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +127,7 @@ The time matters more than it seems. A chip may use 20 W on average over a secon
 
 - **Common in industry:** dynamic, switching, short-circuit, internal and leakage power; activity factor; effective capacitance.
 - **Differs between documents:** what "static" and "idle" power include; whether activity counts edges or cycles; *TDP* (thermal design power), a value for choosing a cooler, whose exact definition belongs to each manufacturer. It is not a promised maximum.
-- **Assumptions of this book:** all values of the example chip, and leakage that is proportional to V³. Real leakage must be measured.
+- **Assumptions of this book:** all values of the example chip, and leakage that is proportional to $V^3$. Real leakage must be measured.
 
 ## Silicon validation case
 
@@ -135,7 +142,7 @@ The time matters more than it seems. A chip may use 20 W on average over a secon
 | Explanation | It predicts |
 |---|---|
 | The workload in simulation was less active | The difference disappears for the empty loop |
-| Clocks of idle blocks are not stopped | Excess even in the empty loop, proportional to f |
+| Clocks of idle blocks are not stopped | Excess even in the empty loop, proportional to $f$ |
 | More leakage than planned | Excess with the clock stopped |
 
 The excess is already there in the empty loop and is not there with the clock stopped. This supports the second line.
@@ -158,7 +165,7 @@ The excess is already there in the empty loop and is not there with the clock st
 
 <details><summary>Answer</summary>
 
-1. To 0.9² = 0.81 of its value, so by 19 %.
+1. To $0.9^2 = 0.81$ of its value, so by 19 %.
 2. Leakage, and constant currents in bias circuits or clock generators.
 3. The task takes longer, and leakage and other constant power flow for all that time.
 
@@ -176,7 +183,7 @@ Before using C, check that the chip works at 0.60 V and 1.0 GHz, including the s
 
 </details>
 
-**2. Calculate.** The example chip gets a new workload with C_eff = 15 nF. It runs at 0.75 V and 1.8 GHz. Leakage at the operating temperature is 3.3 W. Find the dynamic power, the total and the current.
+**2. Calculate.** The example chip gets a new workload with $C_{\text{eff}}$ = 15 nF. It runs at 0.75 V and 1.8 GHz. Leakage at the operating temperature is 3.3 W. Find the dynamic power, the total and the current.
 
 <details><summary>Solution</summary>
 

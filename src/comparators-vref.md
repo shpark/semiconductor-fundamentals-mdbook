@@ -14,7 +14,7 @@ One input gets the signal. The other gets a steady voltage, the **reference volt
 
 **Noise.** The decision level trembles. If the input is close to the level, the same voltage gives sometimes 0 and sometimes 1.
 
-**Delay that depends on the input.** A small difference needs more time. With 100 mV of difference the comparator is quick. With 1 mV it is slow. With almost 0 it can take very long. This is the metastability of chapter 8 again. The difference is called **overdrive** here. (In chapter 12, the same word means VGS - Vt.)
+**Delay that depends on the input.** A small difference needs more time. With 100 mV of difference the comparator is quick. With 1 mV it is slow. With almost 0 it can take very long. This is the metastability of chapter 8 again. The difference is called **overdrive** here. (In chapter 12, the same word means $V_{\text{GS}} - V_{\text{t}}$.)
 
 **Input range.** If both inputs are too near to ground or to the supply, the circuit stops working properly.
 
@@ -65,7 +65,7 @@ Now the offset. Another receiver, with the same signal, has its range from 430 t
 ## Official term or teaching label?
 
 - **Common:** comparator, offset, hysteresis, Schmitt trigger, bandgap reference, Vref.
-- **Names differ:** Vref, VREF, "slicer level", "threshold". Do not confuse this decision threshold with the transistor's threshold Vt.
+- **Names differ:** Vref, VREF, "slicer level", "threshold". Do not confuse this decision threshold with the transistor's threshold $V_{\text{t}}$.
 - **Teaching assumptions:** all values, and equal noise at both sides.
 
 ## Silicon validation case

@@ -38,23 +38,32 @@ Every digital function can be built from NAND gates alone. An AND is a NAND foll
 
 ## Why the output is late
 
-The output wire, and the transistor inputs connected to it, must be filled with charge before the voltage is high. The amount of charge needed for each volt is the **capacitance**, C. The switch is not perfect. It has a **resistance**, R, that limits the current. So the output rises gradually.
+The output wire, and the transistor inputs connected to it, must be filled with charge before the voltage is high. The amount of charge needed for each volt is the **capacitance**, $C$. The switch is not perfect. It has a **resistance**, $R$, that limits the current. So the output rises gradually.
 
 A common first estimate for the time to reach half of the supply voltage is
 
-```text
-delay  =  0.69 x R x C
-```
+$$
+\text{delay} = 0.69\,R\,C
+$$
 
 ### Worked example
 
-Illustrative values: R = 2,000 ohm, C = 5 fF (femtofarad, 1e-15 F).
+Illustrative values: $R$ = 2,000 ohm, $C$ = 5 fF (femtofarad, $10^{-15}$ F).
+
+$$
+\begin{aligned}
+R\,C &= 2{,}000 \times 5 \times 10^{-15}\ \text{s} \\
+&= 10 \times 10^{-12}\ \text{s} = 10\ \text{ps}
+\end{aligned}
+$$
 
 ```text
-R x C  =  2,000 x 5e-15  =  10e-12 s  =  10 ps
 delay  =  0.69 x 10 ps   =  6.9 ps
+```
 
-Connect twice as many inputs, so C = 10 fF:
+Connect twice as many inputs, so $C$ = 10 fF:
+
+```text
 delay  =  0.69 x 20 ps   =  13.8 ps
 ```
 
@@ -98,13 +107,13 @@ Software that controls hardware directly is called **firmware**. It talks to har
 
 </details>
 
-**2. Calculate a delay.** A gate with R = 3,000 ohm drives four inputs of 1 fF each through a wire of 2 fF. (a) What is the delay with the simple formula? (b) A designer moves two of the inputs to another gate. What is it now?
+**2. Calculate a delay.** A gate with $R$ = 3,000 ohm drives four inputs of 1 fF each through a wire of 2 fF. (a) What is the delay with the simple formula? (b) A designer moves two of the inputs to another gate. What is it now?
 
 <details><summary>Solution</summary>
 
-(a) C = 4 x 1 + 2 = 6 fF. R x C = 3,000 x 6e-15 = 18 ps. Delay = 0.69 x 18 = 12.4 ps.
+(a) $C$ = 4 x 1 + 2 = 6 fF. $R\,C = 3{,}000 \times 6 \times 10^{-15}\ \text{s}$ = 18 ps. Delay = 0.69 x 18 = 12.4 ps.
 
-(b) C = 2 x 1 + 2 = 4 fF. R x C = 12 ps. Delay = 8.3 ps. The delay did not halve, because the wire is still there.
+(b) $C$ = 2 x 1 + 2 = 4 fF. $R\,C$ = 12 ps. Delay = 8.3 ps. The delay did not halve, because the wire is still there.
 
 </details>
 

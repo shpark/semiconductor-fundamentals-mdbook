@@ -56,7 +56,7 @@ A product may not run exactly at its measured Vmin. We add a **guardband** for e
 
 Adding all of them directly gives 50 mV. This is safe if all can be bad together. Independent *random* parts may be added by squares (chapter 16), but a systematic part, such as aging, must be added directly.
 
-Too little guardband: failures in the field. Too much: every chip wastes power for its whole life. For a supply of 750 mV, 50 mV more cost (750/700)² = 1.148, about 15 % more dynamic power.
+Too little guardband: failures in the field. Too much: every chip wastes power for its whole life. For a supply of 750 mV, 50 mV more cost $(750 / 700)^2 = 1.148$, about 15 % more dynamic power.
 
 ## Worked example: set a voltage
 

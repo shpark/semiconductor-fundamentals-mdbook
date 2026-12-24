@@ -33,7 +33,7 @@ Often we want exactly one decision per clock cycle. Take two latches with opposi
 
 From outside, the circuit takes one look at D, at the **rising edge**. This is an **edge-triggered D flip-flop**. It is one common way to build one; others exist. Edge means the moment of change. A flip-flop for the falling edge is also possible.
 
-CLK is the **clock**: a signal that switches between 0 and 1 at a steady rhythm. The time from one rising edge to the next is the **period**, T. The number of periods per second is the **frequency**: 1 / T. A period of 2 ns is a frequency of 500 MHz.
+CLK is the **clock**: a signal that switches between 0 and 1 at a steady rhythm. The time from one rising edge to the next is the **period**, $T$. The number of periods per second is the **frequency**: $1 / T$. A period of 2 ns is a frequency of 500 MHz.
 
 ## Worked example: one waveform, two readings
 

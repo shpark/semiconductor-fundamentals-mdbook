@@ -6,11 +6,11 @@
 
 An **analog-to-digital converter (ADC)** turns a voltage into a number, called a **code**. A **digital-to-analog converter (DAC)** turns a code into a voltage.
 
-With *n* bits there are 2^n codes. A 3-bit converter has 8 codes, a 10-bit one has 1,024. The input range is divided into this many steps. One step is one **LSB** (least significant bit):
+With $n$ bits there are $2^n$ codes. A 3-bit converter has 8 codes, a 10-bit one has 1,024. The input range is divided into this many steps. One step is one **LSB** (least significant bit):
 
-```text
-LSB = range / 2^n
-```
+$$
+\text{LSB} = \frac{\text{range}}{2^n}
+$$
 
 {{#include figures/adc-steps.html}}
 
@@ -57,8 +57,11 @@ A sensor measures *its own place*. A large chip can have differences of tens of 
 ```text
 gain    =  (826 - 208) / (800 - 200)  =  618 / 600   =  1.03 codes per mV
 offset  =  208 - 1.03 x 200           =  208 - 206   =  2 codes
-voltage =  (code - 2) / 1.03
 ```
+
+$$
+\text{voltage in mV} = \frac{\text{code} - 2}{1.03}
+$$
 
 A code of 620 means (620 - 2) / 1.03 = **600 mV**. Without calibration we would say 620 mV. An error of 20 mV on a supply is a lot (chapter 29).
 

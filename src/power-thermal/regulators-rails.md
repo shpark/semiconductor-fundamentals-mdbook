@@ -65,7 +65,7 @@ This has a practical result. A test that measures idle power at the board input 
 
 A regulator holds the voltage at the point where it measures. The transistors are somewhere else. The *die* is the piece of silicon itself, inside the package. Three things matter on the way to it. The chapter on [power delivery and IR drop](../power-delivery-ir-drop.md) explains them. Here is one number for each. Charge is measured in coulombs: 1 A for 1 s is 1 coulomb.
 
-- **IR drop.** Current I through resistance R loses the voltage I x R. With 25 A and 0.6 milliohm: 25 x 0.0006 = 0.015 V = 15 mV.
+- **IR drop.** Current $I$ through resistance $R$ loses the voltage $I \times R$. With 25 A and 0.6 milliohm: 25 x 0.0006 = 0.015 V = 15 mV.
 - **Droop.** When the current *jumps*, the regulator needs time to react. Capacitors near the chip must deliver the charge. If 5 A more flow for 100 ns, the charge is 0.5 microcoulomb. The voltage change is charge / capacitance. With 20 microfarad: 0.5 / 20 = 0.025 V = 25 mV. The path also has *inductance*: a wire resists a fast change of its current. This adds a further, faster dip.
 - **Target impedance**, a planning value: allowed voltage change divided by the current step. For 40 mV and a step of 10 A: 0.040 / 10 = 4 milliohm. The network should stay below this for all speeds of change that matter.
 

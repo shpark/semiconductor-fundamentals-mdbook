@@ -14,35 +14,37 @@ In a short wire, this does not matter. The echo returns so quickly that the whol
 
 ## Characteristic impedance
 
-A wire above a ground plane has inductance and capacitance along its whole length. While the wave moves, it charges the next piece of wire, and then the next. The ratio of its voltage to its current is constant. This is the **characteristic impedance, Z0**:
+A wire above a ground plane has inductance and capacitance along its whole length. While the wave moves, it charges the next piece of wire, and then the next. The ratio of its voltage to its current is constant. This is the **characteristic impedance, $Z_0$**:
 
-```text
-Z0 = square root of (L / C)          L and C for the same length
-```
+$$
+Z_0 = \sqrt{L / C}
+$$
 
-Typical values on boards are 40 to 60 Ω for a single wire. It is not a resistance that makes heat. A meter does not show it. And it does not depend on the length. It depends on the *cross-section*: a wider trace, or one nearer to its ground plane, has a lower Z0.
+Here $L$ is the inductance and $C$ is the capacitance, both for the same length of wire.
+
+Typical values on boards are 40 to 60 Ω for a single wire. It is not a resistance that makes heat. A meter does not show it. And it does not depend on the length. It depends on the *cross-section*: a wider trace, or one nearer to its ground plane, has a lower $Z_0$.
 
 ## Echoes
 
-At the end, the wave meets a resistance R. If R = Z0, everything continues as if the wire went on. The energy is absorbed. If not, a part is **reflected**:
+At the end, the wave meets a resistance $R$. If $R = Z_0$, everything continues as if the wire went on. The energy is absorbed. If not, a part is **reflected**:
 
-```text
-reflection = (R - Z0) / (R + Z0)
-```
+$$
+\text{reflection} = \frac{R - Z_0}{R + Z_0}
+$$
 
-| End | R | Reflection |
+| End | $R$ | Reflection |
 |---|---|---|
-| Matched | Z0 | 0 |
+| Matched | $Z_0$ | 0 |
 | Open | Very large | +1: full echo, same sign |
 | Short circuit | 0 | -1: full echo, opposite sign |
 
 At the end, the voltage is the arriving wave *plus* the reflected one. At an open end, the voltage therefore **doubles**.
 
-The echo travels back to the driver. If the driver's resistance is not equal to Z0, it is reflected again.
+The echo travels back to the driver. If the driver's resistance is not equal to $Z_0$, it is reflected again.
 
 ## Worked example: follow the echo
 
-*Illustrative numbers.* Driver 25 Ω, Z0 = 50 Ω, open end, step of 1.00 V.
+*Illustrative numbers.* Driver 25 Ω, $Z_0$ = 50 Ω, open end, step of 1.00 V.
 
 **Start.** The driver and the wire form a divider:
 
@@ -52,20 +54,20 @@ reflection at the load:    +1
 reflection at the driver:  (25 - 50) / (25 + 50) = -0.333
 ```
 
-**At the load:**
+**At the load:** ($T_{\text{d}}$ is the time that the wave needs for the wire in one direction. The drawing writes Td.)
 
 | Time | Arriving wave | Added at the load (twice the wave) | Voltage |
 |---|---|---|---|
-| 1 Td | +0.667 | +1.333 | 1.333 V |
-| 3 Td | -0.222 | -0.444 | 0.889 V |
-| 5 Td | +0.074 | +0.148 | 1.037 V |
-| 7 Td | -0.025 | -0.049 | 0.988 V |
+| $1\,T_{\text{d}}$ | +0.667 | +1.333 | 1.333 V |
+| $3\,T_{\text{d}}$ | -0.222 | -0.444 | 0.889 V |
+| $5\,T_{\text{d}}$ | +0.074 | +0.148 | 1.037 V |
+| $7\,T_{\text{d}}$ | -0.025 | -0.049 | 0.988 V |
 
 {{#include figures/reflection-steps.html}}
 
 This looks like the ringing of chapter 22. It is in fact a similar story, now with the length of the wire included.
 
-Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end to 1.0 V. The echo returns to the driver and is absorbed. One clean step at the load! This is **series termination**. Notice that *near the driver* the voltage stays at 0.5 V for 2 Td. A second receiver in the middle of the wire would see this half step.
+Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end to 1.0 V. The echo returns to the driver and is absorbed. One clean step at the load! This is **series termination**. Notice that *near the driver* the voltage stays at 0.5 V for $2\,T_{\text{d}}$. A second receiver in the middle of the wire would see this half step.
 
 ## Official term or teaching label?
 
@@ -90,11 +92,14 @@ Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end t
 
 **How large?** The step is +10 % of the arriving wave:
 
-```text
-0.10 = (R - 50) / (R + 50)
-R - 50 = 0.10 R + 5
-0.90 R = 55          R = 61 Ω
-```
+$$
+\begin{aligned}
+0.10 &= \frac{R - 50}{R + 50} \\[4pt]
+R - 50 &= 0.10\,R + 5 \\
+0.90\,R &= 55 \\
+R &= 61\ \text{Ω}
+\end{aligned}
+$$
 
 At 46 mm the impedance rises from 50 to at least about 61 Ω. (If the disturbed piece is very short, the TDR shows a smaller bump than the real change.) A higher impedance fits a narrower trace or a missing ground plane below it. The layout shows it: at this place, the new board has a slot in the ground plane, and only line 5 crosses it.
 
@@ -140,27 +145,27 @@ First wave: 50 / 150 = 0.333 V, doubled: **0.667 V**. Reflection at the driver: 
 
 1. Why can the driver not feel the load immediately?
 2. A wave of 0.4 V arrives at an open end. Which voltage appears there?
-3. Does a wire with double length have a double Z0?
+3. Does a wire with double length have a double $Z_0$?
 
 <details><summary>Answer</summary>
 
 1. The wave needs time to the far end, and the echo needs time to return.
 2. 0.8 V.
-3. No. Z0 depends on the cross-section.
+3. No. $Z_0$ depends on the cross-section.
 
 </details>
 
 ## Exercises
 
-**1. Read the figure.** Td is 200 ps. How high is the overshoot? From which time on does the voltage stay within 5 % of 1 V?
+**1. Read the figure.** $T_{\text{d}}$ is 200 ps. How high is the overshoot? From which time on does the voltage stay within 5 % of 1 V?
 
 <details><summary>Solution</summary>
 
-The overshoot is **0.333 V, or 33 %**. The step at 3 Td is 11 % too low. From **5 Td = 1,000 ps** the values are 1.037 and 0.988 V, both within 5 %.
+The overshoot is **0.333 V, or 33 %**. The step at $3\,T_{\text{d}}$ is 11 % too low. From **$5\,T_{\text{d}}$ = 1,000 ps** the values are 1.037 and 0.988 V, both within 5 %.
 
 </details>
 
-**2. Calculate.** Z0 = 50 Ω, and the load is 75 Ω. The driver has 50 Ω and a step of 1.2 V. Find the voltage at the load after 1 Td. Compare it with the final voltage from the divider.
+**2. Calculate.** $Z_0$ = 50 Ω, and the load is 75 Ω. The driver has 50 Ω and a step of 1.2 V. Find the voltage at the load after $1\,T_{\text{d}}$. Compare it with the final voltage from the divider.
 
 <details><summary>Solution</summary>
 

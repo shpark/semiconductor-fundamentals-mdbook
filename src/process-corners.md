@@ -79,10 +79,18 @@ All these values are illustrative. Follow the two edges of a high pulse.
 
 **The input falls.** The first output *rises* (PMOS). The second output *falls* (NMOS).
 
-```text
-delay of the start of the pulse = 30 x NMOS factor + 10 x PMOS factor
-delay of the end of the pulse   = 30 x PMOS factor + 10 x NMOS factor
+The delays of the start and the end of the pulse are:
 
+$$
+\begin{aligned}
+\text{start} &= 30 \times \text{NMOS factor} \\
+&\quad + 10 \times \text{PMOS factor} \\[4pt]
+\text{end} &= 30 \times \text{PMOS factor} \\
+&\quad + 10 \times \text{NMOS factor}
+\end{aligned}
+$$
+
+```text
         start              end                change of width = end - start
 TT   30.0 + 10.0 = 40   30.0 + 10.0 = 40           0 ps
 SS   36.0 + 12.0 = 48   36.0 + 12.0 = 48           0 ps
@@ -91,7 +99,7 @@ SF   36.0 +  8.0 = 44   24.0 + 12.0 = 36          -8 ps
 FS   24.0 + 12.0 = 36   36.0 +  8.0 = 44          +8 ps
 ```
 
-At SF the pulse starts later and ends earlier. It loses 8 ps in each buffer. Ten equal buffers take away 80 ps. A clock with T = 500 ps should be high for 250 ps. At the end of the chain it is high for only 170 ps, which is 34 % of the period instead of 50 %.
+At SF the pulse starts later and ends earlier. It loses 8 ps in each buffer. Ten equal buffers take away 80 ps. A clock with $T$ = 500 ps should be high for 250 ps. At the end of the chain it is high for only 170 ps, which is 34 % of the period instead of 50 %.
 
 {{#include diagrams/corner-pulse.html}}
 

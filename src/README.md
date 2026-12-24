@@ -69,7 +69,7 @@ When one of these chapters is mentioned on the way, you can continue without ope
 
 *This case is invented. Work on paper before you open the solution.*
 
-Twenty boards run the same test at 1.6 GHz (T = 625 ps). Nineteen pass. Board 7 fails, always in the same test. Every regulator is set to 770 mV, and a meter at each regulator output shows 770 mV. During the test, the current is 10 A.
+Twenty boards run the same test at 1.6 GHz ($T$ = 625 ps). Nineteen pass. Board 7 fails, always in the same test. Every regulator is set to 770 mV, and a meter at each regulator output shows 770 mV. During the test, the current is 10 A.
 
 | Observation | Board 3 (good) | Board 7 |
 |---|---|---|
@@ -79,7 +79,7 @@ Twenty boards run the same test at 1.6 GHz (T = 625 ps). Nineteen pass. Board 7 
 | After the two chips are exchanged, at 1.6 GHz | pass | fail |
 | Regulator at 800 mV, then 770, then 800 again | not tested | pass, fail, pass |
 
-For the failing path, tcq_max + tlogic_max is 560 ps with 750 mV at the chip, and 600 ps with 720 mV. tsetup is 30 ps. Ignore skew and clock uncertainty.
+For the failing path, $t_{\text{cq,max}} + t_{\text{logic,max}}$ is 560 ps with 750 mV at the chip, and 600 ps with 720 mV. $t_{\text{setup}}$ is 30 ps. Ignore skew and clock uncertainty.
 
 1. Calculate the setup slack on both boards.
 2. Calculate the resistance between regulator and chip on both boards.
@@ -118,7 +118,7 @@ The size fits too. The additional 3 mΩ cost 30 mV at 10 A. With the regulator a
 
 **5. Open.** We do not know *which part* of the path has the additional resistance: a connector, a solder joint or a wrong component. Measure the voltage step by step along the path, supply and ground, at the same current. Then repair the suspected part and test again at 770 mV. The meter also shows only a steady value. A short droop could take away more, and needs a faster measurement at the chip.
 
-**6. A possible report.** "Board 7 fails one test at 1.6 GHz with the regulator at 770 mV. The failure stays with the board when chips are exchanged. The chip receives 720 mV, against 750 mV on a good board, at 10 A. Setting 800 mV removes the failure, and 770 mV brings it back. This agrees with a setup violation caused by about 3 mΩ of additional resistance in the supply path. The location is still unknown. Next: measure the voltage along the path."
+**6. A possible report.** "Board 7 fails one test at 1.6 GHz with the regulator at 770 mV. The failure stays with the board when chips are exchanged. The chip receives 720 mV, against 750 mV on a good board, at 10 A. Setting 800 mV removes the failure, and 770 mV brings it back. This agrees with a setup violation caused by about 3 mΩ of additional resistance in the supply path. The location is unknown. Next: measure the voltage along the path."
 
 </details>
 
@@ -157,19 +157,21 @@ Allow about 30 minutes for each chapter, and as much again for its exercises. **
 
 | Symbol | Meaning | Chapter |
 |---|---|---|
-| T | Clock period. In chapters about heat, also temperature | 3 |
-| tcq_min, tcq_max | Clock-to-Q delay, minimum and maximum | 4 |
-| tlogic_min, tlogic_max | Delay of the logic between two flip-flops | 5 |
-| tsetup, thold | Setup time and hold time | 4 |
-| tskew | Capture clock arrival minus launch clock arrival | 6 |
-| Vt | Threshold voltage of a transistor | 13 |
-| VGS, VDS, ID | Gate-source voltage, drain-source voltage, drain current | 12 |
-| sigma | Standard deviation: a measure of spread | 16 |
-| Z0 | Characteristic impedance of a line | 32 |
+| $T$ | Clock period. In chapters about heat, also temperature | 3 |
+| $t_{\text{cq,min}}$, $t_{\text{cq,max}}$ | Clock-to-Q delay, minimum and maximum | 4 |
+| $t_{\text{logic,min}}$, $t_{\text{logic,max}}$ | Delay of the logic between two flip-flops | 5 |
+| $t_{\text{setup}}$, $t_{\text{hold}}$ | Setup time and hold time | 4 |
+| $t_{\text{skew}}$ | Capture clock arrival minus launch clock arrival | 6 |
+| $V_{\text{t}}$ | Threshold voltage of a transistor | 13 |
+| $V_{\text{GS}}$, $V_{\text{DS}}$, $I_{\text{D}}$ | Gate-source voltage, drain-source voltage, drain current | 12 |
+| $\sigma$ (sigma) | Standard deviation: a measure of spread | 16 |
+| $Z_0$ | Characteristic impedance of a line | 32 |
+
+Drawings write these names on one line, for example tcq_max for $t_{\text{cq,max}}$.
 
 Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. Where they cross, the value changes. A grey box means that the value may be changing. Rising and falling edges are drawn with a slope, because a real signal needs time to change. The time of an edge is the middle of its slope. The slope itself is not to scale. Thin dashed lines help you to compare times.
 
-**Small and large units:** m (milli) is a thousandth, µ (micro) a millionth, n (nano) a billionth, p (pico) a thousandth of n, f (femto) a thousandth of p. k (kilo) is a thousand, M (mega) a million, G (giga) a billion. 10^9 is a 1 with nine zeros, and 10^-9 is one divided by 10^9.
+**Small and large units:** m (milli) is a thousandth, µ (micro) a millionth, n (nano) a billionth, p (pico) a thousandth of n, f (femto) a thousandth of p. k (kilo) is a thousand, M (mega) a million, G (giga) a billion. $10^9$ is a 1 with nine zeros, and $10^{-9}$ is one divided by $10^9$.
 
 ## How facts are labelled
 

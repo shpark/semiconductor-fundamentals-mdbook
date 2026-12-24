@@ -57,7 +57,11 @@ One pair of numbers cannot show the kind of the error. Measure several paths, an
 | B | 300 ps | 340 ps | +40 ps |
 | C | 500 ps | 550 ps | +50 ps |
 
-In percent the differences are 30 %, 13 % and 10 %, so a slope alone does not fit. In ps they are 30, 40 and 50, so an offset alone does not fit. Try both together: silicon = offset + slope x model.
+In percent the differences are 30 %, 13 % and 10 %, so a slope alone does not fit. In ps they are 30, 40 and 50, so an offset alone does not fit. Try both together:
+
+$$
+\text{silicon} = \text{offset} + \text{slope} \times \text{model}
+$$
 
 ```text
 slope   =  (550 - 130) / (500 - 100)  =  420 / 400  =  1.05

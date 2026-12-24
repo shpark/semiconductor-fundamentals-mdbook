@@ -15,13 +15,18 @@ The way out is simple: measure enough to calculate each link separately. Four va
 
 From them, calculate two resistances and one expectation:
 
-```text
-inner resistance  =  (TJ - TS) / P          healthy: 0.5 K/W
-outer resistance  =  (TS - TA) / P          healthy: 2.0 K/W
-expected power    =  16 W + 4 W x 2^((TJ - 75) / 25)
-```
+$$
+\begin{aligned}
+\text{inner resistance} &= \frac{T_{\text{J}} - T_{\text{S}}}{P} \\[4pt]
+\text{outer resistance} &= \frac{T_{\text{S}} - T_{\text{A}}}{P} \\[4pt]
+\text{expected power} &= 16\ \text{W} \\
+&\quad + 4\ \text{W} \times 2^{(T_{\text{J}} - 75) / 25}
+\end{aligned}
+$$
 
-The last line is the invented model of the example chip: 16 W dynamic power, and leakage that doubles every 25 °C. It says how much a *healthy* chip would use **at the measured temperature**. This is important. A hot chip uses more power even if it is healthy.
+The healthy values are 0.5 K/W for the inner and 2.0 K/W for the outer resistance.
+
+The formula for the expected power is the invented model of the example chip: 16 W dynamic power, and leakage that doubles every 25 °C. It says how much a *healthy* chip would use **at the measured temperature**. This is important. A hot chip uses more power even if it is healthy.
 
 ## The order of questions
 
@@ -91,7 +96,7 @@ Diagnosis needs a healthy reference. This plan gives one:
 2. **Leakage against temperature.** Clock stopped, voltage constant, four junction temperatures. Result: the doubling step of *this* chip.
 3. **Power against frequency.** Junction temperature held constant. Result: slope and constant part.
 4. **Power against voltage.** Clock and temperature constant.
-5. **Thermal resistance.** Three power levels, each until steady state. (TJ - TA) against P should be a straight line.
+5. **Thermal resistance.** Three power levels, each until steady state. $T_{\text{J}} - T_{\text{A}}$ against $P$ should be a straight line.
 6. **Thermal time.** One power step, fast recording at the beginning. Result: the time constants.
 7. **Guards.** Throttling, cap and trip.
 8. **Repeat the first point at the end.** If it has moved, something changed during the day.
@@ -111,7 +116,7 @@ Use several parts, from different wafers if possible, and at least one with high
 
 **Evidence.** P = 23.8 W, TA = 33 °C, TS = 83 °C, TJ = 95 °C, when throttling begins.
 
-**Calculate.** Inner: 12 / 23.8 = 0.50, healthy. Outer: 50 / 23.8 = 2.10, slightly high. Expected power at 95 °C: 16 + 4 x 2^0.8 = 23.0 W. The difference of 0.8 W is 3.5 %.
+**Calculate.** Inner: 12 / 23.8 = 0.50, healthy. Outer: 50 / 23.8 = 2.10, slightly high. Expected power at 95 °C: $16 + 4 \times 2^{0.8}$ = 23.0 W. The difference of 0.8 W is 3.5 %.
 
 **First idea: "It is only the summer air."** Test this with numbers. For a healthy system in 33 °C air, the balance is at TJ = 33 + 2.5 x (16 + leakage). It settles at about 87 °C: leakage 5.6 W, 33 + 2.5 x 21.6 = 87. That is 8 K below throttling. So the air explains 12 of the 20 K above 75 °C, but not all.
 
@@ -165,7 +170,7 @@ G:  inner (90.3 - 79.2) / 22.1  =  0.50     outer (79.2 - 35) / 22.1  =  2.0
 
 </details>
 
-**2. Calculate.** Board H shows P = 21.0 W, TA = 25 °C, TS = 58 °C, TJ = 80.5 °C. Find both resistances and the expected power. (2^(5.5/25) = 1.165.) What do you suspect, and why is the outer value strange?
+**2. Calculate.** Board H shows P = 21.0 W, TA = 25 °C, TS = 58 °C, TJ = 80.5 °C. Find both resistances and the expected power. ($2^{5.5/25}$ = 1.165.) What do you suspect, and why is the outer value strange?
 
 <details><summary>Solution</summary>
 

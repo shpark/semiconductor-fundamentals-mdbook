@@ -40,12 +40,17 @@ The package also has a **board temperature, TB**, near its edge.
 
 ## Theta: resistance under test conditions
 
-**Theta** is the usual letter for thermal resistance between two named points:
+**Theta** ($\theta$) is the usual letter for thermal resistance between two named points. In formulas, we write theta-JA as $\theta_{\text{JA}}$ and TJ as $T_{\text{J}}$. $P$ is the total power of the chip.
 
-```text
-theta-JA = (TJ - TA) / P        P: the total power of the chip
-theta-JC = (TJ - TC) / P        only if (almost) all heat leaves through the case
-```
+$$
+\theta_{\text{JA}} = \frac{T_{\text{J}} - T_{\text{A}}}{P}
+$$
+
+The next formula is right only if (almost) all heat leaves through the case:
+
+$$
+\theta_{\text{JC}} = \frac{T_{\text{J}} - T_{\text{C}}}{P}
+$$
 
 These numbers come from a test, and the test is part of the number.
 
@@ -53,10 +58,11 @@ These numbers come from a test, and the test is part of the number.
 
 **Theta-JC** is measured with the case pressed to a cold metal plate, so that the heat has only this way out. It describes the package itself, and it is useful with a heat sink:
 
-```text
-theta-JA = theta-JC + theta-CS + theta-SA
-           (package)  (contact)  (sink to air)
-```
+$$
+\theta_{\text{JA}} = \theta_{\text{JC}} + \theta_{\text{CS}} + \theta_{\text{SA}}
+$$
+
+The three parts are the package (theta-JC), the contact (theta-CS) and the way from the sink to the air (theta-SA).
 
 Some packages have two values, for the top and for the bottom of the case.
 
@@ -64,15 +70,17 @@ Some packages have two values, for the top and for the bottom of the case.
 
 **Mistake 1: use theta-JA for your own product.** The value was measured on another board, in other air, usually without neighbours that heat. It is good for *comparing packages* that were tested in the same way. For your product, it is at best a first guess. Measure on your board or simulate it.
 
-**Mistake 2: use theta-JC without a heat sink.** You measure the top of the package and add theta-JC x P. But in the figure only 20 % of the heat passes the top. The difference from TJ to TC is much smaller than the formula says.
+**Mistake 2: use theta-JC without a heat sink.** You measure the top of the package and add $\theta_{\text{JC}} \times P$. But in the figure only 20 % of the heat passes the top. The difference from TJ to TC is much smaller than the formula says.
 
-For this situation there is another number, **psi-JT** (Greek letter psi):
+For this situation there is another number, **psi-JT** (Greek letter psi, $\psi$):
 
-```text
-TJ = TC_top + psi-JT x P        P: again the total power
-```
+$$
+T_{\text{J}} = T_{\text{C,top}} + \psi_{\text{JT}} \times P
+$$
 
-It looks like a resistance, but it is not one, because P is not the heat that flows through the top. It is a *characterization parameter*: a practical number from a test in which the heat was free to choose its way. It also depends on the conditions, but much less than theta-JA.
+$P$ is again the total power.
+
+It looks like a resistance, but it is not one, because $P$ is not the heat that flows through the top. It is a *characterization parameter*: a practical number from a test in which the heat was free to choose its way. It also depends on the conditions, but much less than theta-JA.
 
 ## Worked example: three answers, one chip
 
@@ -96,7 +104,7 @@ We can now find the value for *our* system: (84 - 25) / 2 = 29.5 K/W. This is be
 
 ## Official term or teaching label?
 
-- **Common in industry:** TJ, TC, TA, TB; theta-JA, theta-JC, theta-JB; psi-JT, psi-JB. Theta-JA is also written R_θJA or ΘJA.
+- **Common in industry:** TJ, TC, TA, TB; theta-JA, theta-JC, theta-JB; psi-JT, psi-JB. Theta-JA is also written $R_{\theta\text{JA}}$ or $\Theta_{\text{JA}}$.
 - **Differs:** the exact point of TC and TA, the board of the test, and "top" or "bottom" of the case.
 - **Our own use:** "theta-JA of our system" is a *teaching label* for the measured value in one product. Some companies call it an *effective* theta-JA. The 20 % and 80 % in the figure are assumptions. They fit the worked example: 20 % of the heat through a theta-JC of 10 K/W gives the same difference as a psi-JT of 2 K/W.
 

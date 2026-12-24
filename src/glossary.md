@@ -58,7 +58,7 @@ The last column links to the chapter that explains the term.
 | Fan-out | Number of inputs that one output drives | [1](ch01-gates.md) |
 | FF, SS, TT, SF, FS | Process corners; the first letter is commonly the NMOS, the second the PMOS | [17](process-corners.md) |
 | Firmware | Software that controls hardware directly | [1](ch01-gates.md) |
-| FIT | Failures in 10^9 device-hours | [40](aging-reliability.md) |
+| FIT | Failures in $10^9$ device-hours | [40](aging-reliability.md) |
 | Flip-flop | Storage circuit that looks at its input at a clock edge | [3](ch03-latches-flops.md) |
 | Fmax | Highest frequency at which a part passes a test | [37](vmin-fmax.md) |
 | Forbidden window | *Teaching label:* the interval from setup to hold around an edge | [4](ch04-setup-hold.md) |
@@ -95,7 +95,7 @@ The last column links to the chapter that explains the term.
 | NAND, NOR | "Not (A and B)", "not (A or B)" | [1](ch01-gates.md) |
 | Offset | Constant error that averaging does not remove | [24](comparators-vref.md) |
 | On-chip variation | Differences between equal gates in the same chip | [9](ch09-sta-pvt.md) |
-| Overdrive | VGS - Vt of a transistor; also the input difference of a comparator | [12](mosfet.md), [24](comparators-vref.md) |
+| Overdrive | $V_{\text{GS}} - V_{\text{t}}$ of a transistor; also the input difference of a comparator | [12](mosfet.md), [24](comparators-vref.md) |
 | Period, T | Time from one rising clock edge to the next | [3](ch03-latches-flops.md) |
 | Pipelining | Cutting a path into stages with flip-flops | [7](ch07-violations.md) |
 | PLL | Phase-locked loop: makes a fast clock that follows a slow, accurate one | [27](pll.md) |
@@ -112,7 +112,7 @@ The last column links to the chapter that explains the term.
 | Ringing | Voltage that swings around its final value | [22](rc-rlc-response.md) |
 | Rise time | Time of an edge, often from 10 % to 90 % | [22](rc-rlc-response.md) |
 | RMS | Root mean square; for noise with a mean of zero, equal to sigma | [23](noise.md) |
-| Rule of three | Zero failures in n tests: the rate is below about 3 / n with 95 % confidence | [44](validation-statistics.md) |
+| Rule of three | Zero failures in $n$ tests: the rate is below about $3 / n$ with 95 % confidence | [44](validation-statistics.md) |
 | Safe skew window | *Teaching label:* range of skew for which setup and hold both pass | [6](ch06-skew.md) |
 | Setup slack | Time by which the slowest new data is early enough | [5](ch05-two-checks.md) |
 | Setup time | Time for which D must be stable before the edge | [4](ch04-setup-hold.md) |
@@ -129,7 +129,7 @@ The last column links to the chapter that explains the term.
 | Thermal runaway | Heat raises leakage, and leakage raises heat, without a stable end | [52](power-thermal/hotspots-runaway.md) |
 | Threshold voltage, Vt | Gate voltage at which a transistor is said to turn on | [13](threshold-voltage.md) |
 | Throttling | Reducing the work or the clock to limit heat or power | [53](power-thermal/throttling-capping-protection.md) |
-| Time constant | R x C; after this time, 63 % of a step is done | [22](rc-rlc-response.md) |
+| Time constant | $R\,C$; after this time, 63 % of a step is done | [22](rc-rlc-response.md) |
 | Transparent | State of a latch in which Q follows D | [3](ch03-latches-flops.md) |
 | Violation | Negative slack; the captured value is not guaranteed | [5](ch05-two-checks.md) |
 | Vmin | Lowest voltage at which a part passes a test | [37](vmin-fmax.md) |

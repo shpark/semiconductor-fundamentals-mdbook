@@ -35,29 +35,51 @@ The second case is called **temperature inversion**. Between them is a voltage a
 Two consequences:
 
 - "Worst case is hot" is wrong for many modern low-voltage circuits. Check setup at both ends.
-- The crossing voltage is different for each kind of transistor. High-Vt gates reach inversion at a higher supply voltage. So in one chip at one voltage, one path can be slowest when cold and another when hot.
+- The crossing voltage is different for each kind of transistor. High-$V_{\text{t}}$ gates reach inversion at a higher supply voltage. So in one chip at one voltage, one path can be slowest when cold and another when hot.
 
 Wires follow another rule: the resistance of metal rises with temperature. A path with a lot of wire is more often slow when hot.
 
 ## Worked example: calculate both effects
 
-*Teaching model.* Delay is proportional to V / (V - Vt)^1.5, multiplied by a mobility factor (T / 298)^1.5 with absolute temperature. Vt is 0.30 V at 25 °C and falls by 1 mV per degree. Compare 25 °C with 125 °C.
+*Teaching model.* Delay is proportional to
+
+$$
+\frac{V}{(V - V_{\text{t}})^{1.5}} \times (T / 298)^{1.5}
+$$
+
+Here $V$ is the supply voltage and $V_{\text{t}}$ is the threshold. The second part is the mobility factor, and $T$ is the absolute temperature. $V_{\text{t}}$ is 0.30 V at 25 °C and falls by 1 mV per degree. Compare 25 °C with 125 °C.
 
 Mobility part, the same at every voltage:
 
-```text
-(398 / 298)^1.5  =  1.336^1.5  =  1.54        54 % slower
-```
+$$
+(398 / 298)^{1.5} = 1.336^{1.5} = 1.54
+$$
+
+This is 54 % slower.
 
 Threshold at 125 °C: 0.30 - 0.10 = 0.20 V.
 
-```text
-at 0.80 V:  overdrive 0.50 -> 0.60     (0.50 / 0.60)^1.5  =  0.76
-            together  1.54 x 0.76  =  1.17         hot is 17 % slower
+At 0.80 V, the overdrive goes from 0.50 to 0.60 V:
 
-at 0.50 V:  overdrive 0.20 -> 0.30     (0.20 / 0.30)^1.5  =  0.54
-            together  1.54 x 0.54  =  0.84         hot is 16 % faster
-```
+$$
+\begin{aligned}
+(0.50 / 0.60)^{1.5} &= 0.76 \\
+\text{together: } 1.54 \times 0.76 &= 1.17
+\end{aligned}
+$$
+
+Hot is 17 % slower.
+
+At 0.50 V, the overdrive goes from 0.20 to 0.30 V:
+
+$$
+\begin{aligned}
+(0.20 / 0.30)^{1.5} &= 0.544 \\
+\text{together: } 1.54 \times 0.544 &= 0.84
+\end{aligned}
+$$
+
+Hot is faster: the delay is 16 % shorter.
 
 The same chip and the same 100 degrees, and opposite results.
 
@@ -77,7 +99,7 @@ This table is a starting point and not a rule. Then add points in the middle: a 
 
 ## Official term or teaching label?
 
-- **Common:** PVT, characterization, junction temperature (Tj), ambient temperature (Ta), case temperature (Tc), temperature inversion.
+- **Common:** PVT, characterization, junction temperature ($T_{\text{J}}$), ambient temperature ($T_{\text{A}}$), case temperature ($T_{\text{C}}$), temperature inversion.
 - **Different use:** "PVT" also means *production validation test* in product development, a late build stage. Look at the context.
 - **Teaching model:** all numbers here. In a real process, the power, the temperature coefficient and the crossing voltage must be measured.
 
@@ -117,7 +139,7 @@ The low-power mode uses 0.70 GHz. It passes at 25 °C and hot, and fails at -20 
 
 <details><summary>Answer</summary>
 
-1. The overdrive is small, so the same change of Vt is a large part of it.
+1. The overdrive is small, so the same change of $V_{\text{t}}$ is a large part of it.
 2. No. At low voltage, cold may be slower. Test both ends.
 3. The chip produces heat, which must flow through a thermal resistance.
 
@@ -133,7 +155,7 @@ At 0.7 V: hot 1.35, cold 1.10. **Hot is slower by 1.35 / 1.10 = 1.23.** To find 
 
 </details>
 
-**2. Calculate.** Use the teaching model at 0.65 V. Is hot (125 °C) slower or faster than 25 °C? Use 1.54 for mobility and (0.35 / 0.45)^1.5 = 0.686.
+**2. Calculate.** Use the teaching model at 0.65 V. Is hot (125 °C) slower or faster than 25 °C? Use 1.54 for mobility and $(0.35 / 0.45)^{1.5} = 0.686$.
 
 <details><summary>Solution</summary>
 

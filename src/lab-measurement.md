@@ -31,15 +31,15 @@ Choose the instrument from the question, not from the desk.
 
 **1. Bandwidth.** An oscilloscope weakens high frequencies. Its own rise time is about
 
-```text
-rise time = 0.35 / bandwidth
-```
+$$
+\text{rise time} = \frac{0.35}{\text{bandwidth}}
+$$
 
 For 1 GHz this is 350 ps. A sharper edge will still look like about 350 ps. The rise times add approximately by squares:
 
-```text
-shown² = real² + instrument²
-```
+$$
+\text{shown}^2 = \text{real}^2 + \text{instrument}^2
+$$
 
 (The factor 0.35 belongs to a simple filter; for some instruments 0.40 to 0.45 is better.)
 
@@ -70,9 +70,9 @@ A result without uncertainty cannot be compared with a limit. Collect the main p
 
 *Illustrative example:* a delay measurement has 2 ps repeatability (one sigma), 3 ps cable matching and 6 ps instrument accuracy.
 
-```text
-square root of (4 + 9 + 36)  =  square root of 49  =  7 ps
-```
+$$
+\sqrt{4 + 9 + 36} = \sqrt{49} = 7\ \text{ps}
+$$
 
 The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result does *not* safely pass: 5 ps of distance is less than one sigma. Repeating 100 times reduces only the 2 ps part. The total becomes 6.7 ps.
 
@@ -80,11 +80,14 @@ The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result 
 
 *Illustrative numbers.* An oscilloscope with a probe has 1.5 GHz together. It shows a rise time of 290 ps.
 
-```text
-instrument:  0.35 / 1.5 GHz          =  233 ps
-real²     =  290² - 233²             =  84,100 - 54,289  =  29,811
-real      =                             about 173 ps
-```
+$$
+\begin{aligned}
+\text{instrument} &= \frac{0.35}{1.5\ \text{GHz}} = 233\ \text{ps} \\[4pt]
+\text{real}^2 &= 290^2 - 233^2 \\
+&= 84{,}100 - 54{,}289 = 29{,}811 \\[4pt]
+\text{real} &= \sqrt{29{,}811} \approx 173\ \text{ps}
+\end{aligned}
+$$
 
 The edge is about 173 ps, not 290 ps. But look at the sensitivity: if the instrument has 250 ps instead, we get 147 ps. When the instrument is slower than the signal, the correction becomes a guess. Rule of thumb: the instrument should be three to five times faster than the edge. For 173 ps we want below 58 ps, so a bandwidth of at least 6 GHz.
 
@@ -106,10 +109,14 @@ The edge is about 173 ps, not 290 ps. But look at the sensitivity: if the instru
 
 If the instrument's jitter is random and independent:
 
-```text
-Lab A:  square root of (1.8² - 0.5²)  =  square root of 2.99  =  1.73 ps
-Lab B:  square root of (3.1² - 2.4²)  =  square root of 3.85  =  1.96 ps
-```
+$$
+\begin{aligned}
+\text{Lab A} &= \sqrt{1.8^2 - 0.5^2} \\
+&= \sqrt{2.99} = 1.73\ \text{ps} \\[4pt]
+\text{Lab B} &= \sqrt{3.1^2 - 2.4^2} \\
+&= \sqrt{3.85} = 1.96\ \text{ps}
+\end{aligned}
+$$
 
 The corrected results are near each other. Lab B's correction is large, so its result is less certain.
 
@@ -148,7 +155,7 @@ The right one: the loop is smaller, so it adds less ringing. It is not free of e
 
 </details>
 
-**2. Calculate.** A driver of 200 Ω drives a node with 2 pF. A probe adds 10 pF. Compare the 10-90 % rise times (2.2 RC) with and without the probe.
+**2. Calculate.** A driver of 200 Ω drives a node with 2 pF. A probe adds 10 pF. Compare the 10-90 % rise times ($2.2\,RC$) with and without the probe.
 
 <details><summary>Solution</summary>
 

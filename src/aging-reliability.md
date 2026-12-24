@@ -16,7 +16,7 @@ Reliability engineering tries to remove the first group before shipping, and to 
 
 | Mechanism | What happens | Made worse by | Typical sign |
 |---|---|---|---|
-| **BTI**, bias temperature instability | Charges are trapped at the gate insulator while the transistor is on; the size of Vt grows | Voltage, heat, time in the "on" state | Slower; part of it *recovers* when the stress ends |
+| **BTI**, bias temperature instability | Charges are trapped at the gate insulator while the transistor is on; the size of $V_{\text{t}}$ (the threshold voltage) grows | Voltage, heat, time in the "on" state | Slower; part of it *recovers* when the stress ends |
 | **HCI**, hot carrier injection | Fast electrons damage the insulator near the drain | Voltage, switching activity | Slower, mostly permanent |
 | **TDDB**, dielectric breakdown | The thin insulator suddenly conducts | Voltage, heat | A short circuit; sudden |
 | **EM**, electromigration | Electrons push metal atoms along a wire | Current density, heat | Rising resistance, then an open wire or a short |
@@ -29,11 +29,14 @@ BTI has a special trap: **recovery**. If you stress a part, remove the voltage, 
 
 We cannot wait ten years. So parts are stressed at a higher voltage and temperature. An **acceleration factor (AF)** says how much faster this ages them. For temperature, the **Arrhenius** formula is common:
 
-```text
-AF = e ^ ( (Ea / k) x (1 / T_use - 1 / T_stress) )
-```
+$$
+\begin{aligned}
+\text{AF} &= e^{x} \\[4pt]
+x &= \frac{E_{\text{a}}}{k} \times (1 / T_{\text{use}} - 1 / T_{\text{stress}})
+\end{aligned}
+$$
 
-T is absolute temperature, k = 8.62 x 10^-5 eV per degree, e = 2.718. Ea is the *activation energy* of the mechanism, given in electronvolts (eV), an energy unit. It is different for each mechanism. An AF is only valid for the mechanism for which it was determined. If the stress is too strong, it causes failures that never happen in real use.
+Here $x$ is only a short name for the exponent. $T$ is absolute temperature, $k = 8.62 \times 10^{-5}$ eV per degree, $e = 2.718$. $E_{\text{a}}$ is the *activation energy* of the mechanism, given in electronvolts (eV), an energy unit. It is different for each mechanism. An AF is only valid for the mechanism for which it was determined. If the stress is too strong, it causes failures that never happen in real use.
 
 **Burn-in** uses the same idea for the early failures: parts run hot and at a raised voltage for some hours, so that weak ones fail before shipping. It costs money and uses a little of the life of good parts.
 
@@ -41,7 +44,7 @@ T is absolute temperature, k = 8.62 x 10^-5 eV per degree, e = 2.718. Ea is the 
 
 ## Worked example: hours for years
 
-*Illustrative numbers.* Ea = 0.7 eV. Use at 55 °C (328 K), stress at 125 °C (398 K).
+*Illustrative numbers.* $E_{\text{a}}$ = 0.7 eV. Use at 55 °C (328 K), stress at 125 °C (398 K).
 
 ```text
 1 / 328  =  0.003049       1 / 398  =  0.002513
@@ -53,7 +56,7 @@ AF       =  2.718 ^ 4.35   =  about 78
 
 1,000 hours of stress correspond to 78,000 hours of use, almost 9 years.
 
-What if Ea is really 0.5 eV? The product is 5,800 x 0.000536 = 3.11, and AF is about 22. The same test then covers only 2.5 years. **The assumption decides the answer.** State it always.
+What if $E_{\text{a}}$ is really 0.5 eV? The product is 5,800 x 0.000536 = 3.11, and AF is about 22. The same test then covers only 2.5 years. **The assumption decides the answer.** State it always.
 
 **And how many parts?** 77 parts pass 1,000 hours without a failure. With the rule of three (chapter 44): the share of failures under these conditions is below 3 / 77 = 3.9 %, with 95 % confidence. This does *not* show "one in a million". Reliability claims need many parts, several lots and knowledge of the mechanisms.
 
@@ -70,9 +73,9 @@ Hold can suffer too. If one clock branch ages more than the other, because it wa
 ## Official term or teaching label?
 
 - **Common:** BTI (NBTI for PMOS, PBTI for NMOS), HCI, TDDB, EM, burn-in, HTOL, acceleration factor, FIT.
-- **FIT** means failures in 10^9 device-hours. 10 FIT and 1 million devices: 10 x 10^6 x hours / 10^9 = one failure each 100 hours.
+- **FIT** means failures in $10^9$ device-hours. 10 FIT and 1 million devices: $10 \times 10^6 \times \text{hours} / 10^9$ = one failure each 100 hours.
 - **MTBF is not lifetime.** 1,000,000 hours does not mean that a device works for 114 years. It describes the rate in the flat part of the curve.
-- **Illustrative:** Ea, AF and 3 %.
+- **Illustrative:** $E_{\text{a}}$, AF and 3 %.
 
 ## Silicon validation case
 

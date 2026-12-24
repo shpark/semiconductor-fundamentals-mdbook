@@ -24,7 +24,7 @@ People often say "it throttled" for every kind of slowdown. But there are three 
 
 Suppose that throttling starts at 95 °C and ends at 95 °C. At this temperature the clock would jump up and down all the time. So we use two values: slow down at 95 °C, and return to full speed only below 85 °C. The gap is called **hysteresis**.
 
-Take the example chip with a weak fan. The total resistance is 4 K/W, and tau is 4 x 20 = 80 s. To keep the calculation short, leakage is held at 6 W:
+Take the example chip with a weak fan. The total resistance is 4 K/W, and $\tau$ is 4 x 20 = 80 s. To keep the calculation short, leakage is held at 6 W:
 
 ```text
 full speed, 2 GHz:   16 + 6 = 22 W     would end at  25 + 4 x 22 = 113 °C
@@ -33,7 +33,13 @@ throttled, 1 GHz:     8 + 6 = 14 W     would end at  25 + 4 x 14 =  81 °C
 
 One end is above 95 °C, the other below 85 °C. So the chip swings between them for ever.
 
-The time for a part of an exponential curve is tau x ln(distance at the start / distance at the end), measured from the final value. (*ln* is the natural logarithm, a key on most calculators.)
+The time for a part of an exponential curve is
+
+$$
+t = \tau \times \ln\frac{\text{distance at the start}}{\text{distance at the end}}
+$$
+
+where both distances are measured from the final value. ($\ln$ is the natural logarithm, a key on most calculators.)
 
 ```text
 warm up   85 -> 95 °C:   80 x ln(28 / 18)  =   35 s
@@ -160,8 +166,8 @@ A protection that was never tested is only a hope. Test each guard separately, o
 
 All final values move down by 11 K: 70 °C throttled and 102 °C at full speed.
 
-- The falling part is **steeper**: the distance to the final value is larger. 80 x ln(25 / 15) = 41 s instead of 100 s.
-- The rising part is **flatter**: 80 x ln(17 / 7) = 71 s instead of 35 s.
+- The falling part is **steeper**: the distance to the final value is larger. $80 \times \ln(25 / 15)$ = 41 s instead of 100 s.
+- The rising part is **flatter**: $80 \times \ln(17 / 7)$ = 71 s instead of 35 s.
 
 The chip spends more time at full speed, so the average clock **goes up**: (71 x 2 + 41 x 1) / 112 = 1.63 GHz.
 

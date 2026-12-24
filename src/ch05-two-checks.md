@@ -31,7 +31,7 @@ $$
 \end{aligned}
 $$
 
-Here $t_{\text{cq}}$ is the clock-to-Q delay. Drawings and other chapters write the same names on one line, for example tcq_max for $t_{\text{cq,max}}$.
+Here $t_{\text{cq}}$ is the clock-to-Q delay. Drawings write the same names on one line, for example tcq_max for $t_{\text{cq,max}}$.
 
 Setup uses the *maximum* delays, and hold uses the *minimum* delays. The clock period $T$ is in the first line only.
 

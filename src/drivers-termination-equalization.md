@@ -39,9 +39,11 @@ No form creates margin from nothing. Too much equalization is as bad as too litt
 
 *Illustrative numbers.* Take the channel of chapter 33: 60 % of the distance in each bit, levels 0 and 1 V. At the end of a bit, the voltage is
 
-```text
-v = 0.60 x (new bit) + 0.40 x (voltage at the end of the last bit)
-```
+$$
+v = 0.60\,b + 0.40\,v_{\text{last}}
+$$
+
+Here $b$ is the new bit (0 or 1), and $v_{\text{last}}$ is the voltage at the end of the last bit.
 
 To make it simple, look only at the last bit and assume that the voltage before had settled.
 

@@ -115,10 +115,16 @@ Every result needs an **uncertainty**. If the error sources are independent of e
 
 ```text
 shunt 1.0 %,  amplifier gain 0.5 %,  voltage 0.3 %
-
-root of (1.0² + 0.5² + 0.3²)  =  root of 1.34  =  1.16 %
-20 W:   20.0 W ± 0.2 W
 ```
+
+$$
+\begin{aligned}
+\sqrt{1.0^2 + 0.5^2 + 0.3^2} &= \sqrt{1.34} \\
+&= 1.16\ \%
+\end{aligned}
+$$
+
+For 20 W, the result is 20.0 W ± 0.2 W.
 
 The largest source dominates. A better voltmeter would not help here. A better shunt would.
 
@@ -182,15 +188,18 @@ A repeated reading shows only the *random* part. If you read ten times and alway
 
 </details>
 
-**2. Calculate.** At 0.80 V and a junction held at 60 °C, a chip uses 10.6 W at 1.0 GHz and 17.4 W at 1.8 GHz. Find the dynamic power per GHz, the constant part and C_eff.
+**2. Calculate.** At 0.80 V and a junction held at 60 °C, a chip uses 10.6 W at 1.0 GHz and 17.4 W at 1.8 GHz. Find the dynamic power per GHz, the constant part and $C_{\text{eff}}$.
 
 <details><summary>Solution</summary>
 
 ```text
 slope     = (17.4 - 10.6) / (1.8 - 1.0)  =  8.5 W/GHz
 constant  = 10.6 - 8.5 x 1.0             =  2.1 W
-C_eff     = 8.5 / 0.80²                  =  13.3 nF
 ```
+
+$$
+C_{\text{eff}} = \frac{8.5}{0.80^2} = 13.3\ \text{nF}
+$$
 
 With only two points, you cannot see whether they really lie on a line. Measure a third one, and one with the clock stopped.
 

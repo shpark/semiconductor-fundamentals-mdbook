@@ -30,23 +30,42 @@ This is the **two-flip-flop synchronizer**. It makes failure rare. It does not m
 
 A common model for the mean time between failures (MTBF) is
 
-```text
-MTBF  =  exp(tr / tau)  /  (Tw x f_clock x f_data)
-```
+$$
+\text{MTBF} = \frac{e^{t_{\text{r}} / \tau}}{T_{\text{w}} \times f_{\text{clock}} \times f_{\text{data}}}
+$$
 
-- **exp(x)** is e to the power x, with e = 2.718. It grows very fast: each extra tau of settling time multiplies the MTBF by about 2.7.
-- **tr** is the time available to settle: roughly the period minus clock-to-Q and the setup time of FF 2.
-- **tau** and **Tw** describe the flip-flop: how fast it decides, and how wide its critical window is.
-- **f_data** is how often the input changes per second.
+- **$e^x$** is $e$ to the power $x$, with $e = 2.718$. It grows very fast: each extra $\tau$ of settling time multiplies the MTBF by about 2.7.
+- **$t_{\text{r}}$** is the time available to settle: roughly the period minus clock-to-Q and the setup time of FF 2.
+- **$\tau$** (tau) and **$T_{\text{w}}$** describe the flip-flop: how fast it decides, and how wide its critical window is.
+- **$f_{\text{data}}$** is how often the input changes per second. $f_{\text{clock}}$ is the clock frequency.
 
-Invented values: tau = 10 ps, Tw = 20 ps, f_clock = 1 GHz, f_data = 100 million changes per second. The two settling times are chosen freely, as if slow wires and cells used up the rest of the period.
+Invented values: $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps, $f_{\text{clock}}$ = 1 GHz, $f_{\text{data}}$ = 100 million changes per second. The two settling times are chosen freely, as if slow wires and cells used up the rest of the period.
 
-```text
-Tw x f_clock x f_data  =  20e-12 x 1e9 x 1e8  =  2e6 per second
+$$
+\begin{aligned}
+&T_{\text{w}} \times f_{\text{clock}} \times f_{\text{data}} \\
+&\quad = 20 \times 10^{-12} \times 10^9 \times 10^8 \\
+&\quad = 2 \times 10^6\ \text{per second}
+\end{aligned}
+$$
 
-tr = 200 ps:   exp(20) = 4.85e8    MTBF = 4.85e8 / 2e6  = 243 s         about 4 minutes
-tr = 400 ps:   exp(40) = 2.35e17   MTBF = 2.35e17 / 2e6 = 1.2e11 s      about 3,700 years
-```
+For $t_{\text{r}}$ = 200 ps, the MTBF is about 4 minutes:
+
+$$
+\begin{aligned}
+e^{200 / 10} &= e^{20} = 4.85 \times 10^8 \\[3pt]
+\text{MTBF} &= \frac{4.85 \times 10^8}{2 \times 10^6} = 243\ \text{s}
+\end{aligned}
+$$
+
+For $t_{\text{r}}$ = 400 ps, it is about 3,700 years:
+
+$$
+\begin{aligned}
+e^{400 / 10} &= e^{40} = 2.35 \times 10^{17} \\[3pt]
+\text{MTBF} &= \frac{2.35 \times 10^{17}}{2 \times 10^6} = 1.2 \times 10^{11}\ \text{s}
+\end{aligned}
+$$
 
 Twice the settling time did not give twice the safety. It gave about 500 million times more, because time is in the exponent. For the same reason, a third flip-flop is a cheap improvement for very fast clocks. An average is not a guarantee, though: a failure can still happen on the first day.
 
@@ -104,19 +123,28 @@ The usual solution: let reset begin immediately, but pass its *release* through 
 
 </details>
 
-**2. Calculate.** Use the model with tau = 10 ps, Tw = 20 ps and f_data = 1e8 per second. The clock is raised from 1 GHz to 2 GHz, and the time to settle falls from 400 ps to 150 ps. What is the new MTBF? What would a third flip-flop do?
+**2. Calculate.** Use the model with $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps and $f_{\text{data}} = 10^8$ per second. The clock is raised from 1 GHz to 2 GHz, and the time to settle falls from 400 ps to 150 ps. What is the new MTBF? What would a third flip-flop do?
 
 <details><summary>Solution</summary>
 
-```text
-Tw x f_clock x f_data  =  20e-12 x 2e9 x 1e8  =  4e6 per second
-exp(150 / 10)          =  exp(15)             =  3.27e6
-MTBF                   =  3.27e6 / 4e6        =  0.82 s
-```
+$$
+\begin{aligned}
+&T_{\text{w}} \times f_{\text{clock}} \times f_{\text{data}} \\
+&\quad = 20 \times 10^{-12} \times 2 \times 10^9 \times 10^8 \\
+&\quad = 4 \times 10^6\ \text{per second}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+e^{150 / 10} &= e^{15} = 3.27 \times 10^6 \\[3pt]
+\text{MTBF} &= \frac{3.27 \times 10^6}{4 \times 10^6} = 0.82\ \text{s}
+\end{aligned}
+$$
 
 From 3,700 years to less than one second. The doubled clock rate explains only a factor of 2. The rest comes from the lost settling time.
 
-A third flip-flop adds roughly one more settling interval of 150 ps: exp(30) = 1.07e13, so MTBF is about 2.7e6 s, or 31 days. That is much better, but still poor for a product. It needs a fourth stage, a slower clock for the crossing, or a flip-flop with a smaller tau.
+A third flip-flop adds roughly one more settling interval of 150 ps: $e^{30} = 1.07 \times 10^{13}$, so MTBF is about $2.7 \times 10^6$ s, or 31 days. That is much better, but still poor for a product. It needs a fourth stage, a slower clock for the crossing, or a flip-flop with a smaller $\tau$.
 
 </details>
 

@@ -68,14 +68,22 @@ But dies are square and the wafer is round, so many at the edge are not complete
 
 Small particles make defects. Assume 0.1 defects per cm² that destroy a die. One die has an area of 1 cm², so there are on average 0.1 fatal defects in each die. The simplest model, the *Poisson* model, says that the part without any defect is
 
-```text
-yield = 1 / 2.718^(average defects)  =  1 / 2.718^0.1  =  about 0.905
-good dies = 640 x 0.905  =  about 579
-```
+$$
+\text{yield} = \frac{1}{2.718^{m}}
+$$
 
-Now a die with four times the area: 0.4 defects on average, and a yield of 1 / 2.718^0.4 = 0.67. A big die loses twice: fewer positions, and a smaller share of good ones.
+where $m$ is the average number of fatal defects in each die. Here $m = 0.1$:
 
-(2.718 is a constant, *e*, that appears in many natural processes. You can use the numbers as they are. Real defects come in groups, so companies use other formulas too.)
+$$
+\begin{aligned}
+\text{yield} &= \frac{1}{2.718^{0.1}} \approx 0.905 \\[4pt]
+\text{good dies} &= 640 \times 0.905 \approx 579
+\end{aligned}
+$$
+
+Now a die with four times the area: 0.4 defects on average, and a yield of $1 / 2.718^{0.4} = 0.67$. A big die loses twice: fewer positions, and a smaller share of good ones.
+
+(2.718 is a constant, $e$, that appears in many natural processes. You can use the numbers as they are. Real defects come in groups, so companies use other formulas too.)
 
 ## Defect or variation?
 
@@ -140,7 +148,7 @@ At **wafer test**. It cannot find damage that happens later: a crack from cuttin
 
 </details>
 
-**2. Calculate.** Use the simple yield formula with 0.1 defects per cm². Compare one die of 2 cm² with two dies of 1 cm² each that are tested before they are combined in one package. Which share of the silicon area is good? Use 1 / 2.718^0.2 = 0.819.
+**2. Calculate.** Use the simple yield formula with 0.1 defects per cm². Compare one die of 2 cm² with two dies of 1 cm² each that are tested before they are combined in one package. Which share of the silicon area is good? Use $1 / 2.718^{0.2} = 0.819$.
 
 <details><summary>Solution</summary>
 

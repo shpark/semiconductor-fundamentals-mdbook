@@ -6,7 +6,7 @@
 
 A pot of water does not boil at once. The stove must first bring energy into it. The same is true for a chip and its heat sink.
 
-**Thermal capacitance**, C_th, is the energy needed to warm a body by one kelvin, in joules per kelvin (J/K). It is the mass multiplied by a number for the material, the *specific heat*. Rounded values, in joules per gram and kelvin: copper 0.39, aluminium 0.90, silicon 0.70.
+**Thermal capacitance**, $C_{\text{th}}$, is the energy needed to warm a body by one kelvin, in joules per kelvin (J/K). It is the mass multiplied by a number for the material, the *specific heat*. Rounded values, in joules per gram and kelvin: copper 0.39, aluminium 0.90, silicon 0.70.
 
 ```text
 52 g of copper:             52 x 0.39    =  about 20 J/K
@@ -21,24 +21,26 @@ We have a resistance through which heat leaves, and a capacitance that stores it
 
 At the beginning, the chip is as cold as the air. No heat leaves, so all power goes into warming. The temperature rises fast. As it gets hotter, more heat leaves, and less remains for warming. The rise becomes slower and slower, until all power leaves: steady state.
 
-The speed is given by the **time constant**, written with the Greek letter tau:
+The speed is given by the **time constant**, written with the Greek letter tau, $\tau$. $R_{\text{th}}$ is the thermal resistance:
 
-```text
-tau = R_th x C_th          2.5 K/W x 20 J/K  =  50 s
-```
+$$
+\tau = R_{\text{th}} \times C_{\text{th}}
+$$
 
-After one tau, 63.2 % of the change is done. After each further tau, 63.2 % *of the rest* is done:
+For the example chip, this is 2.5 K/W x 20 J/K = 50 s.
 
-| Time | 1 tau | 2 tau | 3 tau | 4 tau | 5 tau |
+After one $\tau$, 63.2 % of the change is done. After each further $\tau$, 63.2 % *of the rest* is done:
+
+| Time | $1\,\tau$ | $2\,\tau$ | $3\,\tau$ | $4\,\tau$ | $5\,\tau$ |
 |---|---|---|---|---|---|
 | Part of the change that is done | 63.2 % | 86.5 % | 95.0 % | 98.2 % | 99.3 % |
 
-For any time t the part is 1 - e^(-t/tau). The number e is about 2.718, and most calculators have a key e^x. You can solve most tasks with the table.
+For any time $t$ the part is $1 - e^{-t/\tau}$. The number $e$ is about 2.718, and most calculators have a key $e^x$. You can solve most tasks with the table.
 
 Two things are easy to miss:
 
-- Tau does not depend on the power. Twice the power gives twice the temperature rise, *in the same time*.
-- Cooling has the same tau, if R_th stays the same. If the fan stops as well, R_th grows, and so does tau.
+- $\tau$ does not depend on the power. Twice the power gives twice the temperature rise, *in the same time*.
+- Cooling has the same $\tau$, if $R_{\text{th}}$ stays the same. If the fan stops as well, $R_{\text{th}}$ grows, and so does $\tau$.
 
 ## Worked example: warm up and cool down
 
@@ -53,13 +55,13 @@ after 250 s:      25 + 0.993 x 50      =  74.7 °C
 
 Now the power is switched off at 75 °C. After 50 s, 63.2 % of the way down is done: 75 - 31.6 = 43.4 °C.
 
-A check at the very beginning: 20 W into 20 J/K give 1 K per second. The curve starts with exactly this slope. If the slope continued, it would reach the final value after one tau.
+A check at the very beginning: 20 W into 20 J/K give 1 K per second. The curve starts with exactly this slope. If the slope continued, it would reach the final value after one $\tau$.
 
 ## One time constant is not enough
 
 Our single capacitance pretends that the die and the sink are one body. They are not. The die is tiny and warms up in a fraction of a second. A better model has **two stages**:
 
-| Stage | R | C | tau | Step at 20 W |
+| Stage | $R$ | $C$ | $\tau$ | Step at 20 W |
 |---|---|---|---|---|
 | Die to sink | 0.5 K/W | 0.1 J/K | 0.05 s | 10 K |
 | Sink to air | 2.0 K/W | 20 J/K | 40 s | 40 K |
@@ -102,11 +104,11 @@ rise after 10 ms:            0.18 x 30             =  5.4 K
 
 The averaged temperature hardly changes, but the junction is 5.4 K hotter for a moment. A log with one value per second would probably not show it.
 
-Data sheets express this with a curve of **transient thermal impedance**, Z_th: the temperature rise per watt after a pulse of a given length. For long pulses it reaches R_th.
+Data sheets express this with a curve of **transient thermal impedance**, $Z_{\text{th}}$: the temperature rise per watt after a pulse of a given length. For long pulses it reaches $R_{\text{th}}$.
 
 ## Official term or teaching label?
 
-- **Common in industry:** thermal capacitance (also *heat capacity*), thermal time constant, transient thermal impedance Z_th, RC network, steady state.
+- **Common in industry:** thermal capacitance (also *heat capacity*), thermal time constant, transient thermal impedance $Z_{\text{th}}$, RC network, steady state.
 - **Two standard ways to draw several stages:** a *Cauer* network follows the real layers. A *Foster* network is a list of independent RC pairs that gives the same curve at the junction, but its inner points are not real places.
 - **Assumptions:** all values, one direction of heat flow, resistances that do not change with temperature. "One stage" and "two stages" are *teaching labels*.
 
@@ -121,7 +123,7 @@ Data sheets express this with a curve of **transient thermal impedance**, Z_th: 
 | Explanation | It predicts |
 |---|---|
 | The test ended before steady state | Temperature still rising at 30 s |
-| Worse cooling at the customer | Higher (TJ - TA) / P *in steady state* |
+| Worse cooling at the customer | Higher $(T_{\text{J}} - T_{\text{A}}) / P$ *in steady state* |
 | Other workload | Different power |
 
 **Next measurement.** Look at the complete curve of the test, not only at the last value. At 20 s it shows 61 °C, at 30 s 66 °C. It is still rising by half a kelvin per second.
@@ -156,21 +158,25 @@ Data sheets express this with a curve of **transient thermal impedance**, Z_th: 
 
 <details><summary>Solution</summary>
 
-65 °C is 80 % of the way from 25 to 75 °C. The solid curve reaches it at about **80 s**: 1 - e^(-80/50) = 0.80. The dashed curve reaches it at about **55 s**: it must do 30 of its 40 slow kelvins, and 1 - e^(-55/40) = 0.75.
+65 °C is 80 % of the way from 25 to 75 °C. The solid curve reaches it at about **80 s**: $1 - e^{-80/50} = 0.80$. The dashed curve reaches it at about **55 s**: it must do 30 of its 40 slow kelvins, and $1 - e^{-55/40} = 0.75$.
 
 At 50 s they show 56.6 and 63.5 °C, so they are about **7 K** apart.
 
 </details>
 
-**2. Calculate.** A chip is at 30 °C in air of 30 °C. A constant 12 W begins. After 40 s it is at 49 °C, and after a very long time at 60 °C. Find R_th, tau and C_th.
+**2. Calculate.** A chip is at 30 °C in air of 30 °C. A constant 12 W begins. After 40 s it is at 49 °C, and after a very long time at 60 °C. Find $R_{\text{th}}$, $\tau$ and $C_{\text{th}}$.
 
 <details><summary>Solution</summary>
 
-```text
-R_th = (60 - 30) / 12        =  2.5 K/W
-part done at 40 s = 19 / 30  =  63 %      so tau = 40 s
-C_th = tau / R_th = 40 / 2.5 =  16 J/K
-```
+$$
+R_{\text{th}} = \frac{60 - 30}{12} = 2.5\ \text{K/W}
+$$
+
+The part done at 40 s is 19 / 30 = 63 %, so $\tau$ = 40 s.
+
+$$
+C_{\text{th}} = \frac{\tau}{R_{\text{th}}} = \frac{40}{2.5} = 16\ \text{J/K}
+$$
 
 Three numbers from one curve. This is a common way to characterize a cooler. It works well when one stage dominates.
 
@@ -180,7 +186,7 @@ Three numbers from one curve. This is a common way to characterize a cooler. It 
 
 <details><summary>Solution</summary>
 
-Not necessarily. A burst can heat the die for some tens of milliseconds. The slow log misses it or shows an average. From 88 to 105 °C are 17 K. With the first stage of our example, 20 ms gives 1 - e^(-0.4) = 33 % of its final rise, so the burst would need 17 / (0.33 x 0.5) = about 103 W extra. This is a lot, so also look for a hotspot with a higher local resistance, or a sensor fault.
+Not necessarily. A burst can heat the die for some tens of milliseconds. The slow log misses it or shows an average. From 88 to 105 °C are 17 K. With the first stage of our example, 20 ms gives $1 - e^{-0.4}$ = 33 % of its final rise, so the burst would need 17 / (0.33 x 0.5) = about 103 W extra. This is a lot, so also look for a hotspot with a higher local resistance, or a sensor fault.
 
 Next: make a fast record around the event. Compare the time of the bit with the start of the bursts. If the bit also appears without bursts, suspect the sensor or its threshold.
 

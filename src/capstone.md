@@ -76,21 +76,25 @@ So it is **setup-like**: the time is not enough. It excludes a same-edge hold vi
 
 The chip has the two ring oscillators of chapter 19:
 
-- Ring A: period = 50 N + 50 P. Typical 100 ps.
-- Ring B: period = 80 N + 20 P. Typical 100 ps.
+- Ring A: period = $50N + 50P$. Typical 100 ps.
+- Ring B: period = $80\,N + 20\,P$. Typical 100 ps.
 
 Part 17 shows A = 100.5 ps and B = 112 ps, compared at the same voltage and temperature as the typical values.
 
-**Your task.** Is it an SS part? Calculate N and P.
+**Your task.** Is it an SS part? Calculate $N$ and $P$.
 
 <details><summary>Solution</summary>
 
-```text
-A:  N + P = 2.01                     P = 2.01 - N
-B:  80 N + 20 x (2.01 - N) = 112
-    60 N + 40.2 = 112                N = 71.8 / 60 = 1.197
-                                     P = 0.813
-```
+$$
+\begin{aligned}
+\text{A:}\quad N + P &= 2.01 \\
+P &= 2.01 - N \\[6pt]
+\text{B:}\quad 80\,N + 20 \times (2.01 - N) &= 112 \\
+60\,N + 40.2 &= 112 \\
+N &= 71.8 / 60 = 1.197 \\
+P &= 0.813
+\end{aligned}
+$$
 
 The NMOS is slow and the PMOS is fast. In NMOS-first order, the part lies in the **SF** direction, not SS. The average speed (ring A) is typical. Someone who reads only ring A would write "process normal".
 
@@ -106,7 +110,7 @@ You measure the high time on a clock test output. Good parts: 50 % of the period
 
 <details><summary>Solution</summary>
 
-(a) T = 1 / 1.6 GHz = 625 ps.
+(a) $T$ = 1 / 1.6 GHz = 625 ps.
 
 ```text
 good:     0.50 x 625 = 312.5      slack = 312.5 - 285   = +27.5 ps
@@ -126,7 +130,7 @@ part 17:  T = 285 / 0.43 = 663 ps      1.51 GHz
 
 (d) As in chapter 17: in a chain of clock buffers with unequal stages, slow NMOS and fast PMOS delay the two clock edges differently. In such a chain the high pulse becomes shorter in the SF direction. Whether it becomes shorter or longer depends on the circuit.
 
-**Why only in the cold?** The design team adds that this path uses high-Vt gates. They reach temperature inversion at a higher voltage (chapter 36), so at 0.70 V this path is slower when cold. At 25 °C it needs only 262 ps. That is less than the 268.75 ps of part 17, so the part passes there.
+**Why only in the cold?** The design team adds that this path uses high-$V_{\text{t}}$ gates. They reach temperature inversion at a higher voltage (chapter 36), so at 0.70 V this path is slower when cold. At 25 °C it needs only 262 ps. That is less than the 268.75 ps of part 17, so the part passes there.
 
 We assumed the same 285 ps for both parts. In part 17 it may be a little different, because its transistors are different.
 
@@ -244,6 +248,6 @@ It passes, but with little margin. If only pass and fail are recorded, nobody se
 
 For example: "The repair is proved for part 17, and we understand the mechanism. Eleven parts without a failure exclude only failure shares above about 24 %, and no FS part has been tested. The missing tests are SF and FS parts, cold and hot, with the high time recorded. I recommend to ship after these tests, or on Monday only to a group that accepts this written risk."
 
-The number: 0.76^11 is about 5 %.
+The number: $0.76^{11}$ is about 5 %.
 
 </details>

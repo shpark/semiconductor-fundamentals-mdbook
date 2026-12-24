@@ -26,9 +26,12 @@ The rule keeps one condition true at every moment: *the voltage is high enough f
 
 "Voltage first" also means *wait until it has arrived*. The regulator receives a command, for example over a slow serial bus. Then the voltage rises with a limited **slew rate**, and then it settles.
 
-```text
-waiting time = bus time + change / slew rate + settling time
-```
+$$
+\begin{aligned}
+\text{waiting time} &= \text{bus time} + \frac{\text{change}}{\text{slew rate}} \\
+&\quad + \text{settling time}
+\end{aligned}
+$$
 
 ## Worked example 1: how long to wait
 
@@ -43,7 +46,7 @@ A fixed wait of 40 µs is just enough here. If another board uses a regulator wi
 
 ## Worked example 2: is slow always cheaper?
 
-A job needs 1.6 billion clock cycles. a x C = 1 nF. Leakage power is 0.10 W at 0.80 V and 0.06 W at 0.70 V.
+A job needs 1.6 billion clock cycles. $a\,C$ = 1 nF (activity factor times capacitance, chapter 14). Leakage power is 0.10 W at 0.80 V and 0.06 W at 0.70 V.
 
 ```text
 High:    dynamic  1 nF x 0.80² x 1.6 GHz  =  1.024 W      time 1.0 s
@@ -77,7 +80,7 @@ A new operating point can also change:
 
 - **Common:** DVFS, operating point, slew rate, AVS, race to idle.
 - **Names vary:** "P-state", "OPP", "performance level" are used in different software worlds.
-- **Illustrative:** all tables, and one constant value for a x C.
+- **Illustrative:** all tables, and one constant value for $a\,C$.
 
 ## Silicon validation case
 
@@ -127,7 +130,7 @@ From 30 to 40 µs: **10 µs**. At 20 µs the voltage is halfway, 0.75 V. The clo
 
 </details>
 
-**2. Calculate.** Compare dynamic power at Low and High in the table, with the same a x C. Compare also the dynamic *energy for one cycle*.
+**2. Calculate.** Compare dynamic power at Low and High in the table, with the same $a\,C$. Compare also the dynamic *energy for one cycle*.
 
 <details><summary>Solution</summary>
 

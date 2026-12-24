@@ -8,7 +8,7 @@ You need basic arithmetic, but no programming or electronics experience. The boo
 
 Live: https://semiconductor-fundamentals.pages.dev (the old address, https://digital-logic-and-timing.pages.dev, redirects there)
 
-**Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. Still open: a scripted recalculation of the numbers in chapters 10 to 57, and opening the sources in `references.md`. The first page of the book tells readers that no expert has reviewed it.
+**Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. The calculated numbers in all chapters were recalculated with scripts. Still open: opening the sources in `references.md`. The first page of the book tells readers that no expert has reviewed it.
 
 **All numbers are illustrative.** They are chosen for easy arithmetic and do not describe a real process, cell library or product. All validation cases are invented.
 
@@ -41,7 +41,7 @@ All figures are inline SVG and follow the light or dark theme (`theme/diagrams.c
 
 Formulas are LaTeX: `$...$` in a sentence, and `$$...$$` in its own paragraph. `tools/math.mjs` turns them into MathML during the build, so readers need no script and no internet. It uses [Temml](https://temml.org/) 0.14.1 (MIT licence), stored in `tools/vendor/temml/`. A LaTeX mistake stops the build. Write `\$` for a dollar sign.
 
-Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts. Keep step-by-step sums with aligned columns, reports and logs as plain text. Under a root sign, write `L / C` and not a tall fraction: some fonts cannot stretch the sign. Chapters 5, 14 and 22 are converted so far.
+Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts. Keep step-by-step sums with aligned columns, reports and logs as plain text. Under a root sign or in brackets, write `L / C` and not a tall fraction: some fonts cannot stretch the signs.
 
 ## Check
 

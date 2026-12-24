@@ -36,7 +36,7 @@ You choose the workload, supply voltage, clock, air temperature and cooling. The
 The page checks itself in three ways:
 
 - **Steady state:** when the run is long enough, the power produced and the heat removed must be equal. "Not equal yet" is not a fault. Choose 10 minutes.
-- **One time constant:** with constant power, 63.2 % of the rise must be done after tau.
+- **One time constant:** with constant power, 63.2 % of the rise must be done after one time constant, $\tau$.
 - **Self-test:** the last line of the page compares the model with 14 cases that were calculated by hand.
 
 If one of them reports a problem, do not trust the page.
@@ -79,7 +79,7 @@ The rise falls from 50 to 25 K, which is exactly half. But this is a coincidence
 12.5 x 0.3969 x 2.0   =   9.9 W
 ```
 
-The dynamic power is almost equal, but the lower voltage also cuts leakage: (0.63/0.80)³ = 0.49. So **0.63 V** ends cooler. (The page has clock steps of 0.1 GHz. Use 1.2 and 1.3 GHz, and look at the values between them.)
+The dynamic power is almost equal, but the lower voltage also cuts leakage: $(0.63 / 0.80)^3$ = 0.49. So **0.63 V** ends cooler. (The page has clock steps of 0.1 GHz. Use 1.2 and 1.3 GHz, and look at the values between them.)
 
 The page does not say whether the chip still calculates correctly at 0.63 V and 2.0 GHz. This is a timing question, and the answer may well be no.
 

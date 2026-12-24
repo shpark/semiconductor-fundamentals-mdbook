@@ -10,9 +10,15 @@ What matters is **power density**: watts for each square millimetre. The example
 
 A simple model adds a local term:
 
+$$
+\begin{aligned}
+T_{\text{hotspot}} &= T_{\text{average}} \\
+&\quad + \text{local power} \times \text{local resistance}
+\end{aligned}
+$$
+
 ```text
-T_hotspot = T_average + local power x local resistance
-                 75   +     1 W     x      8 K/W        =  83 °C
+75 °C + 1 W x 8 K/W  =  83 °C
 ```
 
 The local resistance of 8 K/W is invented. In real chips it is simulated or measured. It depends on the size of the unit, on the thickness of the die and on the time.
@@ -27,13 +33,13 @@ Leakage current through transistors that are off grows roughly *exponentially* w
 |---|---|---|---|---|---|
 | Leakage of the example chip | 1 W | 2 W | 4 W | 8 W | 16 W |
 
-For temperatures between these values, use this formula. Most calculators have a key x^y for it.
+For temperatures between these values, use this formula. Most calculators have a key $x^y$ for it. $T$ is the temperature in °C.
 
-```text
-leakage = 4 W x 2^((T - 75) / 25)
+$$
+\text{leakage} = 4\ \text{W} \times 2^{(T - 75) / 25}
+$$
 
-at 67.5 °C:   (67.5 - 75) / 25 = -0.3      2^-0.3 = 0.81      leakage = 3.2 W
-```
+At 67.5 °C: (67.5 - 75) / 25 = -0.3, and $2^{-0.3}$ = 0.81. The leakage is 4 W x 0.81 = 3.2 W.
 
 This closes a loop:
 
@@ -60,8 +66,8 @@ Now the air path is partly blocked, and the resistance is 4 K/W:
 ```text
 round 1:  leakage  1.0 W    total 17.0 W    T =  93 °C
 round 2:  leakage  6.6 W    total 22.6 W    T = 115 °C
-round 3:  leakage 12.3 W    total 28.3 W    T = 138 °C
-round 4:  leakage 23.0 W    total 39.0 W    T = 181 °C
+round 3:  leakage 12.2 W    total 28.2 W    T = 138 °C
+round 4:  leakage 22.9 W    total 38.9 W    T = 181 °C
 ```
 
 The steps become *larger*. There is no steady state. This is **thermal runaway**. A real chip would be switched off or damaged long before the last line.
@@ -103,9 +109,9 @@ Look at the crossing at 75 °C. A little to the right of it, the cooling removes
 
 There is a rule for this. The loop settles near a crossing if
 
-```text
-R_th x (extra leakage per kelvin) < 1
-```
+$$
+R_{\text{th}} \times (\text{extra leakage per kelvin}) < 1
+$$
 
 At 75 °C, the leakage of 4 W grows by about 0.11 W per kelvin (for doubling every 25 °C, this is 2.8 % of the leakage per kelvin). So 2.5 x 0.11 = 0.28. This is far below 1. Each extra kelvin returns as 0.28 K, then 0.08 K, and so on.
 
@@ -134,10 +140,10 @@ It depends on the chip *and* the cooler *and* the air *and* the workload. "This 
 | Explanation | It predicts |
 |---|---|
 | Runaway through high leakage | *Current* rises together with temperature, faster and faster, at constant activity |
-| Bad thermal contact on two parts | High (TJ - TA) / P from the first minute; normal leakage at 25 °C |
+| Bad thermal contact on two parts | High $(T_{\text{J}} - T_{\text{A}}) / P$ from the first minute; normal leakage at 25 °C |
 | Faulty sensor | Switch-off without a rise in current |
 
-**Check the first with numbers.** With our doubling rule, 2.5 W at 25 °C becomes 2.5 x 2^(60/25) = 13 W at 85 °C, even before self-heating. Then 85 + 2.5 x (3 + 13) = 125 °C, where leakage is 40 W. No balance is possible. For a part with 0.4 W at 25 °C: 2.1 W at 85 °C, and the loop settles near 101 °C, inside the group.
+**Check the first with numbers.** With our doubling rule, 2.5 W at 25 °C becomes $2.5 \times 2^{60/25}$ = 13 W at 85 °C, even before self-heating. Then 85 + 2.5 x (3 + 13) = 125 °C, where leakage is 40 W. No balance is possible. For a part with 0.4 W at 25 °C: 2.1 W at 85 °C, and the loop settles near 101 °C, inside the group.
 
 **Next measurement.** Record current and temperature every second until the switch-off. Then exchange the coolers between a good and a bad part.
 
@@ -181,9 +187,9 @@ At 100 °C the chip produces 24 W.
 
 <details><summary>Solution</summary>
 
-At 50 °C leakage is 2 W. Then T = 25 + 2.5 x (8 + 2) = **50 °C**. The guess was right.
+At 50 °C leakage is 2 W. Then $T$ = 25 + 2.5 x (8 + 2) = **50 °C**. The guess was right.
 
-With 4 K/W, try 67 °C: leakage = 4 x 2^(-8/25) = 3.2 W, so T = 25 + 4 x 11.2 = 69.8 °C. Try 71 °C: leakage 3.6 W, T = 71.3 °C. Try 72 °C: 3.7 W, T = 71.7 °C. The balance is at about **71.5 °C**.
+With 4 K/W, try 67 °C: leakage = $4 \times 2^{-8/25}$ = 3.2 W, so $T$ = 25 + 4 x 11.2 = 69.8 °C. Try 71 °C: leakage 3.6 W, $T$ = 71.3 °C. Try 72 °C: 3.7 W, $T$ = 71.7 °C. The balance is at about **71.5 °C**.
 
 So there is a steady state. At half the clock, the bad cooler is good enough. This is why lowering the frequency can stop a runaway.
 
@@ -195,6 +201,6 @@ So there is a steady state. At half the clock, the bad cooler is good enough. Th
 
 The cooling may have become worse, for example a fan that stopped or slowed down. Then the temperature rises *first*, and leakage follows. In our example, leakage at 90 °C is 6.1 W and at 105 °C 9.2 W. The 3 W of extra power are explained by temperature alone.
 
-Separate them: look at the *order* in the log and at the fan speed. If activity counters are constant and (TJ - TA) / P has grown, the cooling changed. With the numbers: 65 / 22 = 3.0 K/W before, and with TA = 25 °C, 80 / 25 = 3.2 K/W at the end, still rising because it was not yet steady.
+Separate them: look at the *order* in the log and at the fan speed. If activity counters are constant and $(T_{\text{J}} - T_{\text{A}}) / P$ has grown, the cooling changed. With the numbers: 65 / 22 = 3.0 K/W before, and with TA = 25 °C, 80 / 25 = 3.2 K/W at the end, still rising because it was not yet steady.
 
 </details>

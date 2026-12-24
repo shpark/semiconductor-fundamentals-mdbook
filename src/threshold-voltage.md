@@ -4,34 +4,34 @@
 
 ## There is no click
 
-The word "threshold" suggests a sharp line: below Vt off, above Vt on. In reality, the current rises smoothly. Below the threshold, it grows by multiplication. Above it, it grows more slowly.
+The word "threshold" suggests a sharp line: below $V_{\text{t}}$ off, above $V_{\text{t}}$ on. In reality, the current rises smoothly. Below the threshold, it grows by multiplication. Above it, it grows more slowly.
 
 {{#include figures/subthreshold.html}}
 
-So where is Vt? People *define* it. Two common methods:
+So where is $V_{\text{t}}$? People *define* it. Two common methods:
 
-- **Constant current:** Vt is the gate voltage at which the drain current reaches a chosen small value, adjusted for the size of the transistor.
+- **Constant current:** $V_{\text{t}}$ is the gate voltage at which the drain current reaches a chosen small value, adjusted for the size of the transistor.
 - **Extrapolation:** draw a straight line along the steep part of the curve on a normal scale, and see where it meets zero.
 
-The two methods give different numbers for the same transistor, often tens of millivolts apart. Never compare two Vt values before you know that the method and the drain voltage were the same.
+The two methods give different numbers for the same transistor, often tens of millivolts apart. Never compare two $V_{\text{t}}$ values before you know that the method and the drain voltage were the same.
 
 ## What moves the threshold?
 
 **Process.** The kind of gate material, the thickness of the insulator and the doping under the gate. Each varies a little.
 
-**Temperature.** Vt falls when silicon becomes warmer, often by about 0.5 to 2 mV for each degree. This makes a hot transistor turn on *earlier*. At the same time mobility falls, which makes it *weaker*. Chapter 36 shows who wins.
+**Temperature.** $V_{\text{t}}$ falls when silicon becomes warmer, often by about 0.5 to 2 mV for each degree. This makes a hot transistor turn on *earlier*. At the same time mobility falls, which makes it *weaker*. Chapter 36 shows who wins.
 
-**Body voltage.** The body acts like a weak second gate. If the source of an NMOS is higher than its body, Vt rises. This is the **body effect**. It matters in a stack of transistors, such as the NMOS pair in a NAND gate: the source of the upper one is not at ground while it switches. Some technologies change the body voltage on purpose, to make a block faster or less leaky (*body biasing*).
+**Body voltage.** The body acts like a weak second gate. If the source of an NMOS is higher than its body, $V_{\text{t}}$ rises. This is the **body effect**. It matters in a stack of transistors, such as the NMOS pair in a NAND gate: the source of the upper one is not at ground while it switches. Some technologies change the body voltage on purpose, to make a block faster or less leaky (*body biasing*).
 
-**Drain voltage.** In a very short transistor, the drain is close to the source. A high drain voltage helps the gate to open the channel, and Vt becomes lower. This is **DIBL**, drain-induced barrier lowering.
+**Drain voltage.** In a very short transistor, the drain is close to the source. A high drain voltage helps the gate to open the channel, and $V_{\text{t}}$ becomes lower. This is **DIBL**, drain-induced barrier lowering.
 
-**Length.** Short transistors often have a different Vt than long ones. Small errors in length then become errors in Vt.
+**Length.** Short transistors often have a different $V_{\text{t}}$ than long ones. Small errors in length then become errors in $V_{\text{t}}$.
 
-**Age.** Vt slowly drifts during years of use (chapter 40).
+**Age.** $V_{\text{t}}$ slowly drifts during years of use (chapter 40).
 
 ## Fast or quiet: a menu of thresholds
 
-A low Vt gives more overdrive, so a faster gate. But it leaks more. A high Vt gives a slower gate that leaks less. One chip therefore uses several kinds:
+A low $V_{\text{t}}$ gives more overdrive, so a faster gate. But it leaks more. A high $V_{\text{t}}$ gives a slower gate that leaks less. One chip therefore uses several kinds:
 
 | Teaching description | Common abbreviations | Use |
 |---|---|---|
@@ -45,20 +45,29 @@ For validation this has a consequence. Each kind may need its own manufacturing 
 
 ## Worked example: threshold against speed and leakage
 
-*Illustrative rules.* Speed: current grows with (0.75 V - Vt)^1.5. Leakage: 10 times more for each 90 mV less Vt. This 90 mV is called the **subthreshold swing**. About 60 mV at room temperature is the best value that an ordinary MOSFET can have.
+*Illustrative rules.* Speed: current grows with $(0.75\ \text{V} - V_{\text{t}})^{1.5}$. Leakage: 10 times more for each 90 mV less $V_{\text{t}}$. This 90 mV is called the **subthreshold swing**. About 60 mV at room temperature is the best value that an ordinary MOSFET can have.
 
-Compare Vt = 0.35 V with Vt = 0.26 V.
+Compare $V_{\text{t}}$ = 0.35 V with $V_{\text{t}}$ = 0.26 V.
 
 ```text
 overdrive:   0.75 - 0.35 = 0.40 V        0.75 - 0.26 = 0.49 V
-current:     (0.49 / 0.40)^1.5  =  1.225^1.5  =  1.36
+```
+
+$$
+\begin{aligned}
+\text{current ratio} &= (0.49 / 0.40)^{1.5} \\[3pt]
+&= 1.225^{1.5} = 1.36
+\end{aligned}
+$$
+
+```text
 delay:       1 / 1.36           =  0.74            26 % shorter
 leakage:     90 mV / 90 mV      =  1 step of ten   10 times more
 ```
 
-26 % less delay for 10 times the leakage. This is why low-Vt gates are used only where they are needed.
+26 % less delay for 10 times the leakage. This is why low-$V_{\text{t}}$ gates are used only where they are needed.
 
-**How many?** A block has 1,000 gates, and each leaks 1 unit. If 5 % are changed to low Vt:
+**How many?** A block has 1,000 gates, and each leaks 1 unit. If 5 % are changed to low $V_{\text{t}}$:
 
 ```text
 950 x 1 + 50 x 10  =  950 + 500  =  1,450 units
@@ -69,14 +78,14 @@ Only 5 % of the gates add 45 % more leakage.
 ## Official term or teaching label?
 
 - **Common:** threshold voltage, body effect, DIBL, subthreshold swing (mV per decade; a *decade* is a factor of ten), LVT, SVT, HVT.
-- **Must be defined each time:** the extraction method, the drain voltage (Vt,lin at low and Vt,sat at high drain voltage), the temperature and the transistor size.
+- **Must be defined each time:** the extraction method, the drain voltage ($V_{\text{t,lin}}$ at low and $V_{\text{t,sat}}$ at high drain voltage), the temperature and the transistor size.
 - **Illustrative:** the power 1.5, 90 mV and all results.
 
 ## Silicon validation case
 
 *This case is invented.*
 
-**Symptom.** Two laboratories measure the same wafer. Laboratory 1 reports Vt = 0.342 V, laboratory 2 reports 0.311 V. The wafer limit is 0.32 to 0.36 V. Laboratory 2 wants to reject the wafer.
+**Symptom.** Two laboratories measure the same wafer. Laboratory 1 reports $V_{\text{t}}$ = 0.342 V, laboratory 2 reports 0.311 V. The wafer limit is 0.32 to 0.36 V. Laboratory 2 wants to reject the wafer.
 
 **Before accusing the wafer, compare the methods.**
 
@@ -94,7 +103,7 @@ Laboratory 2 used a high drain voltage. DIBL lowers the result. If the shift is 
 
 The two results agree. The limit was written for the low drain voltage.
 
-**Statement.** "No difference between the laboratories is left after the drain voltage is considered. The wafer is inside the limit, if the limit is meant for Vt,lin. Please confirm this in the document of the limit." The decisive check is simple: laboratory 2 repeats one device at 0.05 V.
+**Statement.** "No difference between the laboratories is left after the drain voltage is considered. The wafer is inside the limit, if the limit is meant for $V_{\text{t,lin}}$. Please confirm this in the document of the limit." The decisive check is simple: laboratory 2 repeats one device at 0.05 V.
 
 ## What software sees
 
@@ -104,8 +113,8 @@ The two results agree. The limit was written for the low drain voltage.
 
 ## Check yourself
 
-1. Why can two correct measurements of Vt differ?
-2. Vt falls by 90 mV. What happens to leakage in the example?
+1. Why can two correct measurements of $V_{\text{t}}$ differ?
+2. $V_{\text{t}}$ falls by 90 mV. What happens to leakage in the example?
 3. Why may a monitor of SVT gates miss a slow critical path?
 
 <details><summary>Answer</summary>
@@ -118,29 +127,31 @@ The two results agree. The limit was written for the low drain voltage.
 
 ## Exercises
 
-**1. Read the figure.** At VGS = 0 V, how much more current flows in the low-Vt transistor than in the standard one? Which feature of the plot shows it?
+**1. Read the figure.** At $V_{\text{GS}}$ = 0 V, how much more current flows in the low-$V_{\text{t}}$ transistor than in the standard one? Which feature of the plot shows it?
 
 <details><summary>Solution</summary>
 
-**10 times more.** Each horizontal line is a factor of 10. At 0 V the two curves are one line apart: 10 nA against 1 nA. The low-Vt curve is the same curve, moved 90 mV to the left.
+**10 times more.** Each horizontal line is a factor of 10. At 0 V the two curves are one line apart: 10 nA against 1 nA. The low-$V_{\text{t}}$ curve is the same curve, moved 90 mV to the left.
 
 </details>
 
-**2. Calculate.** Leakage is 2 µA for a block. The subthreshold swing is 90 mV per decade. Vt is 45 mV lower than expected. What leakage do you expect?
+**2. Calculate.** Leakage is 2 µA for a block. The subthreshold swing is 90 mV per decade. $V_{\text{t}}$ is 45 mV lower than expected. What leakage do you expect?
 
 <details><summary>Solution</summary>
 
-```text
-45 / 90  =  half a decade
-factor   =  10^0.5  =  square root of 10  =  3.16
-leakage  =  2 x 3.16  =  about 6.3 µA
-```
+$$
+\begin{aligned}
+45 / 90 &= 0.5\ \text{(half a decade)} \\
+\text{factor} &= 10^{0.5} = \sqrt{10} = 3.16 \\
+\text{leakage} &= 2 \times 3.16 \approx 6.3\ \text{µA}
+\end{aligned}
+$$
 
 Half a decade is not a factor of 5. Two such steps must multiply to 10, and 3.16 x 3.16 = 10.
 
 </details>
 
-**3. Decide.** One path misses setup by 12 ps. It has 20 gates of about 20 ps each. A low-Vt version of a gate saves 4 ps and leaks 10 times more. Option A: change all 20 gates. Option B: change as few as possible. How many are needed, and what must be checked besides setup?
+**3. Decide.** One path misses setup by 12 ps. It has 20 gates of about 20 ps each. A low-$V_{\text{t}}$ version of a gate saves 4 ps and leaks 10 times more. Option A: change all 20 gates. Option B: change as few as possible. How many are needed, and what must be checked besides setup?
 
 <details><summary>Solution</summary>
 

@@ -34,11 +34,13 @@ A chip that decides a billion times per second meets the "one in a billion" case
 
 ## Averaging helps, but not against everything
 
-Take N independent readings and average them. The random part becomes smaller by the square root of N:
+Take $N$ independent readings and average them. The random part becomes smaller by the square root of $N$:
 
-```text
-sigma of the average = sigma / square root of N
-```
+$$
+\text{sigma of the average} = \frac{\sigma}{\sqrt{N}}
+$$
+
+Here $\sigma$ is the sigma of a single reading.
 
 16 readings: 4 times better. 100 readings: 10 times better. To halve the noise you need four times the time.
 
@@ -48,19 +50,19 @@ An **offset** is a constant error. Averaging does not touch it. A thousand readi
 
 ## Adding noise
 
-Independent random sources add by squares, as in chapter 16:
+Independent random sources add by squares, as in chapter 16. For 3 mV and 4 mV RMS:
 
-```text
-3 mV and 4 mV RMS  ->  square root of (9 + 16)  =  5 mV RMS
-```
+$$
+\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5\ \text{mV RMS}
+$$
 
 Interference with a known worst value is different. It is added directly, because it can always arrive at the bad moment. So a typical budget is:
 
-```text
-needed margin = sum of the worst known disturbances + n x random sigma
-```
+$$
+\text{needed margin} = D + n\,\sigma
+$$
 
-with *n* chosen from the table and the allowed error rate.
+where $D$ is the sum of the worst known disturbances and $\sigma$ is the random sigma, with $n$ chosen from the table and the allowed error rate.
 
 ## Worked example: is the margin enough?
 
@@ -72,7 +74,7 @@ margin after the known part  =  60 - 15 - 10  =  35 mV
 35 / 5                =  7 sigma
 ```
 
-7 sigma is far. Errors from this cause are very rare, about 1 in 10^12.
+7 sigma is far. Errors from this cause are very rare, about 1 in $10^{12}$.
 
 Now the signal shrinks by 15 mV at a slow, cold corner:
 
@@ -143,7 +145,7 @@ The averages lie around 502 mV, so the offset is **2 mV**. With 1,600 readings, 
 halve the 6 mV:  4 + 9 + 9 = 22  ->  about 4.7 mV RMS
 ```
 
-Attack the 6 mV source. Removing the 2 mV source completely would only give the square root of 45, 6.7 mV.
+Attack the 6 mV source. Removing the 2 mV source completely would only give $\sqrt{45} = 6.7$ mV.
 
 </details>
 

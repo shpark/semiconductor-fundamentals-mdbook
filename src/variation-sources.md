@@ -33,7 +33,7 @@ Suppose that five dies have path delays of 94, 98, 100, 102 and 106 ps.
 
 The **mean** is the sum divided by the number: 500 / 5 = 100 ps. The mean says where the crowd is. It does not say how wide it is.
 
-The **standard deviation**, written **sigma**, measures the width:
+The **standard deviation**, written **sigma** ($\sigma$ in formulas), measures the width:
 
 ```text
 1. distance from the mean:   -6   -2    0   +2   +6
@@ -59,9 +59,11 @@ Two warnings. Real data is not always a bell. Leakage current, for example, usua
 
 The levels add up. If they are independent, which means that one does not influence the other, **the squares of the sigmas add**, not the sigmas themselves.
 
-```text
-total sigma = square root of (sigma1² + sigma2² + sigma3² + ...)
-```
+$$
+\sigma_{\text{total}} = \sqrt{\sigma_1^2 + \sigma_2^2 + \sigma_3^2 + \dots}
+$$
+
+Here $\sigma_1$, $\sigma_2$ and $\sigma_3$ are the sigmas of the single levels.
 
 Why? It is unlikely that all the errors are bad in the same chip at once. Some errors cancel. So the total is smaller than the simple sum.
 
@@ -77,17 +79,27 @@ total sigma  =  5 ps
 mean + 3 sigma  =  100 + 15  =  115 ps
 ```
 
-The simple sum would be 9 ps. Now remove the *smallest* source completely: the square root of 24 is 4.9 ps. Almost nothing changes. Halve the *largest* one instead: 4 + 4 + 4 + 1 = 13, and the square root is 3.6 ps. **Work on the largest contribution first.**
+The simple sum would be 9 ps. Now remove the *smallest* source completely: $\sqrt{24} = 4.9$ ps. Almost nothing changes. Halve the *largest* one instead: 4 + 4 + 4 + 1 = 13, and the square root is 3.6 ps. **Work on the largest contribution first.**
 
 **Part 2: long paths average local errors.** A path has 25 gates of 4 ps each. Every gate has a sigma of 0.4 ps, which is 10 %.
 
-```text
-if all gates move together (global):
-    path sigma = 25 x 0.4  =  10 ps    =  10 % of 100 ps
+If all gates move together (global):
 
-if every gate moves alone (local, random):
-    path sigma = square root of 25 x 0.4  =  5 x 0.4  =  2 ps  =  2 %
-```
+$$
+\begin{aligned}
+\sigma_{\text{path}} &= 25 \times 0.4 = 10\ \text{ps} \\
+&= 10\ \%\ \text{of}\ 100\ \text{ps}
+\end{aligned}
+$$
+
+If every gate moves alone (local, random):
+
+$$
+\begin{aligned}
+\sigma_{\text{path}} &= \sqrt{25} \times 0.4 = 5 \times 0.4 \\
+&= 2\ \text{ps} = 2\ \%\ \text{of}\ 100\ \text{ps}
+\end{aligned}
+$$
 
 The same 10 % becomes 2 % when it is random, because fast and slow gates partly cancel. This is why a short path suffers more, in percent, from random variation than a long one. Hold paths are often short. Remember this when a hold failure appears on only a few dies.
 
@@ -139,7 +151,7 @@ This is not a random spread. It has a pattern: the edge is slow.
 <details><summary>Answer</summary>
 
 1. Both move in the same direction by a similar percentage.
-2. The square root of 9 + 16 = 25 is 5 ps. The simple sum, 7 ps, would be too large.
+2. $\sqrt{9 + 16} = \sqrt{25} = 5$ ps. The simple sum, 7 ps, would be too large.
 3. Fast and slow gates partly cancel. The delay grows with the number of gates, but the random sigma grows only with its square root.
 
 </details>
@@ -173,7 +185,7 @@ before:  36 + 64 = 100      total sigma = 10 ps      200 + 30   = 230 ps
 after:   36 + 16 =  52      total sigma = 7.2 ps     200 + 21.6 = 221.6 ps
 ```
 
-The local part was the larger one, so the change helped. A second halving of the local sigma, to 2 ps, gives the square root of 40, which is 6.3 ps. The benefit becomes small, because the global part now dominates.
+The local part was the larger one, so the change helped. A second halving of the local sigma, to 2 ps, gives $\sqrt{40} = 6.3$ ps. The benefit becomes small, because the global part now dominates.
 
 (The exercise keeps the mean at 200 ps for simplicity. Larger gates also have more capacitance.)
 

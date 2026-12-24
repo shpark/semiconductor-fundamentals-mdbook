@@ -124,10 +124,8 @@ An error of 6 degrees, from a small error in one constant. If we calibrate at 25
 
 <details><summary>Solution</summary>
 
-```text
-25 to 85 °C:   60 degrees = 6 doublings    1 nA x 2^6   =    64 nA
-25 to 125 °C: 100 degrees = 10 doublings   1 nA x 2^10  = 1,024 nA, about 1 µA
-```
+- **25 to 85 °C:** 60 degrees = 6 doublings. $1\ \text{nA} \times 2^6$ = 64 nA.
+- **25 to 125 °C:** 100 degrees = 10 doublings. $1\ \text{nA} \times 2^{10}$ = 1,024 nA, about 1 µA.
 
 A test at room temperature tells very little about leakage at the hot limit. Use the rule only for a rough estimate.
 
