@@ -82,7 +82,7 @@ class Fig:
 
     # text
     def text(self, x, y, s, anchor="middle", cls="", turn=False):
-        w = len(re.sub(r"[{}_]", "", s)) * (6.4 if "small" in cls else 7.4)
+        w = len(re.sub(r"\{([^_}]+)_([^}]+)\}", r"\1\2", s)) * (6.4 if "small" in cls else 7.4)
         if turn:
             self._see((x - 11, y - w / 2), (x + 5, y + w / 2))
         else:
