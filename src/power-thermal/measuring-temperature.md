@@ -126,7 +126,7 @@ $$
 This is 4.5 % of 50 K. The power has 1.2 %. Together:
 
 $$
-\sqrt{4.5^2 + 1.2^2} = 4.6\ \%
+\sqrt{4.5^2 + 1.2^2} \approx 4.6\ \%
 $$
 
 $$

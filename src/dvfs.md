@@ -29,7 +29,7 @@ The rule keeps one condition true at every moment: *the voltage is high enough f
 $$
 \begin{aligned}
 \text{waiting time} &= \text{bus time} + \frac{\text{change}}{\text{slew rate}} \\
-&\quad + \text{settling time}
+&\quad + \ \text{settling time}
 \end{aligned}
 $$
 
@@ -156,8 +156,8 @@ $$
 \begin{aligned}
 \text{power, Low} &= 0.60^2 \times 0.6 = 0.216 \\[4pt]
 \text{power, High} &= 0.80^2 \times 1.6 = 1.024 \\[4pt]
-\text{ratio} &= \frac{1.024}{0.216} = 4.7 \\[4pt]
-\text{energy per cycle} &= \frac{0.64}{0.36} = 1.8
+\text{power ratio} &= \frac{1.024}{0.216} = 4.7 \\[4pt]
+\text{energy ratio, one cycle} &= \frac{0.64}{0.36} = 1.8
 \end{aligned}
 $$
 

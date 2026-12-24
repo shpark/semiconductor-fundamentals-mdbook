@@ -57,7 +57,7 @@ $$
 &\text{after 50 s:}\\
 &\quad 25 + 0.632 \times 50 = 56.6\ \text{°C} \\[4pt]
 &\text{after 100 s:}\\
-&\quad 25 + 0.865 \times 50 = 68.2\ \text{°C} \\[4pt]
+&\quad 25 + 0.865 \times 50 \approx 68.2\ \text{°C} \\[4pt]
 &\text{after 250 s:}\\
 &\quad 25 + 0.993 \times 50 = 74.7\ \text{°C}
 \end{aligned}

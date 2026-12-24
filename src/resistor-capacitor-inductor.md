@@ -120,7 +120,7 @@ $$
 1.8\ \text{V} \times \frac{1{,}000}{100 + 1{,}000} = 1.64\ \text{V}
 $$
 
-This is still a good 1. So the probe's resistance alone does not explain it. Now suppose that the line has an additional leakage to ground through dirt on the board, 150 kΩ:
+This is still a good 1. So the probe's resistance alone does not explain it. Now suppose that the line has an additional leakage to ground through dirt on the board, 150 kΩ.
 
 Without the probe:
 

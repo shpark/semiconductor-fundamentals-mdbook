@@ -80,7 +80,7 @@ where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.3
 
 This counts from a supply that rises at once. If the supply rises slowly, the capacitor follows it, and reset can end before the supply is valid. A supervisor chip, which measures the supply, is safer.
 
-Tolerances: the resistor may differ by 5 % and the capacitor by 20 %, each in both directions:
+Tolerances: the resistor may differ by 5 % and the capacitor by 20 %, each in both directions.
 
 Both low (the earliest end of reset):
 

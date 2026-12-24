@@ -68,7 +68,7 @@ where $D$ is the sum of the worst known disturbances and $\sigma$ is the random 
 
 *Illustrative numbers.* A receiver decides between 0 and 1. The signal is 60 mV away from the decision level. Known disturbances: crosstalk (disturbance from a neighbouring wire, chapter 33) 15 mV worst case, supply ripple (a small regular movement of the supply voltage) 10 mV worst case. Random noise: 3 mV RMS from the input, 4 mV RMS from the reference.
 
-The random parts together are 5 mV RMS. The margin after the known part is:
+The random parts together are 5 mV RMS. First the margin after the known part, then the same margin in sigma:
 
 $$
 \begin{aligned}

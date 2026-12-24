@@ -177,10 +177,10 @@ The expected power at 90.3 °C is 22.1 W. Find the cause for each board.
 
 $$
 \begin{aligned}
-\text{F, inner:}\quad &\frac{90.3 - 77.2}{26.1} = 0.50 \\[4pt]
-\text{F, outer:}\quad &\frac{77.2 - 25}{26.1} = 2.0 \\[4pt]
-\text{G, inner:}\quad &\frac{90.3 - 79.2}{22.1} = 0.50 \\[4pt]
-\text{G, outer:}\quad &\frac{79.2 - 35}{22.1} = 2.0
+\text{F, inner:}\quad &\frac{90.3 - 77.2}{26.1} = 0.50\ \text{K/W} \\[4pt]
+\text{F, outer:}\quad &\frac{77.2 - 25}{26.1} = 2.0\ \text{K/W} \\[4pt]
+\text{G, inner:}\quad &\frac{90.3 - 79.2}{22.1} = 0.50\ \text{K/W} \\[4pt]
+\text{G, outer:}\quad &\frac{79.2 - 35}{22.1} = 2.0\ \text{K/W}
 \end{aligned}
 $$
 
