@@ -24,13 +24,16 @@ The second question surprises most people. At the launching edge, FF B is busy t
 
 **Slack** is the time that is left after the requirement is met. Zero or positive slack passes. Negative slack is a **violation**.
 
-```text
-setup slack =  T  -  (tcq_max + tlogic_max + tsetup)
+$$
+\begin{aligned}
+\text{setup slack} &= T - (t_{\text{cq,max}} + t_{\text{logic,max}} + t_{\text{setup}}) \\[4pt]
+\text{hold slack} &= (t_{\text{cq,min}} + t_{\text{logic,min}}) - t_{\text{hold}}
+\end{aligned}
+$$
 
-hold slack  =  (tcq_min + tlogic_min)  -  thold
-```
+Here $t_{\text{cq}}$ is the clock-to-Q delay. Drawings and other chapters write the same names on one line, for example tcq_max for $t_{\text{cq,max}}$.
 
-Setup uses the *maximum* delays, and hold uses the *minimum* delays. The clock period T is in the first line only.
+Setup uses the *maximum* delays, and hold uses the *minimum* delays. The clock period $T$ is in the first line only.
 
 Keep two words apart. Setup *time* is a requirement of the cell, for example 30 ps. Setup *slack* is the result for one path, for example -5 ps. "Setup violation" means that the slack is negative. The requirement did not change.
 
@@ -40,10 +43,10 @@ Illustrative values, used again in chapters 6 to 9:
 
 | Quantity | Value |
 |---|---|
-| T (2 GHz) | 500 ps |
-| tcq_min / tcq_max | 25 / 50 ps |
-| tlogic_min / tlogic_max | 10 / 425 ps |
-| tsetup, thold | 30, 28 ps |
+| $T$ (2 GHz) | 500 ps |
+| $t_{\text{cq,min}}$ / $t_{\text{cq,max}}$ | 25 / 50 ps |
+| $t_{\text{logic,min}}$ / $t_{\text{logic,max}}$ | 10 / 425 ps |
+| $t_{\text{setup}}$, $t_{\text{hold}}$ | 30, 28 ps |
 
 ```text
 latest arrival at FF B     50 + 425       =  475 ps
@@ -72,7 +75,7 @@ setup slack = 1,000 - 505 = +495 ps
 hold slack  =    35 -  28 =   +7 ps      unchanged
 ```
 
-Setup compares an edge with the *next* edge, so T matters. Hold compares things that happen around the *same* edge, so T does not matter. A hold violation cannot be repaired with a slower clock. A chip that has one may fail at every frequency.
+Setup compares an edge with the *next* edge, so $T$ matters. Hold compares things that happen around the *same* edge, so $T$ does not matter. A hold violation cannot be repaired with a slower clock. A chip that has one may fail at every frequency.
 
 (This is the ordinary case: both flip-flops use the same edge of the same clock. Special cases, such as launching on one edge and capturing on the opposite one, have other relations.)
 
@@ -86,7 +89,7 @@ Setup compares an edge with the *next* edge, so T matters. Hold compares things 
 
 1. Which check uses the fastest path?
 2. A path has a setup slack of 0 ps. Does it pass?
-3. Why is T not in the hold equation?
+3. Why is $T$ not in the hold equation?
 
 <details><summary>Answer</summary>
 
@@ -98,7 +101,7 @@ Setup compares an edge with the *next* edge, so T matters. Hold compares things 
 
 ## Exercises
 
-**1. Read the waveform.** The drawing shows the clock and the D input of the capturing flip-flop for another path. tsetup = 40 ps, thold = 45 ps. Find both slacks.
+**1. Read the waveform.** The drawing shows the clock and the D input of the capturing flip-flop for another path. $t_{\text{setup}}$ = 40 ps, $t_{\text{hold}}$ = 45 ps. Find both slacks.
 
 {{#include diagrams/ch05-ex-slacks.html}}
 
@@ -112,9 +115,9 @@ Both pass. Notice that you did not need the separate clock-to-Q and logic delays
 
 </details>
 
-**2. Calculate.** Three paths use the flip-flop of the worked example and T = 500 ps. Find both slacks for each path, the critical path, and the highest clock of the block.
+**2. Calculate.** Three paths use the flip-flop of the worked example and $T$ = 500 ps. Find both slacks for each path, the critical path, and the highest clock of the block.
 
-| Path | tlogic_min | tlogic_max |
+| Path | $t_{\text{logic,min}}$ | $t_{\text{logic,max}}$ |
 |---|---|---|
 | P1 | 40 ps | 300 ps |
 | P2 | 10 ps | 425 ps |
@@ -122,7 +125,14 @@ Both pass. Notice that you did not need the separate clock-to-Q and logic delays
 
 <details><summary>Solution</summary>
 
-Setup slack = 500 - 50 - 30 - tlogic_max = 420 - tlogic_max. Hold slack = 25 - 28 + tlogic_min = tlogic_min - 3.
+$$
+\begin{aligned}
+\text{setup slack} &= 500 - 50 - 30 - t_{\text{logic,max}} \\
+&= 420 - t_{\text{logic,max}} \\[4pt]
+\text{hold slack} &= 25 - 28 + t_{\text{logic,min}} \\
+&= t_{\text{logic,min}} - 3
+\end{aligned}
+$$
 
 | Path | Setup slack | Hold slack |
 |---|---|---|

@@ -1,0 +1,7 @@
+/* Formulas are MathML, made by tools/math.mjs. They take the text colour of the theme. */
+math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", math; font-size: 1.08em; line-height: normal; }
+.formula { margin: 1em 0; padding: .4em 0; overflow-x: auto; overflow-y: hidden; }
+.formula math { display: block math; width: max-content; min-width: 100%; }
+/* Line up the equals signs of a formula with several lines. */
+.formula .tml-right { text-align: right; }
+.formula .tml-left { text-align: left; }

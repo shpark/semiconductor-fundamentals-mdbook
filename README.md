@@ -14,7 +14,7 @@ Live: https://semiconductor-fundamentals.pages.dev (the old address, https://dig
 
 ## Build
 
-You need [mdBook](https://github.com/rust-lang/mdBook) 0.5.4. There are no preprocessors or plugins.
+You need [mdBook](https://github.com/rust-lang/mdBook) 0.5.4 and [Node.js](https://nodejs.org/), which turns the formulas into MathML. Nothing is downloaded during the build.
 
 ```sh
 mdbook build     # writes the site to book/
@@ -36,6 +36,12 @@ python3 diagrams/build.py
 The figures in `src/figures/` are written by hand, one SVG in each file. Edit them directly. A file must not contain blank lines, because Markdown would end the HTML block there.
 
 All figures are inline SVG and follow the light or dark theme (`theme/diagrams.css`).
+
+## Formulas
+
+Formulas are LaTeX: `$...$` in a sentence, and `$$...$$` in its own paragraph. `tools/math.mjs` turns them into MathML during the build, so readers need no script and no internet. It uses [Temml](https://temml.org/) 0.14.1 (MIT licence), stored in `tools/vendor/temml/`. A LaTeX mistake stops the build. Write `\$` for a dollar sign.
+
+Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts. Keep step-by-step sums with aligned columns, reports and logs as plain text. Under a root sign, write `L / C` and not a tall fraction: some fonts cannot stretch the sign. Chapters 5, 14 and 22 are converted so far.
 
 ## Check
 
@@ -70,7 +76,8 @@ mdbook build && wrangler pages deploy --branch main
 | `src/exit-check.md`, `src/glossary.md`, `src/references.md` | Final questions, terms and sources |
 | `src/diagrams/`, `src/figures/` | Generated figures, and hand-written figures |
 | `diagrams/`, `theme/diagrams.css` | Scripts and styles for the figures |
-| `tools/` | The two check scripts |
+| `theme/math.css` | Style for the formulas |
+| `tools/` | The two check scripts, and the formula converter |
 | `.github/workflows/build.yml` | The build and checks on GitHub |
 | `book.toml`, `wrangler.jsonc` | Settings for the build and for hosting |
 | `CONTRIBUTING.md` | Rules for the text, and the shape of a chapter |
@@ -82,3 +89,4 @@ mdbook build && wrangler pages deploy --branch main
 
 - **Text and figures**, which is everything in `src/` except the interactive pages: [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may share and change them if you name the source.
 - **Code**, which is `diagrams/`, `tools/`, `theme/`, the settings, and the interactive pages in `src/experiment/`: [MIT](LICENSE).
+- Temml in `tools/vendor/temml/` has its own MIT licence.

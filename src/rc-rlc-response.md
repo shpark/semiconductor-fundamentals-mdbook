@@ -4,26 +4,32 @@
 
 ## Filling a tank through a pipe
 
-A driver has a resistance R. The load has a capacitance C. At the start, the full voltage lies across R, so the current is large and the capacitor fills quickly. As it fills, less voltage remains across R. The current falls, and the filling becomes slower.
+A driver has a resistance $R$. The load has a capacitance $C$. At the start, the full voltage lies across $R$, so the current is large and the capacitor fills quickly. As it fills, less voltage remains across $R$. The current falls, and the filling becomes slower.
 
-The speed is described by one number, the **time constant** R x C. It is a time: 1,000 Ω x 1 pF = 1 ns.
+The speed is described by one number, the **time constant**, written with the Greek letter tau:
+
+$$
+\tau = R\,C
+$$
+
+It is a time: 1,000 Ω x 1 pF = 1 ns.
 
 {{#include figures/rc-step.html}}
 
 | Time | Voltage reached |
 |---|---|
-| 0.69 RC | 50 % |
-| 1 RC | 63 % |
-| 2 RC | 86 % |
-| 3 RC | 95 % |
-| 5 RC | 99.3 % |
+| $0.69\,RC$ | 50 % |
+| $1\,RC$ | 63 % |
+| $2\,RC$ | 86 % |
+| $3\,RC$ | 95 % |
+| $5\,RC$ | 99.3 % |
 
 In each time constant, 63 % of the *missing* part is filled. In theory, the capacitor is never full. In practice, we ask "full enough for what?"
 
 Two numbers are used every day:
 
-- the **delay** to 50 % is 0.69 RC;
-- the **rise time** from 10 % to 90 % is about 2.2 RC.
+- the **delay** to 50 % is $0.69\,RC$;
+- the **rise time** from 10 % to 90 % is about $2.2\,RC$.
 
 They are not the same. A signal can have a small delay and still a slow edge. When you compare rise times, check whether 10-90 % or 20-80 % is meant.
 
@@ -39,13 +45,19 @@ How long it rings depends on **damping**. A lot of resistance: no ringing, but a
 
 The ringing frequency of a simple circuit with little damping is
 
-```text
-f = 1 / (2 x 3.14 x square root of (L x C))
-```
+$$
+f = \frac{1}{2 \pi \sqrt{L C}}
+$$
 
-This formula is also a detective's tool. Measure the frequency, estimate C, and you learn L. Then you can ask which wire is long enough to have it.
+where $\pi$ is about 3.14.
 
-For a simple series circuit, ringing disappears when R is larger than 2 x square root of (L / C).
+This formula is also a detective's tool. Measure the frequency, estimate $C$, and you learn $L$. Then you can ask which wire is long enough to have it.
+
+For a simple series circuit, ringing disappears when
+
+$$
+R > 2 \sqrt{L / C}
+$$
 
 ## Worked example: a reset signal that is not ready
 
@@ -55,7 +67,13 @@ For a simple series circuit, ringing disappears when R is larger than 2 x square
 time constant  =  10,000 Ω x 100 nF  =  1 ms
 ```
 
-When is 70 % reached? The table shows that it is between 1 RC (63 %) and 2 RC (86 %). The exact value is 1.20 RC. (In general it is RC x ln(1 / (1 - part)), where ln is the natural logarithm on a calculator: ln(3.33) = 1.20.)
+When is 70 % reached? The table shows that it is between $1\,RC$ (63 %) and $2\,RC$ (86 %). In general, the time to reach a part $p$ of the final voltage is
+
+$$
+t = R\,C \times \ln\frac{1}{1 - p}
+$$
+
+where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$.
 
 ```text
 reset ends after 1.2 ms
@@ -72,9 +90,9 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 ## Official term or teaching label?
 
-- **Common:** time constant (often written with the Greek letter tau), rise time, slew rate (volts per time), overshoot, undershoot, ringing, damping, settling time.
+- **Common:** time constant ($\tau$), rise time, slew rate (volts per time), overshoot, undershoot, ringing, damping, settling time.
 - **Must be defined:** rise time (10-90 or 20-80 %), and settling time (settled to within *how much*?).
-- **Simplified:** one R, one L and one C. A real wire has them along its whole length (chapter 32).
+- **Simplified:** one $R$, one $L$ and one $C$. A real wire has them along its whole length (chapter 32).
 
 ## Silicon validation case
 
@@ -102,8 +120,8 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 ## Check yourself
 
-1. R = 50 Ω and C = 4 pF. What is the time constant?
-2. After 2 RC, how much is still missing?
+1. $R$ = 50 Ω and $C$ = 4 pF. What is the time constant?
+2. After $2\,RC$, how much is still missing?
 3. Why can a stronger driver make a signal worse?
 
 <details><summary>Answer</summary>
@@ -126,22 +144,29 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 </details>
 
-**2. Calculate.** A ringing of 500 MHz is seen at a load of 5 pF. Estimate the inductance: L = 1 / ((2 x 3.14 x f)² x C).
+**2. Calculate.** A ringing of 500 MHz is seen at a load of 5 pF. Solve the ringing formula for the inductance, and estimate it:
+
+$$
+L = \frac{1}{(2 \pi f)^2\,C}
+$$
 
 <details><summary>Solution</summary>
 
-```text
-2 x 3.14 x 500 million  =  3.14 x 10^9
-squared                 =  9.87 x 10^18
-times 5 x 10^-12        =  4.93 x 10^7
-L = 1 / (4.93 x 10^7)   =  2.0 x 10^-8 H  =  about 20 nH
-```
+$$
+\begin{aligned}
+2 \pi f &= 2 \pi \times 500 \times 10^6 = 3.14 \times 10^9 \\[3pt]
+(2 \pi f)^2 &= 9.87 \times 10^{18} \\[3pt]
+(2 \pi f)^2\,C &= 9.87 \times 10^{18} \times 5 \times 10^{-12} \\
+&= 4.93 \times 10^7 \\[3pt]
+L &= \frac{1}{4.93 \times 10^7} = 2.0 \times 10^{-8}\ \text{H} \approx 20\ \text{nH}
+\end{aligned}
+$$
 
 As a rough rule, a loose wire has about 1 nH for each millimetre. 20 nH suggests about 2 cm of wire. A probe's ground wire could have this length. Check that first.
 
 </details>
 
-**3. Decide.** An edge must cross 80 % of the supply within 1.0 ns. The load is 5 pF. Reaching 80 % takes 1.61 RC. What is the largest driver resistance? The available settings are 60, 80, 120 and 240 Ω. Which one would you choose, and why not simply the lowest?
+**3. Decide.** An edge must cross 80 % of the supply within 1.0 ns. The load is 5 pF. Reaching 80 % takes $1.61\,RC$. What is the largest driver resistance? The available settings are 60, 80, 120 and 240 Ω. Which one would you choose, and why not simply the lowest?
 
 <details><summary>Solution</summary>
 

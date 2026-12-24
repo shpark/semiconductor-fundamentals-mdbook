@@ -35,4 +35,4 @@ If you change one of these numbers, change it in every chapter that uses it.
 
 ## Before a pull request
 
-Build the book and run the checks in `README.md`. The same file explains figures.
+Build the book and run the checks in `README.md`. The same file explains figures and formulas.

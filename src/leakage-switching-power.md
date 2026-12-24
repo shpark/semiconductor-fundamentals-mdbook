@@ -11,25 +11,27 @@
 
 ## Dynamic power: filling and emptying buckets
 
-Every wire and gate input has a capacitance C (chapter 21). When an output rises, charge C x V flows from the supply to fill it. When the output falls, this charge flows to ground. One full cycle, up and down, takes from the supply
+Every wire and gate input has a capacitance $C$ (chapter 21). When an output rises, the charge $C \times V$ flows from the supply to fill it. When the output falls, this charge flows to ground. One full cycle, up and down, takes from the supply
 
-```text
-energy = C x V²
-```
+$$
+E = C V^2
+$$
+
+Letters side by side are multiplied: $C V^2$ means $C \times V \times V$.
 
 Half of it becomes heat during the rise, and the other half during the fall.
 
-Now count how often this happens. The **activity factor**, here called *a*, is the average number of full up-and-down cycles per clock period. A clock wire has a = 1. Typical data wires have much less, for example 0.1.
+Now count how often this happens. The **activity factor**, here called $a$, is the average number of full up-and-down cycles per clock period. A clock wire has $a = 1$. Typical data wires have much less, for example 0.1.
 
-```text
-dynamic power = a x C x V² x f
-```
+$$
+P_{\text{dynamic}} = a\,C\,V^2 f
+$$
 
-f is the clock frequency. *Watch the definition:* some texts count single changes instead of full cycles. Then a factor 1/2 appears in the formula. Both are right if they are used consistently.
+$f$ is the clock frequency. *Watch the definition:* some texts count single changes instead of full cycles. Then a factor $\tfrac{1}{2}$ appears in the formula. Both are right if they are used consistently.
 
 A smaller part is **short-circuit power**. While the input passes through the middle, NMOS and PMOS conduct together for a moment. Slow edges make this worse.
 
-**The square matters.** If V falls by 10 %, dynamic power falls to 0.9² = 0.81, at the same frequency. This is the strongest tool against power.
+**The square matters.** If $V$ falls by 10 %, dynamic power falls to $0.9^2 = 0.81$ of its old value, at the same frequency. This is the strongest tool against power.
 
 ## Leakage: the switch that is not quite off
 
@@ -57,11 +59,11 @@ Leakage warms the chip. A warmer chip leaks more. If cooling is good, the temper
 
 The connection from power to temperature is, in the simplest form:
 
-```text
-chip temperature = air temperature + power x thermal resistance
-```
+$$
+T_{\text{chip}} = T_{\text{air}} + P \times R_{\text{th}}
+$$
 
-**Thermal resistance** is given in degrees for each watt. A good heat sink makes it small.
+$T$ is a temperature here, not a clock period. $R_{\text{th}}$ is the **thermal resistance**. It is given in degrees for each watt. A good heat sink makes it small.
 
 ## Worked example: separate the two parts
 
@@ -82,9 +84,16 @@ dynamic current at 1,000 MHz  =  1.10 - 0.30  =  0.80 A
 static power   =  0.80 V x 0.30 A  =  0.24 W
 dynamic power  =  0.80 V x 0.80 A  =  0.64 W
 total                               =  0.88 W
-
-a x C  =  0.64 W / (0.80² x 10^9 per second)  =  1.0 x 10^-9 F  =  1 nF
 ```
+
+The dynamic part also gives $a\,C$, the capacitance that is really switched in each clock period:
+
+$$
+\begin{aligned}
+a\,C &= \frac{P_{\text{dynamic}}}{V^2 f} = \frac{0.64\ \text{W}}{(0.80\ \text{V})^2 \times 10^9\ \text{Hz}} \\[4pt]
+&= 1.0 \times 10^{-9}\ \text{F} = 1\ \text{nF}
+\end{aligned}
+$$
 
 {{#include figures/power-split.html}}
 
@@ -95,8 +104,8 @@ a x C  =  0.64 W / (0.80² x 10^9 per second)  =  1.0 x 10^-9 F  =  1 nF
 ## Official term or teaching label?
 
 - **Common:** dynamic power, static power, leakage, activity factor, short-circuit power, thermal resistance, thermal runaway, IDDQ (quiet supply current of a CMOS chip).
-- **Not uniform:** the factor 1/2 in the formula, and what "idle power" includes. An "idle" chip can still have running clocks.
-- **Teaching assumptions:** one supply, one temperature for the whole chip, a constant a x C.
+- **Not uniform:** the factor $\tfrac{1}{2}$ in the formula, and what "idle power" includes. An "idle" chip can still have running clocks.
+- **Teaching assumptions:** one supply, one temperature for the whole chip, a constant $a\,C$.
 
 ## Silicon validation case
 
@@ -132,13 +141,13 @@ A current that rises with heat, by about the same factor in both chips, looks li
 ## Check yourself
 
 1. The clock is stopped. Which part of the power remains?
-2. V is lowered by 20 % at the same frequency. How does dynamic power change?
+2. $V$ is lowered by 20 % at the same frequency. How does dynamic power change?
 3. Why should the chip temperature be constant while you separate the two parts?
 
 <details><summary>Answer</summary>
 
 1. Leakage, the static part.
-2. It falls to 0.8² = 0.64, so by 36 %.
+2. It falls to $0.8^2 = 0.64$ of its old value, so by 36 %.
 3. Leakage changes strongly with temperature. Otherwise its change is mistaken for dynamic power.
 
 </details>
@@ -149,7 +158,7 @@ A current that rises with heat, by about the same factor in both chips, looks li
 
 <details><summary>Solution</summary>
 
-It is the current at zero frequency: the static part, 0.30 A. A chip with twice the leakage has a *parallel* line, starting at 0.60 A. The slope is the same, because a x C x V is the same.
+It is the current at zero frequency: the static part, 0.30 A. A chip with twice the leakage has a *parallel* line, starting at 0.60 A. The slope is the same, because $a\,C\,V$ is the same.
 
 </details>
 
