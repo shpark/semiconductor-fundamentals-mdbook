@@ -1,0 +1,157 @@
+# Static timing analysis and PVT
+
+**Question:** a chip has millions of paths. How can all of them be checked, and under which conditions?
+
+## Why not simulate everything?
+
+A simulation shows what happens for *one* set of input values. The slowest path of an adder may need one special pair of numbers. With two 32-bit inputs there are 2^64 pairs, so nobody can try them all.
+
+**Static timing analysis (STA)** takes another way. It does not use input values. It adds the delays along every path between flip-flops, takes the maximum and the minimum, and calculates the two slacks of chapters 5 and 6. "Static" means that nothing is run.
+
+This is fast and complete for the paths and rules it is given. It also has clear limits:
+
+| STA answers | STA does not answer |
+|---|---|
+| Can the slowest and fastest data meet setup and hold? | Does the logic compute the right thing? |
+| Which path has the least slack? | Is this path ever used in practice? |
+| Do the paths meet *the rules we wrote*? | Were the rules right? |
+| | Is a crossing between unrelated clocks safe? (chapter 8) |
+
+## The delays are not fixed
+
+The same gate has different delays in different chips and on different days. Three causes are grouped as **PVT**:
+
+- **Process:** manufacturing is never perfectly equal, so some chips have faster transistors than others.
+- **Voltage:** at a lower supply voltage, transistors usually deliver less current, and gates become slower.
+- **Temperature:** it changes the delay too. The direction depends on the voltage: hot is often slower, but at low voltage *cold* can be the slower case.
+
+A **corner** is one extreme combination, for example "slow process, low voltage". Tools repeat the whole analysis at several corners. Setup is usually worst where data paths are slow, and hold where they are fast. But clock paths change as well, so both checks are made at more than one corner.
+
+Even inside one chip, two gates of the same type differ a little. This is **on-chip variation**. Tools include it by assuming the unlucky case: for setup, that the launch clock path is a bit slow while the capture clock path is a bit fast, and for hold the opposite.
+
+One more item: the clock edge itself is not perfectly regular. It comes a little early or late from cycle to cycle, which is called **jitter**. The analysis subtracts a fixed amount for this and other unknowns, called **clock uncertainty**.
+
+## Worked example: read a report
+
+Timing tools print a table for each path. This one is **invented**, and simpler than a real one:
+
+```text
+SETUP CHECK    launch: count_reg    capture: sum_reg
+
+  clock edge at launch                    0 ps
+  clock-to-Q of count_reg      +50       50
+  NAND                         +60      110
+  wire                         +35      145
+  adder                       +240      385      <- data arrival
+
+  next clock edge                       500
+  skew of capture clock        +10      510
+  clock uncertainty            -20      490
+  setup time of sum_reg        -30      460      <- data required
+
+  slack = required - arrival            +75 ps   MET
+```
+
+Read it as a race. The upper half says when the data comes. The lower half says when it is needed. All delays are maximum values, because this is a setup check. Without the uncertainty, the slack would be +95 ps.
+
+The report also shows where to work. The adder takes 240 of 385 ps. Saving 5 ps in the wire is not worth a discussion.
+
+## Exceptions: telling the tool less
+
+Some paths cannot fail, although their numbers look bad. The designer can write an exception:
+
+- **False path:** this path never matters, so ignore it. Example: a setting that is written once before the block starts.
+- **Multicycle path:** the result is used only after several cycles, so give it more time. The hold rule must then be written with care too, because it is a separate check.
+
+An exception removes a check. If it is wrong, the report stays clean and the chip fails. "All slacks are positive" therefore means "with the rules that we gave".
+
+## What software sees
+
+- **Limits in the data sheet**: a highest frequency for a voltage and temperature range. These are the conditions for which the timing was checked. Outside them, nothing is promised.
+- **An order for changes.** When raising both clock and voltage, raise the voltage *first*. When lowering both, lower the clock first. Otherwise there is a moment with a fast clock and slow gates.
+- **What prototypes do not show.** A normal logic simulation, or a prototype on programmable chips, runs the same *logic* as the final chip. It does not have the final chip's picosecond delays. Software that works there has not been tested for timing on the real chip.
+
+## Check yourself
+
+1. Why does STA not need input values?
+2. Which delays, minimum or maximum, belong in a hold report?
+3. A report shows no violations. Name two kinds of problem that can still exist.
+
+<details><summary>Answer</summary>
+
+1. It adds up delays along paths, whatever the data is, and looks at the extremes.
+2. The minimum delays along the data path.
+3. For example: wrong logic, a wrong exception, an unsafe clock domain crossing, or operation outside the checked conditions.
+
+</details>
+
+## Exercises
+
+**1. Read a report.** This invented report is for a hold check. Fill in the slack. Is it a violation, and what would you change?
+
+```text
+HOLD CHECK     launch: bit3_reg    capture: bit4_reg
+
+  clock edge at launch                    0 ps
+  clock-to-Q (minimum)         +25       25
+  buffer (minimum)              +6       31
+  wire (minimum)                +4       35      <- data arrival
+
+  same clock edge                         0
+  skew of capture clock        +10       10
+  hold time of bit4_reg        +28       38
+  clock uncertainty             +5       43      <- old data needed until
+
+  slack = arrival - needed until          ?
+```
+
+<details><summary>Solution</summary>
+
+Slack = 35 - 43 = **-8 ps**: a violation. The new value comes 8 ps too early.
+
+Notice the opposite sign of the subtraction. For hold, arriving *later* is good.
+
+Repair: at least 8 ps of additional *minimum* delay in this path, for example another buffer, then check the setup slack of the paths that share it. Less skew would also help. A slower clock would not: the report contains no clock period.
+
+</details>
+
+**2. Calculate two corners.** Take the path of chapter 6 with +10 ps skew: T = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28. In the slow corner, multiply clock-to-Q and logic delays by 1.1. In the fast corner, multiply them by 0.8. Keep setup, hold and skew constant (a simplification; real ones change too). Find the setup slack in the slow corner and the hold slack in the fast corner.
+
+<details><summary>Solution</summary>
+
+```text
+slow:  1.1 x (50 + 425)  =  522.5 ps
+       510 - (522.5 + 30)  =  510 - 552.5  =  -42.5 ps
+
+fast:  0.8 x (25 + 10)   =  28 ps
+       28 - (28 + 10)      =  28 - 38      =  -10 ps
+```
+
+With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. Testing one friendly chip at room temperature would have shown neither limit.
+
+</details>
+
+**3. Diagnose.** A path has tcq_max = 50 and tlogic_max = 620 ps, with T = 500, tsetup = 30 and no skew or uncertainty. The designer marked it as a multicycle path with two cycles, and the report is clean. The product sometimes calculates wrong sums, but only in one operating mode. Calculate the slack with two cycles and with one. What do you suspect, and what do you ask?
+
+<details><summary>Solution</summary>
+
+```text
+two cycles:  1,000 - 30 - (50 + 620)  =  970 - 670  =  +300 ps
+one cycle:     500 - 30 - (50 + 620)  =  470 - 670  =  -200 ps
+```
+
+The exception is right only if the result is really used after two cycles. Suspect that in the failing mode it is used after *one* cycle. Then the true slack is -200 ps, and the tool was told not to look.
+
+Ask: which circuit guarantees the second cycle, and is it active in every mode? As a test, run the failing mode with a period above 700 ps (50 + 620 + 30), if that is allowed. If the errors stop, this supports the idea. The repair is to correct the control logic or the path, and to remove or limit the exception.
+
+</details>
+
+## Closing: when the wire leaves the chip
+
+Everything in this book happened inside one chip. Now let the wire between the two flip-flops run to *another* chip. The two questions stay the same: is the new data there in time, and does the old data stay long enough? Three things change.
+
+- **The delay is not known in advance.** It depends on the board or package, and it can be longer than a clock period. Fast interfaces therefore often send a clock along with the data, so that both are late by a similar amount.
+- **The sampling point is found by trying.** After power-on, the receiver moves its clock in small steps, notes where the data is correct, and chooses a point near the middle. This is the safe skew window of chapter 6, but measured on real hardware.
+- **The result is a probability.** Noise and jitter blur the edges, so engineers speak about error *rates* and not only about pass and fail.
+
+If you understand why +6 ps was the best choice between +5 and +7, you already know the main idea.

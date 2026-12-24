@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "digital-logic-and-timing",
+  "compatibility_date": "2026-12-24",
+  "pages_build_output_dir": "./book"
+}

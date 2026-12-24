@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment: move the clock edge</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#666; --line:#bbb; --panel:#f4f4f4; --ok:#0a6b3a; --bad:#b00020; --a:#1f5fbf; --b:#a34d00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --line:#555; --panel:#222834; --ok:#6fd39a; --bad:#ff8a93; --a:#8ab6ff; --b:#ffb070; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; max-width: 900px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+p { margin: 8px 0; }
+a { color: var(--a); }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+label { display: block; font-size: .9rem; }
+input, select, button { width: 100%; min-height: 40px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 6px 8px; }
+input[type=range] { padding: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+.wide { grid-column: 1 / -1; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); padding: 12px; border-radius: 4px; }
+.card strong { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .bad { color: var(--bad); }
+#error { color: var(--bad); font-weight: 600; min-height: 1.5em; }
+svg { display: block; width: 100%; height: auto; }
+.scroll { overflow-x: auto; } .scroll svg { min-width: 620px; }
+svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+.note { color: var(--soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<p><a href="../experiment.html">Back to the book</a></p>
+<h1>Experiment: move the clock edge</h1>
+<p>One flip-flop launches data, another captures it. Change the numbers and watch both checks. All times are in picoseconds.</p>
+
+<div class="controls" id="controls">
+  <label class="wide">Skew: capture clock arrival minus launch clock arrival = <output id="skewOut"></output> ps
+    <input id="skew" type="range" min="-40" max="40" step="1"></label>
+  <label>Clock period T <input id="T" type="number" min="1" step="1"></label>
+  <label>Clock-to-Q minimum <input id="cqMin" type="number" min="0" step="1"></label>
+  <label>Clock-to-Q maximum <input id="cqMax" type="number" min="0" step="1"></label>
+  <label>Logic minimum <input id="lgMin" type="number" min="0" step="1"></label>
+  <label>Logic maximum <input id="lgMax" type="number" min="0" step="1"></label>
+  <label>Setup time <input id="su" type="number" min="0" step="1"></label>
+  <label>Hold time <input id="ho" type="number" min="0" step="1"></label>
+  <label>Extra buffer (5 to 9 ps)
+    <select id="buf"><option value="none">none</option><option value="short">short route only</option><option value="both">both routes</option></select></label>
+  <label>Conditions
+    <select id="corner"><option value="1">normal</option><option value="1.1">slow: delays x 1.1</option><option value="0.8">fast: delays x 0.8</option></select></label>
+  <label>Start again <button id="reset" type="button">Reset values</button></label>
+</div>
+<p id="error" role="alert"></p>
+
+<div class="results" aria-live="polite">
+  <div class="card">Setup slack <strong id="suOut"></strong></div>
+  <div class="card">Hold slack <strong id="hoOut"></strong></div>
+</div>
+<p id="window"></p>
+
+<h2>Data and clock edges, to scale</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Timing diagram, scrolls sideways"><svg id="wave" viewBox="0 0 860 260" role="img" aria-label="Timing diagram of launch clock, capture clock and data"></svg></div>
+<p class="note">Crossed area: data may be changing. Shaded bands: data must be stable (hold after the first capture edge, setup before the next one).</p>
+
+<h2>Both slacks against skew</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Slack plot, scrolls sideways"><svg id="plot" viewBox="0 0 860 260" role="img" aria-label="Setup slack and hold slack against skew"></svg></div>
+<p class="note">Solid line: setup slack. Dashed line: hold slack. The vertical line is your present skew. Both checks pass where both lines are at or above zero.</p>
+
+<h2>What this model leaves out</h2>
+<p class="note">This is a teaching model with invented numbers. Delays are fixed, edges are perfectly sharp, and there is no jitter. The buffer always keeps the short route the fastest and the long route the slowest. "Conditions" change clock-to-Q, logic and buffer delays, but not setup, hold or skew. A violation means "captured value not guaranteed", not "always wrong".</p>
+<p class="note" id="selftest"></p>
+
+<script>
+"use strict";
+/* ---------- the model: pure functions ---------- */
+const BASE = { T: 500, skew: 0, cqMin: 25, cqMax: 50, lgMin: 10, lgMax: 425, su: 30, ho: 28, buf: "none", k: 1 };
+function earliest(p) { return p.k * (p.cqMin + p.lgMin + (p.buf === "none" ? 0 : 5)); }
+function latest(p) { return p.k * (p.cqMax + p.lgMax + (p.buf === "both" ? 9 : 0)); }
+function setupSlack(p) { return p.T + p.skew - latest(p) - p.su; }
+function holdSlack(p) { return earliest(p) - p.ho - p.skew; }
+function problem(p) {
+  const names = { T: "Clock period", skew: "Skew", cqMin: "Clock-to-Q minimum", cqMax: "Clock-to-Q maximum", lgMin: "Logic minimum", lgMax: "Logic maximum", su: "Setup time", ho: "Hold time" };
+  for (const key in names) if (!Number.isFinite(p[key])) return names[key] + " needs a number.";
+  for (const key in names) if (key !== "skew" && p[key] < 0) return names[key] + " must not be negative.";
+  if (p.T <= 0) return "Clock period must be larger than 0.";
+  if (p.cqMin > p.cqMax) return "Clock-to-Q minimum is larger than its maximum.";
+  if (p.lgMin > p.lgMax) return "Logic minimum is larger than its maximum.";
+  if (earliest(p) > latest(p)) return "The short route is now slower than the long route. This model does not cover that.";
+  return "";
+}
+/* ---------- self-test against hand-calculated values ---------- */
+const CASES = [
+  [{}, -5, 7], [{ skew: 5 }, 0, 2], [{ skew: 6 }, 1, 1], [{ skew: 7 }, 2, 0], [{ skew: 10 }, 5, -3],
+  [{ skew: -10 }, -15, 17], [{ T: 1000, skew: 10 }, 505, -3], [{ T: 520 }, 15, 7],
+  [{ skew: 10, buf: "short" }, 5, 2], [{ skew: 10, buf: "both" }, -4, 2],
+  [{ skew: 10, k: 1.1 }, -42.5, null], [{ skew: 10, k: 0.8 }, null, -10]
+];
+function selfTest() {
+  let good = 0;
+  for (const [change, s, h] of CASES) {
+    const p = Object.assign({}, BASE, change);
+    if ((s === null || Math.abs(setupSlack(p) - s) < 1e-6) && (h === null || Math.abs(holdSlack(p) - h) < 1e-6)) good++;
+  }
+  return "Self-test: " + good + " of " + CASES.length + " hand-calculated cases match" + (good === CASES.length ? "." : ". Do not trust this page.");
+}
+/* ---------- page ---------- */
+const $ = id => document.getElementById(id);
+const FIELDS = ["T", "cqMin", "cqMax", "lgMin", "lgMax", "su", "ho"];
+function fill(p) {
+  for (const f of FIELDS) $(f).value = p[f];
+  $("skew").value = p.skew; $("buf").value = p.buf; $("corner").value = String(p.k);
+}
+function read() {
+  const p = { skew: Number($("skew").value), buf: $("buf").value, k: Number($("corner").value) };
+  for (const f of FIELDS) p[f] = $(f).value.trim() === "" ? NaN : Number($(f).value);
+  return p;
+}
+function num(x) { const r = Math.round(x * 1000) / 1000; return (r > 0 ? "+" : "") + (r === 0 ? "0" : String(r)); }
+function passes(x) { return x >= -1e-9; }
+function show(el, x) {
+  el.textContent = num(x) + " ps: " + (passes(x) ? "pass" : "VIOLATION");
+  el.className = passes(x) ? "ok" : "bad";
+}
+function text(x, y, s, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, extra) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${extra || ""}/>`; }
+
+function drawWave(p) {
+  const e = earliest(p), l = latest(p), next = p.T + p.skew;
+  const t0 = Math.min(0, p.skew) - 0.06 * p.T;
+  const t1 = Math.max(p.T, next, l) + 0.08 * p.T;
+  const L = 110, R = 850, X = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (R - L);
+  const clock = (first, y) => {
+    let d = `M${X(t0)} ${y}`;
+    for (let i = 0, edge = first; i < 200 && edge < t1; i++, edge += p.T) d += `H${X(edge)}V${y - 28}H${X(edge + p.T / 2)}V${edge + p.T / 2 < t1 ? y : y - 28}`;
+    return `<path d="${d}H${R}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+  };
+  const band = (a, b, name) => `<rect x="${X(a)}" y="142" width="${Math.max(X(b) - X(a), 1)}" height="66" fill="var(--b)" opacity="0.3"/>` + text((X(a) + X(b)) / 2, 226, name, "middle");
+  let s = text(0, 48, "launch clock") + clock(0, 54) + text(0, 108, "capture clock") + clock(p.skew, 114) + text(0, 180, "data");
+  s += band(p.skew, p.skew + p.ho, "hold") + band(next - p.su, next, "setup");
+  const xe = X(e), xl = X(l), end = Math.max(X(p.T + e), xl);
+  s += line(X(t0), 152, xe, 152) + line(X(t0), 198, xe, 198);
+  s += `<rect x="${xe}" y="152" width="${Math.max(xl - xe, 1)}" height="46" fill="none" stroke="currentColor"/>`;
+  for (let x = xe; x + 14 <= xl; x += 14) s += line(x, 198, x + 14, 152, 'opacity="0.5"') + line(x, 152, x + 14, 198, 'opacity="0.5"');
+  s += line(xl, 152, end, 152) + line(xl, 198, end, 198);
+  s += line(X(p.skew), 66, X(p.skew), 208, 'stroke-dasharray="4 4"') + line(X(next), 66, X(next), 208, 'stroke-dasharray="4 4"');
+  s += text(L, 252, `Data may change from ${num(e)} ps and is stable from ${num(l)} ps. Capture edges: ${num(p.skew)} and ${num(next)} ps.`);
+  $("wave").innerHTML = s;
+}
+function drawPlot(p) {
+  const s0 = setupSlack(Object.assign({}, p, { skew: 0 })), h0 = holdSlack(Object.assign({}, p, { skew: 0 }));
+  /* setup slack = s0 + skew, hold slack = h0 - skew */
+  const a = -40, b = 40, ys = [s0 + a, s0 + b, h0 - a, h0 - b, 0];
+  const lo = Math.min(...ys) - 5, hi = Math.max(...ys) + 5;
+  const X = v => 70 + (v - a) / (b - a) * 760, Y = v => 215 - (v - lo) / (hi - lo) * 195;
+  let s = "";
+  const left = Math.max(-s0, a), right = Math.min(h0, b);
+  if (right >= left) s += `<rect x="${X(left)}" y="20" width="${Math.max(X(right) - X(left), 2)}" height="195" fill="var(--ok)" opacity="0.25"/>`;
+  s += line(70, Y(0), 830, Y(0)) + text(64, Y(0) + 4, "0", "end");
+  s += text(64, 28, num(hi), "end") + text(64, 215, num(lo), "end");
+  for (let v = a; v <= b; v += 10) s += line(X(v), 215, X(v), 220) + text(X(v), 234, num(v), "middle");
+  s += `<line x1="${X(a)}" y1="${Y(s0 + a)}" x2="${X(b)}" y2="${Y(s0 + b)}" stroke="var(--a)" stroke-width="3"/>`;
+  s += `<line x1="${X(a)}" y1="${Y(h0 - a)}" x2="${X(b)}" y2="${Y(h0 - b)}" stroke="var(--b)" stroke-width="3" stroke-dasharray="9 6"/>`;
+  s += line(X(p.skew), 20, X(p.skew), 215, 'stroke-width="2"') + text(450, 254, "skew (ps)", "middle");
+  $("plot").innerHTML = s;
+}
+function update() {
+  const p = read(), bad = problem(p);
+  $("skewOut").textContent = num(p.skew);
+  $("error").textContent = bad;
+  if (bad) {
+    for (const id of ["suOut", "hoOut"]) { $(id).textContent = "not calculated"; $(id).className = ""; }
+    $("window").textContent = ""; $("wave").innerHTML = ""; $("plot").innerHTML = "";
+    return;
+  }
+  const s = setupSlack(p), h = holdSlack(p);
+  show($("suOut"), s); show($("hoOut"), h);
+  const from = p.skew - s, to = p.skew + h;
+  $("window").textContent = to >= from - 1e-9
+    ? `Both checks pass for a skew from ${num(from)} to ${num(to)} ps. Sum of the slacks: ${num(s + h)} ps.`
+    : `No skew passes both checks. Sum of the slacks: ${num(s + h)} ps.`;
+  drawWave(p); drawPlot(p);
+}
+$("controls").addEventListener("input", update);
+$("controls").addEventListener("change", update);
+$("reset").addEventListener("click", () => { fill(BASE); update(); });
+$("selftest").textContent = selfTest();
+fill(BASE); update();
+</script>
+</body>
+</html>
