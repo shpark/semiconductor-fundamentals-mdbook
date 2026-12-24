@@ -132,8 +132,13 @@ function drawWave(p) {
   const t1 = Math.max(p.T, next, l) + 0.08 * p.T;
   const L = 110, R = 850, X = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (R - L);
   const clock = (first, y) => {
-    let d = `M${X(t0)} ${y}`;
-    for (let i = 0, edge = first; i < 200 && edge < t1; i++, edge += p.T) d += `H${X(edge)}V${y - 28}H${X(edge + p.T / 2)}V${edge + p.T / 2 < t1 ? y : y - 28}`;
+    // Sloped edges: the time of an edge is the middle of the slope.
+    const half = Math.min(4, p.T / (t1 - t0) * (R - L) / 8);
+    let d = `M${X(t0)} ${y}`, high = false;
+    for (let i = 0, edge = first; i < 400 && edge < t1; i++, edge += p.T / 2) {
+      high = !high;
+      d += `H${X(edge) - half}L${Math.min(X(edge) + half, R)} ${high ? y - 28 : y}`;
+    }
     return `<path d="${d}H${R}" fill="none" stroke="currentColor" stroke-width="2"/>`;
   };
   const band = (a, b, name) => `<rect x="${X(a)}" y="142" width="${Math.max(X(b) - X(a), 1)}" height="66" fill="var(--b)" opacity="0.3"/>` + text((X(a) + X(b)) / 2, 226, name, "middle");

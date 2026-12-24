@@ -2,11 +2,14 @@
 
 All positions come from real edge times. `scale` maps time to x: a list of
 (time, x) knots, linear between them, so a long quiet interval can be made short.
+Edges are sloped: a signal change is drawn SLOPE units to each side of its time, so the
+labelled time is the middle of the edge. The slope itself is not to scale.
 Say "not to scale" in the caption when the knots are not on one straight line.
 """
 from html import escape
 
 LEFT, ROW, GAP, AMP = 120, 34, 26, 24      # label column, row height, gap, signal swing
+SLOPE = 4       # half the width of a rising or falling edge
 
 
 class Wave:
@@ -50,23 +53,32 @@ class Wave:
         y, v = self._row(label), start
         lev = lambda v: y if v else y + AMP
         d = f"M{self.x(self.t0)} {lev(v)}"
-        for t in changes:
+        xs = [self.x(t) for t in (self.t0, *changes, self.t1)]
+        assert all(q - p >= 2 * SLOPE for p, q in zip(xs, xs[1:])), f"{self.name}: edges of {label} are too close"
+        for x in xs[1:-1]:
             v = 1 - v
-            d += f"H{self.x(t)}V{lev(v)}"
+            d += f"H{round(x - SLOPE, 1)}L{round(x + SLOPE, 1)} {lev(v)}"
         self.o.append(f'<path class="{cls}" d="{d}H{self.x(self.t1)}"/>')
 
     def bus(self, label, parts):
         """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided)."""
         y = self._row(label)
-        for a, b, kind, s in parts:
+        kinds = [None, *(p[2] for p in parts), None]
+        for i, (a, b, kind, s) in enumerate(parts, 1):
             xa, xb = self.x(a), self.x(b)
+            cross = kind == kinds[i - 1] == "stable"      # one value directly after another: draw an X
             if kind == "stable":
-                self.line(xa, y, xb, y, "wave"); self.line(xa, y + AMP, xb, y + AMP, "wave")
+                p = round(xa + SLOPE, 1) if cross else xa
+                q = round(xb - SLOPE, 1) if kinds[i + 1] == "stable" else xb
+                self.line(p, y, q, y, "wave"); self.line(p, y + AMP, q, y + AMP, "wave")
+                if cross:
+                    o = round(xa - SLOPE, 1)
+                    self.line(o, y, p, y + AMP, "wave"); self.line(o, y + AMP, p, y, "wave")
             else:
                 self.o.append(f'<rect class="{kind}" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
             if s:
                 self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "val")
-            if a > self.t0:
+            if a > self.t0 and not cross:
                 self.line(xa, y, xa, y + AMP, "wave")
 
     # annotations

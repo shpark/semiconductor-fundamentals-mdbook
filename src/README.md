@@ -167,7 +167,7 @@ Allow about 30 minutes for each chapter, and as much again for its exercises. **
 | sigma | Standard deviation: a measure of spread | 16 |
 | Z0 | Characteristic impedance of a line | 32 |
 
-Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. A vertical bar between them marks a change. A grey box means that the value may be changing. Thin dashed lines help you to compare times.
+Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. Where they cross, the value changes. A grey box means that the value may be changing. Rising and falling edges are drawn with a slope, because a real signal needs time to change. The time of an edge is the middle of its slope. The slope itself is not to scale. Thin dashed lines help you to compare times.
 
 **Small and large units:** m (milli) is a thousandth, µ (micro) a millionth, n (nano) a billionth, p (pico) a thousandth of n, f (femto) a thousandth of p. k (kilo) is a thousand, M (mega) a million, G (giga) a billion. 10^9 is a 1 with nine zeros, and 10^-9 is one divided by 10^9.
 
