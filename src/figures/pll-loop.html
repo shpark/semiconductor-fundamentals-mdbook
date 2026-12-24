@@ -1,0 +1,21 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 240" role="img" aria-labelledby="pll-loop-t pll-loop-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pll-loop-t">Block diagram of a phase-locked loop</title>
+<desc id="pll-loop-d">The reference clock, divided by M, enters a phase detector. Its output goes to a loop filter, then to a controlled oscillator, whose output is the fast clock. The fast clock also goes back through a divider by N to the second input of the phase detector.</desc>
+<g class="wave"><rect x="90" y="50" width="70" height="50"/><rect x="210" y="50" width="110" height="50"/><rect x="370" y="50" width="100" height="50"/><rect x="520" y="50" width="110" height="50"/><rect x="370" y="160" width="100" height="50"/></g>
+<path class="wave" d="M 30 75 L 90 75 M 83 70 L 90 75 L 83 80 M 160 75 L 210 75 M 203 70 L 210 75 L 203 80 M 320 75 L 370 75 M 363 70 L 370 75 L 363 80 M 470 75 L 520 75 M 513 70 L 520 75 L 513 80 M 630 75 L 730 75 M 723 70 L 730 75 L 723 80"/>
+<path class="wave" d="M 670 75 L 670 185 L 470 185 M 477 180 L 470 185 L 477 190 M 370 185 L 265 185 L 265 100 M 260 107 L 265 100 L 270 107"/>
+<circle fill="currentColor" cx="670" cy="75" r="4"/>
+<g text-anchor="middle">
+<text x="125" y="80">÷ M</text>
+<text x="265" y="72">phase</text><text x="265" y="90">detector</text>
+<text x="420" y="72">loop</text><text x="420" y="90">filter</text>
+<text x="575" y="72">controlled</text><text x="575" y="90">oscillator</text>
+<text x="420" y="190">÷ N</text>
+</g>
+<text class="sig" x="20" y="40">reference</text>
+<text class="sig" x="680" y="60">output</text>
+<text class="note" x="276" y="150">feedback</text>
+</svg>
+<figcaption>A PLL compares the slow reference with a divided copy of its own output, and corrects its oscillator until both arrive together.</figcaption>
+</figure>

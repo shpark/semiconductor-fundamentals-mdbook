@@ -1,0 +1,21 @@
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 720 340" style="max-width:720px" role="img" aria-labelledby="droop-t droop-d" xmlns="http://www.w3.org/2000/svg">
+<title id="droop-t">Supply voltage at the chip after a load step</title>
+<desc id="droop-d">The upper curve shows the chip voltage. It is 796 millivolts while the current is 2 amperes. When the current jumps to 12 amperes, the voltage falls quickly to 736 millivolts, rises, swings once and settles at 776 millivolts. The lower curve shows the current step.</desc>
+<path class="axis" fill="none" d="M 100 230 L 690 230 M 100 230 L 100 20"/>
+<path class="guide" fill="none" d="M 100 40 L 690 40 M 100 120 L 690 120 M 100 200 L 690 200"/>
+<path class="wave" d="M 100 48 L 220 48 C 232 60 236 168 252 168 C 270 168 276 74 300 72 C 322 72 334 104 360 102 C 390 98 420 88 460 88 L 690 88"/>
+<path class="wave" d="M 100 300 L 220 300 L 224 262 L 690 262"/>
+<text class="num" x="92" y="44" text-anchor="end">800 mV</text>
+<text class="num" x="92" y="124" text-anchor="end">760 mV</text>
+<text class="num" x="92" y="204" text-anchor="end">720 mV</text>
+<text class="num" x="160" y="68" text-anchor="middle">796</text>
+<text class="num" x="252" y="194" text-anchor="middle">736: droop</text>
+<text class="num" x="580" y="80" text-anchor="middle">776: steady IR drop</text>
+<text class="sig" x="10" y="290">current</text>
+<text class="num" x="150" y="292" text-anchor="middle">2 A</text>
+<text class="num" x="560" y="254" text-anchor="middle">12 A</text>
+<text x="400" y="330" text-anchor="middle">Time (some hundred nanoseconds in total)</text>
+</svg>
+<figcaption>Sketch with invented numbers. The regulator is set to 800 mV. The path has 2 milliohms. The chip sees a short, deep dip and then a smaller steady loss.</figcaption>
+</figure>

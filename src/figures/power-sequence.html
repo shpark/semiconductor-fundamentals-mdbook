@@ -1,0 +1,22 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 330" role="img" aria-labelledby="power-sequence-t power-sequence-d" xmlns="http://www.w3.org/2000/svg">
+<title id="power-sequence-t">A simple power-up sequence</title>
+<desc id="power-sequence-d">Five signals over 10 milliseconds. The core supply rises from 1 to 2 milliseconds. The input-output supply rises from 3 to 4 milliseconds. Power good goes to 1 at 5 milliseconds. The reference clock runs from 4 milliseconds and is stable from 6 milliseconds. Reset, active low, goes to 1 at 8 milliseconds.</desc>
+<path class="axis" fill="none" d="M 150 290 L 740 290"/>
+<g class="guide"><path fill="none" d="M 208 20 L 208 290 M 324 20 L 324 290 M 440 20 L 440 290 M 498 20 L 498 290 M 614 20 L 614 290"/></g>
+<path class="wave" d="M 150 54 L 208 54 L 266 30 L 740 30"/>
+<path class="wave" d="M 150 104 L 324 104 L 382 80 L 740 80"/>
+<path class="wave" d="M 150 154 L 440 154 L 440 130 L 740 130"/>
+<path class="wave" d="M 150 204 L 382 204"/>
+<rect class="changing" x="382" y="180" width="116" height="24"/>
+<path class="wave" d="M 498 204 L 498 180 L 508 180 L 508 204 L 518 204 L 518 180 L 528 180 L 528 204 L 538 204 L 538 180 L 548 180 L 548 204 L 558 204 L 558 180 L 568 180 L 568 204 L 578 204 L 578 180 L 588 180 L 588 204 L 598 204 L 598 180 L 608 180 L 608 204 L 618 204 L 618 180 L 628 180 L 628 204 L 638 204 L 638 180 L 648 180 L 648 204 L 658 204 L 658 180 L 668 180 L 668 204 L 678 204 L 678 180 L 688 180 L 688 204 L 698 204 L 698 180 L 708 180 L 708 204 L 718 204 L 718 180 L 728 180 L 728 204 L 740 204"/>
+<path class="wave" d="M 150 254 L 614 254 L 614 230 L 740 230"/>
+<text class="sig" x="8" y="48">core supply</text>
+<text class="sig" x="8" y="98">I/O supply</text>
+<text class="sig" x="8" y="148">power good</text>
+<text class="sig" x="8" y="198">ref. clock</text>
+<text class="sig" x="8" y="248">reset (0 = active)</text>
+<g text-anchor="middle"><text class="num" x="150" y="308">0</text><text class="num" x="208" y="308">1</text><text class="num" x="324" y="308">3</text><text class="num" x="440" y="308">5</text><text class="num" x="498" y="308">6</text><text class="num" x="614" y="308">8</text><text class="num" x="718" y="308">10 ms</text></g>
+</svg>
+<figcaption>An invented sequence. In the grey time, the clock runs but is not yet stable. The clock is drawn much slower than it is.</figcaption>
+</figure>

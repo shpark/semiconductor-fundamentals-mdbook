@@ -1,0 +1,160 @@
+# Silicon and doping
+
+**Question:** copper always conducts and glass never does. How can one material do both, on command?
+
+## Why open the switch now?
+
+Chapters 1 to 9 used the transistor as a switch: on or off. That was enough for logic and timing. But a validation engineer meets questions that a simple switch cannot answer. Why does an "off" chip still use current? Why does heat change the speed? Why are two chips different? For these, we must look inside.
+
+## Current is moving charge
+
+**Electric charge** is a property of matter, like mass. An electron carries a small negative charge. When charges move together in one direction, we call it **current**. A **voltage** between two points is what pushes them.
+
+In a metal, some electrons are free. They can move through the whole piece, so metal conducts. In glass, all electrons are held in place, so glass is an **insulator**. Silicon is in between: a **semiconductor**.
+
+## Four hands for four neighbours
+
+A silicon atom has four outer electrons. In a silicon **crystal**, each atom has four neighbours and shares one electron pair with each of them. All outer electrons are now busy. At a temperature of absolute zero, pure silicon would not conduct.
+
+At room temperature, heat shakes the crystal. Now and then an electron breaks free. Two things appear:
+
+- a **free electron**, which can move and carries negative charge;
+- a **hole**, the empty place that it left. A neighbour's electron can jump into the hole, and then the hole is at the neighbour. So the hole moves as well. It behaves like a *positive* charge.
+
+A useful picture is a full row of seats with one empty seat. When the people move one by one to the left, the empty seat moves to the right.
+
+But this is rare. Pure silicon at room temperature has about 10,000,000,000 (10^10) free electrons in a cubic centimetre. That sounds like many. The same volume has about 5 x 10^22 atoms. So only about one atom in 5,000,000,000,000 has given one.
+
+(10^10 means a 1 with ten zeros. 10^22 is a 1 with twenty-two zeros.)
+
+## Doping: a few guests change everything
+
+**Doping** means adding a very small amount of another element.
+
+**N-type.** Phosphorus or arsenic has *five* outer electrons. Four are used for the neighbours. The fifth is almost free. Each such atom, called a **donor**, gives one free electron.
+
+**P-type.** Boron has *three* outer electrons. One place in its bonds stays empty: a hole. Each such atom, called an **acceptor**, gives one hole.
+
+{{#include figures/doping-lattice.html}}
+
+| Type | Added element, for example | Main moving charge | The fixed atom left behind is |
+|---|---|---|---|
+| N | Phosphorus, arsenic | Electrons (negative) | Positive |
+| P | Boron | Holes (positive) | Negative |
+
+The last column is easy to forget. **A piece of N-type silicon is not negatively charged.** Every free electron came from an atom that is now positive. In total, the piece is neutral. The fixed charges become important in chapter 11.
+
+The names NMOS and PMOS come from here. In an NMOS transistor electrons carry the current. In a PMOS transistor holes do.
+
+## Electrons are faster than holes
+
+How fast do charges move for a given push? This is called **mobility**. In ordinary silicon, electrons have a mobility that is two to three times higher than that of holes. So a PMOS transistor of the same size has traditionally delivered less current. Designers made it wider to compensate. In modern processes, the silicon is mechanically strained, which helps holes especially, and the difference can be much smaller.
+
+Heat has two effects:
+
+- **Mobility falls** when silicon becomes warmer. The atoms shake more and disturb the moving charges.
+- **More electrons break free.** In doped silicon at normal temperatures this hardly changes the main charge, because the doping gives far more. But it increases some small unwanted currents a lot (chapter 11).
+
+## Worked example: how little is needed
+
+*Rounded textbook-size numbers.* Add phosphorus at 5 x 10^16 atoms per cubic centimetre.
+
+```text
+silicon atoms:      5 x 10^22
+phosphorus atoms:   5 x 10^16
+ratio:              5 x 10^22 / 5 x 10^16  =  10^6
+```
+
+One guest for one million silicon atoms. And the free electrons?
+
+```text
+before:  about 10^10
+after:   about 5 x 10^16
+factor:  5 x 10^16 / 10^10  =  5,000,000
+```
+
+One atom in a million makes five million times more free electrons. This is why the material can be *controlled* so well, and also why purity matters so much.
+
+**Now make it small.** A transistor's active volume may be 100 nm x 20 nm x 10 nm. (1 nm, one nanometre, is a billionth of a metre; 1 cm = 10^7 nm.)
+
+```text
+volume  =  20,000 nm³
+1 cm³   =  10^7 x 10^7 x 10^7  =  10^21 nm³
+at a doping of 10^18 per cm³:
+atoms   =  20,000 x 10^18 / 10^21  =  20 atoms
+```
+
+On average 20 atoms. One transistor gets 16 of them and its neighbour 24, by chance. They have different thresholds, although their masks are equal. This is one source of the *random local variation* in chapter 16. Many modern transistors use a channel with almost no doping, which makes this source smaller.
+
+## Official term or teaching label?
+
+- **Common:** N-type, P-type, donor, acceptor, hole, mobility, carrier (a moving electron or hole), majority carrier (the more frequent kind).
+- **Notation:** N+ and P+ mean "strongly doped". N- and P- mean "weakly doped". They do not give the sign of a charge.
+- **Simplified here:** shared electron pairs and free electrons are a picture. A full description uses energy bands.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** Two neighbouring, equally drawn transistors in a test structure differ by 12 mV in threshold voltage. A repeat on the next die gives -5 mV, then +8 mV, then -14 mV. A colleague wants to report a layout error.
+
+**Think.** A layout error is the same in every die. It would give a difference with the *same sign* and similar size everywhere. The four values are 12, -5, 8 and -14. Their mean is 1 / 4 = 0.25 mV, near zero. The sign changes. This looks like random variation.
+
+**Next measurement.** Measure 100 dies. If the mean stays near zero, the pair is balanced on average, and the spread is random. If the mean moves to, say, +6 mV, there is a systematic part too, and the layout deserves a look.
+
+**What would change your mind?** Also measure one pair ten times. If the *same* pair jumps between -14 and +12, the problem is the measurement, not the silicon.
+
+## What software sees
+
+- Every chip has slightly different analog behaviour. Software compensates with **calibration**: it measures and stores a correction for each chip.
+- A calibration value from chip A must not be copied to chip B. The random part is different.
+- Temperature changes silicon continuously. A correction found when cold may need an update when warm.
+
+## Check yourself
+
+1. What is the difference between a free electron and a hole?
+2. Is N-type silicon negatively charged?
+3. What happens to mobility when the chip becomes hotter?
+
+<details><summary>Answer</summary>
+
+1. A free electron is a moving negative charge. A hole is a missing electron in a bond and acts like a moving positive charge.
+2. No. The positive fixed atoms balance the free electrons.
+3. It falls. Charges are disturbed more often by the shaking atoms.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** In the left part, which atom is the donor? Which charge can move, and which cannot?
+
+<details><summary>Solution</summary>
+
+The atom marked P (phosphorus) is the donor. The extra electron can move away. The phosphorus atom stays in the crystal, and it is then positively charged.
+
+</details>
+
+**2. Calculate.** A volume of 50 nm x 20 nm x 10 nm is doped with 3 x 10^18 atoms per cm³. How many atoms are there on average? For such random counts, sigma is about the square root of the average. How large is it in percent?
+
+<details><summary>Solution</summary>
+
+```text
+volume  =  10,000 nm³
+atoms   =  10,000 x 3 x 10^18 / 10^21  =  30
+sigma   =  square root of 30  =  about 5.5
+percent =  5.5 / 30  =  about 18 %
+```
+
+A volume four times as large would have 120 atoms, a sigma of 11 and only 9 %. Larger transistors match better.
+
+</details>
+
+**3. Diagnose.** A resistor is made of a strip of doped silicon. Its resistance is 100 ohms at 25 °C and 112 ohms at 85 °C. A colleague says: "Heat makes more free electrons, so resistance should fall. The measurement is wrong." What do you answer?
+
+<details><summary>Solution</summary>
+
+In doped silicon at these temperatures, the doping sets the number of moving charges. The few extra electrons from heat hardly matter. What changes is mobility: it falls, so the resistance rises. The direction is plausible. In *pure* silicon, the colleague's argument would be right.
+
+To check the size, measure at a third temperature and return to 25 °C, to see that the first value comes back.
+
+</details>

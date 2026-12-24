@@ -146,12 +146,14 @@ Ask: which circuit guarantees the second cycle, and is it active in every mode? 
 
 </details>
 
-## Closing: when the wire leaves the chip
+## Looking ahead: when the wire leaves the chip
 
-Everything in this book happened inside one chip. Now let the wire between the two flip-flops run to *another* chip. The two questions stay the same: is the new data there in time, and does the old data stay long enough? Three things change.
+Everything so far happened inside one chip. Now let the wire between the two flip-flops run to *another* chip. The two questions stay the same: is the new data there in time, and does the old data stay long enough? Three things change.
 
 - **The delay is not known in advance.** It depends on the board or package, and it can be longer than a clock period. Fast interfaces therefore often send a clock along with the data, so that both are late by a similar amount.
 - **The sampling point is found by trying.** After power-on, the receiver moves its clock in small steps, notes where the data is correct, and chooses a point near the middle. This is the safe skew window of chapter 6, but measured on real hardware.
 - **The result is a probability.** Noise and jitter blur the edges, so engineers speak about error *rates* and not only about pass and fail.
 
-If you understand why +6 ps was the best choice between +5 and +7, you already know the main idea.
+If you understand why +6 ps was the best choice between +5 and +7, you already know the main idea. Chapters 32 to 35 continue from here.
+
+The timing part of the book ends here. The next chapters open the transistor, to find out *why* chips differ and why voltage and temperature matter.

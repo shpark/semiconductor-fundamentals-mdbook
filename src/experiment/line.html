@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment: echoes on a wire</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#666; --line:#bbb; --panel:#f4f4f4; --a:#1f5fbf; --b:#a34d00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --line:#555; --panel:#222834; --a:#8ab6ff; --b:#ffb070; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; max-width: 900px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; } h2 { font-size: 1.1rem; margin: 24px 0 8px; } p { margin: 8px 0; }
+a { color: var(--a); }
+.controls, .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+label { display: block; font-size: .9rem; }
+input, select, button { width: 100%; min-height: 40px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 6px 8px; }
+input[type=range] { padding: 0; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+.card { background: var(--panel); padding: 12px; border-radius: 4px; }
+.card strong { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+svg { display: block; width: 100%; height: auto; } .scroll { overflow-x: auto; } .scroll svg { min-width: 560px; }
+svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+.note { color: var(--soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<p><a href="../transmission-lines.html">Back to the book</a></p>
+<h1>Experiment: echoes on a wire</h1>
+<p>A driver sends one step of 1.00 V into a wire of 50 Ω. Change the resistance at both ends and watch the echoes.</p>
+<div class="controls" id="controls">
+  <label>Driver resistance = <span id="sOut"></span> Ω <input id="s" type="range" min="5" max="150" step="5"></label>
+  <label>Load <select id="l"><option value="open">open: no resistor</option><option value="25">25 Ω</option><option value="50">50 Ω</option><option value="75">75 Ω</option><option value="150">150 Ω</option></select></label>
+  <label>Wire delay, one way = <span id="dOut"></span> ps <input id="d" type="range" min="50" max="1000" step="50"></label>
+  <label>Start again <button id="reset" type="button">Reset values</button></label>
+</div>
+<div class="results" aria-live="polite">
+  <div class="card">First wave at the driver <strong id="w1"></strong></div>
+  <div class="card">Reflection at the load <strong id="gl"></strong></div>
+  <div class="card">Reflection at the driver <strong id="gs"></strong></div>
+  <div class="card">Highest voltage at the load <strong id="mx"></strong></div>
+  <div class="card">Final voltage <strong id="fv"></strong></div>
+</div>
+<h2>Voltage against time</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Voltage plot, scrolls sideways"><svg id="plot" viewBox="0 0 860 330" role="img" aria-label="Voltage at the driver and at the load against time"></svg></div>
+<p class="note">Solid: at the load. Dashed: at the driver end of the wire. The time axis is always 12 wire delays long.</p>
+<h2>The model</h2>
+<p>First wave = 1.00 V x 50 / (driver + 50). Reflection at an end = (R - 50) / (R + 50). For an open end it is +1.</p>
+<p class="note">Teaching model: the wire has no loss, the edge has no width, and the ends are pure resistors without capacitance. Real edges have a rise time. If it is long compared with twice the wire delay, the steps melt together.</p>
+<p class="note" id="selftest"></p>
+<script>
+"use strict";
+const Z = 50, BASE = { s: 25, l: Infinity, d: 200 };
+function reflect(r) { return r === Infinity ? 1 : (r - Z) / (r + Z); }
+function first(q) { return Z / (q.s + Z); }
+function finalV(q) { return q.l === Infinity ? 1 : q.l / (q.l + q.s); }
+/* voltages at the load after its arrivals 1, 2, 3 ... and at the driver after its events */
+function loadSteps(q, n) {
+  const out = []; let wave = first(q), v = 0;
+  for (let i = 0; i < n; i++) { v += wave * (1 + reflect(q.l)); out.push(v); wave *= reflect(q.l) * reflect(q.s); }
+  return out;
+}
+function driverSteps(q, n) {
+  let back = first(q) * reflect(q.l), v = first(q); const out = [v];
+  for (let i = 1; i < n; i++) { v += back * (1 + reflect(q.s)); out.push(v); back *= reflect(q.s) * reflect(q.l); }
+  return out;
+}
+const CASES = [
+  [first({ s: 25, l: Infinity }), 0.6667], [reflect(25), -0.3333], [reflect(75), 0.2], [reflect(50), 0],
+  [loadSteps({ s: 25, l: Infinity }, 3)[0], 1.3333], [loadSteps({ s: 25, l: Infinity }, 3)[1], 0.8889], [loadSteps({ s: 25, l: Infinity }, 3)[2], 1.0370],
+  [loadSteps({ s: 50, l: Infinity }, 2)[1], 1], [loadSteps({ s: 25, l: 50 }, 2)[1], 0.6667], [driverSteps({ s: 50, l: Infinity }, 2)[1], 1],
+  [loadSteps({ s: 100, l: Infinity }, 1)[0], 0.6667], [finalV({ s: 25, l: 75 }), 0.75]
+];
+function selfTest() {
+  const good = CASES.filter(c => Math.abs(c[0] - c[1]) < 0.0002).length;
+  return "Self-test: " + good + " of " + CASES.length + " hand-calculated cases match" + (good === CASES.length ? "." : ". Do not trust this page.");
+}
+const $ = id => document.getElementById(id);
+function volt(x) { return x.toFixed(3) + " V"; }
+function fill(q) { $("s").value = q.s; $("l").value = q.l === Infinity ? "open" : String(q.l); $("d").value = q.d; }
+function read() { return { s: Number($("s").value), l: $("l").value === "open" ? Infinity : Number($("l").value), d: Number($("d").value) }; }
+function draw(q) {
+  const X = t => 70 + t / 12 * 740, Y = v => 270 - v / 2 * 240;
+  let s = "";
+  for (let i = 0; i <= 4; i++) s += `<line x1="70" x2="810" y1="${Y(i / 2)}" y2="${Y(i / 2)}" stroke="var(--line)"/><text x="62" y="${Y(i / 2) + 4}" text-anchor="end">${(i / 2).toFixed(1)}</text>`;
+  for (let t = 0; t <= 12; t += 2) s += `<text x="${X(t)}" y="290" text-anchor="middle">${t * q.d}</text>`;
+  s += `<text x="440" y="314" text-anchor="middle">time (ps)</text><text x="70" y="16">voltage (V)</text>`;
+  const load = loadSteps(q, 6), drv = driverSteps(q, 6);
+  let a = `M${X(0)} ${Y(0)}`, b = `M${X(0)} ${Y(0)}`;
+  for (let i = 0; i < 6; i++) { a += `H${X(2 * i + 1)}V${Y(load[i])}`; b += `H${X(2 * i)}V${Y(drv[i])}`; }
+  s += `<path d="${b}H${X(12)}" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-dasharray="8 5"/><path d="${a}H${X(12)}" fill="none" stroke="var(--a)" stroke-width="3"/>`;
+  $("plot").innerHTML = s;
+}
+function update() {
+  const q = read();
+  $("sOut").textContent = q.s; $("dOut").textContent = q.d;
+  $("w1").textContent = volt(first(q)); $("gl").textContent = reflect(q.l).toFixed(2); $("gs").textContent = reflect(q.s).toFixed(2);
+  $("mx").textContent = volt(Math.max(...loadSteps(q, 60))); $("fv").textContent = volt(finalV(q));
+  draw(q);
+}
+$("controls").addEventListener("input", update);
+$("controls").addEventListener("change", update);
+$("reset").addEventListener("click", () => { fill(BASE); update(); });
+$("selftest").textContent = selfTest();
+fill(BASE); update();
+</script>
+</body>
+</html>

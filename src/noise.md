@@ -1,0 +1,158 @@
+# Noise
+
+**Question:** nobody touches the circuit, and the voltage still moves. How much movement is too much?
+
+## Two families
+
+**Random noise** comes from nature. Electrons move at random because the material is warm. This *thermal noise* exists in every resistance. Transistors add other kinds. Random noise has no pattern, and very large values are rare but possible.
+
+**Interference** comes from other circuits: a clock line beside a sensor line, a switching regulator, a radio. It has a source, and often a rhythm. If you find the source, you can remove it.
+
+The first question is always: which family is it? Random noise must be *budgeted*. Interference can be *found*.
+
+A simple test: change something in the suspected source. Stop its clock, or change its frequency. If the disturbance follows, you have found interference.
+
+## How large is noise?
+
+A noisy voltage has no single value, so we use statistics (chapter 16):
+
+- **RMS** (root mean square): for noise around a mean of zero, this is the same as **sigma**.
+- **Peak-to-peak**: the largest minus the smallest value that was *seen*.
+
+Peak-to-peak has a trap. The longer you look, the larger it becomes, because rare values appear. "Noise is 20 mV peak-to-peak" says little without the number of samples. RMS does not grow in this way.
+
+For a bell curve, a single sample exceeds the mean by more than
+
+| Distance | One side, about |
+|---|---|
+| 3 sigma | 1 in 740 |
+| 4 sigma | 1 in 32,000 |
+| 5 sigma | 1 in 3.5 million |
+| 6 sigma | 1 in 1 billion |
+
+A chip that decides a billion times per second meets the "one in a billion" case every second.
+
+## Averaging helps, but not against everything
+
+Take N independent readings and average them. The random part becomes smaller by the square root of N:
+
+```text
+sigma of the average = sigma / square root of N
+```
+
+16 readings: 4 times better. 100 readings: 10 times better. To halve the noise you need four times the time.
+
+{{#include figures/noise-average.html}}
+
+An **offset** is a constant error. Averaging does not touch it. A thousand readings of a wrong ruler give a very precise wrong answer. Slow drift and interference with a fixed relation to the sampling clock also remain.
+
+## Adding noise
+
+Independent random sources add by squares, as in chapter 16:
+
+```text
+3 mV and 4 mV RMS  ->  square root of (9 + 16)  =  5 mV RMS
+```
+
+Interference with a known worst value is different. It is added directly, because it can always arrive at the bad moment. So a typical budget is:
+
+```text
+needed margin = sum of the worst known disturbances + n x random sigma
+```
+
+with *n* chosen from the table and the allowed error rate.
+
+## Worked example: is the margin enough?
+
+*Illustrative numbers.* A receiver decides between 0 and 1. The signal is 60 mV away from the decision level. Known disturbances: crosstalk (disturbance from a neighbouring wire, chapter 33) 15 mV worst case, supply ripple (a small regular movement of the supply voltage) 10 mV worst case. Random noise: 3 mV RMS from the input, 4 mV RMS from the reference.
+
+```text
+random together       =  5 mV RMS
+margin after the known part  =  60 - 15 - 10  =  35 mV
+35 / 5                =  7 sigma
+```
+
+7 sigma is far. Errors from this cause are very rare, about 1 in 10^12.
+
+Now the signal shrinks by 15 mV at a slow, cold corner:
+
+```text
+(45 - 25) / 5  =  4 sigma   ->   about 1 in 32,000
+```
+
+25 % less signal made errors about 25 million times more frequent. This **cliff** is typical for noise-limited systems. A test at room temperature shows "no errors at all", and nothing warns you.
+
+## Official term or teaching label?
+
+- **Common:** RMS, peak-to-peak, thermal noise, interference, noise margin, signal-to-noise ratio (SNR).
+- **Two meanings:** *noise margin* of a logic gate is the difference between output and input voltage limits. In everyday lab talk it means any distance to the decision level.
+- **Teaching assumptions:** a perfect bell curve far out in the tails, and independence. Real tails must be measured (chapter 35).
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** A temperature sensor on a chip reads 40.2 °C with a spread of 0.8 °C RMS. The specification asks for 0.3 °C. The team averages 16 readings and expects 0.8 / 4 = 0.2 °C. The result is 0.6 °C.
+
+**Think.** Averaging helped much less than it should. So the readings are *not independent*, or the disturbance is not random.
+
+**Measurement.** Plot 1,000 readings against time instead of only calculating sigma. A slow wave appears, with a period of 40 readings. One reading takes 25 µs. So the wave has a period of 1 ms: 1 kHz.
+
+**Explanations.** The firmware has a timer interrupt every 1 ms. It wakes the processor, which draws current and moves the sensor's supply. Or the chip really becomes warmer and cooler with this rhythm. The second is less probable, because 1 ms is short compared with the heating of a whole chip. But a small hot spot can react quickly, so test it.
+
+**Test.** Change the timer to 2 ms. The wave now has a period of 80 readings. The cause is connected to the timer. Then move the sensor's reading to a moment at which the processor sleeps. The spread is 0.25 °C without averaging.
+
+**Lesson.** Look at noise *over time* before you calculate one number from it. The rhythm was the fingerprint.
+
+## What software sees
+
+- Reading a sensor right after switching on a large block gives a disturbed value.
+- For averaging, choose a number of samples that covers whole periods of a known interference. In the case above, 40 samples cover exactly one wave, and the wave cancels.
+- A **median** (the middle value after sorting) ignores a few wild values better than an average does. But do not hide wild values without counting them.
+
+## Check yourself
+
+1. You need noise 5 times smaller by averaging. How many readings?
+2. Which value grows if you measure longer: RMS or peak-to-peak?
+3. How do you test whether a disturbance comes from a certain clock?
+
+<details><summary>Answer</summary>
+
+1. 25, if the noise is random and independent.
+2. Peak-to-peak.
+3. Change or stop this clock, and see whether the disturbance follows.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** By how much do the averages differ from the true value? A colleague proposes averages of 1,600 readings. What will improve, and what will not?
+
+<details><summary>Solution</summary>
+
+The averages lie around 502 mV, so the offset is **2 mV**. With 1,600 readings, the spread becomes 10 times smaller than with 16. The offset of 2 mV stays. It needs calibration against a known voltage.
+
+</details>
+
+**2. Calculate.** Three independent random sources have 2, 3 and 6 mV RMS. Find the total. Which one do you attack first? What is the total if this one is halved?
+
+<details><summary>Solution</summary>
+
+```text
+4 + 9 + 36 = 49      ->  7 mV RMS
+halve the 6 mV:  4 + 9 + 9 = 22  ->  about 4.7 mV RMS
+```
+
+Attack the 6 mV source. Removing the 2 mV source completely would only give the square root of 45, 6.7 mV.
+
+</details>
+
+**3. Diagnose.** A comparator output shows false pulses only while a motor of the test handler runs. An engineer adds a capacitor to the chip's supply, and nothing changes. What next?
+
+<details><summary>Solution</summary>
+
+The motor is a clear source: this is interference. The capacitor tested one path, the supply. Other paths remain: the signal wire, the reference voltage, the ground connection between handler and board, or the field around the cable.
+
+Separate them one at a time. Short the input at the chip to a quiet voltage: if the pulses stop, they came in through the input wire. Move or shield the cable. Run the board from a battery to cut the ground path. Each test should predict a different result for each path.
+
+</details>

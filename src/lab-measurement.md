@@ -1,0 +1,172 @@
+# Measuring in the laboratory
+
+**Question:** the instrument shows a number. How much of it is the chip, and how much is the instrument?
+
+## Every measurement changes something
+
+A probe is a part of the circuit while it is connected. It adds resistance, capacitance and inductance. The cable delays the signal, and the instrument filters it. The question is never "is the measurement perfect?", but "is its error small enough for this decision?"
+
+Three different words:
+
+- **Resolution:** the smallest step on the display.
+- **Repeatability:** how close repeated readings are to each other.
+- **Accuracy:** how close they are to the truth.
+
+A meter that shows 0.80123 V every time has fine resolution and good repeatability. If its calibration is wrong by 10 mV, the accuracy is poor.
+
+## The main instruments
+
+| Instrument | Shows | Typical trap |
+|---|---|---|
+| Multimeter | Steady voltage, current, resistance | Averages; hides short events |
+| Oscilloscope | Voltage against time | Bandwidth, probe, trigger |
+| Logic analyzer | Many digital signals | Shows only 0 and 1; hides slow edges and small pulses |
+| Spectrum analyzer | Strength at each frequency | No information on *when* |
+| Error-rate tester (BERT) | Bit errors | Tests only the pattern you choose |
+| TDR | Impedance along a line | Needs a good connection |
+
+Choose the instrument from the question, not from the desk.
+
+## Oscilloscope: four things to check
+
+**1. Bandwidth.** An oscilloscope weakens high frequencies. Its own rise time is about
+
+```text
+rise time = 0.35 / bandwidth
+```
+
+For 1 GHz this is 350 ps. A sharper edge will still look like about 350 ps. The rise times add approximately by squares:
+
+```text
+shown² = real² + instrument²
+```
+
+(The factor 0.35 belongs to a simple filter; for some instruments 0.40 to 0.45 is better.)
+
+**2. Sample rate.** Too few points per second, and short pulses are lost or look wrong.
+
+**3. Ground connection.**
+
+{{#include figures/probe-ground.html}}
+
+A long ground wire has a large loop and thus inductance. Together with the probe's capacitance it rings (chapter 22). Test: change the length of the ground wire. If the ringing changes, part of it is yours.
+
+**4. Loading.** An ordinary passive probe has about 10 pF. On a weak or fast signal this changes the result. Active probes have far less.
+
+**Trigger:** the condition at which the screen starts. "I see no glitch" means nothing, if the trigger was not set to look for glitches. A trigger on pulses shorter than 5 ns, left overnight, is a strong tool.
+
+## Supply measurements
+
+Ripple of 10 mV on a supply of 0.8 V needs care:
+
+- measure at the chip, between supply and ground *of the chip*, with the shortest connection;
+- use a small voltage range, with an offset. A range of 1 V on an 8-bit oscilloscope has steps of 4 mV;
+- limit the bandwidth only if you know what you remove;
+- check the zero: touch both contacts to ground. What you see now is the instrument.
+
+## Uncertainty in one line
+
+A result without uncertainty cannot be compared with a limit. Collect the main parts, and add independent ones by squares:
+
+*Illustrative example:* a delay measurement has 2 ps repeatability (one sigma), 3 ps cable matching and 6 ps instrument accuracy.
+
+```text
+square root of (4 + 9 + 36)  =  square root of 49  =  7 ps
+```
+
+The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result does *not* safely pass: 5 ps of distance is less than one sigma. Repeating 100 times reduces only the 2 ps part. The total becomes 6.7 ps.
+
+## Worked example: how fast is the edge?
+
+*Illustrative numbers.* An oscilloscope with a probe has 1.5 GHz together. It shows a rise time of 290 ps.
+
+```text
+instrument:  0.35 / 1.5 GHz          =  233 ps
+real²     =  290² - 233²             =  84,100 - 54,289  =  29,811
+real      =                             about 173 ps
+```
+
+The edge is about 173 ps, not 290 ps. But look at the sensitivity: if the instrument has 250 ps instead, we get 147 ps. When the instrument is slower than the signal, the correction becomes a guess. Rule of thumb: the instrument should be three to five times faster than the edge. For 173 ps we want below 58 ps, so a bandwidth of at least 6 GHz.
+
+## Official term or teaching label?
+
+- **Common:** bandwidth, sample rate, trigger, loading, repeatability, accuracy, uncertainty, de-embedding (calculating the fixture out of the result), golden sample (a known part for checking the setup).
+- **Definitions vary** for rise time (chapter 22), and for whether ± means one sigma, two sigma or a limit. Write it.
+- **Rules of thumb:** 0.35 / bandwidth and "three to five times".
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** Lab A measures a clock jitter of 1.8 ps RMS. Lab B measures 3.1 ps on the same chip. The limit is 2.5 ps.
+
+**Do not take the mean.** 2.45 ps would "pass", but it has no meaning.
+
+**Compare the setups.** Same chip, same settings. Lab B uses a longer cable and an instrument with 2.4 ps of its own jitter. Lab A's has 0.5 ps.
+
+If the instrument's jitter is random and independent:
+
+```text
+Lab A:  square root of (1.8² - 0.5²)  =  square root of 2.99  =  1.73 ps
+Lab B:  square root of (3.1² - 2.4²)  =  square root of 3.85  =  1.96 ps
+```
+
+The corrected results are near each other. Lab B's correction is large, so its result is less certain.
+
+**Prove it.** Exchange a known, clean clock source between the laboratories. Lab B should then show about 2.4 ps. It shows 2.45 ps. Good.
+
+**Statement.** "The chip's jitter is about 1.7 ps RMS. Lab B's instrument is not suitable for this limit."
+
+## What software sees
+
+- Software is a measuring instrument too. A time stamp has a resolution, and reading it takes time.
+- A register read over a debug port can disturb the behaviour that you study: it uses the bus and wakes a block.
+- Automatic measurements should store the *instrument settings* with the result: range, bandwidth, averaging.
+- Measure a golden sample at the start and end of each test day. If it moves, the setup has moved.
+
+## Check yourself
+
+1. An oscilloscope has a bandwidth of 500 MHz. How fast is its own edge?
+2. How do you find out whether ringing comes from the probe?
+3. A reading is repeatable to 0.1 mV. Is it accurate?
+
+<details><summary>Answer</summary>
+
+1. About 0.35 / 0.5 GHz = 700 ps.
+2. Shorten the ground connection, or use another probe. If the ringing changes, the probe contributes.
+3. Not necessarily. It may be wrong by the same amount every time.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** Which screen shows the signal more correctly? Can you be sure that the right one shows no measurement error at all?
+
+<details><summary>Solution</summary>
+
+The right one: the loop is smaller, so it adds less ringing. It is not free of error. A small loop, the probe's capacitance and the bandwidth remain. The small overshoot could be real or not. An even shorter connection, or an active probe, tells more.
+
+</details>
+
+**2. Calculate.** A driver of 200 Ω drives a node with 2 pF. A probe adds 10 pF. Compare the 10-90 % rise times (2.2 RC) with and without the probe.
+
+<details><summary>Solution</summary>
+
+```text
+without:  2.2 x 200 x 2 pF    =  0.88 ns
+with:     2.2 x 200 x 12 pF   =  5.28 ns
+```
+
+The probe makes the edge six times slower. We measure mainly the probe. Use an active probe with, for example, 0.5 pF: 1.1 ns. Or observe the signal at a stronger buffer.
+
+</details>
+
+**3. Diagnose.** A supply seems to have 60 mV of ripple at 500 kHz. When the probe tip is connected to its own ground clip at the same place, 45 mV remain. What is the real ripple? What do you do?
+
+<details><summary>Solution</summary>
+
+Most of the signal is picked up by the probe's loop. The real ripple is not simply 60 - 45 = 15 mV, because the two parts can add in different ways. We only know: this measurement cannot answer the question.
+
+Make the loop small: a coaxial connection soldered at the capacitor, or a ground spring. Repeat the zero test until it shows, for example, below 3 mV. Then measure again.
+
+</details>

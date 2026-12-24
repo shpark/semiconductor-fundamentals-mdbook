@@ -1,0 +1,174 @@
+# Junction, case, ambient and the thetas
+
+**Question:** a data sheet says "theta-JA = 40 K/W". Can we use this number to calculate the temperature of the chip in our product?
+
+## Three temperatures
+
+"The chip is at 80 degrees" is incomplete. Where?
+
+- **Junction temperature, TJ**: the temperature of the transistors. The name comes from the PN junctions inside them, the borders between two kinds of silicon. It decides speed, leakage and lifetime. A die has many junctions with different temperatures. Usually the *hottest* one is meant, but a sensor shows the temperature at *its own* place.
+- **Case temperature, TC**: the temperature on the surface of the package, at a point that the document defines. Often this is the centre of the top.
+- **Ambient temperature, TA**: the temperature of the air around, again at a defined point. It is not simply "the room". Inside a closed box, the air may be 20 K warmer.
+
+The package also has a **board temperature, TB**, near its edge.
+
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 700 300" style="max-width:700px" role="img" aria-labelledby="tt-pkg-t tt-pkg-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tt-pkg-t">Where the temperatures are defined on a package without a heat sink</title>
+<desc id="tt-pkg-d">Side view of a board with a package on it. A die is inside the package. TJ is at the die, TC is at the centre of the package top, TB is on the board next to the package, and TA is in the air away from the package. An upward arrow marks 20 percent of the heat leaving through the top. A downward arrow marks 80 percent leaving into the board.</desc>
+<rect class="changing" x="60" y="220" width="580" height="22"/>
+<rect class="wave" x="230" y="130" width="240" height="74"/>
+<rect class="changing" x="300" y="164" width="100" height="18"/>
+<path class="wave" d="M 250 204 L 250 220 M 290 204 L 290 220 M 330 204 L 330 220 M 370 204 L 370 220 M 410 204 L 410 220 M 450 204 L 450 220"/>
+<circle fill="currentColor" cx="350" cy="164" r="4"/>
+<circle fill="currentColor" cx="350" cy="130" r="4"/>
+<circle fill="currentColor" cx="500" cy="220" r="4"/>
+<circle fill="currentColor" cx="600" cy="60" r="4"/>
+<text class="sig" x="360" y="158">TJ</text>
+<text class="sig" x="362" y="122">TC</text>
+<text class="sig" x="510" y="212">TB</text>
+<text class="sig" x="612" y="65">TA</text>
+<text class="num" x="80" y="236">board</text>
+<text class="num" x="240" y="150">package</text>
+<path class="wave" d="M 260 122 L 260 70 M 255 78 L 260 70 L 265 78"/>
+<path class="wave" d="M 350 242 L 350 282 M 345 274 L 350 282 L 355 274"/>
+<text class="num" x="250" y="62" text-anchor="end">20 % of the heat</text>
+<text class="num" x="364" y="276">80 % of the heat, into the board</text>
+</svg>
+<figcaption>A small package without a heat sink. In this invented example most of the heat goes down into the board, and only little passes the point where TC is measured.</figcaption>
+</figure>
+
+## Theta: resistance under test conditions
+
+**Theta** is the usual letter for thermal resistance between two named points:
+
+```text
+theta-JA = (TJ - TA) / P        P: the total power of the chip
+theta-JC = (TJ - TC) / P        only if (almost) all heat leaves through the case
+```
+
+These numbers come from a test, and the test is part of the number.
+
+**Theta-JA** contains the package, but also the *board* and the *air*. For a small package, the board does most of the cooling. The same chip can have 40 K/W on a board with solid copper layers and 80 K/W on a board with thin wires. Standard tests therefore define the board, the still air and its box. Values with moving air must name the air speed.
+
+**Theta-JC** is measured with the case pressed to a cold metal plate, so that the heat has only this way out. It describes the package itself, and it is useful with a heat sink:
+
+```text
+theta-JA = theta-JC + theta-CS + theta-SA
+           (package)  (contact)  (sink to air)
+```
+
+Some packages have two values, for the top and for the bottom of the case.
+
+## Two common mistakes
+
+**Mistake 1: use theta-JA for your own product.** The value was measured on another board, in other air, usually without neighbours that heat. It is good for *comparing packages* that were tested in the same way. For your product, it is at best a first guess. Measure on your board or simulate it.
+
+**Mistake 2: use theta-JC without a heat sink.** You measure the top of the package and add theta-JC x P. But in the figure only 20 % of the heat passes the top. The difference from TJ to TC is much smaller than the formula says.
+
+For this situation there is another number, **psi-JT** (Greek letter psi):
+
+```text
+TJ = TC_top + psi-JT x P        P: again the total power
+```
+
+It looks like a resistance, but it is not one, because P is not the heat that flows through the top. It is a *characterization parameter*: a practical number from a test in which the heat was free to choose its way. It also depends on the conditions, but much less than theta-JA.
+
+## Worked example: three answers, one chip
+
+A small chip uses 2 W. Its data sheet gives theta-JA 40 K/W, theta-JC 10 K/W and psi-JT 2 K/W. On *our* board, the air is at 25 °C, and a sensor on the top of the package shows 80 °C. All values are invented.
+
+```text
+with theta-JA:   25 + 2 x 40  =  105 °C
+with theta-JC:   80 + 2 x 10  =  100 °C
+with psi-JT:     80 + 2 x 2   =   84 °C
+```
+
+Which one is best here? There is no heat sink, and we measured the top. **84 °C** has the best basis. The theta-JC result adds a difference that would exist only if all 2 W went through the top. The theta-JA result describes the test board and not ours.
+
+We can now find the value for *our* system: (84 - 25) / 2 = 29.5 K/W. This is better than the data sheet, for example because our board has more copper. It is valid only for this board, position and air. We call it "theta-JA of our system" and write down the conditions. An on-chip sensor, if there is one, should confirm the 84 °C.
+
+## Limits with names
+
+- **Maximum junction temperature** in the operating conditions: up to here, the maker promises the function.
+- **Absolute maximum**: beyond this, permanent damage is possible. It is no operating point.
+- **Ambient or case range**: "0 to 70 °C" on a label may refer to TA, TC or TJ. The grade says which.
+
+## Official term or teaching label?
+
+- **Common in industry:** TJ, TC, TA, TB; theta-JA, theta-JC, theta-JB; psi-JT, psi-JB. Theta-JA is also written R_θJA or ΘJA.
+- **Differs:** the exact point of TC and TA, the board of the test, and "top" or "bottom" of the case.
+- **Our own use:** "theta-JA of our system" is a *teaching label* for the measured value in one product. Some companies call it an *effective* theta-JA. The 20 % and 80 % in the figure are assumptions. They fit the worked example: 20 % of the heat through a theta-JC of 10 K/W gives the same difference as a psi-JT of 2 K/W.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** Two teams test the same chip at 2 W and "25 °C ambient". Team A reports TJ = 84 °C, team B 103 °C. Both read the on-chip sensor.
+
+**Competing explanations.**
+
+| Explanation | It predicts |
+|---|---|
+| The sensors differ from chip to chip | The difference follows the *chip* when teams exchange parts |
+| Another board or other air flow | The difference stays with the *team* |
+| Different power | Different current at the same voltage |
+
+**Next measurement.** Exchange the chips. The difference stays with the team. The currents agree within 1 %. Then compare the set-ups. Team A's board has solid copper planes, and an air conditioner blows across the table. Team B uses a small adapter board inside a closed box, and measures TA *outside* the box.
+
+**Repair.** TA is now defined as the air 5 cm to the side of the package. Team B's local air is 36 °C. Theta is then (103 - 36) / 2 = 33.5 K/W against 29.5 K/W for team A. The small rest fits the difference between the boards.
+
+**Lesson.** No chip was bad. "25 °C ambient" had two meanings.
+
+## What software sees
+
+- **Which temperature is in the register?** It may be one sensor, the maximum of several, or an estimate of the hottest place with a correction. Read the description.
+- **Relative values.** Some chips report the *distance to the limit* instead of a temperature. Zero then means "at the limit", not "freezing".
+- **A "case" sensor on the board** is slower and cooler than the junction. Do not use it alone to protect the chip from fast events.
+
+## Check yourself
+
+1. Name two things outside the chip that change theta-JA.
+2. When is theta-JC the right number?
+3. Why is psi-JT not a real thermal resistance?
+
+<details><summary>Answer</summary>
+
+1. For example the copper in the board, the air speed, the size of the box, or hot neighbours.
+2. When almost all heat leaves through that side of the case, as with a good heat sink or a cold plate on it.
+3. It divides by the total power, and not by the heat that really flows from the junction to the top.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** A large heat sink is now pressed on the top of the package. How does the share of heat through the top change? Which of the two numbers, theta-JC or psi-JT, becomes the better one?
+
+<details><summary>Solution</summary>
+
+The way up now has a much lower resistance, so most of the heat goes through the top. **Theta-JC** becomes the better number, because its condition is nearly true. The psi-JT from the data sheet was measured without the sink, and it no longer fits.
+
+</details>
+
+**2. Calculate.** The example chip has TJ limit 105 °C and a total resistance of 2.5 K/W, measured in our system. The air in the box can reach 45 °C. What is the highest steady power? And with a reserve of 10 K?
+
+<details><summary>Solution</summary>
+
+```text
+without reserve:  (105 - 45) / 2.5       =  24 W
+with 10 K:        (105 - 10 - 45) / 2.5  =  20 W
+```
+
+The power is the total, including leakage at the high temperature. The example chip uses 16 W for switching and 4 W of leakage at 75 °C. If the leakage doubles every 25 °C, it is about 7 W at 95 °C. Then only 13 W remain for switching. For the same workload, this needs a clock that is about 19 % lower, or a lower voltage if the timing allows it.
+
+</details>
+
+**3. Decide.** Package X has theta-JA 32 K/W "on a 4-layer board, still air". Package Y has theta-JA 25 K/W "at 2 m/s air speed". Your product has no fan. A colleague chooses Y, because 25 is less than 32. What do you say?
+
+<details><summary>Solution</summary>
+
+The numbers cannot be compared, because the conditions are different. Moving air lowers theta-JA. In still air, Y may be better or worse than X.
+
+Ask for the still-air value of Y on the same type of board. If there is none, ask for a thermal model of both packages or measure both on your board. Until then the choice is open.
+
+</details>

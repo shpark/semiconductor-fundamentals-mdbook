@@ -1,0 +1,12 @@
+<figure class="diagram" style="--min:560px">
+<svg class="dia" viewBox="0 0 680 350" style="max-width:680px" role="img" aria-labelledby="bringup-ladder-t bringup-ladder-d" xmlns="http://www.w3.org/2000/svg">
+<title id="bringup-ladder-t">Bring-up as a ladder of proofs</title>
+<desc id="bringup-ladder-d">Seven steps from bottom to top: board without chip, supplies and current, clock and reset, debug access and ID, internal memory, processor runs from memory, interfaces and full speed. Each step has a proof on the right.</desc>
+<g class="wave" style="stroke-width:1.5">
+<rect x="20" y="300" width="250" height="34"/><rect x="40" y="254" width="250" height="34"/><rect x="60" y="208" width="250" height="34"/><rect x="80" y="162" width="250" height="34"/><rect x="100" y="116" width="250" height="34"/><rect x="120" y="70" width="250" height="34"/><rect x="140" y="24" width="250" height="34"/>
+</g>
+<g><text x="32" y="322">1  board without the chip</text><text x="52" y="276">2  supplies and current</text><text x="72" y="230">3  clock and reset</text><text x="92" y="184">4  debug access, ID</text><text x="112" y="138">5  internal memory</text><text x="132" y="92">6  processor runs code</text><text x="152" y="46">7  interfaces, full speed</text></g>
+<g class="note"><text class="note" x="290" y="322">right voltages, no short circuit</text><text class="note" x="310" y="276">current is near the expected value</text><text class="note" x="330" y="230">frequency is measured, not assumed</text><text class="note" x="350" y="184">a known number is read 1,000 times</text><text class="note" x="370" y="138">patterns written and read back</text><text class="note" x="390" y="92">a counter grows, a pin toggles</text><text class="note" x="410" y="46">errors counted, margins measured</text></g>
+</svg>
+<figcaption>Start at the bottom. Each step uses only things that a lower step has already proved.</figcaption>
+</figure>

@@ -1,0 +1,154 @@
+# Drivers, termination and equalization
+
+**Question:** the channel makes the signal worse. What can the two ends do about it?
+
+## The driver as a resistor
+
+An output driver connects the line to the supply through PMOS transistors, or to ground through NMOS transistors. In the linear region they behave like resistors (chapter 12). So the driver has an **output impedance**, for example 40 Ω.
+
+It is built from many parallel pieces. A code selects how many are on. Because transistors vary with process, voltage and temperature, the code for 40 Ω differs from chip to chip. An **impedance calibration** finds it by comparison with an exact resistor. Pull-up (PMOS) and pull-down (NMOS) need separate codes. In a skewed corner such as SF or FS (chapter 17), these two codes move apart. This is one of the best places to *see* such a corner.
+
+## Termination
+
+{{#include figures/terminations.html}}
+
+| | Series, at the start | Parallel, at the end |
+|---|---|---|
+| Steady current | None | Yes |
+| Voltage swing at the receiver | Full | Smaller |
+| Receivers in the middle of the line | See half steps | See good steps |
+| Typical use | One driver, one receiver | High speed, or several receivers |
+
+Many receivers have the parallel resistor inside the chip: **on-die termination (ODT)**. It can be switched, so that it uses power only when needed. Its value varies too and is calibrated.
+
+The **termination voltage** decides the resting level. A resistor to the supply, to ground or to the middle gives different levels and different currents for 0 and 1. The best Vref follows from this. After a change of termination or drive strength, *Vref must be found again*.
+
+## Equalization: undo the channel
+
+The channel weakens fast changes more than slow ones. An **equalizer** does the opposite, so that both arrive with a similar size. Three forms are common:
+
+**1. At the transmitter (FFE, often "de-emphasis").** Send the first bit after a change with full strength, and repeated bits with less. The slow part is made smaller, on purpose.
+
+**2. A filter at the receiver (CTLE).** An amplifier that amplifies fast changes more. It also amplifies fast noise and crosstalk.
+
+**3. Decision feedback (DFE).** The receiver already knows the last bits. It subtracts their expected leftover from the present voltage. This does not amplify noise. But if one decision is wrong, the next correction is wrong too, and errors come in groups (**error propagation**).
+
+No form creates margin from nothing. Too much equalization is as bad as too little.
+
+## Worked example: a one-tap DFE
+
+*Illustrative numbers.* Take the channel of chapter 33: 60 % of the distance in each bit, levels 0 and 1 V. At the end of a bit, the voltage is
+
+```text
+v = 0.60 x (new bit) + 0.40 x (voltage at the end of the last bit)
+```
+
+To make it simple, look only at the last bit and assume that the voltage before had settled.
+
+| Last bit | New bit | Voltage | Leftover of the last bit |
+|---|---|---|---|
+| 0 | 0 | 0.00 | 0 |
+| 0 | 1 | 0.60 | 0 |
+| 1 | 0 | 0.40 | 0.40 |
+| 1 | 1 | 1.00 | 0.40 |
+
+Without DFE: the lowest 1 is 0.60 and the highest 0 is 0.40. The opening is 0.20 V, the margin is 0.10 V at a level of 0.50.
+
+With DFE: if the last bit was 1, subtract 0.40 V. Now every 0 gives 0.00 and every 1 gives 0.60. The opening is 0.60 V. The best level is 0.30 V, and the margin is **0.30 V**: three times more.
+
+In reality the voltage has not always settled, so more than one old bit leaves something, and the gain is smaller.
+
+**An error.** The last bit was 0, but was decided as 1. The receiver subtracts 0.40 V by mistake. A new 1 gives 0.60 - 0.40 = 0.20 V, below 0.30: a second error follows.
+
+## Training
+
+The best values depend on the chip, the board and the temperature. So the system searches: send a known pattern, change a setting, count errors or measure the opening, choose the middle or the best. This is **link training**.
+
+The settings influence each other: driver, termination, equalizer, Vref and sampling time. A search of one setting after the other can end at a place that is good, but not the best. Often two rounds are made.
+
+## Official term or teaching label?
+
+- **Common:** output impedance, ODT, FFE, CTLE, DFE, de-emphasis, training, tap (here: one correction term of an equalizer).
+- **Overlap:** pre-emphasis and de-emphasis describe similar shapes with a different reference. "Tap" also means a point in a delay line (chapter 28).
+- **Illustrative:** the simple channel and all voltages.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** After an update, a link reports a larger eye opening than before, and yet more errors with real data.
+
+**The update** increased the receiver's CTLE gain. The training pattern is 010101...
+
+**Think.** The pattern 0101 has only fast changes, no long runs. It cannot show ISI from long runs. With more CTLE, this pattern looks larger. But the long runs of real data, and the amplified crosstalk, are not in the measurement.
+
+**Tests.** Repeat the eye measurement with PRBS31 and with active neighbours. Compare the old and new settings.
+
+| Setting | Eye with 0101 | Eye with PRBS31, neighbours on |
+|---|---|---|
+| Old | 90 mV | 48 mV |
+| New | 120 mV | 31 mV |
+
+**Conclusion.** The search optimized the wrong number. The setting was "better" only for the training pattern. The repair is in the *method*: train or at least verify with a pattern that stresses the channel like real data.
+
+This error is very general. A measurement that is easy to improve is not always the one that matters.
+
+## What software sees
+
+- Pull-up code and pull-down code for each chip. Log both. A large difference points to a skewed process.
+- A code at the end of its range means "calibration did not find the target", even if a done bit is set.
+- Training results are for one temperature, voltage and speed. Store them with these conditions.
+- Compare every new training algorithm with the old one on the *same* parts, with an independent test.
+
+## Check yourself
+
+1. Why must Vref be checked after a change of ODT?
+2. Which equalizer does not amplify noise, and what is its own danger?
+3. Why do pull-up and pull-down need separate calibration codes?
+
+<details><summary>Answer</summary>
+
+1. The levels of 0 and 1 at the receiver change, so their middle changes.
+2. DFE. A wrong decision can cause further wrong ones.
+3. They consist of PMOS and NMOS transistors, which vary independently.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** In the series circuit, driver and resistor together have about 50 Ω. A driver in a slow corner has 16 Ω instead of 10 Ω, and in a fast corner 7 Ω. How large is the mismatch in each case? Why is an external series resistor helpful here?
+
+<details><summary>Solution</summary>
+
+```text
+slow:  56 Ω     reflection (56 - 50) / 106  =  +0.06
+fast:  47 Ω     reflection (47 - 50) / 97   =  -0.03
+```
+
+The exact external 40 Ω dominate. The driver changes by a large percentage, but the sum changes only a little.
+
+</details>
+
+**2. Calculate.** Parallel termination: 50 Ω to ground. The driver has 40 Ω and a supply of 1.1 V. Find the high level at the receiver, the best Vref for a low level of 0 V, and the current for a constant 1.
+
+<details><summary>Solution</summary>
+
+```text
+high level  =  1.1 x 50 / 90   =  0.611 V
+Vref        =  0.611 / 2       =  0.306 V
+current     =  1.1 V / 90 Ω    =  12.2 mA
+```
+
+"Half of the supply", 0.55 V, would leave only 0.06 V of margin for a 1.
+
+</details>
+
+**3. Diagnose.** Pull-up codes of 50 chips are between 18 and 26, and pull-down codes between 20 and 27, of 0 to 31. A higher code turns on more pieces. One chip has pull-up 30 and pull-down 19. What can you say about its transistors? Which corner name fits in NMOS-first order? What do you check before you say it?
+
+<details><summary>Solution</summary>
+
+The pull-up needs many pieces, so its PMOS is weak: **slow PMOS**. The pull-down needs few: **fast NMOS**. The direction is **FS**.
+
+Before: repeat the calibration at the same temperature and voltage. Check the external resistor and the supply of this board. Move the chip to another board. If the codes follow the chip, compare with separate NMOS and PMOS monitors (chapter 19). Also note: code 30 of 31 has almost no range left when the chip becomes hot.
+
+</details>

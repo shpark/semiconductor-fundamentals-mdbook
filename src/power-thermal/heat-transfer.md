@@ -1,0 +1,191 @@
+# How heat leaves a chip
+
+**Question:** a chip turns 20 W into heat, every second. Where does this heat go, and what decides how hot the chip becomes?
+
+## Heat needs a temperature difference
+
+Almost all electrical power that enters a chip becomes heat. (A very small part leaves as signals.) If the heat could not get out, the chip would become hotter and hotter.
+
+Heat flows from hot to cold. The larger the temperature difference, the more heat flows. So the chip warms up until it is hot enough to push out exactly as much heat as it produces. This balance is called the **steady state**.
+
+For many heat paths, the flow is proportional to the difference. Then one number is enough, the **thermal resistance**:
+
+```text
+temperature difference = heat flow x thermal resistance
+
+        10 K           =   20 W    x     0.5 K/W
+```
+
+It says how many degrees are needed for each watt. **K** means kelvin. A difference of 1 K is the same as a difference of 1 °C. Only the zero point is different: 0 °C is 273.15 K.
+
+This has the same form as Ohm's law, voltage = current x resistance. Temperature difference takes the place of voltage, and heat flow the place of current. Resistances in one line are added.
+
+## Three ways out
+
+**Conduction** is heat flow through a material, or from one body to another that touches it. For a flat layer:
+
+```text
+R = thickness / (conductivity x area)
+```
+
+**Thermal conductivity**, k, belongs to the material. Rounded values, in W per metre and kelvin: copper 400, silicon about 120 at chip temperatures, thermal paste 1 to 10, still air 0.03. Air is thousands of times worse than metal. This explains why a gap as thin as a hair matters. A **thermal interface material (TIM)**, such as paste or a pad, fills the gap. It is not a good conductor. It is only much better than air.
+
+**Convection** is heat flow from a surface into a moving liquid or gas:
+
+```text
+R = 1 / (h x area)
+```
+
+The value h says how well the surface gives heat to the air. Hot air rises by itself, which is **natural convection**, with h around 5 W per square metre and kelvin. A fan gives **forced convection**, with h of perhaps 20 to 100. A **heat sink** with fins makes the area larger. That is all it does: it does not destroy heat.
+
+**Radiation** is heat sent out as infrared light. It needs no air. It grows with the *fourth power* of the absolute temperature, in kelvin:
+
+```text
+P = emissivity x 5.67e-8 x area x (T_surface⁴ - T_surroundings⁴)
+```
+
+**Emissivity** is a number from 0 to 1. It says how well a surface radiates. Matt black paint has about 0.9, and shiny metal can be below 0.1. We will meet it again when we use an infrared camera.
+
+### Is radiation important?
+
+Take a surface of 0.01 m² (10 cm x 10 cm) at 75 °C in a room at 25 °C. These are 348 K and 298 K.
+
+```text
+radiation, matt black (0.9):   about 3.5 W
+radiation, shiny (0.05):       about 0.2 W
+natural convection (h = 5):    5 x 0.01 x 50  =  2.5 W
+forced convection (h = 50):   50 x 0.01 x 50  =  25 W
+```
+
+Without a fan, radiation from a surface with high emissivity is as important as the air. From shiny metal it is small. With a strong fan, it can be neglected. Fins do not help it much, because they mostly shine on each other.
+
+## Worked example: the layers of the example chip
+
+The die is 10 mm x 10 mm, so its area is 0.0001 m². All values are illustrative.
+
+| Step | Calculation | R in K/W | Difference at 20 W |
+|---|---|---|---|
+| Silicon, 0.7 mm | 0.0007 / (120 x 0.0001) | 0.058 | 1.2 K |
+| Paste, 0.05 mm, k = 4 | 0.00005 / (4 x 0.0001) | 0.125 | 2.5 K |
+| Copper, 3 mm | 0.003 / (400 x 0.0001) | 0.075 | 1.5 K |
+| Spreading into a wide sink | given | 0.24 | 4.8 K |
+| Fins to air, 0.025 m², h = 20 | 1 / (20 x 0.025) | 2.0 | 40 K |
+| **Sum** | | **2.5** | **50 K** |
+
+In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
+
+**Spreading resistance** appears where heat goes from a small area into a large one. The outer parts of the sink are far away, so they help less. It has no simple formula and is usually simulated or measured.
+
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 700 250" style="max-width:700px" role="img" aria-labelledby="ht-stack-t ht-stack-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ht-stack-t">Temperature along the heat path of the example chip</title>
+<desc id="ht-stack-d">Three points joined by two resistances. Junction at 75 degrees, then 0.5 kelvin per watt, then the heat sink at 65 degrees, then 2.0 kelvin per watt, then the air at 25 degrees. A bar below shows that 10 of the 50 kelvin are inside, and 40 are between the sink and the air.</desc>
+<circle fill="currentColor" cx="80" cy="80" r="5"/>
+<circle fill="currentColor" cx="330" cy="80" r="5"/>
+<circle fill="currentColor" cx="620" cy="80" r="5"/>
+<path class="wave" d="M 80 80 L 150 80 L 156 70 L 168 90 L 180 70 L 192 90 L 204 70 L 216 90 L 228 70 L 234 80 L 330 80"/>
+<path class="wave" d="M 330 80 L 420 80 L 426 70 L 438 90 L 450 70 L 462 90 L 474 70 L 486 90 L 498 70 L 504 80 L 620 80"/>
+<text class="sig" x="80" y="38" text-anchor="middle">Junction</text>
+<text class="num" x="80" y="58" text-anchor="middle">75 °C</text>
+<text class="sig" x="330" y="38" text-anchor="middle">Heat sink</text>
+<text class="num" x="330" y="58" text-anchor="middle">65 °C</text>
+<text class="sig" x="620" y="38" text-anchor="middle">Air</text>
+<text class="num" x="620" y="58" text-anchor="middle">25 °C</text>
+<text class="num" x="192" y="114" text-anchor="middle">0.5 K/W</text>
+<text class="num" x="462" y="114" text-anchor="middle">2.0 K/W</text>
+<text class="num" x="350" y="140" text-anchor="middle">heat flow 20 W, from left to right</text>
+<rect class="changing" x="80" y="165" width="108" height="34"/>
+<rect class="wave" x="188" y="165" width="432" height="34"/>
+<text class="num" x="134" y="187" text-anchor="middle">10 K</text>
+<text class="num" x="404" y="187" text-anchor="middle">40 K</text>
+<text class="num" x="350" y="224" text-anchor="middle">share of the total difference of 50 K</text>
+</svg>
+<figcaption>A thermal circuit. The largest resistance takes the largest part of the temperature difference. Here it is the step from the fins to the air.</figcaption>
+</figure>
+
+Where should we improve? A paste that is twice as good saves 1.25 K. A fan with twice the h saves 20 K. **Work on the largest resistance first.**
+
+Now let the fan stop, so that h falls to 5. The last step becomes 8.0 K/W, and the sum about 8.5 K/W. The calculation gives 25 + 8.5 x 20 = 195 °C. The real chip would not reach this. It would first be switched off by its protection. The number means only: *without the fan, there is no safe steady state at 20 W.*
+
+## Official term or teaching label?
+
+- **Common:** conduction, convection, radiation, conductivity, emissivity, thermal resistance, heat sink, TIM, spreading resistance.
+- **Differs:** K/W and °C/W are the same unit. Thermal resistance is written R_th or with the Greek letter theta. Two related quantities are different. Thermal *resistivity* is 1/k and belongs to a material. *Resistance times area*, for example in K mm²/W, describes a layer or a contact; data sheets of pastes and pads often give it.
+- **Assumptions:** all dimensions and the values of h. Real h depends on the air speed and on the shape. The heat is assumed to flow only upwards; in reality a part goes into the board.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** After a heat sink was removed and mounted again, the chip runs at 87 °C instead of 75 °C, with the same workload, voltage, clock, fan and air. The power has risen from 20 to 21.6 W, because a hotter chip leaks more.
+
+**Reasoning.** The total resistance is now (87 - 25) / 21.6 = 2.87 K/W instead of 2.5. Which step can grow by 0.37 K/W?
+
+| Explanation | It predicts |
+|---|---|
+| Fan slower or air path blocked | Heat *sink* clearly hotter than 25 + 2.0 x 21.6 = 68 °C |
+| Bad contact, old paste, air bubble | Sink at about 68 °C, larger step from chip to sink |
+| Wrong temperature reading | Power and sink as before: 20 W and 65 °C |
+
+**Next measurement.** Temperature of the sink near its base. It is 68 °C, exactly what 21.6 W should give. So the step from the sink to the air is healthy. The step from the chip to the sink is 19 K, although it should be 0.5 x 21.6 = 11 K. The contact is the suspect. The higher power speaks against a wrong reading: the chip is really hotter.
+
+**Result.** The sink is taken off. The paste layer is thick and uneven, with large air bubbles. New paste and evenly tightened screws bring back 75 °C.
+
+## What software sees
+
+- **Fan control is a control of resistance.** The fan changes only the step from sink to air. If the contact is bad, more fan speed helps little.
+- **The room is part of the system.** All temperatures move with the air temperature. A log without it is hard to use.
+- **Two chips, one air stream.** The second chip gets the warm air of the first. Its "ambient" depends on the neighbour's workload.
+
+## Check yourself
+
+1. Why does paste help, although its conductivity is far below that of copper?
+2. A fan is added to a sealed box, inside the box. Does all of the heat problem disappear?
+3. Which way of heat transfer works in a vacuum without contact?
+
+<details><summary>Answer</summary>
+
+1. It replaces air in small gaps, and air is a much worse conductor.
+2. No. The step from the chip to the air in the box improves. The heat must still pass from the inside air through the wall to the room.
+3. Radiation.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** The power rises to 30 W, and nothing else changes. What are the temperatures of the heat sink and the junction?
+
+<details><summary>Solution</summary>
+
+```text
+sink      = 25 + 30 x 2.0  =  85 °C
+junction  = 85 + 30 x 0.5  =  100 °C
+```
+
+Resistances stay, and all differences grow in proportion to the power. (The 30 W must be the *total* power at the new temperature, including the higher leakage.)
+
+</details>
+
+**2. Calculate.** A pad of 1 mm thickness and k = 5 is used instead of the paste, on the same 10 mm x 10 mm area. Find its resistance and the new junction temperature at 20 W.
+
+<details><summary>Solution</summary>
+
+```text
+R = 0.001 / (5 x 0.0001)  =  2.0 K/W        (paste: 0.125)
+sum = 2.5 - 0.125 + 2.0   =  4.375 K/W
+junction = 25 + 20 x 4.375  =  112.5 °C
+```
+
+The pad has a better k than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.
+
+</details>
+
+**3. Decide.** A small device without a fan has a shiny metal case. A designer may either polish it more or paint it matt black. The paint is thin and conducts heat badly. Which one do you choose, and which assumption do you check?
+
+<details><summary>Solution</summary>
+
+Choose **matt black paint**. Without a fan, radiation can carry about as much heat as natural convection, and it grows with the emissivity. A thin layer adds very little resistance: 0.05 mm with k = 0.2 on 0.01 m² is 0.00005 / (0.2 x 0.01) = 0.025 K/W.
+
+Check that the case can radiate to something cooler. Next to a hot engine or in strong sunlight, a black surface may *receive* heat. In the infrared range, white paint can also have a high emissivity, so the visible colour alone does not decide.
+
+</details>

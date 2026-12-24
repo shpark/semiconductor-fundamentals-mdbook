@@ -1,0 +1,159 @@
+# Eye diagrams and bit error rate
+
+**Question:** a link sends billions of bits each second. How do we see, in one picture, whether it is healthy?
+
+## Many bits, one picture
+
+Cut the received signal into pieces of one or two bit times. Draw all pieces over each other. The 1s form the top, the 0s form the bottom, and the edges cross at both sides. The empty area in the middle is the **eye**.
+
+{{#include figures/eye-diagram.html}}
+
+- **Eye height:** the distance between the lowest 1 and the highest 0. It shows voltage margin. ISI, crosstalk and noise make it smaller.
+- **Eye width:** the time between the last late edge on the left and the first early edge on the right. It shows timing margin. Jitter makes it smaller.
+- **Mask:** a forbidden area. If a trace enters it, the test fails.
+
+The receiver samples at one point: a time and a Vref. The question is the distance from this point to the walls of the eye. It is the safe window of chapter 6, now in two dimensions.
+
+An eye on an oscilloscope shows the signal at the *probe*. The receiver's own decision point, inside the chip and after its equalizer, cannot be reached. Therefore many chips measure an **internal eye**: they move the sampling time and Vref step by step and count errors at each point.
+
+## The edge of an eye is not a line
+
+The longer you collect, the more rare traces appear, and the smaller the eye becomes. An eye from 1,000 bits is always more beautiful than one from a billion.
+
+So the size of an eye needs a companion: the **bit error rate (BER)**, or bit error ratio:
+
+```text
+BER = wrong bits / all bits
+```
+
+A "contour at BER 10^-9" is the line on which one bit in a billion is wrong. (10^-9 is one divided by 10^9.)
+
+## The bathtub
+
+Keep Vref fixed and move only the sampling time. Plot BER on a multiplying scale. Near both edges, BER is high. It falls steeply towards the middle. The picture looks like a bathtub.
+
+| Sampling time | BER |
+|---|---|
+| 14 ps | 10^-3 |
+| 18 ps | 10^-6 |
+| 21 ps | 10^-9 |
+| 79 ps | 10^-9 |
+| 82 ps | 10^-6 |
+| 86 ps | 10^-3 |
+
+*(Illustrative, for a bit time of 100 ps.)*
+
+At 10^-9 the opening is 79 - 21 = 58 ps. At 10^-3 it seems to be 72 ps.
+
+To see 10^-15 directly at 10 Gb/s takes more than a day for a single error. So people measure the steep walls down to about 10^-9 and *extend* them with a model. This is only right if the walls continue in the same way.
+
+## How long must a test run?
+
+If no error is seen in N bits, what do we know? Not that BER is zero. With about 95 % confidence we may say
+
+```text
+BER is below 3 / N
+```
+
+This is the **rule of three** (more in chapter 44). It assumes that errors are independent. To show 10^-12, we need 3 x 10^12 bits without an error. At 10 Gb/s:
+
+```text
+3 x 10^12 / 10^10 per second  =  300 s  =  5 minutes
+```
+
+## Worked example: from errors to a statement
+
+*Illustrative numbers.* A link has 16 lanes at 8 Gb/s each. The test runs for 10 minutes. Lane 9 has 3 errors, the others have none.
+
+```text
+bits in each lane  =  8 x 10^9 x 600        =  4.8 x 10^12
+lane 9:   3 / 4.8 x 10^12                   =  6 x 10^-13
+others, each:  below 3 / 4.8 x 10^12        =  6 x 10^-13   (95 % confidence)
+all 15 together: below 3 / 7.2 x 10^13      =  4 x 10^-14   average
+```
+
+Surprise: lane 9 is measured at about the same number that is only an *upper limit* for each other lane. So we have not proved that lane 9 is different from each single lane. But 0 errors in 15 lanes together, and 3 in one, is a strong hint. If all lanes were equal, three errors in the same lane by chance would be rare: the second and third must hit the same lane as the first, 1/16 x 1/16, which is 1 in 256.
+
+The useful next step is not a longer run. It is a run with *stress*: move the sampling time by a fixed amount in all lanes, and compare. If lane 9 is weaker, its errors grow much earlier.
+
+## Official term or teaching label?
+
+- **Common:** eye height, eye width, mask, BER, bathtub curve, unit interval (UI, one bit time), contour.
+- **BER** is used for both *rate* and *ratio*. Here it is a ratio without a time unit.
+- **Before or after correction:** many links correct errors. "Raw" BER is before the correction. Always say which one.
+- **Second meaning:** "bathtub curve" also describes failures over the life of a product (chapter 40).
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** Internal eye scans of 20 chips are all good, 55 to 60 ps wide. One product with these chips shows a burst of errors every few hours.
+
+**First thought.** The scans prove that the link is good, so the errors come from software.
+
+**What do the scans prove?** Each point was measured for 1 ms: 10^7 bits at 10 Gb/s. So they show the eye at about 10^-6 or 10^-7. They were made at one moment, with a quiet system.
+
+A burst every few hours is not a rate of independent errors. It is an *event*. A scan of a few seconds will almost never meet it.
+
+**Plan.** Do not improve the average. Catch the event:
+
+1. Log every error with a time stamp, and with temperature, voltage minimum and PLL status.
+2. Look for a rhythm. Result: the bursts come 2 s after a fan changes speed.
+3. Force it: switch the fan every 10 s. Bursts appear at once.
+4. Remove it: supply the fan separately. No burst in 48 hours.
+
+**Statement.** "The bursts follow the fan's switching, through its supply connection. The eye was good before and after the event." A BER over a long time would have hidden this: a few hundred errors in 10^15 bits look excellent.
+
+## What software sees
+
+- Counters of corrected errors. A slowly growing number is a warning, long before data is lost.
+- An error counter can *saturate* (stop at its maximum) or wrap around. Read it often enough.
+- For an eye scan: set time and Vref, wait, clear the counter, run a fixed number of bits, read, repeat. Restore the original point afterwards.
+- Before you trust "zero errors", inject an error, and see whether the counter sees it.
+
+## Check yourself
+
+1. Why does the eye become smaller with a longer measurement?
+2. 10^10 bits without an error: which BER can you claim with 95 % confidence?
+3. What is missing in the sentence "the eye width is 60 ps"?
+
+<details><summary>Answer</summary>
+
+1. Rare, large deviations appear when more bits are collected.
+2. Below 3 x 10^-10.
+3. The BER or number of bits, the pattern, the place of measurement, the conditions, and the bit time.
+
+</details>
+
+## Exercises
+
+**1. Read the bathtub table.** Find the best sampling time. How much timing margin is there on each side at 10^-9? What changes if the clock drifts by +20 ps?
+
+<details><summary>Solution</summary>
+
+The centre is (21 + 79) / 2 = **50 ps**, with a margin of **29 ps** on each side. After a drift to 70 ps, 9 ps remain on the right. The BER is still below 10^-9, and nobody notices. This is why margin should be measured, and not only errors.
+
+</details>
+
+**2. Calculate.** You must show BER below 10^-13 with 95 % confidence on a lane of 32 Gb/s. How long is the test without errors? What can you say if one error appears?
+
+<details><summary>Solution</summary>
+
+```text
+bits  =  3 / 10^-13          =  3 x 10^13
+time  =  3 x 10^13 / 3.2 x 10^10  =  938 s  =  about 16 minutes
+```
+
+If one error appears, this claim is not shown by this run. The limit for one error is about 4.7 / N, so the test must be about 1.6 times longer in total. This rule must be fixed *before* the test. Repeating a test until it passes once proves nothing.
+
+</details>
+
+**3. Diagnose.** Lane A has 100 errors, spread evenly over an hour. Lane B has 100 errors, all within 2 ms. Both have the same BER. What do you do differently?
+
+<details><summary>Solution</summary>
+
+**Lane A:** a constantly thin margin. Measure the eye, look at Vref, sampling time, ISI and noise.
+
+**Lane B:** one event. Look at what happened at that time: supply, clock lock, temperature change, another block, a switching device. Log events and try to repeat them. An eye scan would probably look normal.
+
+</details>

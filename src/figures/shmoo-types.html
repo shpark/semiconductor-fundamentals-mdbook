@@ -1,0 +1,23 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 240" role="img" aria-labelledby="shmoo-types-t shmoo-types-d" xmlns="http://www.w3.org/2000/svg">
+<title id="shmoo-types-t">Four typical shapes of a shmoo plot</title>
+<desc id="shmoo-types-d">Four grids with voltage from 0.60 to 0.90 volts upwards and frequency from 1.0 to 2.0 gigahertz to the right. Shaded cells pass. Shape 1: the pass area grows with voltage like stairs. Shape 2: the same, but the whole top row at 0.90 volts fails. Shape 3: the same, but the rows below 0.70 volts fail completely. Shape 4: the same, but some cells at 1.4 gigahertz inside the pass area fail.</desc>
+<g class="band good" style="opacity:.45">
+<path d="M 50 40 h 138 v 40 h -23 v 40 h -23 v 20 h -23 v 20 h -23 v 20 h -46 Z"/>
+<path d="M 236 60 h 138 v 20 h -23 v 40 h -23 v 20 h -23 v 20 h -23 v 20 h -46 Z"/>
+<path d="M 422 40 h 138 v 40 h -23 v 40 h -23 v 20 h -92 Z"/>
+<path fill-rule="evenodd" d="M 608 40 h 138 v 40 h -23 v 40 h -23 v 20 h -23 v 20 h -23 v 20 h -46 Z M 654 100 v 40 h 23 v -40 Z"/>
+</g>
+<g class="wave" style="stroke-width:1">
+<rect x="50" y="40" width="138" height="140"/><rect x="236" y="40" width="138" height="140"/><rect x="422" y="40" width="138" height="140"/><rect x="608" y="40" width="138" height="140"/>
+</g>
+<g class="guide" style="opacity:.3">
+<path fill="none" d="M 50 60 h 138 M 50 80 h 138 M 50 100 h 138 M 50 120 h 138 M 50 140 h 138 M 50 160 h 138 M 236 60 h 138 M 236 80 h 138 M 236 100 h 138 M 236 120 h 138 M 236 140 h 138 M 236 160 h 138 M 422 60 h 138 M 422 80 h 138 M 422 100 h 138 M 422 120 h 138 M 422 140 h 138 M 422 160 h 138 M 608 60 h 138 M 608 80 h 138 M 608 100 h 138 M 608 120 h 138 M 608 140 h 138 M 608 160 h 138"/>
+</g>
+<g><text class="num" x="44" y="55" text-anchor="end">0.90</text><text class="num" x="44" y="135" text-anchor="end">0.70</text><text class="num" x="44" y="175" text-anchor="end">0.60</text>
+<text class="num" x="61" y="198" text-anchor="middle">1.0</text><text class="num" x="176" y="198" text-anchor="middle">2.0</text></g>
+<g text-anchor="middle"><text class="sig" x="119" y="26">1: slope</text><text class="sig" x="305" y="26">2: top row fails</text><text class="sig" x="491" y="26">3: wall</text><text class="sig" x="677" y="26">4: hole</text>
+<text x="119" y="224">GHz</text><text x="398" y="224">shaded = pass; rows in volts, columns in GHz</text></g>
+</svg>
+<figcaption>Four invented shapes. Each cell is one test. The shape is often a better hint than any single failing point.</figcaption>
+</figure>

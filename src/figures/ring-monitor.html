@@ -1,0 +1,26 @@
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 720 210" style="max-width:720px" role="img" aria-labelledby="ring-monitor-t ring-monitor-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ring-monitor-t">Ring oscillator with a divider and a counter</title>
+<desc id="ring-monitor-d">A NAND gate and four inverters form a closed loop. The second input of the NAND is the enable signal. The output of the last inverter returns to the NAND and also goes to a divide by 16 block. The divided clock goes to a counter, which counts while a time window signal is active.</desc>
+<path class="wave" d="M 90 50 L 108 50 A 20 20 0 0 1 108 90 L 90 90 Z"/>
+<circle class="wave" cx="133" cy="70" r="5"/>
+<path class="wave" d="M 170 52 L 170 88 L 200 70 Z"/><circle class="wave" cx="205" cy="70" r="5"/>
+<path class="wave" d="M 240 52 L 240 88 L 270 70 Z"/><circle class="wave" cx="275" cy="70" r="5"/>
+<path class="wave" d="M 310 52 L 310 88 L 340 70 Z"/><circle class="wave" cx="345" cy="70" r="5"/>
+<path class="wave" d="M 380 52 L 380 88 L 410 70 Z"/><circle class="wave" cx="415" cy="70" r="5"/>
+<path class="wave" d="M 138 70 L 170 70 M 210 70 L 240 70 M 280 70 L 310 70 M 350 70 L 380 70 M 420 70 L 480 70"/>
+<path class="wave" d="M 445 70 L 445 130 L 65 130 L 65 80 L 90 80"/>
+<circle fill="currentColor" cx="445" cy="70" r="4"/>
+<path class="wave" d="M 30 60 L 90 60"/>
+<rect class="wave" x="480" y="46" width="80" height="48"/>
+<path class="wave" d="M 560 70 L 600 70"/>
+<rect class="wave" x="600" y="46" width="90" height="48"/>
+<path class="wave" d="M 645 150 L 645 94"/>
+<text class="sig" x="30" y="48">enable</text>
+<text x="520" y="75" text-anchor="middle">÷ 16</text>
+<text x="645" y="75" text-anchor="middle">counter</text>
+<text class="sig" x="645" y="170" text-anchor="middle">time window</text>
+<text class="note" x="255" y="156" text-anchor="middle">the edge runs around the loop</text>
+</svg>
+<figcaption>A ring oscillator as a speed monitor. The loop has five inverting gates, an odd number, so it can never come to rest while enable is 1.</figcaption>
+</figure>

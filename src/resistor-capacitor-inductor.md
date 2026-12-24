@@ -1,0 +1,179 @@
+# Resistors, capacitors and inductors
+
+**Question:** a wire is "just a wire". Why does it lose voltage, need time and even push back?
+
+## Three ways to disturb a signal
+
+Real wires do three things that ideal wires do not:
+
+- they lose voltage while current flows: **resistance**;
+- they need charge before their voltage can change: **capacitance**;
+- they resist a *change* of current: **inductance**.
+
+A water picture helps, if we do not take it too far. Voltage is pressure and current is flow. A resistor is a narrow pipe. A capacitor is a tank that must be filled. An inductor is a heavy water wheel that is hard to start and hard to stop.
+
+## Resistance
+
+**Ohm's law:** V = R x I. The unit of R is the ohm (Ω).
+
+A wire's resistance grows with length and falls with width and thickness. In a **series** connection, one after the other, resistances add. In a **parallel** connection, the total is smaller than the smallest one: for two resistors, R1 x R2 / (R1 + R2).
+
+**The divider.** Two resistors in series share the voltage in proportion to their resistance:
+
+```text
+Vout = Vin x R2 / (R1 + R2)
+```
+
+{{#include figures/divider.html}}
+
+You will meet dividers everywhere: a weak driver against a pull-up resistor, a probe against a circuit, a supply line against a chip.
+
+## Capacitance
+
+Two conductors with an insulator between them store charge: Q = C x V. The unit of C is the farad (F). On a chip we meet femtofarads (fF, 10^-15 F). On a board we meet picofarads (pF, 10^-12) to microfarads (µF, 10^-6).
+
+The important rule: **the voltage of a capacitor cannot jump.** To change it, current must flow for some time:
+
+```text
+change in voltage = current x time / C
+```
+
+A steady voltage needs no current. That is why a CMOS input takes almost no current while it is quiet.
+
+## Inductance
+
+Current makes a magnetic field. To change the current, the field must change, and this creates a voltage against the change:
+
+```text
+voltage = L x change in current / time
+```
+
+The unit of L is the henry (H). Wires in a package have roughly nanohenries (nH, 10^-9 H). The rule is the mirror of the capacitor: **the current of an inductor cannot jump.**
+
+Current always flows in a *loop*, out and back. The inductance depends on the area of this whole loop. So we make loops small: the return path, usually ground, stays close to the signal.
+
+## Slow signals and fast signals
+
+| | Steady | Fast change |
+|---|---|---|
+| Resistor | the same | the same |
+| Capacitor | blocks | lets current through easily |
+| Inductor | lets current through easily | blocks |
+
+The general word for "voltage divided by current", including this dependence on speed, is **impedance**. For a resistor it is the resistance.
+
+This explains why a voltmeter can show a perfect supply while the chip fails. The meter shows the steady value. The chip feels the fast changes.
+
+## Worked example: three effects of one wire
+
+*Illustrative numbers.* A supply wire has R = 2 milliohms (0.002 Ω) and L = 0.1 nH. The current of a chip rises from 5 A to 15 A in 20 ns.
+
+**Resistance**, after the step:
+
+```text
+0.002 Ω x 15 A = 0.030 V = 30 mV
+```
+
+**Inductance**, during the step:
+
+```text
+change in current / time = 10 A / 20 ns = 0.5 A for each ns
+0.1 nH x 0.5 A/ns        = 0.05 V = 50 mV
+```
+
+The fast part is larger than the steady part, and it exists only for 20 ns.
+
+**A capacitor helps.** Place C = 4 µF near the chip. Suppose that it must deliver the missing 10 A alone for 20 ns:
+
+```text
+change in voltage = 10 A x 20 ns / 4 µF = 200 nC / 4 µF = 0.05 V = 50 mV
+```
+
+(200 nC means 200 nanocoulombs of charge.) A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small R and L of its own, which limit the first moments.
+
+## Official term or teaching label?
+
+- **Common:** resistance, capacitance, inductance, impedance, series, parallel, divider, loop.
+- **Parasitic** means an unwanted R, C or L that comes with the real object. **ESR** and **ESL** are the parasitic series resistance and inductance of a capacitor.
+- **Teaching picture:** the water model. It does not explain fields.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** A reset line should be at 1.8 V, held up by a pull-up resistor of 100 kΩ. A chip reads it as 0 from time to time. When the engineer connects a probe to look, the chip is in reset all the time.
+
+**Calculate.** The probe has an input resistance of 1 MΩ. Divider:
+
+```text
+1.8 V x 1,000 / (100 + 1,000) = 1.64 V
+```
+
+This is still a good 1. So the probe's resistance alone does not explain it. Now suppose that the line has an additional leakage to ground through dirt on the board, 150 kΩ:
+
+```text
+without probe:  1.8 x 150 / (100 + 150)                       =  1.08 V
+150 kΩ and 1 MΩ in parallel:  150 x 1,000 / 1,150             =  130.4 kΩ
+with probe:     1.8 x 130.4 / (100 + 130.4)                   =  1.02 V
+```
+
+If the input decides near 1.05 V, the line is just above it without the probe, and just below with it.
+
+**Prediction to test.** With a meter of a much higher input resistance, the line should read about 1.08 V, not 1.8 V. Cleaning the board, or removing one part after another from the line, should bring it back.
+
+**Lesson.** The probe did not cause the problem. It made a hidden problem visible. A smaller pull-up, for example 10 kΩ, makes the line stronger: 1.8 x 150 / 160 = 1.69 V. But the leakage should still be found.
+
+## What software sees
+
+- **Pull-up and pull-down** settings of a pin choose a resistor that holds the line when nobody drives it. If both sides or two chips pull in different directions, the result is a divider and not a clean 0 or 1.
+- After changing a pull setting, the voltage needs time (next chapter). Read too early, and you see the old value.
+
+## Check yourself
+
+1. What cannot jump in a capacitor? And in an inductor?
+2. Two equal resistors of 100 Ω are in parallel. What is the total?
+3. Why does a voltmeter not show a drop of 50 mV that lasts 20 ns?
+
+<details><summary>Answer</summary>
+
+1. The voltage of a capacitor, and the current of an inductor.
+2. 50 Ω.
+3. It averages over a much longer time, typically many milliseconds.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** In the divider drawing, R1 = 30 Ω, R2 = 90 Ω and Vin = 1.2 V. Find Vout. Then a chip input is connected at Vout that takes no steady current. What changes?
+
+<details><summary>Solution</summary>
+
+Vout = 1.2 x 90 / 120 = **0.90 V**. In the steady state nothing changes, because the input takes no current. During an edge, the capacitance of the input must be filled, so the edge becomes slower.
+
+</details>
+
+**2. Calculate.** An output switches 8 lines at the same time. Each line changes its current by 10 mA in 0.5 ns. All return through one ground pin with 1 nH. How large is the voltage across this pin? What happens with four ground pins, if the current is shared equally and they do not influence each other?
+
+<details><summary>Solution</summary>
+
+```text
+change:    8 x 10 mA = 80 mA in 0.5 ns  =  0.16 A/ns
+voltage:   1 nH x 0.16 A/ns             =  0.16 V = 160 mV
+four pins: 0.25 nH x 0.16 A/ns          =  40 mV
+```
+
+The chip's own ground moves by 160 mV against the board. This is called **ground bounce**, or simultaneous switching noise.
+
+</details>
+
+**3. Diagnose.** A supply is set to 1.00 V. At the chip a meter shows 0.94 V at 6 A, and 0.97 V at 3 A. What is the resistance of the path? A colleague proposes a larger capacitor at the chip. Will it repair the meter reading?
+
+<details><summary>Solution</summary>
+
+```text
+0.06 V / 6 A = 10 mΩ        0.03 V / 3 A = 10 mΩ
+```
+
+Both agree: a resistance of 10 mΩ. A capacitor does not help against a steady loss, because it blocks steady current. Use a better connection, more metal, or regulate the voltage at the chip (chapter 29). The capacitor helps only for fast changes.
+
+</details>

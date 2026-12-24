@@ -1,0 +1,18 @@
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 720 300" style="max-width:720px" role="img" aria-labelledby="terminations-t terminations-d" xmlns="http://www.w3.org/2000/svg">
+<title id="terminations-t">Series and parallel termination</title>
+<desc id="terminations-d">Top: a driver, then a series resistor near the driver, then a long 50 ohm line, then a receiver. Bottom: a driver, the 50 ohm line, then a receiver with a resistor from its input to a termination voltage.</desc>
+<path class="wave" d="M 110 50 L 110 90 L 146 70 Z M 146 70 L 180 70 M 230 70 L 270 70 M 470 70 L 560 70 M 560 50 L 560 90 L 596 70 Z"/>
+<rect class="wave" x="180" y="60" width="50" height="20"/>
+<rect class="wave" x="270" y="60" width="200" height="20" rx="10"/>
+<path class="wave" d="M 110 180 L 110 220 L 146 200 Z M 146 200 L 270 200 M 470 200 L 560 200 M 560 180 L 560 220 L 596 200 Z M 515 200 L 515 216 M 515 256 L 515 272 M 500 272 L 530 272"/>
+<rect class="wave" x="270" y="190" width="200" height="20" rx="10"/>
+<rect class="wave" x="505" y="216" width="20" height="40"/>
+<circle fill="currentColor" cx="515" cy="200" r="4"/>
+<text class="sig" x="8" y="75">series</text><text class="sig" x="8" y="205">parallel</text>
+<g text-anchor="middle"><text x="205" y="50">about 40 Ω</text><text x="370" y="50">line, 50 Ω</text><text x="370" y="180">line, 50 Ω</text><text class="note" x="128" y="110">driver 10 Ω</text><text class="note" x="578" y="110">receiver</text><text class="note" x="578" y="240">receiver</text></g>
+<text x="495" y="242" text-anchor="end">50 Ω</text>
+<text x="540" y="277">termination voltage</text>
+</svg>
+<figcaption>Top: driver and resistor together match the line at its start. Bottom: a resistor at the far end absorbs the wave.</figcaption>
+</figure>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment: make a shmoo plot</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#666; --line:#bbb; --panel:#f4f4f4; --ok:#0a6b3a; --bad:#b00020; --a:#1f5fbf; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --line:#555; --panel:#222834; --ok:#6fd39a; --bad:#ff8a93; --a:#8ab6ff; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; max-width: 900px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; } h2 { font-size: 1.1rem; margin: 24px 0 8px; } p { margin: 8px 0; }
+a { color: var(--a); }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+label { display: block; font-size: .9rem; }
+input, select, button { width: 100%; min-height: 40px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 6px 8px; }
+input[type=range] { padding: 0; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { min-width: 40px; height: 32px; text-align: center; border: 1px solid var(--line); font-size: .9rem; }
+th { font-weight: 600; } td.p { color: var(--ok); background: var(--panel); font-weight: 700; } td.f { color: var(--bad); }
+.note { color: var(--soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<p><a href="../shmoo.html">Back to the book</a></p>
+<h1>Experiment: make a shmoo plot</h1>
+<p>Each cell is one test at one voltage and one frequency. P means pass, a dot means fail.</p>
+<div class="controls" id="controls">
+  <label>Part <select id="part"><option value="normal">A: normal part</option><option value="hold">B</option><option value="wall">C</option><option value="hole">D</option></select></label>
+  <label>Process <select id="k"><option value="1">TT: delay x 1.0</option><option value="1.1">SS: delay x 1.1</option><option value="0.9">FF: delay x 0.9</option></select></label>
+  <label>Temperature = <span id="tOut"></span> °C <input id="t" type="range" min="-40" max="125" step="5"></label>
+  <label>Start again <button id="reset" type="button">Reset values</button></label>
+</div>
+<p id="sum" aria-live="polite"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Shmoo plot, scrolls sideways"><table id="grid"></table></div>
+<h2>The model</h2>
+<p>The needed period is 475 ps x delay factor + 30 ps of setup time. The delay factor is the one of the corner experiment: V / (V - Vt)<sup>1.5</sup> x (absolute temperature / 298)<sup>1.5</sup>, divided by its value at 0.80 V and 25 °C, times the process factor. Vt = 0.30 V - 0.001 V for each degree above 25 °C.</p>
+<details><summary>What is different in parts B, C and D (open this after the tasks)</summary>
+<p>B: its shortest path is only 31 ps x delay factor, and the hold time is 28 ps. C: one memory needs at least 0.70 V, at any frequency. D: at 1.5 and 1.6 GHz an interference makes it fail at 0.80 V and below.</p>
+</details>
+<p class="note">All values are invented. Every cell is exact and repeatable here. Real cells near the boundary change from run to run.</p>
+<p class="note" id="selftest"></p>
+<script>
+"use strict";
+const BASE = { part: "normal", k: 1, t: 25 };
+function raw(v, t) { return v / Math.pow(v - (0.30 - 0.001 * (t - 25)), 1.5) * Math.pow((t + 273) / 298, 1.5); }
+function factor(q, v) { return q.k * raw(v, q.t) / raw(0.8, 25); }
+function need(q, v) { return 475 * factor(q, v) + 30; }
+/* v in volts, f in GHz */
+function pass(q, v, f) {
+  if (1000 / f < need(q, v) - 1e-9) return false;
+  if (q.part === "hold" && 31 * factor(q, v) < 28) return false;
+  if (q.part === "wall" && v < 0.699) return false;
+  if (q.part === "hole" && v < 0.801 && f > 1.45 && f < 1.65) return false;
+  return true;
+}
+const N = BASE, H = { part: "hold", k: 1, t: 25 }, W = { part: "wall", k: 1, t: 25 }, D = { part: "hole", k: 1, t: 25 };
+/* needed periods calculated by hand for TT, 25 degrees */
+const CASES = [
+  Math.abs(need(N, 0.8) - 505) < 0.1, Math.abs(need(N, 0.7) - 610.9) < 0.2, Math.abs(need(N, 0.6) - 796.5) < 0.2, Math.abs(need(N, 0.9) - 436.5) < 0.2,
+  pass(N, 0.8, 1.9), !pass(N, 0.8, 2.0), pass(N, 0.7, 1.6), !pass(N, 0.7, 1.7),
+  !pass(H, 0.9, 1.0), pass(H, 0.85, 1.0), !pass(W, 0.65, 1.0), pass(W, 0.7, 1.0), !pass(D, 0.75, 1.5), pass(D, 0.75, 1.7)
+];
+const $ = id => document.getElementById(id);
+function fill(q) { $("part").value = q.part; $("k").value = String(q.k); $("t").value = q.t; }
+function update() {
+  const q = { part: $("part").value, k: Number($("k").value), t: Number($("t").value) };
+  $("tOut").textContent = q.t;
+  let s = "<caption>Rows: supply voltage (V). Columns: frequency (GHz).</caption><thead><tr><th></th>", count = 0, all = 0;
+  for (let f = 10; f <= 23; f++) s += `<th scope="col">${(f / 10).toFixed(1)}</th>`;
+  s += "</tr></thead><tbody>";
+  for (let v = 90; v >= 55; v -= 5) {
+    s += `<tr><th scope="row">${(v / 100).toFixed(2)}</th>`;
+    for (let f = 10; f <= 23; f++) { const ok = pass(q, v / 100, f / 10); all++; if (ok) count++; s += ok ? '<td class="p">P</td>' : '<td class="f">.</td>'; }
+    s += "</tr>";
+  }
+  $("grid").innerHTML = s + "</tbody>";
+  $("sum").textContent = count + " of " + all + " points pass.";
+}
+$("controls").addEventListener("input", update);
+$("controls").addEventListener("change", update);
+$("reset").addEventListener("click", () => { fill(BASE); update(); });
+const good = CASES.filter(Boolean).length;
+$("selftest").textContent = "Self-test: " + good + " of " + CASES.length + " hand-calculated cases match" + (good === CASES.length ? "." : ". Do not trust this page.");
+fill(BASE); update();
+</script>
+</body>
+</html>

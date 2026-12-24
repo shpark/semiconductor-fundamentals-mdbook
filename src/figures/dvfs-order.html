@@ -1,0 +1,25 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 290" role="img" aria-labelledby="dvfs-order-t dvfs-order-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dvfs-order-t">Safe order of voltage and frequency changes</title>
+<desc id="dvfs-order-d">Going up: the voltage rises slowly from 0.70 to 0.80 volts between 10 and 30 microseconds, and only at 40 microseconds the clock changes from 1.0 to 1.6 gigahertz. Going down: the clock changes back at 70 microseconds, and only then, from 75 to 95 microseconds, the voltage falls.</desc>
+<rect class="band good" x="320" y="30" width="70" height="200"/>
+<rect class="band good" x="600" y="30" width="35" height="200"/>
+<path class="wave" d="M 110 100 L 180 100 L 320 50 L 635 50 L 740 87.5"/>
+<path class="wave" d="M 110 210 L 390 210 L 390 160 L 600 160 L 600 210 L 740 210"/>
+<path class="axis" fill="none" d="M 110 240 L 740 240"/>
+<text class="sig" x="8" y="80">voltage</text>
+<text class="sig" x="8" y="190">clock</text>
+<text class="num" x="140" y="92" text-anchor="middle">0.70 V</text>
+<text class="num" x="470" y="42" text-anchor="middle">0.80 V</text>
+<text class="num" x="180" y="202" text-anchor="middle">1.0 GHz</text>
+<text class="num" x="490" y="152" text-anchor="middle">1.6 GHz</text>
+<text class="num" x="110" y="260" text-anchor="middle">0</text>
+<text class="num" x="180" y="260" text-anchor="middle">10</text>
+<text class="num" x="320" y="260" text-anchor="middle">30</text>
+<text class="num" x="390" y="260" text-anchor="middle">40</text>
+<text class="num" x="600" y="260" text-anchor="middle">70</text>
+<text class="num" x="635" y="260" text-anchor="middle">75</text>
+<text x="420" y="284" text-anchor="middle">Time (µs)</text>
+</svg>
+<figcaption>Up: voltage first, wait, then clock. Down: clock first, then voltage. The shaded times are the safety waits.</figcaption>
+</figure>

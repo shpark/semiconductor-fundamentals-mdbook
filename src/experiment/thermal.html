@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment: power and temperature over time</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#5c5c5c; --panel:#f4f4f4; --ok:#0a6b3a; --bad:#b00020; --a:#1f5fbf; --b:#a34d00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --panel:#222834; --ok:#6fd39a; --bad:#ff8a93; --a:#8ab6ff; --b:#ffb070; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; max-width: 900px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+p { margin: 8px 0; }
+a { color: var(--a); }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; }
+label { display: block; font-size: .9rem; }
+.v { font-weight: 600; font-variant-numeric: tabular-nums; }
+input, select, button { width: 100%; min-height: 40px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 6px 8px; }
+input[type=range] { padding: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); padding: 12px; border-radius: 4px; font-size: .9rem; }
+.card strong { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .bad { color: var(--bad); font-weight: 600; }
+svg { display: block; width: 100%; height: auto; }
+.scroll { overflow-x: auto; } .scroll svg { min-width: 620px; }
+svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+table { border-collapse: collapse; font-size: .9rem; }
+td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
+.note { color: var(--soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<p><a href="../power-thermal/thermal-lab.html">Back to the book</a></p>
+<h1>Experiment: power and temperature over time</h1>
+<p>A chip starts at the temperature of the air. At time 0 the workload begins. Change a value, and both curves are calculated again. <strong>All parameters are invented for teaching.</strong></p>
+
+<div class="controls" id="controls">
+  <label>Workload = <span class="v" id="loadOut"></span><input id="load" type="range" min="0" max="100" step="5"></label>
+  <label>Supply voltage = <span class="v" id="VOut"></span><input id="V" type="range" min="0.6" max="1" step="0.01"></label>
+  <label>Clock frequency = <span class="v" id="fOut"></span><input id="f" type="range" min="0" max="3" step="0.1"></label>
+  <label>Air (ambient) temperature = <span class="v" id="TaOut"></span><input id="Ta" type="range" min="0" max="60" step="1"></label>
+  <label>Cooling: resistance junction to air = <span class="v" id="RthOut"></span><input id="Rth" type="range" min="1" max="6" step="0.05"></label>
+  <label>Heat capacity of the heat sink = <span class="v" id="CthOut"></span><input id="Cth" type="range" min="5" max="60" step="1"></label>
+  <label>Power cap = <span class="v" id="capOut"></span><input id="cap" type="range" min="0" max="40" step="1"></label>
+  <label>Workload pattern
+    <select id="pattern"><option value="steady">constant</option><option value="burst">60 s on, 60 s off</option></select></label>
+  <label>Leakage
+    <select id="leak"><option value="real">grows with temperature</option><option value="fixed">fixed at its 75 °C value</option></select></label>
+  <label>Thermal model
+    <select id="stages"><option value="1">one stage (one RC)</option><option value="2">two stages (die and heat sink)</option></select></label>
+  <label>Thermal throttling
+    <select id="throttle"><option value="off">off</option><option value="on">on: half clock from 95 °C until 85 °C</option></select></label>
+  <label>Time shown
+    <select id="dur"><option value="10">10 seconds</option><option value="60">60 seconds</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></label>
+  <label>Compare <button id="keep" type="button">Keep this curve as a dotted line</button></label>
+  <label>Start again <button id="reset" type="button">Reset values</button></label>
+</div>
+
+<div class="results" id="cards" aria-live="polite">
+  <div class="card">Junction at the end<strong id="endT"></strong></div>
+  <div class="card">Highest junction temperature<strong id="peakT"></strong></div>
+  <div class="card">Total power at the end<strong id="endP"></strong></div>
+  <div class="card">Steady state for a constant workload without throttling<strong id="ssT"></strong></div>
+</div>
+<p id="event" role="status"></p>
+
+<h2>Junction temperature</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Temperature plot, scrolls sideways"><svg id="plotT" viewBox="0 0 860 280" role="img" aria-label="Junction temperature against time"></svg></div>
+<h2>Total power</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Power plot, scrolls sideways"><svg id="plotP" viewBox="0 0 860 240" role="img" aria-label="Total power against time"></svg></div>
+<p class="note">Solid: present values. Dotted: the curve you kept. Dashed level lines: steady state (when there is one) and the shutdown at 125 °C.</p>
+
+<h2>Sanity checks</h2>
+<p><strong>Steady state.</strong> <span id="chkSS"></span></p>
+<p><strong>One time constant.</strong> <span id="chkTau"></span></p>
+
+<h2>The model</h2>
+<table>
+<tr><th scope="col">Quantity</th><th scope="col">Rule (all numbers invented)</th></tr>
+<tr><td>Dynamic power</td><td>workload x 12.5 nF x V² x f. At 0 % workload, all clocks are stopped.</td></tr>
+<tr><td>Leakage power</td><td>4 W x 2^((TJ - 75) / 25) x (V / 0.80)³</td></tr>
+<tr><td>One stage</td><td>C x (change of TJ per second) = P - (TJ - TA) / R</td></tr>
+<tr><td>Two stages</td><td>Die 0.1 J/K, then 0.5 K/W, then the heat sink. The rest of R is between the sink and the air.</td></tr>
+<tr><td>Power cap</td><td>Lowers the clock until the total fits. Leakage cannot be capped.</td></tr>
+<tr><td>Shutdown</td><td>At 125 °C the supply is switched off and stays off. This protection cannot be disabled.</td></tr>
+</table>
+<p class="note">Left out: hotspots, sensor errors, radiation, resistance that changes with temperature, regulator losses, and timing. The page lets you choose any voltage and clock. A real chip may calculate wrongly at 0.60 V and 3 GHz. Do not use this page to design a cooler.</p>
+<p class="note" id="selftest"></p>
+
+<script>
+"use strict";
+/* ---------- the model: pure functions, units W, V, GHz, nF, K/W, J/K, s, °C ---------- */
+const CEFF = 12.5, LEAK75 = 4, DOUBLING = 25, C_DIE = 0.1, R_DIE = 0.5;
+const T_HOT = 95, T_COOL = 85, T_TRIP = 125, BURST = 60;
+const BASE = { load: 100, V: 0.8, f: 2, Ta: 25, Rth: 2.5, Cth: 20, cap: 0, pattern: "steady", leak: "real", stages: 1, throttle: "off", dur: 300 };
+function dynamicPower(p) { return p.load / 100 * CEFF * p.V * p.V * p.f; }
+function leakagePower(p, T) { return LEAK75 * Math.pow(p.V / 0.8, 3) * (p.leak === "fixed" ? 1 : Math.pow(2, (T - 75) / DOUBLING)); }
+/* Total power at temperature T. on: workload active; slow: throttled to half clock. */
+function totalPower(p, T, on, slow) {
+  const leak = leakagePower(p, T);
+  let dyn = on ? dynamicPower(p) * (slow ? 0.5 : 1) : 0;
+  if (p.cap > 0) dyn = Math.min(dyn, Math.max(0, p.cap - leak));
+  return dyn + leak;
+}
+/* Lowest temperature at which produced and removed heat are equal; null if there is none below 400 °C.
+   Going round the loop from the cold side can only climb, so it cannot jump over this point. */
+function steadyState(p) {
+  let T = p.Ta;
+  for (let i = 0; i < 20000; i++) {
+    const next = p.Ta + p.Rth * totalPower(p, T, true, false);
+    if (next > 400) return null;
+    if (Math.abs(next - T) < 1e-9) return next;
+    T = next;
+  }
+  return T;
+}
+/* Small fixed time steps. Returns about 600 points, the peak, and events. */
+function simulate(p) {
+  const dt = p.stages === 2 ? 0.01 : 0.05, n = Math.round(p.dur / dt), every = Math.max(1, Math.round(n / 600));
+  let Tj = p.Ta, Ts = p.Ta, slow = false, off = false, peak = Tj;
+  const out = { t: [], T: [], P: [], peak: Tj, tripTime: null, throttleTime: null };
+  for (let i = 0; i <= n; i++) {
+    const time = i * dt;
+    if (!off && Tj >= T_TRIP) { off = true; out.tripTime = time; }
+    if (p.throttle === "on") {
+      if (!slow && Tj >= T_HOT) { slow = true; if (out.throttleTime === null) out.throttleTime = time; }
+      else if (slow && Tj <= T_COOL) slow = false;
+    }
+    const phase = i === n ? time - dt / 2 : time; /* the last point belongs to the phase that ends there */
+    const on = p.pattern === "steady" || Math.floor(phase / BURST + 1e-9) % 2 === 0;
+    const P = off ? 0 : totalPower(p, Tj, on, slow);
+    if (Tj > peak) peak = Tj;
+    if (i % every === 0 || i === n) { out.t.push(time); out.T.push(Tj); out.P.push(P); }
+    if (p.stages === 2) {
+      const flow = (Tj - Ts) / R_DIE;
+      Tj += dt * (P - flow) / C_DIE;
+      Ts += dt * (flow - (Ts - p.Ta) / (p.Rth - R_DIE)) / p.Cth;
+    } else {
+      Tj += dt * (P - (Tj - p.Ta) / p.Rth) / p.Cth;
+    }
+  }
+  out.peak = peak;
+  return out;
+}
+function valueAt(sim, time) {
+  let i = 1;
+  while (i < sim.t.length - 1 && sim.t[i] < time) i++;
+  const k = (time - sim.t[i - 1]) / (sim.t[i] - sim.t[i - 1]);
+  return sim.T[i - 1] + k * (sim.T[i] - sim.T[i - 1]);
+}
+/* ---------- self-test: [name, change, function, value calculated by hand, tolerance] ---------- */
+const last = a => a[a.length - 1];
+const CASES = [
+  ["dynamic power", {}, p => dynamicPower(p), 16, 1e-9],
+  ["dynamic power at 0.60 V, 1 GHz", { V: 0.6, f: 1 }, p => dynamicPower(p), 4.5, 1e-9],
+  ["leakage at 75 °C", {}, p => leakagePower(p, 75), 4, 1e-9],
+  ["leakage at 100 °C", {}, p => leakagePower(p, 100), 8, 1e-9],
+  ["steady state", {}, p => steadyState(p), 75, 1e-4],
+  ["steady state at 1 GHz", { f: 1 }, p => steadyState(p), 50, 1e-4],
+  ["steady state at 3 K/W", { Rth: 3 }, p => steadyState(p), 92.5, 0.1],
+  ["no steady state at 4 K/W", { Rth: 4 }, p => steadyState(p) === null ? 1 : 0, 1, 0],
+  ["curve ends at the steady state", { dur: 600 }, p => last(simulate(p).T), 75, 0.1],
+  ["one time constant, fixed leakage", { leak: "fixed" }, p => valueAt(simulate(p), 50), 56.61, 0.05],
+  ["two stages after 1 s, fixed leakage", { leak: "fixed", stages: 2, dur: 10 }, p => valueAt(simulate(p), 1), 35.9, 0.1],
+  ["power cap 15 W", { cap: 15, dur: 600 }, p => last(simulate(p).T), 62.5, 0.05],
+  ["shutdown at 4 K/W", { Rth: 4, dur: 600 }, p => simulate(p).peak, 125, 0.1],
+  ["throttling at 4 K/W", { Rth: 4, dur: 600, throttle: "on" }, p => simulate(p).peak, 95, 0.1]
+];
+function failedCases() {
+  return CASES.filter(([, change, run, want, tol]) => !(Math.abs(run(Object.assign({}, BASE, change)) - want) <= tol)).map(c => c[0]);
+}
+/* ---------- page ---------- */
+const $ = id => document.getElementById(id);
+const NUMBERS = ["load", "V", "f", "Ta", "Rth", "Cth", "cap", "stages", "dur"], CHOICES = ["pattern", "leak", "throttle"];
+let kept = null, current = null;
+function fill(p) { for (const k of NUMBERS.concat(CHOICES)) $(k).value = String(p[k]); }
+function read() {
+  const p = {};
+  for (const k of NUMBERS) p[k] = Number($(k).value);
+  for (const k of CHOICES) p[k] = $(k).value;
+  return p;
+}
+function text(x, y, s, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, extra) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${extra || ""}/>`; }
+function plot(id, key, height, lo, hi, step, unit, color, p, sim, levels) {
+  const L = 64, R = 840, top = 14, bottom = height - 46;
+  const X = t => L + t / p.dur * (R - L), Y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
+  const curve = (s, extra) => {
+    let d = "";
+    for (let i = 0; i < s.t.length && s.t[i] <= p.dur + 1e-9; i++) d += (d ? "L" : "M") + X(s.t[i]).toFixed(1) + " " + Y(Math.min(Math.max(s[key][i], lo), hi)).toFixed(1);
+    return `<path d="${d}" fill="none" ${extra}/>`;
+  };
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += step) g += line(L, Y(v), R, Y(v), 'opacity="0.2"') + text(L - 8, Y(v) + 4, v, "end");
+  for (let i = 0; i <= 5; i++) g += line(X(p.dur * i / 5), bottom, X(p.dur * i / 5), bottom + 5) + text(X(p.dur * i / 5), bottom + 20, p.dur * i / 5, "middle");
+  g += text((L + R) / 2, height - 8, "time (s)", "middle") + text(L + 6, top + 12, unit);
+  for (const [v, name] of levels) if (v !== null && v >= lo && v <= hi) g += line(L, Y(v), R, Y(v), 'stroke-dasharray="8 5" opacity="0.7"') + text(R, Y(v) - 5, name, "end");
+  if (kept) g += curve(kept, 'stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"');
+  g += curve(sim, `stroke="var(${color})" stroke-width="3"`);
+  $(id).innerHTML = g;
+}
+function tauCheck(p, sim, end) {
+  const tau = p.Rth * p.Cth, about = `tau = ${p.Rth} x ${p.Cth} = ${tau.toFixed(0)} s. `;
+  if (p.stages !== 1) return about + "This check is for one stage only. With two stages there are two time constants, and the die jumps first.";
+  if (p.leak !== "fixed" || p.pattern !== "steady" || p.throttle !== "off" || p.cap > 0) return about + "The 63.2 % rule needs constant power. To use the check, set leakage to \"fixed\", the pattern to \"constant\", throttling to \"off\" and the cap to \"none\".";
+  if (sim.tripTime !== null && sim.tripTime < tau) return about + "The shutdown came earlier, so the check is not possible.";
+  if (tau > p.dur) return about + "Choose a longer time to see it.";
+  const want = p.Ta + (end - p.Ta) * (1 - Math.exp(-1)), got = valueAt(sim, tau);
+  return about + `Expected: ${p.Ta} + 63.2 % of ${(end - p.Ta).toFixed(1)} K = ${want.toFixed(1)} °C. The curve shows ${got.toFixed(1)} °C: ${Math.abs(want - got) < 0.15 ? "they agree." : "THEY DO NOT AGREE. Do not trust this page."}`;
+}
+function steadyCheck(p, sim, end) {
+  const T = last(sim.T), P = last(sim.P), out = (T - p.Ta) / p.Rth;
+  if (sim.tripTime !== null) return "The chip was switched off, so there is no steady state with power.";
+  if (p.pattern !== "steady") return "The workload goes on and off, so the temperature never settles. The calculated value belongs to a workload that stays on.";
+  const s = `At the end, the chip produces ${P.toFixed(2)} W, and (TJ - TA) / R = ${out.toFixed(2)} W ` + (p.stages === 2 ? "would leave in steady state. " : "leave it. ");
+  if (p.throttle === "on" && sim.throttleTime !== null) return s + "Throttling keeps changing the power, so the two need not be equal.";
+  if (end === null) return s + "There is no temperature at which the two stay equal. Without a guard, this ends in runaway.";
+  if (Math.abs(P - out) < 0.05) return s + "They are equal: steady state." + (end !== null && Math.abs(T - end) < 0.3 ? " It agrees with the value calculated separately." : "");
+  return s + "They are not equal yet: the temperature is still changing. Choose a longer time.";
+}
+function update() {
+  const p = read(), sim = simulate(p), end = steadyState(p);
+  current = sim;
+  $("loadOut").textContent = p.load + " %"; $("VOut").textContent = p.V.toFixed(2) + " V"; $("fOut").textContent = p.f.toFixed(1) + " GHz";
+  $("TaOut").textContent = p.Ta + " °C"; $("RthOut").textContent = p.Rth.toFixed(2) + " K/W"; $("CthOut").textContent = p.Cth + " J/K";
+  $("capOut").textContent = p.cap > 0 ? p.cap + " W" : "none";
+  $("endT").textContent = last(sim.T).toFixed(1) + " °C";
+  $("peakT").textContent = sim.peak.toFixed(1) + " °C";
+  $("endP").textContent = last(sim.P).toFixed(1) + " W";
+  $("ssT").textContent = end === null ? "none: runaway" : end.toFixed(1) + " °C";
+  $("ssT").className = end === null || end >= T_TRIP ? "bad" : "";
+  let note = "";
+  if (sim.tripTime !== null) note = `Shutdown at ${sim.tripTime.toFixed(1)} s: the junction reached 125 °C.`;
+  else if (sim.throttleTime !== null) note = `Throttling began at ${sim.throttleTime.toFixed(1)} s.`;
+  else if (end === null || end >= T_TRIP) note = p.pattern !== "steady" ? "With a constant workload there would be no safe steady state. With pauses, look at the curve."
+    : p.throttle === "on" ? "Without throttling there would be no safe steady state. Throttling has not started in the time shown."
+    : "No safe steady state. The shutdown will come later than the time shown.";
+  if (p.cap > 0 && leakagePower(p, last(sim.T)) > p.cap && sim.tripTime === null) note += " Leakage alone is above the cap.";
+  $("event").textContent = note;
+  $("event").className = note ? "bad" : "";
+  $("chkSS").textContent = steadyCheck(p, sim, end);
+  $("chkTau").textContent = end === null ? "Not possible: there is no steady state." : tauCheck(p, sim, end);
+  plot("plotT", "T", 280, 0, 140, 20, "°C", "--b", p, sim, [[end, end === null ? "" : "steady state " + end.toFixed(1) + " °C"], [T_TRIP, "shutdown 125 °C"]]);
+  const most = Math.max(...sim.P, ...(kept ? kept.P : [0]), 10), step = most > 40 ? 20 : most > 20 ? 10 : 5;
+  plot("plotP", "P", 240, 0, Math.ceil(most / step + 0.1) * step, step, "W", "--a", p, sim, []);
+}
+$("controls").addEventListener("input", update);
+$("keep").addEventListener("click", () => { kept = current; update(); });
+$("reset").addEventListener("click", () => { kept = null; fill(BASE); update(); });
+const failed = failedCases();
+$("selftest").textContent = `Self-test: ${CASES.length - failed.length} of ${CASES.length} hand-calculated cases match.` + (failed.length ? " Do not trust this page. Failed: " + failed.join("; ") + "." : "");
+fill(BASE); update();
+</script>
+</body>
+</html>

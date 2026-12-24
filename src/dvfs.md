@@ -1,0 +1,152 @@
+# DVFS: changing voltage and frequency
+
+**Question:** a phone shows a clock most of the day. Why should its processor always run as if it were playing a game?
+
+## The idea
+
+At a lower voltage, gates are slower, so the clock must be slower too. But the energy for each operation falls with the *square* of the voltage (chapter 14). So when there is little work, it pays to go down with both.
+
+**DVFS** means *dynamic voltage and frequency scaling*. The chip has a list of allowed pairs, often called **operating points**:
+
+| Point | Voltage | Frequency |
+|---|---|---|
+| Low | 0.60 V | 0.6 GHz |
+| Middle | 0.70 V | 1.0 GHz |
+| High | 0.80 V | 1.6 GHz |
+
+*(Illustrative values.)* Each pair must be safe for the slowest allowed chip at the worst allowed temperature. Some products use a different voltage for each chip, based on its monitors or on stored test results. This is **adaptive voltage scaling (AVS)**. The general idea is the same.
+
+## The order is a safety rule
+
+**Up: voltage first, then frequency. Down: frequency first, then voltage.**
+
+{{#include figures/dvfs-order.html}}
+
+The rule keeps one condition true at every moment: *the voltage is high enough for the present clock*. In the wrong order, there is a time with a fast clock and slow gates. That is a setup violation in many paths at once.
+
+"Voltage first" also means *wait until it has arrived*. The regulator receives a command, for example over a slow serial bus. Then the voltage rises with a limited **slew rate**, and then it settles.
+
+```text
+waiting time = bus time + change / slew rate + settling time
+```
+
+## Worked example 1: how long to wait
+
+*Illustrative numbers.* From 0.70 V to 0.80 V. The regulator changes 5 mV per µs. The command takes 8 µs on the bus. Settling takes 10 µs.
+
+```text
+100 mV / 5 mV per µs  =  20 µs
+8 + 20 + 10           =  38 µs
+```
+
+A fixed wait of 40 µs is just enough here. If another board uses a regulator with 2.5 mV per µs, the ramp takes 40 µs, and the total is 58 µs. The same firmware then switches the clock while the voltage is still rising. It may work on fast chips and fail on slow ones. A "voltage ready" signal or a reading of the voltage is better than a fixed time.
+
+## Worked example 2: is slow always cheaper?
+
+A job needs 1.6 billion clock cycles. a x C = 1 nF. Leakage power is 0.10 W at 0.80 V and 0.06 W at 0.70 V.
+
+```text
+High:    dynamic  1 nF x 0.80² x 1.6 GHz  =  1.024 W      time 1.0 s
+         energy   (1.024 + 0.10) x 1.0    =  1.124 J
+
+Middle:  dynamic  1 nF x 0.70² x 1.0 GHz  =  0.490 W      time 1.6 s
+         energy   (0.490 + 0.06) x 1.6    =  0.880 J
+```
+
+Middle saves 22 % of the energy and takes 60 % longer.
+
+Now add another part of the system, a display or memory of 0.5 W, that must stay on until the job is done:
+
+```text
+High:    1.124 + 0.5 x 1.0  =  1.624 J
+Middle:  0.880 + 0.5 x 1.6  =  1.680 J
+```
+
+Now High wins. "Finish quickly and sleep" is called **race to idle**. The right choice depends on the *whole* system.
+
+## Things that must follow
+
+A new operating point can also change:
+
+- waiting cycles of memories, which may need more time at a low voltage;
+- delay codes that mean a part of a clock period (chapter 28);
+- the memory supply, which may be separate and must stay within a certain distance of the logic supply;
+- timers that count this clock.
+
+## Official term or teaching label?
+
+- **Common:** DVFS, operating point, slew rate, AVS, race to idle.
+- **Names vary:** "P-state", "OPP", "performance level" are used in different software worlds.
+- **Illustrative:** all tables, and one constant value for a x C.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** A device hangs once in about 5,000 changes from Middle to High. It never hangs when it stays in High for a week.
+
+**What does this say?** The point High itself is good. The *transition* is suspicious.
+
+**Explanations.** (1) The clock rises before the voltage has arrived. (2) The clock switch makes a short pulse. (3) The voltage overshoots. (4) A program error happens between two processors.
+
+**Measurement.** An oscilloscope shows the voltage at the chip and a test pin that firmware sets just before the clock change. Trigger on the hang. In normal cases the voltage is at 0.80 V. In the failing case it is at 0.785 V and still rising.
+
+**Why only sometimes?** The bus to the regulator is shared with a battery monitor. If this one is active, the command waits up to 15 µs. Firmware starts its timer when it *writes the command into a queue*, not when the command has been sent.
+
+**Test.** Make the bus always busy. The hang rate rises from 1 in 5,000 to 1 in 40. Start the timer after the bus reports "done": no hang in 200,000 changes.
+
+**Lesson.** A rare error became frequent when the suspected cause was made *stronger*. That is a good way to test an idea about a rare failure.
+
+## What software sees
+
+- Every step can fail: bus error, no "ready", no PLL lock. Define what happens then. Usually: stay at the slow clock.
+- Two parts of the software must not change the point at the same time.
+- Test *transitions*, not only points: up, down, quickly repeated, under load, hot and cold.
+
+## Check yourself
+
+1. Why is the frequency lowered first on the way down?
+2. A firmware function "set voltage" returns immediately. What must you check?
+3. At which power condition does race to idle win?
+
+<details><summary>Answer</summary>
+
+1. So that the high voltage is still there while the clock is fast.
+2. Whether the voltage has really arrived, or only the command was accepted.
+3. When a large constant power runs until the job is finished and can then be switched off.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** How long is the wait after the voltage has reached 0.80 V on the way up? What could go wrong if the clock changed at 20 µs?
+
+<details><summary>Solution</summary>
+
+From 30 to 40 µs: **10 µs**. At 20 µs the voltage is halfway, 0.75 V. The clock of 1.6 GHz needs 0.80 V in the table. Slow paths would miss setup.
+
+</details>
+
+**2. Calculate.** Compare dynamic power at Low and High in the table, with the same a x C. Compare also the dynamic *energy for one cycle*.
+
+<details><summary>Solution</summary>
+
+```text
+power:   0.60² x 0.6  =  0.216        0.80² x 1.6  =  1.024
+ratio:   1.024 / 0.216  =  4.7
+energy per cycle:  0.64 / 0.36  =  1.8
+```
+
+High uses 4.7 times the power, but it also does 2.7 times the work each second. For each cycle it needs 1.8 times the energy.
+
+</details>
+
+**3. Decide.** A new version of the firmware reduces the fixed wait from 40 to 25 µs "because all 20 test devices pass". The regulator is that of example 1. What do you answer?
+
+<details><summary>Solution</summary>
+
+The calculation says 38 µs for the full change. After 25 µs, 8 µs have gone to the bus and 17 µs to the ramp: the voltage is at 0.70 + 17 x 0.005 = 0.785 V. The clock then runs with 15 mV too little for the rest of the ramp, and then without settling.
+
+The 20 devices pass because they have margin: they are perhaps not the slowest chips, nor at the worst temperature. The margin that is used up belongs to the rare chips. If a shorter time is needed, use the "ready" signal or a faster slew rate, and test with slow parts.
+
+</details>

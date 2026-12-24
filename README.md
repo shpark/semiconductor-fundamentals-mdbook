@@ -1,14 +1,16 @@
-# Digital Logic and Timing Fundamentals
+# Semiconductor Fundamentals for Silicon Validation Engineers
 
-A short book about why digital circuits need time, and what happens when they do not get enough of it. It starts with a single logic gate. It ends with setup and hold slack, clock skew, metastability and a small timing report.
+*From Transistors and Timing to Signal Integrity and Silicon Characterization*
 
-It is for general readers. You need basic arithmetic, but no programming or electronics experience. The book has nine chapters with exercises and worked solutions, an interactive experiment, an exit check and a glossary. Allow about 5 hours.
+A book for people who test real chips, or work with those who do. It starts with a single logic gate and explains timing, transistors, process variation, analog basics, clocks, power, heat and fast signals. It ends in the laboratory, with one failing part and a written report.
 
-Live: https://digital-logic-and-timing.pages.dev
+You need basic arithmetic, but no programming or electronics experience. The book has 57 chapters with exercises and worked solutions, five interactive experiments, an exit check and a glossary.
 
-**Status:** written and checked by AI models. Not yet reviewed by a human.
+Live: https://digital-logic-and-timing.pages.dev (at the time of the expansion, this site still showed the earlier nine-chapter edition, *Digital Logic and Timing Fundamentals*)
 
-**All numbers are illustrative.** They are chosen for easy arithmetic and do not describe a real process, cell library or product.
+**Status:** written by AI models. Not yet reviewed by a human. The expansion (chapters 10 to 57) was written without a build, a browser or web access.
+
+**All numbers are illustrative.** They are chosen for easy arithmetic and do not describe a real process, cell library or product. All validation cases are invented.
 
 ## Build
 
@@ -31,7 +33,9 @@ python3 diagrams/build.py
 - **Waveforms** (`waves_a.py`, `waves_b.py`) are drawn from real edge times by `svgkit.py`, with the Python standard library only.
 - **Circuits** (`circuits.py`) use [Schemdraw](https://schemdraw.readthedocs.io/). Without it, `build.py` skips them and keeps the existing files.
 
-The figures are inline SVG and follow the light or dark theme (`theme/diagrams.css`).
+The figures in `src/figures/` are written by hand, one SVG in each file. Edit them directly. A file must not contain blank lines, because Markdown would end the HTML block there.
+
+All figures are inline SVG and follow the light or dark theme (`theme/diagrams.css`).
 
 ## Check
 
@@ -42,7 +46,7 @@ python3 -I tools/check.py .
 node tools/check-experiment.mjs
 ```
 
-`check.py` looks at the chapter list, links, page fragments, `<details>` tags, code fences, local paths and remote files. `check-experiment.mjs` compares the model in the interactive page with its 12 hand-calculated cases. GitHub Actions builds the book, runs both checks, and confirms that the figures match their scripts on every push. It does not deploy.
+`check.py` looks at the chapter list, links, page fragments, `<details>` tags, code fences, local paths and remote files. `check-experiment.mjs` compares the model in `timing.html` with its 12 hand-calculated cases. The other four experiments show their own self-test at the bottom of the page; they are not yet part of the script. GitHub Actions builds the book, runs both checks, and confirms that the figures in `src/diagrams/` match their scripts on every push. It does not deploy.
 
 ## Deploy
 
@@ -56,18 +60,23 @@ mdbook build && wrangler pages deploy --branch main
 
 | Path | Content |
 |---|---|
-| `src/SUMMARY.md` | Chapter list |
+| `src/SUMMARY.md` | Chapter list. It decides the chapter numbers |
 | `src/README.md` | Introduction: the first page of the book |
-| `src/ch01-gates.md` to `src/ch09-sta-pvt.md` | The nine chapters |
-| `src/experiment.md` | Tasks for the experiment |
-| `src/experiment/timing.html` | The interactive page: one HTML file that also works offline |
+| `src/ch01-gates.md` to `src/ch09-sta-pvt.md` | Chapters 1 to 9, on logic and timing |
+| Other `src/*.md` files with topic names | Chapters 10 to 45 |
+| `src/power-thermal/` | Chapters 46 to 57, on power and heat |
+| `src/experiment.md` | Tasks for the timing experiment |
+| `src/experiment/` | The interactive pages: one HTML file each, also working offline |
 | `src/exit-check.md`, `src/glossary.md`, `src/references.md` | Final questions, terms and sources |
-| `src/diagrams/` | Generated figures |
+| `src/diagrams/`, `src/figures/` | Generated figures, and hand-written figures |
 | `diagrams/`, `theme/diagrams.css` | Scripts and styles for the figures |
 | `tools/` | The two check scripts |
 | `.github/workflows/build.yml` | The build and checks on GitHub |
 | `book.toml`, `wrangler.jsonc` | Settings for the build and for hosting |
+| `CONTRIBUTING.md` | Rules for the text, and the shape of a chapter |
 | `book/` | Build output, not in git |
+
+**Chapter numbers:** the text says "chapter 17" in many places. New chapters should go to the end of the numbered list. If one is inserted in the middle, all later references must change.
 
 ## Licence
 

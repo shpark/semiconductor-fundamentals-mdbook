@@ -1,0 +1,191 @@
+# When a wire becomes a line
+
+**Question:** when you switch on a signal, how does the driver know what is connected at the far end of the wire?
+
+## It does not know
+
+A signal travels fast, but not infinitely fast. On a typical circuit board it needs roughly 6 to 7 ps for each millimetre. A trace of 150 mm takes about 1 ns.
+
+So for the first nanosecond, the driver cannot feel the load at all. It feels only the wire. The far end has not even heard of the change.
+
+In a short wire, this does not matter. The echo returns so quickly that the whole wire seems to move together. The simple RC picture of chapter 22 is enough. In a long wire, we must think of a travelling **wave**.
+
+**When is a wire "long"?** A common rule of thumb: when the time forth and back is longer than about the rise time of the signal. Stricter rules use a third or a sixth of it. Note that the *edge* counts, not the clock frequency. A slow clock with fast edges can have reflections.
+
+## Characteristic impedance
+
+A wire above a ground plane has inductance and capacitance along its whole length. While the wave moves, it charges the next piece of wire, and then the next. The ratio of its voltage to its current is constant. This is the **characteristic impedance, Z0**:
+
+```text
+Z0 = square root of (L / C)          L and C for the same length
+```
+
+Typical values on boards are 40 to 60 Ω for a single wire. It is not a resistance that makes heat. A meter does not show it. And it does not depend on the length. It depends on the *cross-section*: a wider trace, or one nearer to its ground plane, has a lower Z0.
+
+## Echoes
+
+At the end, the wave meets a resistance R. If R = Z0, everything continues as if the wire went on. The energy is absorbed. If not, a part is **reflected**:
+
+```text
+reflection = (R - Z0) / (R + Z0)
+```
+
+| End | R | Reflection |
+|---|---|---|
+| Matched | Z0 | 0 |
+| Open | Very large | +1: full echo, same sign |
+| Short circuit | 0 | -1: full echo, opposite sign |
+
+At the end, the voltage is the arriving wave *plus* the reflected one. At an open end, the voltage therefore **doubles**.
+
+The echo travels back to the driver. If the driver's resistance is not equal to Z0, it is reflected again.
+
+## Worked example: follow the echo
+
+*Illustrative numbers.* Driver 25 Ω, Z0 = 50 Ω, open end, step of 1.00 V.
+
+**Start.** The driver and the wire form a divider:
+
+```text
+first wave = 1.00 x 50 / (25 + 50) = 0.667 V
+reflection at the load:    +1
+reflection at the driver:  (25 - 50) / (25 + 50) = -0.333
+```
+
+**At the load:**
+
+| Time | Arriving wave | Added at the load (twice the wave) | Voltage |
+|---|---|---|---|
+| 1 Td | +0.667 | +1.333 | 1.333 V |
+| 3 Td | -0.222 | -0.444 | 0.889 V |
+| 5 Td | +0.074 | +0.148 | 1.037 V |
+| 7 Td | -0.025 | -0.049 | 0.988 V |
+
+{{#include figures/reflection-steps.html}}
+
+This looks like the ringing of chapter 22. It is in fact a similar story, now with the length of the wire included.
+
+Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end to 1.0 V. The echo returns to the driver and is absorbed. One clean step at the load! This is **series termination**. Notice that *near the driver* the voltage stays at 0.5 V for 2 Td. A second receiver in the middle of the wire would see this half step.
+
+## Official term or teaching label?
+
+- **Common:** transmission line, characteristic impedance, reflection coefficient, matched, series and parallel termination, TDR (time-domain reflectometry).
+- **Rules of thumb:** 6 to 7 ps per mm, and every limit for a "long" wire.
+- **Simplified:** no loss, ideal edges, pure resistors at the ends.
+
+## Silicon validation case
+
+*This case is invented.*
+
+**Symptom.** One data line of eight has errors on new boards. Old boards are good. Under the microscope, all solder joints look normal.
+
+**Measurement.** A **TDR** instrument sends a step into the line and shows the voltage against time. Echoes show where the impedance changes. On line 5 of the new board, a small positive step appears 0.60 ns after the start. The other lines are flat until 1.3 ns, where the chip is.
+
+**Where?** The time covers the way forth *and* back. With 6.5 ps per mm:
+
+```text
+0.60 ns / 2     =  300 ps one way
+300 / 6.5       =  about 46 mm from the start
+```
+
+**How large?** The step is +10 % of the arriving wave:
+
+```text
+0.10 = (R - 50) / (R + 50)
+R - 50 = 0.10 R + 5
+0.90 R = 55          R = 61 Ω
+```
+
+At 46 mm the impedance rises from 50 to at least about 61 Ω. (If the disturbed piece is very short, the TDR shows a smaller bump than the real change.) A higher impedance fits a narrower trace or a missing ground plane below it. The layout shows it: at this place, the new board has a slot in the ground plane, and only line 5 crosses it.
+
+**What is not yet proved.** The impedance step exists, and it is at the slot. That it *causes the errors* needs one more test, for example a small bridge of copper over the slot. Then repeat the error test.
+
+## Experiment: echoes on a wire
+
+**[Open the experiment](experiment/line.html)**
+
+It runs without an internet connection. Predict first. Press "Reset values" before each task.
+
+**Task 1.** Load open. Find the driver resistance with no overshoot and the fastest full step.
+
+<details><summary>Solution</summary>
+
+**50 Ω**. The first wave is 0.5 V and doubles to 1.0 V. With more than 50 Ω there is no overshoot either, but the load needs several steps to reach 1 V.
+
+</details>
+
+**Task 2.** Keep the driver at 25 Ω and set the load to 50 Ω. What is good, and what does it cost?
+
+<details><summary>Solution</summary>
+
+The load gets one clean step, because its reflection is 0. But the final voltage is only 50 / 75 = **0.667 V**, and a steady current of 1.00 V / 75 Ω = 13.3 mA flows. This is *parallel termination*.
+
+</details>
+
+**Task 3.** Driver 100 Ω, load open. Predict the first two voltages at the load.
+
+<details><summary>Solution</summary>
+
+First wave: 50 / 150 = 0.333 V, doubled: **0.667 V**. Reflection at the driver: 50 / 150 = +0.333. The next wave is 0.111 V, doubled 0.222 V. Together **0.889 V**. A staircase without overshoot.
+
+</details>
+
+## What software sees
+
+- **Drive strength** in ohms is meant for matching. "40 Ω" next to a 40 Ω line gives a clean step.
+- An impedance calibration compares the driver with an exact external resistor. If this resistor is missing, all codes go to an end of their range.
+- Errors that depend on the *data rate* in an irregular way can come from echoes: at some rates the echo arrives exactly at the sampling time.
+
+## Check yourself
+
+1. Why can the driver not feel the load immediately?
+2. A wave of 0.4 V arrives at an open end. Which voltage appears there?
+3. Does a wire with double length have a double Z0?
+
+<details><summary>Answer</summary>
+
+1. The wave needs time to the far end, and the echo needs time to return.
+2. 0.8 V.
+3. No. Z0 depends on the cross-section.
+
+</details>
+
+## Exercises
+
+**1. Read the figure.** Td is 200 ps. How high is the overshoot? From which time on does the voltage stay within 5 % of 1 V?
+
+<details><summary>Solution</summary>
+
+The overshoot is **0.333 V, or 33 %**. The step at 3 Td is 11 % too low. From **5 Td = 1,000 ps** the values are 1.037 and 0.988 V, both within 5 %.
+
+</details>
+
+**2. Calculate.** Z0 = 50 Ω, and the load is 75 Ω. The driver has 50 Ω and a step of 1.2 V. Find the voltage at the load after 1 Td. Compare it with the final voltage from the divider.
+
+<details><summary>Solution</summary>
+
+```text
+first wave   =  1.2 x 50 / 100        =  0.60 V
+reflection   =  (75 - 50) / 125       =  0.20
+at the load  =  0.60 x 1.20           =  0.72 V
+divider      =  1.2 x 75 / (75 + 50)  =  0.72 V
+```
+
+They are equal at once, because the driver is matched and absorbs the echo.
+
+</details>
+
+**3. Decide.** A 25 mm trace has 6.5 ps per mm. The signal has a rise time of 1.5 ns. Must the engineer treat it as a transmission line? What if a new driver has a rise time of 0.2 ns?
+
+<details><summary>Solution</summary>
+
+```text
+one way:         25 x 6.5  =  163 ps
+forth and back:               325 ps
+```
+
+1.5 ns is more than four times 325 ps. By the simple rule, the wire is short. Check the effect once, if you use the stricter "one sixth" rule.
+
+With 0.2 ns the return time is longer than the edge: it is a line, and it needs matching. The clock frequency has not changed at all. A "better", faster driver can create a signal problem.
+
+</details>
