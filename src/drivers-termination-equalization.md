@@ -58,7 +58,7 @@ Without DFE: the lowest 1 is 0.60 and the highest 0 is 0.40. The opening is 0.20
 
 With DFE: if the last bit was 1, subtract 0.40 V. Now every 0 gives 0.00 and every 1 gives 0.60. The opening is 0.60 V. The best level is 0.30 V, and the margin is **0.30 V**: three times more.
 
-In reality the voltage has not always settled, so more than one old bit leaves something, and the gain is smaller.
+This is the ideal case. In reality the voltage has not always settled, and older bits leave something too. Then the worst margin with a correction of 0.40 V is only 0.14 V. A correction of 0.24 V, the leftover of a single 1 (0.40 x 0.60), is better here: it gives 0.22 V, about twice the margin without DFE.
 
 **An error.** The last bit was 0, but was decided as 1. The receiver subtracts 0.40 V by mistake. A new 1 gives 0.60 - 0.40 = 0.20 V, below 0.30: a second error follows.
 

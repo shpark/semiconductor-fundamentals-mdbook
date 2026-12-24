@@ -10,7 +10,7 @@ One input gets the signal. The other gets a steady voltage, the **reference volt
 
 ## Real judges are not perfect
 
-**Offset.** Two transistors at the inputs should be equal, but they differ a little (chapter 10). So the comparator decides not at exactly Vref but, for example, at Vref + 6 mV. The offset is a constant for this comparator, and different in the next one.
+**Offset.** Two transistors at the inputs should be equal, but they differ a little (chapter 10). So the comparator decides not at exactly Vref but, for example, at Vref + 6 mV. At fixed conditions, the offset is constant for this comparator, and different in the next one. It can move a little with temperature, supply voltage and age.
 
 **Noise.** The decision level trembles. If the input is close to the level, the same voltage gives sometimes 0 and sometimes 1.
 

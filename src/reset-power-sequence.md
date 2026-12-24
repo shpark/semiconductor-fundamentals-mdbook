@@ -32,7 +32,7 @@ A chip has several kinds of reset. Names vary, but the levels are typical:
 
 | Kind | What it clears |
 |---|---|
-| Power-on reset | Everything |
+| Power-on reset | All logic that has a reset. Memory contents are usually undefined until something writes them |
 | Warm reset | Logic, but perhaps not debug information or memory contents |
 | Block reset | One unit |
 
@@ -49,9 +49,9 @@ After a failure, *which* reset you use decides whether the evidence survives.
 - A **sequence** controls the order.
 
 Off: stop the clock, save, isolate, assert reset, switch off.
-On: switch on, wait, reset, release isolation at the right time, restore, start the clock.
+On: switch on (isolation and reset stay active), wait, end reset, restore, release isolation, start the clock.
 
-The exact order of the middle steps depends on the design. The switches are turned on in groups. Otherwise the sudden charging current causes a droop in the neighbours (chapter 29).
+Isolation normally ends only when the outputs of the block are correct, so after the restore. The exact order of the other middle steps depends on the design. The switches are turned on in groups. Otherwise the sudden charging current causes a droop in the neighbours (chapter 29).
 
 ## Worked example: is the reset long enough?
 

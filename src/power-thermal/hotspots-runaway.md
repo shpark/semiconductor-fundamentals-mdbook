@@ -117,6 +117,8 @@ At 75 °C, the leakage of 4 W grows by about 0.11 W per kelvin (for doubling eve
 
 The rule needs a crossing first. In the example, the steady state is at 92.5 °C for 3.0 K/W, and it disappears a little above 3.2 K/W. The way from "warm" to "no solution" is short: **near the limit, a small loss of cooling has a large effect.**
 
+The two lines cross a second time, further to the right. For 2.5 K/W this is near 154 °C, outside the figure and far above any safe temperature. That point is **unstable**: a chip hotter than this runs away, although the crossing at 75 °C still exists. With worse cooling the two points move together. For 3.2 K/W they are only about 5 degrees apart.
+
 ## Runaway is a property of the whole system
 
 It depends on the chip *and* the cooler *and* the air *and* the workload. "This chip has thermal runaway" is therefore incomplete. A die with high leakage, from the fast end of production, is in danger earlier than a typical one with the same cooler. This is one reason why leakage is limited in production tests.
@@ -124,7 +126,7 @@ It depends on the chip *and* the cooler *and* the air *and* the workload. "This 
 ## Official term or teaching label?
 
 - **Common in industry:** hotspot, power density, leakage, thermal runaway, positive feedback.
-- **Differs:** "runaway" is sometimes used for any chip that becomes too hot. This book uses it only when no stable steady state exists.
+- **Differs:** "runaway" is sometimes used for any chip that becomes too hot. This book uses it only when the temperature does not settle at a stable steady state.
 - **Assumptions:** doubling every 25 °C, constant dynamic power, and one temperature for all leakage. Real factors must be measured on the process.
 
 ## Silicon validation case

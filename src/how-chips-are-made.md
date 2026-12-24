@@ -93,7 +93,7 @@ This difference guides every diagnosis:
 |---|---|---|
 | What | Something is broken: an open wire, a short, a particle | Everything is present but a little different |
 | Who | One place in one die | All transistors a little |
-| Typical sign | Fails at any speed, or behaves strangely | Passes when slower or at higher voltage |
+| Typical sign | Fails at any speed, or behaves strangely | Slow part: passes when slower or at higher voltage. Fast part with a hold problem: a slower clock does not help, but lower voltage often does |
 | Repair | Reject the die, or use spare parts | Margin, calibration, sorting |
 
 The border is not sharp. A thin, almost open via has a high resistance. It works slowly and fails only at speed. Such a **resistive defect** looks like a slow corner, but in *one* path only.

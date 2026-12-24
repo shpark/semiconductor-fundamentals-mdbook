@@ -39,7 +39,7 @@ $$
 - **$\tau$** (tau) and **$T_{\text{w}}$** describe the flip-flop: how fast it decides, and how wide its critical window is.
 - **$f_{\text{data}}$** is how often the input changes per second. $f_{\text{clock}}$ is the clock frequency.
 
-Invented values: $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps, $f_{\text{clock}}$ = 1 GHz, $f_{\text{data}}$ = 100 million changes per second. The two settling times are chosen freely, as if slow wires and cells used up the rest of the period.
+Example values, the same as in Ginosar's tutorial (see the [references](references.md)): $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps, $f_{\text{clock}}$ = 1 GHz, $f_{\text{data}}$ = 100 million changes per second. The two settling times are our own choice, as if slow wires and cells used up the rest of the period. The tutorial uses the whole period of 1,000 ps, so its MTBF is far larger.
 
 $$
 \begin{aligned}
@@ -69,6 +69,8 @@ $$
 
 Twice the settling time did not give twice the safety. It gave about 500 million times more, because time is in the exponent. For the same reason, a third flip-flop is a cheap improvement for very fast clocks. An average is not a guarantee, though: a failure can still happen on the first day.
 
+**This is for one synchronizer on one chip.** A chip with 1,000 of them fails every 3.7 years on average. If 1,000 such chips are in use, one of them fails every one or two days. So each synchronizer needs a much larger MTBF.
+
 ## One bit is easy. Several bits are not
 
 A synchronizer may deliver a change one cycle earlier or later. For one bit this is harmless. For a number made of several bits, some bits may arrive in one cycle and the others in the next. For one cycle you then read a number that never existed.
@@ -80,6 +82,8 @@ A synchronizer may deliver a change one cycle earlier or later. For one bit this
 | A value of several bits, sometimes | **Handshake:** hold the value still, synchronize one "valid" bit, wait for an acknowledgement |
 | A counter that moves by one | **Gray code**, in which only one bit changes for each step |
 | A stream of data | **Asynchronous FIFO**: a small buffer that is written with one clock and read with the other. Its position counters cross in Gray code |
+
+Two conditions apply to the two-flip-flop synchronizer. Inside a chip, the signal must come directly from a flip-flop of the sending domain, not from gates. A synchronizer can pass on a glitch as a real event. And each level must last longer than one period of the receiving clock. Two periods is a safe rule.
 
 ## Reset has the same problem
 

@@ -127,7 +127,7 @@ fast:  0.8 x (25 + 10)   =  28 ps
        28 - (28 + 10)      =  28 - 38      =  -10 ps
 ```
 
-With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. Testing one friendly chip at room temperature would have shown neither limit.
+With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. The normal values hide the setup violation completely, and they show a hold violation of only 3 ps instead of 10.
 
 </details>
 

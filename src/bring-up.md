@@ -26,9 +26,11 @@ The expected values must exist *before* the measurement. Otherwise every number 
 
 ## The first power-on
 
+Before you touch a board or a chip, follow the static (ESD) rules of your laboratory, for example a tested wrist strap and a grounded mat. A discharge that you cannot feel can damage a chip.
+
 1. Measure the resistance from each supply to ground with the power off. Compare with the expected value, and with a second board.
 2. Set a low current limit. Switch on one supply after the other, in the required order.
-3. Look at the current. Zero is suspicious, and much too high is dangerous. Touch nothing with a finger. Use a thermal camera or a sensor.
+3. Look at the current. Zero is suspicious, and much too high is dangerous. Touch nothing with a finger. Use a thermal camera or a sensor. If the current reaches the limit, switch off and find the reason. Do not raise the limit only to make the voltage come up. If the current is below the limit but not as expected, find the reason before the next step.
 4. Measure the voltages *at the chip*.
 5. Check the reference clock, then reset.
 6. Connect the debug port. Read the ID. Read it many times.
@@ -81,7 +83,7 @@ Three simple measurements found a board error, before anybody opened the firmwar
 
 **Make the tool prove itself.** Connect the data output of the tool directly to its data input. It reads its own data back correctly. The tool works.
 
-**Look with an oscilloscope.** The chip sends the highest bit first and changes its output just after the rising clock edge. The tool samples at the same rising edge, but its own clock path is late. It already sees the *next* bit. This gives a shift by one place.
+**Look with an oscilloscope.** The chip sends the highest bit first and changes its output just after the rising clock edge. (This invented port is not JTAG. JTAG sends the lowest bit first and changes its output after the falling edge, which avoids this problem.) The tool samples at the same rising edge, but its own clock path is late. It already sees the *next* bit. This gives a shift by one place.
 
 **Read slower?** At half the clock frequency, the result is the same. This is a hold problem between two devices: the period is not in the equation (chapter 5). When the tool samples at the falling edge, it reads 0x1A2B3C4D, 1,000 times out of 1,000.
 

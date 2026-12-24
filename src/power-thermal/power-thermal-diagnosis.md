@@ -96,7 +96,7 @@ Diagnosis needs a healthy reference. This plan gives one:
 2. **Leakage against temperature.** Clock stopped, voltage constant, four junction temperatures. Result: the doubling step of *this* chip.
 3. **Power against frequency.** Junction temperature held constant. Result: slope and constant part.
 4. **Power against voltage.** Clock and temperature constant.
-5. **Thermal resistance.** Three power levels, each until steady state. $T_{\text{J}} - T_{\text{A}}$ against $P$ should be a straight line.
+5. **Thermal resistance.** Three power levels, each until steady state. With a fan at constant speed, $T_{\text{J}} - T_{\text{A}}$ against $P$ should be close to a straight line. Without a fan it bends: a hotter surface gives off heat better, so the resistance falls as the power rises.
 6. **Thermal time.** One power step, fast recording at the beginning. Result: the time constants.
 7. **Guards.** Throttling, cap and trip.
 8. **Repeat the first point at the end.** If it has moved, something changed during the day.

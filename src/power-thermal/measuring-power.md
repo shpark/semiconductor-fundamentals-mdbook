@@ -27,7 +27,9 @@ The two sense wires must be connected directly at the resistor, separate from th
 
 {{#include ../diagrams/kelvin-shunt.html}}
 
-**Magnetic probe.** A clamp around the wire senses the magnetic field of the current. Nothing is cut. But the probe has an *offset*: it shows a current even when none flows. This offset drifts. Set it to zero before each measurement.
+**Careful:** both ends of this shunt are at the supply voltage. Never connect the ground clip of a normal oscilloscope probe to one of them. The clip is connected to earth and can short the supply. Use a battery-powered multimeter, a differential probe or a current-sense amplifier. Never disconnect the earth of the oscilloscope.
+
+**Magnetic probe.** A clamp around the wire senses the magnetic field of the current. Nothing is cut. Check that the probe can measure direct current (DC). Some clamps measure only alternating current and do not see the steady supply current of a chip. The probe also has an *offset*: it shows a current even when none flows. This offset drifts. Set it to zero before each measurement.
 
 **Oscilloscope with a current or voltage probe.** It shows the shape over time: steps, bursts, droop. It is usually not the best tool for an exact average.
 

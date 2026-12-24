@@ -88,7 +88,7 @@ Separate chips on a board have the same needs. A temperature sensor may be conne
 
 *Edge at 2,000.* The window is 1,970 to 2,028. The changes at 1,480 and 2,060 are both outside. It captures **V2**. The change at 2,060 is 60 ps after the edge, more than the 28 ps needed for hold.
 
-If V2 is still wanted, it arrives one cycle late, and nothing reported the problem at 1,500.
+If the edge at 1,500 captured V1, then V2 appears one cycle late. In both cases, nothing reports the problem.
 
 </details>
 

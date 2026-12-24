@@ -100,7 +100,7 @@ A safe sequence:
 2. Program the dividers and the range while the PLL is off.
 3. Switch the PLL on and wait for the time in the manual.
 4. Poll the lock bit, with a time limit and an error path.
-5. Measure the frequency with a counter against the reference, if possible.
+5. Measure the frequency with a counter, if possible. A count against the PLL's own reference checks only the dividers. To find a wrong reference, compare with a second, independent clock.
 6. Switch the clock over, and only then raise the load.
 
 To change the frequency, many PLLs need the way back: switch to the safe clock first. Also remember the voltage order (chapter 9).

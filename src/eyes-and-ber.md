@@ -166,7 +166,7 @@ $$
 \end{aligned}
 $$
 
-If one error appears, this claim is not shown by this run. The limit for one error is about $4.7 / N$, so the test must be about 1.6 times longer in total. This rule must be fixed *before* the test. Repeating a test until it passes once proves nothing.
+If one error appears, this claim is not shown by this run. The limit for one error is about $4.7 / N$, so the test must be about 1.6 times longer in total. This rule must be fixed *before* the test. Even then, a longer run only after an error gives about 92 % confidence and not 95 %. For the full 95 %, plan the longer test from the start and allow at most one error. Repeating a test until it passes once proves nothing.
 
 </details>
 

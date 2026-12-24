@@ -126,7 +126,7 @@ $$
 
 **Measurement 2.** Cool both chips from 80 °C to 30 °C. They use 0.33 W and 0.16 W. The difference shrinks from 0.70 to 0.17 W. The *ratio* stays about 2: 1.3 / 0.6 = 2.2, and 0.33 / 0.16 = 2.1.
 
-A current that rises with heat, by about the same factor in both chips, looks like leakage. A resistor-like fault on the board would hardly change with the chip temperature.
+A current that rises with heat, by about the same factor in both chips, looks like leakage. Here the power falls about 4 times over 50 degrees, so it doubles about every 25 degrees. The rule "doubles for every 10 degrees" in chapter 11 is an old rule for the leakage of a PN junction. The leakage of a whole chip has several causes and can grow more slowly. Measure it for your chip. A resistor-like fault on the board would hardly change with the chip temperature.
 
 **Measurement 3.** The speed monitor of this die reads 8 % fast.
 

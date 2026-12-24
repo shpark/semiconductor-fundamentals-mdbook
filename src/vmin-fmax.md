@@ -14,7 +14,7 @@ Both describe the same boundary, from two directions.
 The curve has two parts:
 
 - **The slope on the right.** The logic is too slow for the clock. A slower clock allows a lower voltage. This is setup.
-- **The floor on the left.** A slower clock does not help any more. Something fails that does not depend on the clock period: a memory cell cannot hold or be written, a latch loses its value, a level converter stops working, or a hold violation exists.
+- **The floor on the left.** A slower clock does not help any more. Something fails that does not depend on the clock period: a memory cell cannot hold or be written, a latch loses its value, a level converter stops working, or, less often, a hold violation exists. (Hold is usually worse at high voltage, see chapter 38. At low voltage it can appear when the capture clock path slows down more than the short data path.)
 
 Finding the floor early is valuable. In the figure, at 1.0 GHz the logic alone could work much lower, but the floor decides.
 

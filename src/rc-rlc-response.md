@@ -79,12 +79,16 @@ where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.3
 reset ends after 1.2 ms
 ```
 
+This counts from a supply that rises at once. If the supply rises slowly, the capacitor follows it, and reset can end before the supply is valid. A supervisor chip, which measures the supply, is safer.
+
 Tolerances: the resistor may differ by 5 % and the capacitor by 20 %, each in both directions:
 
 ```text
 0.95 x 0.80 = 0.76     0.76 x 1.2 ms = 0.91 ms      (both low: earliest)
 1.05 x 1.20 = 1.26     1.26 x 1.2 ms = 1.51 ms      (both high: latest)
 ```
+
+Here we assume that the input switches at exactly 1.26 V. A data sheet usually gives two limits instead: surely 0 below one voltage, surely 1 above another. A real chip may switch anywhere between them. For the earliest end of reset, use the lower limit. With 30 % it is 0.357 x 0.76 ms = 0.27 ms.
 
 If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not safe at the early end. Also note that the edge is very slow: the voltage needs a long time to cross the input's decision level, and noise can cross it several times (chapter 24).
 
@@ -106,11 +110,11 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 **Test 1.** Use a very short ground connection at the probe. The overshoot is now 2.4 V, and the lowest value is 1.3 V. Some of the ringing came from the probe, but most of it is real.
 
-**Test 2.** Look at the *falling* edge as well. It is faster. It undershoots to -0.9 V and then rises to 0.75 V, close to the decision level. A little noise is enough for a second pulse here! The problem is at the falling edge, which nobody had looked at.
+**Test 2.** Look at the *falling* edge as well. It is faster. It goes past 0 V to -0.9 V and then rises to 0.75 V, close to the decision level. A little noise is enough for a second pulse here! The problem is at the falling edge, which nobody had looked at.
 
 **Test 3.** Put 33 Ω in series at the driver. The ringing nearly disappears. 100,000 pulses are counted correctly.
 
-**Statement.** "Ringing after the falling edge came within 0.15 V of the decision level. Damping it with 33 Ω removed the extra counts in 100,000 pulses." Next, test at the other end of voltage and temperature.
+**Statement.** "Ringing after the falling edge came within 0.15 V of the decision level. Damping it with 33 Ω removed the extra counts in 100,000 pulses." Next, test at the other end of voltage and temperature. Also compare the highest and lowest voltage with the absolute maximum ratings of the pin. Ringing can stress or damage an input even when the count is right.
 
 ## What software sees
 

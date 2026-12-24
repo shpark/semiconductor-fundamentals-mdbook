@@ -62,6 +62,7 @@ The last column links to the chapter that explains the term.
 | Flip-flop | Storage circuit that looks at its input at a clock edge | [3](ch03-latches-flops.md) |
 | Fmax | Highest frequency at which a part passes a test | [37](vmin-fmax.md) |
 | Forbidden window | *Teaching label:* the interval from setup to hold around an edge | [4](ch04-setup-hold.md) |
+| Fuse | Memory element on the chip that is written once, usually in the factory | [17](process-corners.md) |
 | Glitch | Short false pulse, caused by routes with different delays | [2](ch02-delay.md) |
 | Global, local variation | Variation that moves a whole die, and variation between neighbours | [16](variation-sources.md) |
 | Gray code | Number code in which one bit changes for each step | [8](ch08-metastability-cdc.md) |
@@ -83,6 +84,7 @@ The last column links to the chapter that explains the term.
 | Latch-up | Unwanted conducting state between supply and ground | [11](pn-junction.md) |
 | Launch | Sending a new value from a flip-flop at a clock edge | [5](ch05-two-checks.md) |
 | Leakage | Current that flows although a transistor is off | [14](leakage-switching-power.md) |
+| Level converter | Circuit that passes a signal between two supply voltages | [37](vmin-fmax.md) |
 | Load line | Intended fall of the supply voltage with rising current | [29](power-delivery-ir-drop.md) |
 | Long route, short route | *Teaching labels:* the slowest and the fastest path between two flip-flops | [5](ch05-two-checks.md) |
 | Lot | Group of wafers made together | [16](variation-sources.md) |
@@ -110,6 +112,7 @@ The last column links to the chapter that explains the term.
 | Register | Group of flip-flops with one clock; for software, storage with an address | [3](ch03-latches-flops.md) |
 | Ring oscillator | Loop of inverting gates; its frequency shows how fast the gates are | [19](process-monitors.md) |
 | Ringing | Voltage that swings around its final value | [22](rc-rlc-response.md) |
+| Ripple | Small, regular movement of a supply voltage | [23](noise.md) |
 | Rise time | Time of an edge, often from 10 % to 90 % | [22](rc-rlc-response.md) |
 | RMS | Root mean square; for noise with a mean of zero, equal to sigma | [23](noise.md) |
 | Rule of three | Zero failures in $n$ tests: the rate is below about $3 / n$ with 95 % confidence | [44](validation-statistics.md) |
@@ -123,6 +126,7 @@ The last column links to the chapter that explains the term.
 | Slack | Time left over after a requirement is met | [5](ch05-two-checks.md) |
 | STA | Static timing analysis: checking paths by adding delays, without input values | [9](ch09-sta-pvt.md) |
 | Synchronizer | Flip-flops in a row that give an unrelated signal time to settle | [8](ch08-metastability-cdc.md) |
+| TDR | Time-domain reflectometry: sends a step into a line and shows the echoes | [32](transmission-lines.md) |
 | Temperature inversion | At low voltage, cold circuits are slower than hot ones | [36](pvt-temperature-inversion.md) |
 | Termination | Resistance at an end of a line that prevents echoes | [32](transmission-lines.md), [34](drivers-termination-equalization.md) |
 | Thermal resistance | Degrees of temperature difference for each watt | [14](leakage-switching-power.md), [49](power-thermal/heat-transfer.md) |
@@ -131,6 +135,7 @@ The last column links to the chapter that explains the term.
 | Throttling | Reducing the work or the clock to limit heat or power | [53](power-thermal/throttling-capping-protection.md) |
 | Time constant | $R\,C$; after this time, 63 % of a step is done | [22](rc-rlc-response.md) |
 | Transparent | State of a latch in which Q follows D | [3](ch03-latches-flops.md) |
+| Via | Vertical connection between two metal levels | [15](how-chips-are-made.md) |
 | Violation | Negative slack; the captured value is not guaranteed | [5](ch05-two-checks.md) |
 | Vmin | Lowest voltage at which a part passes a test | [37](vmin-fmax.md) |
 | Vref | Reference voltage of a decision between 0 and 1 | [24](comparators-vref.md) |

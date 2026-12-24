@@ -41,7 +41,7 @@ $$
 \text{shown}^2 = \text{real}^2 + \text{instrument}^2
 $$
 
-(The factor 0.35 belongs to a simple filter; for some instruments 0.40 to 0.45 is better.)
+(The factor 0.35 belongs to a simple filter. Many modern fast oscilloscopes need 0.40 to 0.50. Use the rise time from the data sheet, for the oscilloscope and probe together.)
 
 **2. Sample rate.** Too few points per second, and short pulses are lost or look wrong.
 
@@ -50,6 +50,8 @@ $$
 {{#include figures/probe-ground.html}}
 
 A long ground wire has a large loop and thus inductance. Together with the probe's capacitance it rings (chapter 22). Test: change the length of the ground wire. If the ringing changes, part of it is yours.
+
+**Careful:** on most bench oscilloscopes, the ground clips of all channels are connected together and to the protective earth of the building. Connect the clip only to the ground of the board, never to a supply or a signal. Otherwise you can make a short circuit through the probe. This is only for boards with an isolated low-voltage supply. The ground of a circuit that is connected directly to the mains can be dangerous: do not connect the probe there. To measure between two other points, use a differential probe, or a battery-powered multimeter for a steady voltage. Never disconnect the earth of the oscilloscope.
 
 **4. Loading.** An ordinary passive probe has about 10 pF. On a weak or fast signal this changes the result. Active probes have far less.
 
@@ -78,7 +80,7 @@ The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result 
 
 ## Worked example: how fast is the edge?
 
-*Illustrative numbers.* An oscilloscope with a probe has 1.5 GHz together. It shows a rise time of 290 ps.
+*Illustrative numbers.* An oscilloscope with a probe has 1.5 GHz together. It shows a rise time of 290 ps. We assume that the factor 0.35 is right for this instrument.
 
 $$
 \begin{aligned}
@@ -89,7 +91,7 @@ $$
 \end{aligned}
 $$
 
-The edge is about 173 ps, not 290 ps. But look at the sensitivity: if the instrument has 250 ps instead, we get 147 ps. When the instrument is slower than the signal, the correction becomes a guess. Rule of thumb: the instrument should be three to five times faster than the edge. For 173 ps we want below 58 ps, so a bandwidth of at least 6 GHz.
+The edge is about 173 ps, not 290 ps. But look at the sensitivity: if the instrument has 250 ps instead, we get 147 ps. With the factor 0.45 it would have 300 ps, more than the 290 ps on the screen. Then this method gives no answer. When the instrument is slower than the signal, the correction becomes a guess. Rule of thumb: the instrument should be three to five times faster than the edge. For 173 ps we want below 58 ps, so a bandwidth of at least 6 GHz, or about 8 GHz with the factor 0.45.
 
 ## Official term or teaching label?
 

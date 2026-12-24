@@ -53,7 +53,8 @@ You often have only a finished chip, a clock setting and a voltage setting. Chan
 | Observation | Suggests |
 |---|---|
 | Fails at high frequency, passes at a lower one | Setup |
-| Same frequency passes with slightly more voltage | Setup |
+| Same frequency passes with slightly more voltage | Setup, if a slower clock helps too. If it does not: a circuit with a minimum voltage, such as a memory, or hold at very low voltage (chapter 37) |
+| Fails only at higher voltage, at every frequency | Hold is a candidate (chapter 38) |
 | Fails at every frequency | Hold, or something that is not timing at all: a design error, a broken wire, a wrong setting |
 | Fails rarely and at random, between two blocks with unrelated clocks | Clock domain crossing (chapter 8) |
 | Only some chips fail | Small margin, or damage |
@@ -130,7 +131,7 @@ Board Z has errors only when data arrives from a sensor with its own clock.
 
 *X: setup is likely.* It needs more time or faster gates. Next: find the exact limit at two voltages, and repeat warm and cold. Also check the supply voltage during the test, because a weak supply can look the same.
 
-*Y: not setup.* Hold is possible, but so are a logic error, a broken connection or a wrong setting. Next: run the same test on a second board. If all boards fail in the same way, suspect the design or the setting first. If only this one fails, suspect damage or a chip with thin hold margin.
+*Y: setup is unlikely.* It would need a path slower than 5 ns. Hold is possible, but so are a logic error, a broken connection or a wrong setting. Next: run the same test on a second board. If all boards fail in the same way, suspect the design or the setting first. If only this one fails, suspect damage or a chip with thin hold margin.
 
 *Z: suspect the crossing between the two clocks.* A slower clock makes the errors rarer, but there is no frequency at which they stop, and they follow the data from the unrelated clock. Next: look at how the signal enters the clock domain. This is the subject of chapter 8. Another frequency changes the rate, but it does not repair the crossing.
 

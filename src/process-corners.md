@@ -43,6 +43,8 @@ More names that you may meet:
 | SNFP, FNSP | slow NMOS and fast PMOS; fast NMOS and slow PMOS | clear, because each type is written |
 | SSG, FFG | "global" slow and fast corners in some processes | which variation is inside, and which is added separately |
 
+Usually SS contains global and local variation, and SSG contains only the global part. So SSG lies nearer to the centre, and the timing tool adds the local part separately (chapter 20). Do not compare an SS result directly with an SSG result. The process document decides.
+
 Look at "NS". If N means *nominal*, the name says: nominal NMOS, slow PMOS. If a colleague reads N as *NMOS* and S as *slow*, they hear "slow NMOS". These are two different chips. Therefore, write the first use in a report in full:
 
 > Corner SN (slow NMOS, nominal PMOS; order NMOS, PMOS, as defined in the process document, version ...).
@@ -61,7 +63,7 @@ This gives three sentences that sound alike and mean different things:
 
 "The die is SS" hides which one is meant. Ask.
 
-How far out is a corner? Often it is described as about three sigma from the centre. **Sigma** is a measure of spread, explained in chapter 16. But the exact choice belongs to each process, so do not calculate yield from the name alone.
+How far out is a corner? Often it is described as about three sigma from the centre. **Sigma** is a measure of spread, explained in chapter 16. Ask also: three sigma of the global part, or of the total? But the exact choice belongs to each process, so do not calculate yield from the name alone.
 
 Voltage and temperature are not in the name. SS says nothing about them. A full condition has all three parts of PVT, for example "SS, low voltage, cold".
 

@@ -25,7 +25,7 @@ When silicon becomes warmer,
 
 Which one wins? It depends on the overdrive.
 
-- At **high** supply voltage, a few tens of millivolts of threshold are small compared with the overdrive. Mobility wins. **Hot is slow.** This is the traditional case.
+- At **high** supply voltage, the change of the threshold (100 mV for 100 degrees in the example below) is a smaller part of the overdrive. Mobility wins. **Hot is slow.** This is the traditional case.
 - At **low** supply voltage, the same change is a large part of the small overdrive. The threshold wins. **Cold is slow.**
 
 The second case is called **temperature inversion**. Between them is a voltage at which temperature hardly matters.

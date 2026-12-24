@@ -131,11 +131,11 @@ A test at room temperature tells very little about leakage at the hot limit. Use
 
 </details>
 
-**3. Diagnose.** A die temperature sensor (a diode) shows 31 °C in a chamber at 25 °C while the chip is idle. After switching off all clocks it shows 26 °C within a second. Is the sensor wrong?
+**3. Diagnose.** A die temperature sensor (a diode) shows 31 °C in a chamber at 25 °C while the chip is idle. After switching off all clocks it falls quickly by about 2 °C, and then slowly to 26 °C over some minutes. Is the sensor wrong?
 
 <details><summary>Solution</summary>
 
-Probably not. An idle chip still uses power and is warmer than the air. When the clocks stop, the power falls and the reading approaches the chamber temperature. A wrong calibration constant would give an error that stays.
+Probably not. An idle chip still uses power and is warmer than the air. When the clocks stop, the power falls and the reading approaches the chamber temperature. The small die cools fast. The package and the board need longer. A wrong calibration constant would give an error that stays. If the whole change comes at once, also check whether the clocks or the supply disturb the sensor.
 
 To calibrate a sensor, make the chip use as little power as possible, or wait and account for its heat. Otherwise the "error" that you correct is real temperature.
 

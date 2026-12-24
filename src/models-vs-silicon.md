@@ -10,16 +10,16 @@ The comparison is called **model-to-hardware correlation**, or *silicon correlat
 
 ## Three ways to include variation
 
-**1. Corners.** Calculate once with all transistors slow, once with all fast, and so on (chapter 17). This is simple. But it moves *all* devices together. For the delay of one long path this is too pessimistic, because random local errors partly cancel. For circuits that compare two paths or two transistors it can be too optimistic, because it contains no difference between neighbours.
+**1. Corners.** Calculate once with all transistors slow, once with all fast, and so on (chapter 17). This is simple. But it moves *all* devices together. If the corner also contains the local variation, it is too pessimistic for the delay of one long path, because random local errors partly cancel. If it contains only the global variation, the local part is missing and must be added (method 2). For circuits that compare two paths or two transistors a corner can be too optimistic, because it contains no difference between neighbours.
 
-**2. Corners plus a local allowance.** Use a corner for the global part. For the local part, make some delays a few percent longer or shorter. Tools use fixed percentages, or tables that give long paths a smaller percentage, because random errors partly cancel (chapter 16). Common names are OCV, AOCV and POCV. Tools and companies use these names in slightly different ways.
+**2. Corners plus a local allowance.** Use a corner for the global part. For the local part, make some delays a few percent longer or shorter. There are three common ways. **OCV** uses one fixed percentage. **AOCV** uses a table in which long paths get a smaller percentage, because random errors partly cancel (chapter 16). **POCV** gives each cell a typical delay and a sigma, and the tool combines the random parts along the path by squares. Tools and companies use these names in slightly different ways.
 
 **3. Monte Carlo.** Let a computer "manufacture" the circuit many times. In each run it draws random values for the transistors from the model's distributions. After 1,000 runs we have 1,000 delays and can see their spread.
 
 | Method | Good for | Weak point |
 |---|---|---|
 | Corners | Fast check of all paths | Does not say how probable the result is |
-| Corners plus allowance | Whole chips | The percentages must be chosen well |
+| Corners plus allowance | Whole chips | The percentages or sigmas must be chosen well |
 | Monte Carlo | Small, sensitive circuits | Slow; 1,000 runs say little about events of 1 in a million |
 
 All three depend on the model. If an effect is not in the model, more runs do not find it.
@@ -152,7 +152,7 @@ At 0.80 V the hot path is slower: the factor rises from 1.000 to 1.174, and setu
 
 <details><summary>Answer</summary>
 
-1. It makes all devices slow together. Random local errors partly cancel in reality.
+1. If the corner contains local variation, it makes all devices slow together. Random local errors partly cancel in reality.
 2. Offset. Look for something that is common and fixed, for example in the measurement.
 3. No. 1,000 samples can say something about events near 1 in 1,000. Chapter 44 gives a rule.
 

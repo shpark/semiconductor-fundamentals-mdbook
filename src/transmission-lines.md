@@ -10,7 +10,7 @@ So for the first nanosecond, the driver cannot feel the load at all. It feels on
 
 In a short wire, this does not matter. The echo returns so quickly that the whole wire seems to move together. The simple RC picture of chapter 22 is enough. In a long wire, we must think of a travelling **wave**.
 
-**When is a wire "long"?** A common rule of thumb: when the time forth and back is longer than about the rise time of the signal. Stricter rules use a third or a sixth of it. Note that the *edge* counts, not the clock frequency. A slow clock with fast edges can have reflections.
+**When is a wire "long"?** A common rule of thumb: when the time forth and back is longer than about the rise time of the signal. Stricter rules compare the time in *one* direction with a third or a sixth of the rise time. Note that the *edge* counts, not the clock frequency. A slow clock with fast edges can have reflections.
 
 ## Characteristic impedance
 
@@ -189,7 +189,7 @@ one way:         25 x 6.5  =  163 ps
 forth and back:               325 ps
 ```
 
-1.5 ns is more than four times 325 ps. By the simple rule, the wire is short. Check the effect once, if you use the stricter "one sixth" rule.
+1.5 ns is more than four times 325 ps. By the simple rule, the wire is short. The stricter "one sixth" rule gives 1.5 ns / 6 = 250 ps. One way is 163 ps, so the wire is short by this rule too.
 
 With 0.2 ns the return time is longer than the edge: it is a line, and it needs matching. The clock frequency has not changed at all. A "better", faster driver can create a signal problem.
 

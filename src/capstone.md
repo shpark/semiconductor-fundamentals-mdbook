@@ -104,7 +104,7 @@ The NMOS is slow and the PMOS is fast. In NMOS-first order, the part lies in the
 
 The design team tells you: the failing part of the self-test uses a path that starts at the *rising* clock edge and is captured at the *falling* edge. So it has only the high time of the clock, not the whole period. The path needs 285 ps in total, including clock-to-Q and setup, at -10 °C and 0.70 V.
 
-You measure the high time on a clock test output. Good parts: 50 % of the period. Part 17: 43 %.
+You measure the high time on a clock test output. Good parts: 50 % of the period. Part 17, at 1.6 GHz: 43 %.
 
 **Your task.** (a) Calculate the slack for a good part and for part 17 at 1.6 GHz. (b) Predict the highest frequency at 0.70 V for both. (c) Do the predictions agree with the shmoo? (d) Why does SF shorten the high time?
 
@@ -119,11 +119,11 @@ part 17:  0.43 x 625 = 268.75     slack = 268.75 - 285  = -16.25 ps
 
 {{#include diagrams/capstone-half-cycle.html}}
 
-(b) The high time must be at least 285 ps:
+(b) At 1.6 GHz, part 17 loses 312.5 - 268.75 = 43.75 ps of high time. The clock buffers take away about the same *time* at any frequency (chapter 17), so the percentage changes a little with the clock. The high time must be at least 285 ps:
 
 ```text
-good:     T = 285 / 0.50 = 570 ps      1.75 GHz
-part 17:  T = 285 / 0.43 = 663 ps      1.51 GHz
+good:     T / 2 = 285                     T = 570 ps       1.75 GHz
+part 17:  T / 2 = 285 + 43.75 = 328.75    T = 657.5 ps     1.52 GHz
 ```
 
 (c) Yes. In the row at 0.70 V, the good part passes at 1.6 and fails at 1.8 GHz. Part 17 passes at 1.4 and fails at 1.6 GHz.
@@ -170,13 +170,15 @@ The last test is the strongest. It creates the failure in a healthy part with th
 
 (c) Do not choose a new fixed code: it would help part 17 and harm FS parts. Firmware should **measure and adjust each part**, and repeat it if the temperature changes much. Then the margin should be measured again. In a later chip version, the path could get a whole period.
 
+There is a second risk. Good parts have a mean Vmin of 668 mV and a sigma of 9 mV. At 697 mV this leaves 29 mV, or 3.2 sigma. On a board like that of part 17 it leaves 21 mV, or 2.3 sigma: about 1 in 100 normal parts could fail there. The clock repair does not solve this. The voltage setting and the board need their own review.
+
 "Replace part 17" would have hidden the problem until production.
 
 </details>
 
 ## Stage 8: write the report
 
-**Your task.** Write at most 150 words for a reader who has not followed the case. Separate facts, conclusion, uncertainty and next steps.
+**Your task.** Write at most 170 words for a reader who has not followed the case. Separate facts, conclusion, uncertainty and next steps.
 
 <details><summary>Solution</summary>
 
@@ -188,7 +190,7 @@ One possible report:
 >
 > **Not known.** The share in production (1 of 30; up to 16 % is possible). FS parts have not been tested.
 >
-> **Side finding.** Board resistance was 2.2 instead of 0.6 mΩ; this costs 8 mV.
+> **Side finding.** Board resistance was 2.2 instead of 0.6 mΩ; this costs 8 mV. On such a board, good parts have only 21 mV of margin (2.3 sigma).
 >
 > **Next.** Per-part duty-cycle calibration in firmware. Test of SF and FS wafers, cold and hot. Record the high time of every part.
 
@@ -221,11 +223,11 @@ The bug was one constant in firmware: code 7 for everybody. It was tuned on typi
 
 ## Exercises
 
-**1. Read the figure again.** At 0.80 V and 1.8 GHz the good part passes and part 17 fails. Is this in agreement with the explanation?
+**1. Read the figure again.** At 0.75 V and 1.8 GHz the good part passes and part 17 fails. Is this in agreement with the explanation?
 
 <details><summary>Solution</summary>
 
-At 1.8 GHz the period is 556 ps. The high time is 278 ps for the good part and 239 ps for part 17. A path that needs between 239 and 278 ps at 0.80 V explains both results. At 0.80 V the path is faster than the 285 ps at 0.70 V. If it contains much wire, it gains less from voltage than a path of gates only, and such a value is plausible. **It agrees.** It is not an independent proof.
+At 1.8 GHz the period is 556 ps. The high time is 278 ps for the good part and about 234 ps for part 17, because the clock buffers take away about 44 ps. A path that needs between 234 and 278 ps at 0.75 V explains both results. At 0.70 V it needs 285 ps, and more voltage makes it faster, so a value such as 250 ps is plausible. **It agrees.** It is not an independent proof.
 
 </details>
 
@@ -246,8 +248,8 @@ It passes, but with little margin. If only pass and fail are recorded, nobody se
 
 <details><summary>Solution</summary>
 
-For example: "The repair is proved for part 17, and we understand the mechanism. Eleven parts without a failure exclude only failure shares above about 24 %, and no FS part has been tested. The missing tests are SF and FS parts, cold and hot, with the high time recorded. I recommend to ship after these tests, or on Monday only to a group that accepts this written risk."
+For example: "The repair is proved for part 17, and we understand the mechanism. Ten other parts without a failure exclude only failure shares above about 26 %, and no FS part has been tested. The missing tests are SF and FS parts, cold and hot, with the high time recorded. I recommend to ship after these tests, or on Monday only to a group that accepts this written risk."
 
-The number: $0.76^{11}$ is about 5 %.
+The number: $0.74^{10}$ is about 5 %. Part 17 does not count, because it was not chosen at random.
 
 </details>

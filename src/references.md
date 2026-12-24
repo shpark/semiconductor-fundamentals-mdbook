@@ -5,11 +5,11 @@
 - [Computation Structures, Sequential Logic](https://computationstructures.org/notes/sequential_logic/notes.html) explains latches and registers, then derives the timing constraints on a register-to-register path. Compare its common-clock case with Chapter 5 before introducing skew in Chapter 6.
 - Ran Ginosar, [Metastability and Synchronizers: A Tutorial](https://cris.technion.ac.il/en/publications/metastability-and-synchronizers-a-tutorial-2/), *IEEE Design & Test of Computers*, 28(5), 2011. Use this alongside Chapter 8 for background on sampling asynchronous inputs.
 
-These two sources support chapters 1 to 9.
+These two sources cover the main ideas of chapters 3 to 5 and 8. For the other parts of chapters 1 to 9 (for example the RC delay, skew, static timing analysis and PVT) no source is given. Treat them like chapters 10 to 57.
 
 ## State of the sources for chapters 10 to 57
 
-**No outside source was opened while these chapters were written.** They contain general engineering knowledge, written by an AI model and not yet compared with publications. Therefore, no chapter cites a source for a fact. Before you use a statement for a real decision, check it in a textbook, in a standard, or in the documents of your process or product.
+**No outside source was opened while these chapters were written.** They contain general engineering knowledge, written by an AI model. In December 2026, other AI models compared about 100 important statements of the whole book with public sources, such as application notes, lecture notes and papers. Most agreed, and the problems they found were corrected. They could not open the JEDEC standards. All other statements are still unchecked, and no human expert took part. Therefore, no chapter cites a source for a fact. Before you use a statement for a real decision, check it in a textbook, in a standard, or in the documents of your process or product.
 
 These statements vary most between processes, or are rules of thumb. Check them first:
 

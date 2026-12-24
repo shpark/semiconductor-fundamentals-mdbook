@@ -162,6 +162,6 @@ Save time: a coarse grid first (every second step in both directions gives 9 x 1
 
 **Y** behaves like a slow part: the monitor agrees, and many paths are near their limit together.
 
-**X** has a normal process but one slow path: a local defect, for example a via with high resistance (chapter 15), is plausible. Next for X: does the shift change with temperature in an unusual way? Where is this path? Send it to failure analysis. For Y: compare with the distribution of the process, and check the voltage at the chip.
+**X** has a normal process but one slow path: a local defect, for example a via (a vertical connection between metal levels) with high resistance (chapter 15), is plausible. Next for X: does the shift change with temperature in an unusual way? Where is this path? Send it to failure analysis. For Y: compare with the distribution of the process, and check the voltage at the chip.
 
 </details>

@@ -29,11 +29,14 @@ Most hardware questions can be divided with a few levers:
 | Lever | If the failure changes, think of | Note |
 |---|---|---|
 | Slower clock | Setup type; also jitter, droop | Not a same-edge hold violation |
-| Higher voltage | Slow logic, floor | Not hold at high voltage |
+| Higher voltage: failure goes away | Slow logic, floor | Usually not hold |
+| Higher voltage: failure appears | Hold, protection circuit, noise from stronger edges | Usually not setup |
 | Temperature | Compare both directions (chapter 36) | Speed, leakage or a mechanical contact |
 | Swap parts | Follows the chip, the board or the place | Where to look next |
 
 "Suggests" is the right word. A slower clock also reduces power and heat. One lever changes several things.
+
+**Before you exchange chips,** switch the power off and wait until all supplies have fallen to 0 V. Follow the static (ESD) rules of your laboratory, for example a tested wrist strap. A discharge that you cannot feel can damage a chip.
 
 **The A-B-A rule.** Change something and the failure disappears: this is not yet a proof. Change it *back*. If the failure returns, the change matters. If it does not return, something else happened in the meantime.
 

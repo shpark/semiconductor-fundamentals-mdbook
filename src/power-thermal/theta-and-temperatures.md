@@ -80,7 +80,7 @@ $$
 
 $P$ is again the total power.
 
-It looks like a resistance, but it is not one, because $P$ is not the heat that flows through the top. It is a *characterization parameter*: a practical number from a test in which the heat was free to choose its way. It also depends on the conditions, but much less than theta-JA.
+It looks like a resistance, but it is not one, because $P$ is not the heat that flows through the top. It is a *characterization parameter*: a practical number from a test in which the heat was free to choose its way. It also depends on the board and the air flow, sometimes by a large factor. But it is a small number, so the error in degrees usually stays small. Use the value for conditions like yours.
 
 ## Worked example: three answers, one chip
 

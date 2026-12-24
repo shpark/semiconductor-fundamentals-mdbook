@@ -59,7 +59,7 @@ Two names tell you more about the *package* than about the principle:
 
 **Efficiency** is output power divided by input power. One number in an advertisement is the best point of a curve. A regulator needs some power for itself, even without load. Therefore efficiency is often poor at very low current. At very high current, resistance losses grow with the square of the current, and it falls again.
 
-This has a practical result. A test that measures idle power at the board input measures mostly the regulator, not the chip.
+This has a practical result. At low load, a test that measures idle power at the board input can measure more of the regulator than of the chip. How much depends on the regulator and on its light-load mode.
 
 ## The last millimetres: a short bridge
 

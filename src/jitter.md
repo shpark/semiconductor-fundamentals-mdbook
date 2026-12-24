@@ -56,6 +56,8 @@ $$
 
 $n$ depends on the error rate that we accept. For 1 error in $10^{12}$ bits, $n$ is about 14, because both sides count 7 sigma. **An RMS value and a peak-to-peak value must never be added directly.**
 
+In this model, DJ is a value that the instrument fits, often written DJ(δδ). It is usually smaller than the real peak-to-peak value. Check which one a report gives.
+
 ## Worked example: how much jitter fits?
 
 *Illustrative numbers.* The path of chapter 5 at $T$ = 520 ps and zero skew has a setup slack of 520 - 50 - 425 - 30 = +15 ps. The clock has a random period jitter of 1.2 ps RMS and a deterministic part of 6 ps peak-to-peak. A period can be shorter by half of the peak-to-peak value.

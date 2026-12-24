@@ -86,7 +86,7 @@ The die is 10 mm x 10 mm, so its area is 0.0001 m². All values are illustrative
 
 In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
 
-**Spreading resistance** appears where heat goes from a small area into a large one. The outer parts of the sink are far away, so they help less. It has no simple formula and is usually simulated or measured.
+**Spreading resistance** appears where heat goes from a small area into a large one. The outer parts of the sink are far away, so they help less. The simple formula for a flat layer does not work here. Engineers use longer approximate formulas, a simulation or a measurement.
 
 <figure class="diagram" style="--min:600px">
 <svg class="dia" viewBox="0 0 700 250" style="max-width:700px" role="img" aria-labelledby="ht-stack-t ht-stack-d" xmlns="http://www.w3.org/2000/svg">

@@ -41,6 +41,8 @@ Crosstalk grows with
 - a longer parallel route (up to a limit, for the noise at the near end);
 - faster edges.
 
+The near end is the end of the victim beside the aggressor's driver. The far end is the other end. Near-end noise stops growing when the parallel route is long enough.
+
 There is also an effect on *time*. If the neighbour switches in the same direction, the victim's edge can become earlier or later, and in the opposite direction the reverse. Inside a chip, where the wire capacitance dominates, a neighbour in the opposite direction makes the victim slower. Crosstalk thus becomes jitter.
 
 A useful test: change only the *neighbours'* data and keep the victim's data the same.

@@ -8,7 +8,7 @@ You need basic arithmetic, but no programming or electronics experience. The boo
 
 Live: https://semiconductor-fundamentals.pages.dev (the old address, https://digital-logic-and-timing.pages.dev, redirects there)
 
-**Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. The calculated numbers in all chapters were recalculated with scripts. Still open: opening the sources in `references.md`. The first page of the book tells readers that no expert has reviewed it.
+**Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. The calculated numbers in all chapters were recalculated with scripts. AI reviewers compared about 100 important statements with public sources, and 46 findings were corrected (December 2026). Still open: a review by a human expert, and the JEDEC standards, which nobody could open. The first page of the book tells readers that no expert has reviewed it.
 
 **All numbers are illustrative.** They are chosen for easy arithmetic and do not describe a real process, cell library or product. All validation cases are invented.
 
