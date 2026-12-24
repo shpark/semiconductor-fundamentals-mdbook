@@ -32,6 +32,8 @@ A "contour at BER 10^-9" is the line on which one bit in a billion is wrong. (10
 
 Keep Vref fixed and move only the sampling time. Plot BER on a multiplying scale. Near both edges, BER is high. It falls steeply towards the middle. The picture looks like a bathtub.
 
+{{#include figures/ber-bathtub.html}}
+
 | Sampling time | BER |
 |---|---|
 | 14 ps | 10^-3 |

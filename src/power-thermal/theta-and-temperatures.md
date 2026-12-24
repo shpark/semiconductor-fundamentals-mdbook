@@ -13,9 +13,9 @@
 The package also has a **board temperature, TB**, near its edge.
 
 <figure class="diagram" style="--min:600px">
-<svg class="dia" viewBox="0 0 700 300" style="max-width:700px" role="img" aria-labelledby="tt-pkg-t tt-pkg-d" xmlns="http://www.w3.org/2000/svg">
+<svg class="dia" viewBox="0 0 700 276" style="max-width:700px" role="img" aria-labelledby="tt-pkg-t tt-pkg-d" xmlns="http://www.w3.org/2000/svg">
 <title id="tt-pkg-t">Where the temperatures are defined on a package without a heat sink</title>
-<desc id="tt-pkg-d">Side view of a board with a package on it. A die is inside the package. TJ is at the die, TC is at the centre of the package top, TB is on the board next to the package, and TA is in the air away from the package. An upward arrow marks 20 percent of the heat leaving through the top. A downward arrow marks 80 percent leaving into the board.</desc>
+<desc id="tt-pkg-d">Side view of a board with a package on it. A die is inside the package. TJ is at the die, TC is at the centre of the package top, TB is on the board next to the package, and TA is in the air away from the package. An upward arrow from the die through the package top marks 20 percent of the heat. A downward arrow from the die into the board marks 80 percent.</desc>
 <rect class="changing" x="60" y="220" width="580" height="22"/>
 <rect class="wave" x="230" y="130" width="240" height="74"/>
 <rect class="changing" x="300" y="164" width="100" height="18"/>
@@ -30,10 +30,10 @@ The package also has a **board temperature, TB**, near its edge.
 <text class="sig" x="612" y="65">TA</text>
 <text class="num" x="80" y="236">board</text>
 <text class="num" x="240" y="150">package</text>
-<path class="wave" d="M 260 122 L 260 70 M 255 78 L 260 70 L 265 78"/>
-<path class="wave" d="M 350 242 L 350 282 M 345 274 L 350 282 L 355 274"/>
-<text class="num" x="250" y="62" text-anchor="end">20 % of the heat</text>
-<text class="num" x="364" y="276">80 % of the heat, into the board</text>
+<path class="wave" d="M 320 164 L 320 70 M 315 78 L 320 70 L 325 78"/>
+<path class="wave" d="M 350 182 L 350 231 M 345 223 L 350 231 L 355 223"/>
+<text class="num" x="310" y="80" text-anchor="end">20 % of the heat</text>
+<text class="num" x="350" y="262" text-anchor="middle">80 % of the heat, into the board</text>
 </svg>
 <figcaption>A small package without a heat sink. In this invented example most of the heat goes down into the board, and only little passes the point where TC is measured.</figcaption>
 </figure>

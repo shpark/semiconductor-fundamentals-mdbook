@@ -29,6 +29,6 @@
   html:not(.js) .diagram { --setup: #8ab6ff; --hold: #ffb070; --bad: #ff8a93; --good: #6fd39a; }
 }
 @media print {
-  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; color: #000; background: #fff; --setup: #1f5fbf; --hold: #8f4300; --bad: #b00020; --good: #0a6b3a; overflow: visible; break-inside: avoid; }
+  .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; --bg: #fff; color: #000; background: #fff; --setup: #1f5fbf; --hold: #8f4300; --bad: #b00020; --good: #0a6b3a; overflow: visible; break-inside: avoid; }
   .diagram::before { display: none; }
 }

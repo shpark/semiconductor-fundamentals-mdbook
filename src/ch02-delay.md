@@ -63,14 +63,9 @@ block:        contamination delay = 12 ps      propagation delay = 36 ps
 
 Let A rise at 100 ps, and let every gate have its maximum delay. The direct input tells the XOR first: "A is 1". The other input still says 0. The inputs are different, so Y becomes 1. Then the slow route arrives and Y returns to 0.
 
-```text
-A rises at                     100 ps
-Y rises at    100 + 20      =  120 ps
-Y falls at    100 + 36      =  136 ps
-false pulse                 =   16 ps wide
-```
+{{#include diagrams/ch02-glitch.html}}
 
-This false pulse is a **glitch**. The logic is correct, and the final value is correct. Only the middle is wrong. Routes that split and meet again are called **reconvergent paths**, and they are in almost every circuit. (A real gate may swallow a very short pulse. The model here does not show that.)
+Y rises at 100 + 20 = 120 ps and falls at 100 + 36 = 136 ps. This false pulse of 16 ps is a **glitch**. The logic is correct, and the final value is correct. Only the middle is wrong. Routes that split and meet again are called **reconvergent paths**, and they are in almost every circuit. (A real gate may swallow a very short pulse. The model here does not show that.)
 
 So glitches are normal. The answer is not to remove them. It is to **look at the output only after it has settled**. This is the job of the clock.
 

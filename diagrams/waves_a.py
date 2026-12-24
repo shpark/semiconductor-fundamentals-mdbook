@@ -64,6 +64,24 @@ def ch02_two_delays():
     write(f, "Grey box: the output may be changing. Do not trust it.")
 
 
+def ch02_glitch():
+    f = Fig("ch02-glitch", "A false pulse, because the two inputs do not arrive together",
+            "The direct input of the XOR rises at 100 ps. The input through the two inverters rises at 116 ps. "
+            "Between these times the inputs differ. Output Y answers 20 ps later: it rises at 120 ps and falls at 136 ps.",
+            [(88, 0), (148, W)], ticks=[100, 116, 120, 136])
+    f.bit("direct input", 0, [100])
+    f.bit("delayed input", 0, [116])
+    f.bit("Y", 0, [120, 136])
+    f.text((f.x(120) + f.x(136)) / 2, f.rows["Y"] + AMP / 2 + 5, "16 ps", "middle", "val")
+    f.dashed(100, 31, f.rows["delayed input"] + AMP + 5)
+    f.dashed(116, 31, f.rows["delayed input"] + AMP + 5)
+    f.dashed(120, 31, f.rows["Y"] + AMP)
+    f.dashed(136, 31, f.rows["Y"] + AMP)
+    f.strip(-4)
+    write(f, "The inputs differ from 100 to 100 + 8 + 8 = 116 ps. The XOR shows this 20 ps later, "
+             "so Y is wrongly 1 from 120 to 136 ps.")
+
+
 def ch02_ex_glitches():
     f = Fig("ch02-ex-glitches", "One measurement of an input and an output",
             "The input rises at 0 ps and stays 1. The output starts at 0. "
@@ -180,7 +198,7 @@ def ch04_ex_edges():
 
 
 def main():
-    for make in (ch01_ex_nand, ch02_two_delays, ch02_ex_glitches, ch03_latch_vs_flop,
+    for make in (ch01_ex_nand, ch02_two_delays, ch02_glitch, ch02_ex_glitches, ch03_latch_vs_flop,
                  ch03_ex_question, ch03_ex_answer, ch04_window, ch04_ex_edges):
         make()
 

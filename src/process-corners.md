@@ -93,6 +93,8 @@ FS   24.0 + 12.0 = 36   36.0 +  8.0 = 44          +8 ps
 
 At SF the pulse starts later and ends earlier. It loses 8 ps in each buffer. Ten equal buffers take away 80 ps. A clock with T = 500 ps should be high for 250 ps. At the end of the chain it is high for only 170 ps, which is 34 % of the period instead of 50 %.
 
+{{#include diagrams/corner-pulse.html}}
+
 Now look at the average delay at SF: (44 + 36) / 2 = 40 ps. This is exactly the typical value. **A measurement of average speed cannot see this chip.** And simulations at SS and FF alone report no change of width at all.
 
 This is why the skewed corners exist. They matter most where the *balance* of the two transistor types matters:

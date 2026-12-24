@@ -30,7 +30,7 @@ pip install -r diagrams/requirements.txt   # only needed for the circuits
 python3 diagrams/build.py
 ```
 
-- **Waveforms** (`waves_a.py`, `waves_b.py`) are drawn from real edge times by `svgkit.py`, with the Python standard library only.
+- **Waveforms** (`waves_a.py`, `waves_b.py`, `waves_c.py`) are drawn from real edge times by `svgkit.py`, with the Python standard library only.
 - **Circuits** (`circuits.py`) use [Schemdraw](https://schemdraw.readthedocs.io/). Without it, `build.py` skips them and keeps the existing files.
 
 The figures in `src/figures/` are written by hand, one SVG in each file. Edit them directly. A file must not contain blank lines, because Markdown would end the HTML block there.

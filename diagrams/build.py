@@ -11,15 +11,17 @@ sys.dont_write_bytecode = True      # no __pycache__ in the book folder
 
 import waves_a
 import waves_b
+import waves_c
 
 waves_a.main()
 waves_b.main()
-print("Waveforms: 16 figures written.")
+waves_c.main()
+print("Waveforms: 19 figures written.")
 
 if find_spec("schemdraw"):
     import circuits
     circuits.main()
-    print("Circuits: 8 figures written.")
+    print("Circuits: 9 figures written.")
 else:
-    print("Circuits: SKIPPED, because schemdraw is not installed. The 8 existing files were not changed.\n"
+    print("Circuits: SKIPPED, because schemdraw is not installed. The 9 existing files were not changed.\n"
           "To regenerate them: pip install -r diagrams/requirements.txt")

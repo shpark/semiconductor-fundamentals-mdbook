@@ -1,4 +1,4 @@
-"""The eight circuit figures, drawn with Schemdraw 0.23 and turned into theme-aware inline SVG.
+"""The nine circuit figures, drawn with Schemdraw 0.23 and turned into theme-aware inline SVG.
 
 Run: python circuits.py     (writes ../src/diagrams/NAME.html)
 
@@ -360,8 +360,39 @@ def synchronizer():
     return c
 
 
+def kelvin():
+    c = Circuit("kelvin-shunt", "Kelvin connection of a shunt",
+                "The load current of 25 A flows from left to right through solder and copper, then through the shunt of 1 "
+                "milliohm, then through solder and copper again. Two thin sense wires start directly at the two ends of the "
+                "shunt and go down to a meter, which shows 25 mV.",
+                "The sense wires start directly at the shunt and carry almost no current. If they start further out, the "
+                "meter also sees the voltage lost in solder and copper.")
+    c.text(-.2, .45, "25 A", "center", "sig")
+    c.wire((-1, 0), (.8, 0), arrow=True)
+    c.wire((.8, 0), (1.2, 0))
+    c.add(elm.Resistor().at((1.2, 0)).to((3.6, 0)))
+    c.wire((3.6, 0), (4.8, 0))
+    c.add(elm.Resistor().at((4.8, 0)).to((8, 0)))
+    c.wire((8, 0), (9.2, 0))
+    c.add(elm.Resistor().at((9.2, 0)).to((11.6, 0)))
+    c.wire((11.6, 0), (13.4, 0), arrow=True)
+    c.text(2.4, .85, "solder, copper", cls="note")
+    c.text(6.4, .85, "shunt, 1 mΩ", cls="sig")
+    c.text(10.4, .85, "solder, copper", cls="note")
+    c.text(13.6, 0, "to the chip", "left")
+    c.dot(4.8, 0)
+    c.dot(8, 0)
+    c.wire((4.8, 0), (4.8, -2), (5.3, -2))
+    c.wire((8, 0), (8, -2), (7.5, -2))
+    c.box(5.3, -2.5, 2.2, 1, "25 mV")
+    c.text(6.4, -2.9, "meter", cls="note")
+    c.text(4.6, -1.2, "sense wire", "right", "note")
+    c.text(8.2, -1.2, "sense wire", "left", "note")
+    return c
+
+
 def main():
-    for f in (inverter, nand, reconvergent, loop, flipflop, path, buffer, synchronizer):
+    for f in (inverter, nand, reconvergent, loop, flipflop, path, buffer, synchronizer, kelvin):
         f().write()
 
 

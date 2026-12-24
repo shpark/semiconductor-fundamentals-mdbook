@@ -1,0 +1,42 @@
+<figure class="diagram">
+<svg class="dia" viewBox="0 0 760 228" role="img" aria-labelledby="corner-pulse-t corner-pulse-d" xmlns="http://www.w3.org/2000/svg">
+<title id="corner-pulse-t">One clock pulse before and after ten buffers, at TT and at SF</title>
+<desc id="corner-pulse-d">The input pulse is high from 0 to 250 ps. After ten buffers at TT it is high from 400 to 650 ps, which is still 250 ps. After ten buffers at SF it is high from 440 to 610 ps, which is only 170 ps. It starts 40 ps later and ends 40 ps earlier than at TT.</desc>
+<line class="guide" x1="661.2" y1="31" x2="661.2" y2="212"/>
+<line class="guide" x1="628.8" y1="31" x2="628.8" y2="212"/>
+<line class="guide" x1="491.5" y1="31" x2="491.5" y2="212"/>
+<line class="guide" x1="459.2" y1="31" x2="459.2" y2="212"/>
+<text class="dim" x="108" y="18" text-anchor="end">time (ps)</text>
+<text class="num" x="136.2" y="18" text-anchor="middle">0</text>
+<line class="axis" x1="136.2" y1="24" x2="136.2" y2="31"/>
+<text class="num" x="338.1" y="18" text-anchor="middle">250</text>
+<line class="axis" x1="338.1" y1="24" x2="338.1" y2="31"/>
+<text class="num" x="459.2" y="18" text-anchor="middle">400</text>
+<line class="axis" x1="459.2" y1="24" x2="459.2" y2="31"/>
+<text class="num" x="491.5" y="18" text-anchor="middle">440</text>
+<line class="axis" x1="491.5" y1="24" x2="491.5" y2="31"/>
+<text class="num" x="628.8" y="18" text-anchor="middle">610</text>
+<line class="axis" x1="628.8" y1="24" x2="628.8" y2="31"/>
+<text class="num" x="661.2" y="18" text-anchor="middle">650</text>
+<line class="axis" x1="661.2" y1="24" x2="661.2" y2="31"/>
+<line class="axis" x1="120" y1="31" x2="750.0" y2="31"/>
+<text class="sig" x="108" y="57.0" text-anchor="end">clock in</text>
+<path class="wave" d="M120.0 64H136.2V40H338.1V64H750.0"/>
+<text class="val" x="237.2" y="57.0" text-anchor="middle">250 ps</text>
+<text class="sig" x="108" y="117.0" text-anchor="end">out at TT</text>
+<path class="wave" d="M120.0 124H459.2V100H661.2V124H750.0"/>
+<text class="val" x="560.2" y="117.0" text-anchor="middle">250 ps</text>
+<text class="sig" x="108" y="177.0" text-anchor="end">out at SF</text>
+<path class="wave" d="M120.0 184H491.5V160H628.8V184H750.0"/>
+<text class="val" x="560.1" y="177.0" text-anchor="middle">170 ps</text>
+<line class="dimline" x1="459.2" y1="212" x2="491.5" y2="212"/>
+<line class="dimline" x1="459.2" y1="207" x2="459.2" y2="217"/>
+<line class="dimline" x1="491.5" y1="207" x2="491.5" y2="217"/>
+<text class="dimline" x="451.2" y="217" text-anchor="end">40 ps late</text>
+<line class="dimline" x1="628.8" y1="212" x2="661.2" y2="212"/>
+<line class="dimline" x1="628.8" y1="207" x2="628.8" y2="217"/>
+<line class="dimline" x1="661.2" y1="207" x2="661.2" y2="217"/>
+<text class="dimline" x="669.2" y="217" text-anchor="start">40 ps early</text>
+</svg>
+<figcaption>To scale. Only one clock pulse is drawn. At SF the start and the end move by 40 ps in opposite directions, so the average delay stays typical while the pulse becomes 80 ps shorter.</figcaption>
+</figure>

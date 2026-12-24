@@ -25,6 +25,8 @@ A larger shunt gives a larger signal, but it also lowers the voltage of the chip
 
 The two sense wires must be connected directly at the resistor, separate from the wires that carry the load current. This is a **Kelvin connection** (four-wire measurement). Otherwise you also measure the resistance of solder and copper. With 1 milliohm, this can be a large part of the result.
 
+{{#include ../diagrams/kelvin-shunt.html}}
+
 **Magnetic probe.** A clamp around the wire senses the magnetic field of the current. Nothing is cut. But the probe has an *offset*: it shows a current even when none flows. This offset drifts. Set it to zero before each measurement.
 
 **Oscilloscope with a current or voltage probe.** It shows the shape over time: steps, bursts, droop. It is usually not the best tool for an exact average.

@@ -1,7 +1,7 @@
-<figure class="diagram" style="--min:540px">
-<svg class="dia" viewBox="0 0 640 340" style="max-width:640px" role="img" aria-labelledby="eye-diagram-t eye-diagram-d" xmlns="http://www.w3.org/2000/svg">
+<figure class="diagram" style="--min:600px">
+<svg class="dia" viewBox="0 0 730 356" style="max-width:730px" role="img" aria-labelledby="eye-diagram-t eye-diagram-d" xmlns="http://www.w3.org/2000/svg">
 <title id="eye-diagram-t">Eye diagram with a mask and a sampling point</title>
-<desc id="eye-diagram-d">Several signal traces are drawn over each other. They cross near 0 and near 100 picoseconds. Between the crossings is an open area, the eye. A six-sided mask lies inside the eye, and a cross marks the sampling point at 50 picoseconds.</desc>
+<desc id="eye-diagram-d">Several signal traces are drawn over each other. They cross near 0 and near 100 picoseconds. Between the crossings is an open area, the eye. A six-sided mask lies inside the eye, and a cross marks the sampling point at 50 picoseconds. One arrow marks the eye height, from the highest 0 to the lowest 1. Another marks the eye width, between the innermost crossings on the left and on the right.</desc>
 <g class="wave" style="stroke-opacity:.5;stroke-width:1.5">
 <path d="M 70 70 C 130 70 180 70 340 70 S 550 70 610 70"/><path d="M 70 230 C 130 230 180 230 340 230 S 550 230 610 230"/>
 <path d="M 70 70 C 110 74 120 230 230 230 L 450 230 C 560 230 570 74 610 70"/><path d="M 70 230 C 110 226 120 70 230 70 L 450 70 C 560 70 570 226 610 230"/>
@@ -11,8 +11,11 @@
 </g>
 <path class="unknown" d="M 230 150 L 285 115 L 395 115 L 450 150 L 395 185 L 285 185 Z"/>
 <path class="wave" d="M 330 150 L 350 150 M 340 140 L 340 160"/>
-<path class="axis" fill="none" d="M 80 270 L 600 270"/>
-<g text-anchor="middle"><text class="num" x="140" y="290">0</text><text class="num" x="340" y="290">50</text><text class="num" x="540" y="290">100</text><text x="340" y="318">Time in the bit (ps)</text></g>
+<path class="guide" fill="none" d="M 340 90 H 642 M 340 210 H 642 M 147 150 V 256 M 536 150 V 256"/>
+<path class="wave" style="stroke-width:1.5" d="M 634 90 V 210 M 629 97 L 634 90 L 639 97 M 629 203 L 634 210 L 639 203 M 147 250 H 536 M 154 245 L 147 250 L 154 255 M 529 245 L 536 250 L 529 255"/>
+<text class="sig" x="646" y="155">eye height</text><text class="sig" x="340" y="268" text-anchor="middle">eye width</text>
+<path class="axis" fill="none" d="M 80 284 L 600 284"/>
+<g text-anchor="middle"><text class="num" x="140" y="304">0</text><text class="num" x="340" y="304">50</text><text class="num" x="540" y="304">100</text><text x="340" y="332">Time in the bit (ps)</text></g>
 <text class="num" x="62" y="75" text-anchor="end">1</text><text class="num" x="62" y="235" text-anchor="end">0</text>
 <text class="num" x="340" y="134" text-anchor="middle">mask</text>
 </svg>

@@ -113,6 +113,8 @@ good:     0.50 x 625 = 312.5      slack = 312.5 - 285   = +27.5 ps
 part 17:  0.43 x 625 = 268.75     slack = 268.75 - 285  = -16.25 ps
 ```
 
+{{#include diagrams/capstone-half-cycle.html}}
+
 (b) The high time must be at least 285 ps:
 
 ```text
