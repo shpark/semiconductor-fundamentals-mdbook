@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- translated from 03bb75a3fdd05449 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험: 시간에 따른 전력과 온도</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#5c5c5c; --panel:#f4f4f4; --ok:#0a6b3a; --bad:#b00020; --a:#1f5fbf; --b:#a34d00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --panel:#222834; --ok:#6fd39a; --bad:#ff8a93; --a:#8ab6ff; --b:#ffb070; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 16px; max-width: 900px; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 8px; }
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+p { margin: 8px 0; }
+a { color: var(--a); }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 20px; }
+label { display: block; font-size: .9rem; }
+.v { font-weight: 600; font-variant-numeric: tabular-nums; }
+input, select, button { width: 100%; min-height: 40px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--soft); border-radius: 4px; padding: 6px 8px; }
+input[type=range] { padding: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); padding: 12px; border-radius: 4px; font-size: .9rem; }
+.card strong { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); } .bad { color: var(--bad); font-weight: 600; }
+svg { display: block; width: 100%; height: auto; }
+.scroll { overflow-x: auto; } .scroll svg { min-width: 620px; }
+svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+table { border-collapse: collapse; font-size: .9rem; }
+td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
+.note { color: var(--soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+<p><a href="../power-thermal/thermal-lab.html">책으로 돌아가기</a></p>
+<h1>실험: 시간에 따른 전력과 온도</h1>
+<p>칩은 공기와 같은 온도에서 출발합니다. 시간 0에 워크로드가 시작됩니다. 값을 바꾸면 두 곡선을 다시 계산합니다. <strong>모든 파라미터는 교육용으로 만든 가상의 값입니다.</strong></p>
+
+<div class="controls" id="controls">
+  <label>워크로드 = <span class="v" id="loadOut"></span><input id="load" type="range" min="0" max="100" step="5"></label>
+  <label>전원 전압 = <span class="v" id="VOut"></span><input id="V" type="range" min="0.6" max="1" step="0.01"></label>
+  <label>클록 주파수 = <span class="v" id="fOut"></span><input id="f" type="range" min="0" max="3" step="0.1"></label>
+  <label>공기(주변) 온도 = <span class="v" id="TaOut"></span><input id="Ta" type="range" min="0" max="60" step="1"></label>
+  <label>냉각: 접합에서 공기까지의 열저항 = <span class="v" id="RthOut"></span><input id="Rth" type="range" min="1" max="6" step="0.05"></label>
+  <label>방열판의 열용량 = <span class="v" id="CthOut"></span><input id="Cth" type="range" min="5" max="60" step="1"></label>
+  <label>전력 제한 = <span class="v" id="capOut"></span><input id="cap" type="range" min="0" max="40" step="1"></label>
+  <label>워크로드 패턴
+    <select id="pattern"><option value="steady">일정</option><option value="burst">60초 켜짐, 60초 꺼짐</option></select></label>
+  <label>누설
+    <select id="leak"><option value="real">온도에 따라 증가</option><option value="fixed">75 °C 값으로 고정</option></select></label>
+  <label>열 모델
+    <select id="stages"><option value="1">1단 (RC 하나)</option><option value="2">2단 (다이와 방열판)</option></select></label>
+  <label>온도 스로틀링
+    <select id="throttle"><option value="off">끔</option><option value="on">켬: 95 °C부터 85 °C가 될 때까지 클록 절반</option></select></label>
+  <label>표시할 시간
+    <select id="dur"><option value="10">10초</option><option value="60">60초</option><option value="300">5분</option><option value="600">10분</option></select></label>
+  <label>비교 <button id="keep" type="button">이 곡선을 점선으로 남기기</button></label>
+  <label>처음부터 다시 <button id="reset" type="button">값 초기화</button></label>
+</div>
+
+<div class="results" id="cards" aria-live="polite">
+  <div class="card">마지막 접합 온도<strong id="endT"></strong></div>
+  <div class="card">최고 접합 온도<strong id="peakT"></strong></div>
+  <div class="card">마지막 전체 전력<strong id="endP"></strong></div>
+  <div class="card">워크로드가 일정하고 스로틀링이 없을 때의 정상 상태<strong id="ssT"></strong></div>
+</div>
+<p id="event" role="status"></p>
+
+<h2>접합 온도</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="온도 그래프, 옆으로 스크롤 가능"><svg id="plotT" viewBox="0 0 860 280" role="img" aria-label="시간에 따른 접합 온도"></svg></div>
+<h2>전체 전력</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="전력 그래프, 옆으로 스크롤 가능"><svg id="plotP" viewBox="0 0 860 240" role="img" aria-label="시간에 따른 전체 전력"></svg></div>
+<p class="note">실선: 현재 값. 점선: 남겨 둔 곡선. 수평 파선: 정상 상태(있을 때)와 125 °C 보호 차단.</p>
+
+<h2>타당성 확인</h2>
+<p><strong>정상 상태.</strong> <span id="chkSS"></span></p>
+<p><strong>시정수 하나.</strong> <span id="chkTau"></span></p>
+
+<h2>모델</h2>
+<table>
+<tr><th scope="col">항목</th><th scope="col">규칙 (모든 숫자는 가상)</th></tr>
+<tr><td>동적 전력</td><td>워크로드 x 12.5 nF x V² x f. 워크로드가 0 %이면 모든 클록이 멈춥니다.</td></tr>
+<tr><td>누설 전력</td><td>4 W x 2^((TJ - 75) / 25) x (V / 0.80)³</td></tr>
+<tr><td>1단</td><td>C x (1초 동안의 TJ 변화) = P - (TJ - TA) / R</td></tr>
+<tr><td>2단</td><td>다이 0.1 J/K, 0.5 K/W, 방열판의 순서입니다. R의 나머지는 방열판과 공기 사이에 있습니다.</td></tr>
+<tr><td>전력 제한</td><td>전체 전력이 제한값에 맞을 때까지 클록을 낮춥니다. 누설은 제한할 수 없습니다.</td></tr>
+<tr><td>보호 차단</td><td>125 °C가 되면 전원을 끄고 그대로 둡니다. 이 보호 기능은 해제할 수 없습니다.</td></tr>
+</table>
+<p class="note">모델에서 뺀 것: 핫스팟, 센서 오차, 복사, 온도에 따라 변하는 열저항, 레귤레이터 손실, 타이밍. 이 페이지에서는 어떤 전압과 클록이든 고를 수 있습니다. 실제 칩은 0.60 V, 3 GHz에서 잘못 계산할 수도 있습니다. 이 페이지로 냉각 장치를 설계하지 마세요.</p>
+<p class="note" id="selftest"></p>
+
+<script>
+"use strict";
+/* ---------- the model: pure functions, units W, V, GHz, nF, K/W, J/K, s, °C ---------- */
+const CEFF = 12.5, LEAK75 = 4, DOUBLING = 25, C_DIE = 0.1, R_DIE = 0.5;
+const T_HOT = 95, T_COOL = 85, T_TRIP = 125, BURST = 60;
+const BASE = { load: 100, V: 0.8, f: 2, Ta: 25, Rth: 2.5, Cth: 20, cap: 0, pattern: "steady", leak: "real", stages: 1, throttle: "off", dur: 300 };
+function dynamicPower(p) { return p.load / 100 * CEFF * p.V * p.V * p.f; }
+function leakagePower(p, T) { return LEAK75 * Math.pow(p.V / 0.8, 3) * (p.leak === "fixed" ? 1 : Math.pow(2, (T - 75) / DOUBLING)); }
+/* Total power at temperature T. on: workload active; slow: throttled to half clock. */
+function totalPower(p, T, on, slow) {
+  const leak = leakagePower(p, T);
+  let dyn = on ? dynamicPower(p) * (slow ? 0.5 : 1) : 0;
+  if (p.cap > 0) dyn = Math.min(dyn, Math.max(0, p.cap - leak));
+  return dyn + leak;
+}
+/* Lowest temperature at which produced and removed heat are equal; null if there is none below 400 °C.
+   Going round the loop from the cold side can only climb, so it cannot jump over this point. */
+function steadyState(p) {
+  let T = p.Ta;
+  for (let i = 0; i < 20000; i++) {
+    const next = p.Ta + p.Rth * totalPower(p, T, true, false);
+    if (next > 400) return null;
+    if (Math.abs(next - T) < 1e-9) return next;
+    T = next;
+  }
+  return T;
+}
+/* Small fixed time steps. Returns about 600 points, the peak, and events. */
+function simulate(p) {
+  const dt = p.stages === 2 ? 0.01 : 0.05, n = Math.round(p.dur / dt), every = Math.max(1, Math.round(n / 600));
+  let Tj = p.Ta, Ts = p.Ta, slow = false, off = false, peak = Tj;
+  const out = { t: [], T: [], P: [], peak: Tj, tripTime: null, throttleTime: null };
+  for (let i = 0; i <= n; i++) {
+    const time = i * dt;
+    if (!off && Tj >= T_TRIP) { off = true; out.tripTime = time; }
+    if (p.throttle === "on") {
+      if (!slow && Tj >= T_HOT) { slow = true; if (out.throttleTime === null) out.throttleTime = time; }
+      else if (slow && Tj <= T_COOL) slow = false;
+    }
+    const phase = i === n ? time - dt / 2 : time; /* the last point belongs to the phase that ends there */
+    const on = p.pattern === "steady" || Math.floor(phase / BURST + 1e-9) % 2 === 0;
+    const P = off ? 0 : totalPower(p, Tj, on, slow);
+    if (Tj > peak) peak = Tj;
+    if (i % every === 0 || i === n) { out.t.push(time); out.T.push(Tj); out.P.push(P); }
+    if (p.stages === 2) {
+      const flow = (Tj - Ts) / R_DIE;
+      Tj += dt * (P - flow) / C_DIE;
+      Ts += dt * (flow - (Ts - p.Ta) / (p.Rth - R_DIE)) / p.Cth;
+    } else {
+      Tj += dt * (P - (Tj - p.Ta) / p.Rth) / p.Cth;
+    }
+  }
+  out.peak = peak;
+  return out;
+}
+function valueAt(sim, time) {
+  let i = 1;
+  while (i < sim.t.length - 1 && sim.t[i] < time) i++;
+  const k = (time - sim.t[i - 1]) / (sim.t[i] - sim.t[i - 1]);
+  return sim.T[i - 1] + k * (sim.T[i] - sim.T[i - 1]);
+}
+/* ---------- self-test: [name, change, function, value calculated by hand, tolerance] ---------- */
+const last = a => a[a.length - 1];
+const CASES = [
+  ["동적 전력", {}, p => dynamicPower(p), 16, 1e-9],
+  ["0.60 V, 1 GHz의 동적 전력", { V: 0.6, f: 1 }, p => dynamicPower(p), 4.5, 1e-9],
+  ["75 °C의 누설", {}, p => leakagePower(p, 75), 4, 1e-9],
+  ["100 °C의 누설", {}, p => leakagePower(p, 100), 8, 1e-9],
+  ["정상 상태", {}, p => steadyState(p), 75, 1e-4],
+  ["1 GHz의 정상 상태", { f: 1 }, p => steadyState(p), 50, 1e-4],
+  ["3 K/W의 정상 상태", { Rth: 3 }, p => steadyState(p), 92.5, 0.1],
+  ["4 K/W에서 정상 상태 없음", { Rth: 4 }, p => steadyState(p) === null ? 1 : 0, 1, 0],
+  ["곡선이 정상 상태에서 끝남", { dur: 600 }, p => last(simulate(p).T), 75, 0.1],
+  ["시정수 한 번, 고정 누설", { leak: "fixed" }, p => valueAt(simulate(p), 50), 56.61, 0.05],
+  ["1초 뒤의 2단 모델, 고정 누설", { leak: "fixed", stages: 2, dur: 10 }, p => valueAt(simulate(p), 1), 35.9, 0.1],
+  ["전력 제한 15 W", { cap: 15, dur: 600 }, p => last(simulate(p).T), 62.5, 0.05],
+  ["4 K/W에서 보호 차단", { Rth: 4, dur: 600 }, p => simulate(p).peak, 125, 0.1],
+  ["4 K/W에서 스로틀링", { Rth: 4, dur: 600, throttle: "on" }, p => simulate(p).peak, 95, 0.1]
+];
+function failedCases() {
+  return CASES.filter(([, change, run, want, tol]) => !(Math.abs(run(Object.assign({}, BASE, change)) - want) <= tol)).map(c => c[0]);
+}
+/* ---------- page ---------- */
+const $ = id => document.getElementById(id);
+const NUMBERS = ["load", "V", "f", "Ta", "Rth", "Cth", "cap", "stages", "dur"], CHOICES = ["pattern", "leak", "throttle"];
+let kept = null, current = null;
+function fill(p) { for (const k of NUMBERS.concat(CHOICES)) $(k).value = String(p[k]); }
+function read() {
+  const p = {};
+  for (const k of NUMBERS) p[k] = Number($(k).value);
+  for (const k of CHOICES) p[k] = $(k).value;
+  return p;
+}
+function text(x, y, s, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, extra) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${extra || ""}/>`; }
+function plot(id, key, height, lo, hi, step, unit, color, p, sim, levels) {
+  const L = 64, R = 840, top = 14, bottom = height - 46;
+  const X = t => L + t / p.dur * (R - L), Y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
+  const curve = (s, extra) => {
+    let d = "";
+    for (let i = 0; i < s.t.length && s.t[i] <= p.dur + 1e-9; i++) d += (d ? "L" : "M") + X(s.t[i]).toFixed(1) + " " + Y(Math.min(Math.max(s[key][i], lo), hi)).toFixed(1);
+    return `<path d="${d}" fill="none" ${extra}/>`;
+  };
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += step) g += line(L, Y(v), R, Y(v), 'opacity="0.2"') + text(L - 8, Y(v) + 4, v, "end");
+  for (let i = 0; i <= 5; i++) g += line(X(p.dur * i / 5), bottom, X(p.dur * i / 5), bottom + 5) + text(X(p.dur * i / 5), bottom + 20, p.dur * i / 5, "middle");
+  g += text((L + R) / 2, height - 8, "시간 (s)", "middle") + text(L + 6, top + 12, unit);
+  for (const [v, name] of levels) if (v !== null && v >= lo && v <= hi) g += line(L, Y(v), R, Y(v), 'stroke-dasharray="8 5" opacity="0.7"') + text(R, Y(v) - 5, name, "end");
+  if (kept) g += curve(kept, 'stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"');
+  g += curve(sim, `stroke="var(${color})" stroke-width="3"`);
+  $(id).innerHTML = g;
+}
+function tauCheck(p, sim, end) {
+  const tau = p.Rth * p.Cth, about = `tau = ${p.Rth} x ${p.Cth} = ${tau.toFixed(0)} s. `;
+  if (p.stages !== 1) return about + "이 확인은 1단 모델에만 쓸 수 있습니다. 2단 모델에는 시정수가 두 개 있고, 다이 온도가 먼저 뜁니다.";
+  if (p.leak !== "fixed" || p.pattern !== "steady" || p.throttle !== "off" || p.cap > 0) return about + "63.2 % 규칙은 전력이 일정할 때만 맞습니다. 이 확인을 쓰려면 누설을 \"고정\", 패턴을 \"일정\", 스로틀링을 \"끔\", 전력 제한을 \"없음\"으로 설정하세요.";
+  if (sim.tripTime !== null && sim.tripTime < tau) return about + "그전에 보호 차단이 일어나 확인할 수 없습니다.";
+  if (tau > p.dur) return about + "더 긴 시간을 선택하면 볼 수 있습니다.";
+  const want = p.Ta + (end - p.Ta) * (1 - Math.exp(-1)), got = valueAt(sim, tau);
+  return about + `예상값: ${p.Ta} + ${(end - p.Ta).toFixed(1)} K의 63.2 % = ${want.toFixed(1)} °C. 곡선의 값은 ${got.toFixed(1)} °C입니다. ${Math.abs(want - got) < 0.15 ? "서로 일치합니다." : "서로 일치하지 않습니다. 이 페이지를 믿지 마세요."}`;
+}
+function steadyCheck(p, sim, end) {
+  const T = last(sim.T), P = last(sim.P), out = (T - p.Ta) / p.Rth;
+  if (sim.tripTime !== null) return "칩의 전원이 꺼졌으므로 전력을 쓰는 정상 상태는 없습니다.";
+  if (p.pattern !== "steady") return "워크로드가 켜졌다 꺼졌다 하므로 온도가 안정되지 않습니다. 계산된 값은 워크로드가 계속 켜져 있을 때의 값입니다.";
+  const s = `마지막에 칩에서 생기는 열은 ${P.toFixed(2)} W이고, ` + (p.stages === 2 ? "정상 상태라면 빠져나갈 열은 " : "빠져나가는 열은 ") + `(TJ - TA) / R = ${out.toFixed(2)} W입니다. `;
+  if (p.throttle === "on" && sim.throttleTime !== null) return s + "스로틀링이 전력을 계속 바꾸므로 두 값이 같지 않을 수 있습니다.";
+  if (end === null) return s + "두 값이 계속 같게 유지되는 온도가 없습니다. 감시 장치가 없으면 결국 열 폭주가 일어납니다.";
+  if (Math.abs(P - out) < 0.05) return s + "두 값이 같으므로 정상 상태입니다." + (end !== null && Math.abs(T - end) < 0.3 ? " 따로 계산한 값과도 일치합니다." : "");
+  return s + "아직 같지 않음: 온도가 여전히 변하고 있습니다. 더 긴 시간을 선택하세요.";
+}
+function update() {
+  const p = read(), sim = simulate(p), end = steadyState(p);
+  current = sim;
+  $("loadOut").textContent = p.load + " %"; $("VOut").textContent = p.V.toFixed(2) + " V"; $("fOut").textContent = p.f.toFixed(1) + " GHz";
+  $("TaOut").textContent = p.Ta + " °C"; $("RthOut").textContent = p.Rth.toFixed(2) + " K/W"; $("CthOut").textContent = p.Cth + " J/K";
+  $("capOut").textContent = p.cap > 0 ? p.cap + " W" : "없음";
+  $("endT").textContent = last(sim.T).toFixed(1) + " °C";
+  $("peakT").textContent = sim.peak.toFixed(1) + " °C";
+  $("endP").textContent = last(sim.P).toFixed(1) + " W";
+  $("ssT").textContent = end === null ? "없음: 열 폭주" : end.toFixed(1) + " °C";
+  $("ssT").className = end === null || end >= T_TRIP ? "bad" : "";
+  let note = "";
+  if (sim.tripTime !== null) note = `${sim.tripTime.toFixed(1)}초에 보호 차단: 접합 온도가 125 °C에 이르렀습니다.`;
+  else if (sim.throttleTime !== null) note = `${sim.throttleTime.toFixed(1)}초에 스로틀링이 시작되었습니다.`;
+  else if (end === null || end >= T_TRIP) note = p.pattern !== "steady" ? "워크로드가 일정하다면 안전한 정상 상태가 없습니다. 중간에 쉬는 경우는 곡선을 보세요."
+    : p.throttle === "on" ? "스로틀링이 없다면 안전한 정상 상태가 없습니다. 표시된 시간 안에는 스로틀링이 시작되지 않았습니다."
+    : "안전한 정상 상태가 없습니다. 보호 차단은 표시된 시간보다 뒤에 일어납니다.";
+  if (p.cap > 0 && leakagePower(p, last(sim.T)) > p.cap && sim.tripTime === null) note += " 누설만으로도 제한값을 넘습니다.";
+  $("event").textContent = note;
+  $("event").className = note ? "bad" : "";
+  $("chkSS").textContent = steadyCheck(p, sim, end);
+  $("chkTau").textContent = end === null ? "확인할 수 없음: 정상 상태가 없습니다." : tauCheck(p, sim, end);
+  plot("plotT", "T", 280, 0, 140, 20, "°C", "--b", p, sim, [[end, end === null ? "" : "정상 상태 " + end.toFixed(1) + " °C"], [T_TRIP, "보호 차단 125 °C"]]);
+  const most = Math.max(...sim.P, ...(kept ? kept.P : [0]), 10), step = most > 40 ? 20 : most > 20 ? 10 : 5;
+  plot("plotP", "P", 240, 0, Math.ceil(most / step + 0.1) * step, step, "W", "--a", p, sim, []);
+}
+$("controls").addEventListener("input", update);
+$("keep").addEventListener("click", () => { kept = current; update(); });
+$("reset").addEventListener("click", () => { kept = null; fill(BASE); update(); });
+const failed = failedCases();
+$("selftest").textContent = `자체 테스트: 손으로 계산한 사례 ${CASES.length}개 중 ${CASES.length - failed.length}개가 일치합니다.` + (failed.length ? " 이 페이지를 믿지 마세요. 실패: " + failed.join("; ") + "." : "");
+fill(BASE); update();
+</script>
+</body>
+</html>

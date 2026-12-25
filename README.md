@@ -17,9 +17,24 @@ Live: https://semiconductor-fundamentals.pages.dev (the old address, https://dig
 You need [mdBook](https://github.com/rust-lang/mdBook) 0.5.4 and [Node.js](https://nodejs.org/), which turns the formulas into MathML. Nothing is downloaded during the build.
 
 ```sh
-mdbook build     # writes the site to book/
-mdbook serve     # local preview
+node tools/build.mjs     # writes the English site to book/ and the Korean one to book/ko/
+mdbook serve             # local preview, English only
+MDBOOK_BOOK__LANGUAGE=ko mdbook serve    # local preview, Korean only
 ```
+
+A preview overwrites `book/`. Run `node tools/build.mjs` again before the checks.
+
+## Korean version
+
+The English text in `src/` is the only source. `po/ko.po` holds the Korean text in the gettext format, one entry for each paragraph, chapter title and figure label. While the Korean book is built, `tools/i18n.mjs` swaps them. A paragraph that is new or was changed in English has no matching entry, so it appears in English until it is translated again. Formulas, links and drawings stay correct because nothing else is touched.
+
+```sh
+node tools/i18n.mjs status ko        # which texts have no translation
+node tools/i18n.mjs export ko DIR    # writes the Korean chapters as Markdown to DIR (outside the project)
+node tools/i18n.mjs merge ko DIR     # checks the edited chapters and writes po/ko.po
+```
+
+`merge` compares numbers, formulas, links, tags and table sizes with the English text. Style and fixed terms are in `po/GUIDE.md`. The interactive pages are translated as whole files in `po/experiment-ko/`; each names the English version it was made from, and an outdated one is replaced by the English page. The general tool `mdbook-i18n-helpers` is not used, because it rewrites the Markdown and damages the LaTeX formulas.
 
 ## Diagrams
 
@@ -66,7 +81,7 @@ node tools/check-experiment.mjs
 The site is the Cloudflare Pages project `semiconductor-fundamentals`. Run the checks first, then:
 
 ```sh
-mdbook build && wrangler pages deploy --branch main
+node tools/build.mjs && wrangler pages deploy --branch main
 ```
 
 ## Layout
@@ -84,7 +99,9 @@ mdbook build && wrangler pages deploy --branch main
 | `src/diagrams/`, `src/figures/` | Generated figures |
 | `diagrams/`, `theme/diagrams.css` | Scripts and styles for the figures |
 | `theme/math.css` | Style for the formulas |
-| `tools/` | The two check scripts, and the formula converter |
+| `theme/language.css`, `theme/language.js` | The language link, and the search in Korean |
+| `tools/` | The two check scripts, the formula converter, and the build and translation tools |
+| `po/` | Korean translation and its guide |
 | `.github/workflows/build.yml` | The build and checks on GitHub |
 | `book.toml`, `wrangler.jsonc` | Settings for the build and for hosting |
 | `CONTRIBUTING.md` | Rules for the text, and the shape of a chapter |
@@ -94,6 +111,6 @@ mdbook build && wrangler pages deploy --branch main
 
 ## Licence
 
-- **Text and figures**, which is everything in `src/` except the interactive pages: [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may share and change them if you name the source.
-- **Code**, which is `diagrams/`, `tools/`, `theme/`, the settings, and the interactive pages in `src/experiment/`: [MIT](LICENSE).
+- **Text, figures and translations**, which is everything in `src/` and `po/` except the interactive pages: [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). You may share and change them if you name the source.
+- **Code**, which is `diagrams/`, `tools/`, `theme/`, the settings, and the interactive pages in `src/experiment/` and `po/experiment-ko/`: [MIT](LICENSE).
 - Temml in `tools/vendor/temml/` has its own MIT licence.

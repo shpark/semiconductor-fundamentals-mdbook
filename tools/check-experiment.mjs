@@ -48,7 +48,7 @@ if (scripts.length !== 1) {
 
     // The page must also report success itself, and draw its start values.
     const report = getElementById("selftest").textContent;
-    if (!report.includes(`${EXPECTED_CASES} of ${EXPECTED_CASES} `)) fail(`the page reports: "${report}"`);
+    if (!report.includes(`${EXPECTED_CASES} of ${EXPECTED_CASES} `) && !report.includes(`${EXPECTED_CASES}개 중 ${EXPECTED_CASES}개`)) fail(`the page reports: "${report}"`);
     if (getElementById("error").textContent) fail(`error at the start values: ${getElementById("error").textContent}`);
     for (const id of ["wave", "plot"]) {
       const svg = getElementById(id).innerHTML;

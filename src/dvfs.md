@@ -169,7 +169,7 @@ High uses 4.7 times the power, but it also does 2.7 times the work each second. 
 
 <details><summary>Solution</summary>
 
-The calculation says 38 µs for the full change. After 25 µs, 8 µs have gone to the bus and 17 µs to the ramp: the voltage is at 0.70 + 17 x 0.005 = 0.785 V. The clock then runs with 15 mV too little for the rest of the ramp, and then without settling.
+The calculation says 38 µs for the full change. After 25 µs, 8 µs have gone to the bus and 17 µs to the ramp: the voltage is at 0.70 + 17 x 0.005 = 0.785 V. The clock then starts with 15 mV too little, runs through the rest of the ramp, and gets no settling time.
 
 The 20 devices pass because they have margin: they are perhaps not the slowest chips, nor at the worst temperature. The margin that is used up belongs to the rare chips. If a shorter time is needed, use the "ready" signal or a faster slew rate, and test with slow parts.
 

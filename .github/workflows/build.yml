@@ -34,8 +34,12 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" diagrams/build.py
           git diff --exit-code -- src/diagrams src/figures src/power-thermal
       - name: Build
-        run: mdbook build
+        run: node tools/build.mjs
       - name: Check the book
         run: python3 -I tools/check.py .
       - name: Check the interactive page
-        run: node tools/check-experiment.mjs
+        run: |
+          node tools/check-experiment.mjs
+          node tools/check-experiment.mjs po/experiment-ko/timing.html
+      - name: List texts without a Korean translation
+        run: node tools/i18n.mjs status ko || echo "::notice::Some texts appear in English in the Korean book"

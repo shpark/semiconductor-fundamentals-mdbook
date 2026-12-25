@@ -166,6 +166,6 @@ P2 is the critical path. The highest clock is 1 / 505 ps = 1.98 GHz. P3 passes h
 
 The setup *time* is a property of the cell: +30 ps. The *slack* of the path is -5 ps. A larger setup time would make things worse: with 35 ps the slack would be -10 ps.
 
-Changes that help are those that reduce the left-over demand or give more time. For example, make the slowest logic at least 5 ps faster, or run the block with a period of 505 ps or more. A cell with a smaller setup time or a faster clock-to-Q would help too, but that means choosing another cell, not editing a number.
+Changes that help are those that shorten the time that the path needs or give more time. For example, make the slowest logic at least 5 ps faster, or run the block with a period of 505 ps or more. A cell with a smaller setup time or a faster clock-to-Q would help too, but that means choosing another cell, not editing a number.
 
 </details>

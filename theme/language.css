@@ -1,0 +1,7 @@
+/* Link to the other language, and small settings for Korean text. */
+.language-link { font-size: 1.4rem; line-height: var(--menu-bar-height); padding: 0 8px; white-space: nowrap; color: var(--icons); text-decoration: none; }
+.language-link:hover { color: var(--icons-hover); }
+:lang(ko) .content, :lang(ko) .sidebar { word-break: keep-all; overflow-wrap: break-word; }
+:lang(ko) .content em { font-style: normal; border-bottom: 1px dotted currentColor; } /* Korean letters have no italics */
+:lang(ko) .diagram::before { font-style: normal; content: "옆으로 밀면 그림 전체를 볼 수 있습니다."; content: "옆으로 밀면 그림 전체를 볼 수 있습니다." / ""; }
+@media print { .language-link { display: none; } }

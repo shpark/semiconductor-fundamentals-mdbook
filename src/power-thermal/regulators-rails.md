@@ -57,7 +57,7 @@ $$
 \end{aligned}
 $$
 
-**Switching regulator.** It connects the input for a short time, disconnects it, and repeats this many thousand times per second. A coil and capacitors smooth the result. The common type that lowers a voltage is the **buck converter**. If it loses nothing, the output is input voltage x on-time share: 0.80 / 12 = 6.7 % on-time. Real ones reach high efficiency, but leave a small regular wave on the output, called **ripple**.
+**Switching regulator.** It connects the input for a short time, disconnects it, and repeats this some hundred thousand to some million times per second. A coil and capacitors smooth the result. The common type that lowers a voltage is the **buck converter**. If it loses nothing, the output is input voltage x on-time share: 0.80 / 12 = 6.7 % on-time. Real ones reach high efficiency, but leave a small regular wave on the output, called **ripple**.
 
 Two names tell you more about the *package* than about the principle:
 

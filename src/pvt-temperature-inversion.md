@@ -101,7 +101,7 @@ This table is a starting point and not a rule. Then add points in the middle: a 
 
 - **Common:** PVT, characterization, junction temperature ($T_{\text{J}}$), ambient temperature ($T_{\text{A}}$), case temperature ($T_{\text{C}}$), temperature inversion.
 - **Different use:** "PVT" also means *production validation test* in product development, a late build stage. Look at the context.
-- **Teaching model:** all numbers here. In a real process, the power, the temperature coefficient and the crossing voltage must be measured.
+- **Teaching model:** all numbers here. In a real process, the exponent, the temperature coefficient and the crossing voltage must be measured.
 
 ## Silicon validation case
 

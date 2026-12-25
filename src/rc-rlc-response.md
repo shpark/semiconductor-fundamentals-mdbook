@@ -114,7 +114,7 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 *This case is invented.*
 
-**Symptom.** A counter in a chip counts button pulses. With a new cable of 20 cm it sometimes counts two for one pulse. The software team removes a debounce delay as a suspect, because the pulses come from a clean generator.
+**Symptom.** A counter in a chip counts button pulses. With a new cable of 20 cm it sometimes counts two for one pulse. The software team rules out a missing debounce delay, because the pulses come from a clean generator.
 
 **Measurement.** At the input, the oscilloscope shows a fast rising edge with overshoot to 2.6 V (supply 1.8 V). It then falls to 1.1 V before it settles. The peaks are 10 ns apart. The input's decision level is about 0.9 V, with some uncertainty.
 
