@@ -37,6 +37,10 @@ def tip(x, y, dx, dy):
     return '<path class="dot" d="M' + " L".join(f"{round(a, 1):g} {round(b, 1):g}" for a, b in p) + ' Z"/>'
 
 
+def n(v):
+    return f"{round(v, 1):g}"
+
+
 class Wave:
     def __init__(self, name, title, desc, scale, unit="ps", ticks=None, width=760, axis="time"):
         assert all(a[0] < b[0] and a[1] < b[1] for a, b in zip(scale, scale[1:])), "scale must increase"
@@ -86,25 +90,28 @@ class Wave:
         self.o.append(f'<path class="{cls}" d="{d}H{self.x(self.t1)}"/>')
 
     def bus(self, label, parts):
-        """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided)."""
+        """parts: (from, to, kind, text); kind: 'stable', 'changing' or 'unknown' (undecided).
+
+        Where one part follows another, the lines cross in an X. Its middle is the labelled time.
+        """
         y = self._row(label)
-        kinds = [None, *(p[2] for p in parts), None]
-        for i, (a, b, kind, s) in enumerate(parts, 1):
-            xa, xb = self.x(a), self.x(b)
-            cross = kind == kinds[i - 1] == "stable"      # one value directly after another: draw an X
-            if kind == "stable":
-                p = round(xa + SLOPE, 1) if cross else xa
-                q = round(xb - SLOPE, 1) if kinds[i + 1] == "stable" else xb
-                self.line(p, y, q, y, "wave"); self.line(p, y + AMP, q, y + AMP, "wave")
-                if cross:
-                    o = round(xa - SLOPE, 1)
-                    self.line(o, y, p, y + AMP, "wave"); self.line(o, y + AMP, p, y, "wave")
-            else:
-                self.o.append(f'<rect class="{kind}" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
+        mid, low, xs = y + AMP / 2, y + AMP, [(self.x(p[0]), self.x(p[1])) for p in parts]
+
+        def half(i):      # half the width of the X before part i; 0 if no part touches it
+            if not 0 < i < len(parts) or parts[i - 1][1] != parts[i][0]:
+                return 0
+            return min(SLOPE, *((b - a) / 2 for a, b in xs[i - 1:i + 1]))
+        for i, ((a, b, kind, s), (xa, xb)) in enumerate(zip(parts, xs)):
+            p, q = half(i), half(i + 1)
+            top = (f"M{n(xa)} {n(mid)}L{n(xa + p)} " if p else f"M{n(xa)} ") + f"{n(y)}H{n(xb - q)}" + (f"L{n(xb)} {n(mid)}" if q else "")
+            bottom = (f"M{n(xa)} {n(mid)}L{n(xa + p)} " if p else f"M{n(xa)} ") + f"{n(low)}H{n(xb - q)}" + (f"L{n(xb)} {n(mid)}" if q else "")
+            if kind != "stable":
+                back = f"L{n(xb - q)} {n(low)}" if q else f"V{n(low)}"
+                self.o.append(f'<path class="{kind}" style="stroke:none" d="{top}{back}H{n(xa + p)}Z"/>')
+            ends = (f"M{n(xa)} {n(y)}V{n(low)}" if a > self.t0 and not p else "") + (f"M{n(xb)} {n(y)}V{n(low)}" if b < self.t1 and not q else "")
+            self.o.append(f'<path class="wave" d="{top}{bottom}{ends}"/>')
             if s:
                 self.text(round((xa + xb) / 2, 1), y + AMP / 2 + 5, s, "middle", "lab" if kind == "stable" else "")
-            if a > self.t0 and not cross:
-                self.line(xa, y, xa, y + AMP, "wave")
 
     # annotations
     def guide(self, t, cls="guide"):

@@ -3,7 +3,7 @@
 from html import escape
 from pathlib import Path
 
-from svgkit import AMP, GAP, LEFT, ROW, Wave
+from svgkit import AMP, GAP, LEFT, ROW, SLOPE, Wave, n
 
 OUT = Path(__file__).resolve().parent.parent / "src" / "diagrams"
 NTS = "Not to scale; use the times."
@@ -23,10 +23,11 @@ class W(Wave):
         """Old value 0, then undecided from start to end, then the final value."""
         y = self._row(label)
         x0, xa, xb, x1 = (self.x(t) for t in (self.t0, start, end, self.t1))
-        low, yf = y + AMP, y if final else y + AMP
-        self.o.append(f'<path class="wave" d="M{x0} {low}H{xa}"/>')
-        self.o.append(f'<rect class="unknown" x="{xa}" y="{y}" width="{round(xb - xa, 1)}" height="{AMP}"/>')
-        self.o.append(f'<path class="wave" d="M{xb} {yf}H{x1}"/>')
+        low, yf, back = y + AMP, y if final else y + AMP, y + AMP if final else y
+        rise, a, b, c = f"{n(xa - SLOPE)} {low}L{n(xa + SLOPE)} {y}", n(xa - SLOPE), n(xb - SLOPE), n(xb + SLOPE)
+        self.o.append(f'<path class="wave" d="M{x0} {low}H{b}M{rise}H{b}"/>')
+        self.o.append(f'<path class="unknown" style="stroke:none" d="M{rise}H{b}L{c} {yf}L{b} {low}Z"/>')
+        self.o.append(f'<path class="wave" d="M{b} {back}L{c} {yf}M{b} {yf}H{x1}"/>')
         self.label(label, start, end, "undecided")
 
     def bottom(self, row):

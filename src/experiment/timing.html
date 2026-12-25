@@ -176,8 +176,10 @@ function drawWave(p) {
   for (const t of ticks(t0, t1, 7)) s += line(X(t), 25, X(t), 32) + text(X(t), 19, t, "middle", "num");
   s += line(X(p.skew), 32, X(p.skew), 192, "guide") + line(X(next), 32, X(next), 192, "guide");
   s += text(108, 59, "launch clock", "end") + clock(0, 66) + text(108, 115, "capture clock", "end") + clock(p.skew, 122) + text(108, 175, "data", "end");
-  s += line(L, top, xe, top, "wave") + line(L, bottom, xe, bottom, "wave") + line(xl, top, end, top, "wave") + line(xl, bottom, end, bottom, "wave");
-  s += box("changing", e, l, 0, 1);
+  // The lines cross where the data starts to change and where it is stable again. The middle of the X is the exact time.
+  const half = Math.max(0, Math.min(4, (xl - xe) / 2, xe - L, end - xl)), mid = (top + bottom) / 2;
+  if (xl - xe >= 1) s += `<path class="changing" style="stroke:none" d="M${xe} ${mid}L${xe + half} ${top}H${xl - half}L${xl} ${mid}L${xl - half} ${bottom}H${xe + half}Z"/>`;
+  for (const [y, other] of [[top, bottom], [bottom, top]]) s += `<path class="wave" d="M${L} ${y}H${xe - half}L${xe + half} ${other}H${xl - half}L${xl + half} ${y}H${end}"/>`;
   const windows = [[p.skew, p.skew + p.ho, "hold"], [next - p.su, next, "setup"]];
   for (const [a, b, name] of windows) {
     const from = Math.max(a, e), to = Math.min(b, l);
