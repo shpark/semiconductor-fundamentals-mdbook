@@ -9,3 +9,28 @@ math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto 
 .formula mtd { padding-top: .3em !important; padding-bottom: .3em !important; }
 math mfrac > :first-child { padding-bottom: .1em; }
 math mfrac > :last-child { padding-top: .1em; }
+/* Space before a new calculation in a formula with several lines. */
+.formula mtr:has(.gap) mtd { padding-top: .95em !important; }
+/* A final result, and the number to look at. */
+math .res { font-weight: 700; }
+math .mark, .content .key { background: color-mix(in srgb, currentColor 20%, transparent); }
+.content td .key { padding: 0 .22em; }
+/* Calculations with labelled blocks: a number with its name below it. The line may wrap between groups. */
+.blocks { display: grid; grid-template-columns: max-content auto; gap: 12px .5em; width: fit-content; max-width: 100%; margin: 0 auto; }
+.blocks math { display: inline; font-family: "Open Sans", sans-serif; font-size: 1em; width: auto; min-width: 0; }
+.blocks .sum-name { display: flex; justify-content: flex-end; align-items: center; height: 2.75em; white-space: nowrap; }
+.blocks .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 7px .35em; min-height: 2.75em; }
+.blocks .group { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
+.blocks i { font-style: normal; }
+.blocks sup { font-size: .7em; }
+.blocks .block { display: inline-flex; flex-direction: column; align-items: center; padding: 3px 9px 4px; line-height: 1.25; background: color-mix(in srgb, currentColor 9%, transparent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.blocks .block.key { background: color-mix(in srgb, currentColor 24%, transparent); }
+.blocks small { font-size: .75em; opacity: .9; }
+@media (max-width: 480px) {
+  .content table td, .content table th { padding-left: 10px; padding-right: 10px; }
+  .blocks { display: block; width: auto; }
+  .blocks .sum-name { justify-content: flex-start; height: 1.7em; white-space: normal; }
+  .blocks .sum-name:not(:first-child):not(:empty) { margin-top: 16px; }
+  .blocks .sum-name:empty { height: 7px; }
+  .blocks .block { padding: 3px 6px 4px; }
+}

@@ -141,7 +141,9 @@ const numbers = text => (text.replace(/\{,\}/g, ",").replace(/\]\([^)]*\)/g, "]"
 // "Thirty chips" may become "칩 30개".
 const WORDS = { 0: "zero|no", 1: "one|a|an|first|once|single", 2: "two|second|twice|both|half|double|pair", 3: "three|third|thirds", 4: "four|fourth|quarter", 5: "five|fifth", 6: "six|sixth", 7: "seven|seventh", 8: "eight|eighth", 9: "nine|ninth", 10: "ten|tenth|tens", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 20: "twenty", 29: "twenty-nine", 30: "thirty", 40: "forty", 50: "fifty|half", 60: "sixty", 90: "ninety", 100: "hundred", "1,000": "thousand", 1000: "thousand" };
 const spelled = en => Object.entries(WORDS).filter(([, w]) => new RegExp(`\\b(${w})\\b`, "i").test(en)).map(([n]) => n);
-const formulas = text => [...text.matchAll(/\$\$([\s\S]+?)\$\$|(?<!\\)\$([^$\n]+)\$/g)].map(m => (m[1] ?? m[2]).replace(/\\text\{(?:[^{}])*\}/g, "T").replace(/\s+/g, ""));
+// \term{number}{name} in a formula: the name is translated, the number is not.
+const BLOCK = /\\(term|key)\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*\{([^{}]*)\}/g;
+const formulas = text => [...text.matchAll(/\$\$([\s\S]+?)\$\$|(?<!\\)\$([^$\n]+)\$/g)].map(m => (m[1] ?? m[2]).replace(BLOCK, "\\$1{$2}{T}").replace(/\\text\{(?:[^{}])*\}/g, "T").replace(/\s+/g, ""));
 const shape = block => block.split("\n").map(line => line.match(/^\s*(#+ |[-*] |\d+\. |> ?|\||```)?/)[1]?.trim() ?? "").filter(Boolean).join(" ");
 const tags = text => text.match(/<\/?[a-z][^>]*>/g) ?? [];
 
@@ -160,7 +162,7 @@ export function compare(en, tr) {
     }
     if (lost.length || extra.length) bad.push(`${what}: lost [${lost.join(" ; ")}], new [${extra.join(" ; ")}]`);
   }
-  const noWords = /^\$\$/.test(en) && !/[a-z]{4,}/.test([...en.replace(/_\{\\text\{[^{}]*\}\}/g, "").matchAll(/\\text\{([^{}]*)\}/g)].map(m => m[1]).join(" ").replace(/\b(setup|hold|slack|skew|jitter|overdrive|clock gated|power gated|retention)\b/g, "")); // terms that stay in English
+  const noWords = /^\$\$/.test(en) && !/[a-z]{4,}/.test([...en.replace(/_\{\\text\{[^{}]*\}\}/g, "").matchAll(/\\text\{([^{}]*)\}/g)].map(m => m[1]).concat([...en.matchAll(BLOCK)].map(m => m[3])).join(" ").replace(/\b(setup|hold|slack|skew|jitter|overdrive|clock gated|power gated|retention)\b/g, "")); // terms that stay in English
   if (!noWords && (words(en)?.length && en.replace(/\$[^$]*\$|\]\([^)]*\)|<[^>]*>|`[^`]*`/g, "").match(/[A-Za-z]{3,}/g)?.length > 6) && !/[가-힣]/.test(tr) && !/[^\x00-\x7f]{3}/.test(tr)) bad.push("not translated");
   if ((tr.match(/\*\*/g)?.length ?? 0) % 2) bad.push("odd number of **");
   return bad;
