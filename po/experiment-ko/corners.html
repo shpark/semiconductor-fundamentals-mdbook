@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>실험: 경로 하나를 여러 코너에서</title>
+<title>실험: 경로 하나를 여러 corner에서</title>
 <style>
 :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --soft:#666; --line:#bbb; --panel:#f4f4f4; --ok:#0a6b3a; --bad:#b00020; --a:#1f5fbf; --b:#a34d00; }
 @media (prefers-color-scheme: dark) { :root { --bg:#161a22; --fg:#e8e8e8; --soft:#a5a5a5; --line:#555; --panel:#222834; --ok:#6fd39a; --bad:#ff8a93; --a:#8ab6ff; --b:#ffb070; } }
@@ -27,8 +27,8 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
 </head>
 <body>
 <p><a href="../models-vs-silicon.html">책으로 돌아가기</a></p>
-<h1>실험: 경로 하나를 여러 코너에서</h1>
-<p>공정, 전압, 온도, 클록 주기를 바꿔 보세요. 같은 경로에서 셋업, 홀드, 클록 펄스 폭을 검사합니다.</p>
+<h1>실험: 경로 하나를 여러 corner에서</h1>
+<p>공정, 전압, 온도, 클록 주기를 바꿔 보세요. 같은 경로에서 setup, hold, 클록 펄스 폭을 검사합니다.</p>
 <div class="controls" id="controls">
   <label>NMOS <select id="n"><option value="1.1">S: 느림, 지연 x 1.1</option><option value="1">T: 표준</option><option value="0.9">F: 빠름, 지연 x 0.9</option></select></label>
   <label>PMOS <select id="p"><option value="1.1">S: 느림, 지연 x 1.1</option><option value="1">T: 표준</option><option value="0.9">F: 빠름, 지연 x 0.9</option></select></label>
@@ -38,8 +38,8 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
   <label>처음부터 다시 <button id="reset" type="button">값 초기화</button></label>
 </div>
 <div class="results" aria-live="polite">
-  <div class="card">셋업 슬랙 <strong id="su"></strong></div>
-  <div class="card">홀드 슬랙 <strong id="ho"></strong></div>
+  <div class="card">setup slack <strong id="su"></strong></div>
+  <div class="card">hold slack <strong id="ho"></strong></div>
   <div class="card">버퍼 10개를 지난 뒤 하이 클록 펄스 폭의 변화 <strong id="pw"></strong></div>
   <div class="card">경로의 지연 계수 <strong id="k"></strong></div>
 </div>
@@ -49,7 +49,7 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
 <h2>모델</h2>
 <p>경로 지연 = 표준 지연 x (NMOS 계수 + PMOS 계수) / 2 x 환경 계수.</p>
 <p>환경 계수 = V / (V - Vt)<sup>1.5</sup> x (절대 온도 / 298)<sup>1.5</sup>. 이 값을 0.80 V, 25 °C에서의 값으로 나눕니다. Vt는 0.30 V이며, 25 °C에서 1도 올라갈 때마다 0.001 V씩 낮아집니다. 절대 온도는 섭씨온도 + 273입니다.</p>
-<p class="note">표준값: 가장 긴 지연 475 ps, 가장 짧은 지연 35 ps, 셋업 타임 30 ps, 홀드 타임 28 ps, 스큐 없음. 클록 버퍼는 각각 30 ps인 첫째 단과 10 ps인 둘째 단으로 이루어집니다. 모든 값은 가상입니다. 여기서는 셋업 타임과 홀드 타임이 고정되어 있지만, 실제 칩에서는 변합니다. 로컬 변동, 노이즈, 지터는 없습니다. 이 식은 교육용으로 널리 쓰는 형태이며, 실제 공정의 데이터가 아닙니다.</p>
+<p class="note">표준값: 가장 긴 지연 475 ps, 가장 짧은 지연 35 ps, setup time 30 ps, hold time 28 ps, skew 없음. 클록 버퍼는 각각 30 ps인 첫째 단과 10 ps인 둘째 단으로 이루어집니다. 모든 값은 가상입니다. 여기서는 setup time과 hold time이 고정되어 있지만, 실제 칩에서는 변합니다. local variation, 노이즈, jitter는 없습니다. 이 식은 교육용으로 널리 쓰는 형태이며, 실제 공정의 데이터가 아닙니다.</p>
 <p class="note" id="selftest"></p>
 <script>
 "use strict";

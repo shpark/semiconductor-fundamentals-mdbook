@@ -160,7 +160,7 @@ export function compare(en, tr) {
     }
     if (lost.length || extra.length) bad.push(`${what}: lost [${lost.join(" ; ")}], new [${extra.join(" ; ")}]`);
   }
-  const noWords = /^\$\$/.test(en) && !/[a-z]{4,}/.test([...en.replace(/_\{\\text\{[^{}]*\}\}/g, "").matchAll(/\\text\{([^{}]*)\}/g)].map(m => m[1]).join(" "));
+  const noWords = /^\$\$/.test(en) && !/[a-z]{4,}/.test([...en.replace(/_\{\\text\{[^{}]*\}\}/g, "").matchAll(/\\text\{([^{}]*)\}/g)].map(m => m[1]).join(" ").replace(/\b(setup|hold|slack|skew|jitter|overdrive|clock gated|power gated|retention)\b/g, "")); // terms that stay in English
   if (!noWords && (words(en)?.length && en.replace(/\$[^$]*\$|\]\([^)]*\)|<[^>]*>|`[^`]*`/g, "").match(/[A-Za-z]{3,}/g)?.length > 6) && !/[가-힣]/.test(tr) && !/[^\x00-\x7f]{3}/.test(tr)) bad.push("not translated");
   if ((tr.match(/\*\*/g)?.length ?? 0) % 2) bad.push("odd number of **");
   return bad;

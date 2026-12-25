@@ -52,7 +52,7 @@ td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
     <select id="leak"><option value="real">온도에 따라 증가</option><option value="fixed">75 °C 값으로 고정</option></select></label>
   <label>열 모델
     <select id="stages"><option value="1">1단 (RC 하나)</option><option value="2">2단 (다이와 방열판)</option></select></label>
-  <label>온도 스로틀링
+  <label>thermal throttling
     <select id="throttle"><option value="off">끔</option><option value="on">켬: 95 °C부터 85 °C가 될 때까지 클록 절반</option></select></label>
   <label>표시할 시간
     <select id="dur"><option value="10">10초</option><option value="60">60초</option><option value="300">5분</option><option value="600">10분</option></select></label>
@@ -64,7 +64,7 @@ td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
   <div class="card">마지막 접합 온도<strong id="endT"></strong></div>
   <div class="card">최고 접합 온도<strong id="peakT"></strong></div>
   <div class="card">마지막 전체 전력<strong id="endP"></strong></div>
-  <div class="card">워크로드가 일정하고 스로틀링이 없을 때의 정상 상태<strong id="ssT"></strong></div>
+  <div class="card">워크로드가 일정하고 throttling이 없을 때의 정상 상태<strong id="ssT"></strong></div>
 </div>
 <p id="event" role="status"></p>
 
@@ -88,7 +88,7 @@ td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
 <tr><td>전력 제한</td><td>전체 전력이 제한값에 맞을 때까지 클록을 낮춥니다. 누설은 제한할 수 없습니다.</td></tr>
 <tr><td>보호 차단</td><td>125 °C가 되면 전원을 끄고 그대로 둡니다. 이 보호 기능은 해제할 수 없습니다.</td></tr>
 </table>
-<p class="note">모델에서 뺀 것: 핫스팟, 센서 오차, 복사, 온도에 따라 변하는 열저항, 레귤레이터 손실, 타이밍. 이 페이지에서는 어떤 전압과 클록이든 고를 수 있습니다. 실제 칩은 0.60 V, 3 GHz에서 잘못 계산할 수도 있습니다. 이 페이지로 냉각 장치를 설계하지 마세요.</p>
+<p class="note">모델에서 뺀 것: hotspot, 센서 오차, 복사, 온도에 따라 변하는 열저항, 레귤레이터 손실, 타이밍. 이 페이지에서는 어떤 전압과 클록이든 고를 수 있습니다. 실제 칩은 0.60 V, 3 GHz에서 잘못 계산할 수도 있습니다. 이 페이지로 냉각 장치를 설계하지 마세요.</p>
 <p class="note" id="selftest"></p>
 
 <script>
@@ -168,7 +168,7 @@ const CASES = [
   ["1초 뒤의 2단 모델, 고정 누설", { leak: "fixed", stages: 2, dur: 10 }, p => valueAt(simulate(p), 1), 35.9, 0.1],
   ["전력 제한 15 W", { cap: 15, dur: 600 }, p => last(simulate(p).T), 62.5, 0.05],
   ["4 K/W에서 보호 차단", { Rth: 4, dur: 600 }, p => simulate(p).peak, 125, 0.1],
-  ["4 K/W에서 스로틀링", { Rth: 4, dur: 600, throttle: "on" }, p => simulate(p).peak, 95, 0.1]
+  ["4 K/W에서 throttling", { Rth: 4, dur: 600, throttle: "on" }, p => simulate(p).peak, 95, 0.1]
 ];
 function failedCases() {
   return CASES.filter(([, change, run, want, tol]) => !(Math.abs(run(Object.assign({}, BASE, change)) - want) <= tol)).map(c => c[0]);
@@ -206,7 +206,7 @@ function plot(id, key, height, lo, hi, step, unit, color, p, sim, levels) {
 function tauCheck(p, sim, end) {
   const tau = p.Rth * p.Cth, about = `tau = ${p.Rth} x ${p.Cth} = ${tau.toFixed(0)} s. `;
   if (p.stages !== 1) return about + "이 확인은 1단 모델에만 쓸 수 있습니다. 2단 모델에는 시정수가 두 개 있고, 다이 온도가 먼저 뜁니다.";
-  if (p.leak !== "fixed" || p.pattern !== "steady" || p.throttle !== "off" || p.cap > 0) return about + "63.2 % 규칙은 전력이 일정할 때만 맞습니다. 이 확인을 쓰려면 누설을 \"고정\", 패턴을 \"일정\", 스로틀링을 \"끔\", 전력 제한을 \"없음\"으로 설정하세요.";
+  if (p.leak !== "fixed" || p.pattern !== "steady" || p.throttle !== "off" || p.cap > 0) return about + "63.2 % 규칙은 전력이 일정할 때만 맞습니다. 이 확인을 쓰려면 누설을 \"고정\", 패턴을 \"일정\", throttling을 \"끔\", 전력 제한을 \"없음\"으로 설정하세요.";
   if (sim.tripTime !== null && sim.tripTime < tau) return about + "그전에 보호 차단이 일어나 확인할 수 없습니다.";
   if (tau > p.dur) return about + "더 긴 시간을 선택하면 볼 수 있습니다.";
   const want = p.Ta + (end - p.Ta) * (1 - Math.exp(-1)), got = valueAt(sim, tau);
@@ -217,7 +217,7 @@ function steadyCheck(p, sim, end) {
   if (sim.tripTime !== null) return "칩의 전원이 꺼졌으므로 전력을 쓰는 정상 상태는 없습니다.";
   if (p.pattern !== "steady") return "워크로드가 켜졌다 꺼졌다 하므로 온도가 안정되지 않습니다. 계산된 값은 워크로드가 계속 켜져 있을 때의 값입니다.";
   const s = `마지막에 칩에서 생기는 열은 ${P.toFixed(2)} W이고, ` + (p.stages === 2 ? "정상 상태라면 빠져나갈 열은 " : "빠져나가는 열은 ") + `(TJ - TA) / R = ${out.toFixed(2)} W입니다. `;
-  if (p.throttle === "on" && sim.throttleTime !== null) return s + "스로틀링이 전력을 계속 바꾸므로 두 값이 같지 않을 수 있습니다.";
+  if (p.throttle === "on" && sim.throttleTime !== null) return s + "throttling이 전력을 계속 바꾸므로 두 값이 같지 않을 수 있습니다.";
   if (end === null) return s + "두 값이 계속 같게 유지되는 온도가 없습니다. 감시 장치가 없으면 결국 열 폭주가 일어납니다.";
   if (Math.abs(P - out) < 0.05) return s + "두 값이 같으므로 정상 상태입니다." + (end !== null && Math.abs(T - end) < 0.3 ? " 따로 계산한 값과도 일치합니다." : "");
   return s + "아직 같지 않음: 온도가 여전히 변하고 있습니다. 더 긴 시간을 선택하세요.";
@@ -235,9 +235,9 @@ function update() {
   $("ssT").className = end === null || end >= T_TRIP ? "bad" : "";
   let note = "";
   if (sim.tripTime !== null) note = `${sim.tripTime.toFixed(1)}초에 보호 차단: 접합 온도가 125 °C에 이르렀습니다.`;
-  else if (sim.throttleTime !== null) note = `${sim.throttleTime.toFixed(1)}초에 스로틀링이 시작되었습니다.`;
+  else if (sim.throttleTime !== null) note = `${sim.throttleTime.toFixed(1)}초에 throttling이 시작되었습니다.`;
   else if (end === null || end >= T_TRIP) note = p.pattern !== "steady" ? "워크로드가 일정하다면 안전한 정상 상태가 없습니다. 중간에 쉬는 경우는 곡선을 보세요."
-    : p.throttle === "on" ? "스로틀링이 없다면 안전한 정상 상태가 없습니다. 표시된 시간 안에는 스로틀링이 시작되지 않았습니다."
+    : p.throttle === "on" ? "throttling이 없다면 안전한 정상 상태가 없습니다. 표시된 시간 안에는 throttling이 시작되지 않았습니다."
     : "안전한 정상 상태가 없습니다. 보호 차단은 표시된 시간보다 뒤에 일어납니다.";
   if (p.cap > 0 && leakagePower(p, last(sim.T)) > p.cap && sim.tripTime === null) note += " 누설만으로도 제한값을 넘습니다.";
   $("event").textContent = note;
