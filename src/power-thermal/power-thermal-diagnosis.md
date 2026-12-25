@@ -175,14 +175,12 @@ The expected power at 90.3 °C is 22.1 W. Find the cause for each board.
 
 <details><summary>Solution</summary>
 
-$$
-\begin{aligned}
-\text{F, inner:}\quad &\frac{90.3 - 77.2}{26.1} = 0.50\ \text{K/W} \\[4pt]
-\text{F, outer:}\quad &\frac{77.2 - 25}{26.1} = 2.0\ \text{K/W} \\[4pt]
-\text{G, inner:}\quad &\frac{90.3 - 79.2}{22.1} = 0.50\ \text{K/W} \\[4pt]
-\text{G, outer:}\quad &\frac{79.2 - 35}{22.1} = 2.0\ \text{K/W}
-\end{aligned}
-$$
+| Board | Calculation | Resistance |
+|---|---|---|
+| F, inner | (90.3 - 77.2) / 26.1 | **0.50 K/W** |
+| F, outer | (77.2 - 25) / 26.1 | **2.0 K/W** |
+| G, inner | (90.3 - 79.2) / 22.1 | **0.50 K/W** |
+| G, outer | (79.2 - 35) / 22.1 | **2.0 K/W** |
 
 **G:** question 2 is "yes": the air is 10 K hotter. Everything else is healthy.
 
@@ -196,11 +194,10 @@ $$
 
 $$
 \begin{aligned}
-\text{inner} &= \frac{80.5 - 58}{21.0} = 1.07\ \text{K/W} \\[4pt]
-\text{outer} &= \frac{58 - 25}{21.0} = 1.57\ \text{K/W} \\[4pt]
-\text{sum} &= \frac{55.5}{21.0} = 2.64\ \text{K/W} \\[4pt]
-\text{expected} &= 16 + 4 \times 1.165\\
-&= 20.7\ \text{W}
+\text{inner} &= \frac{80.5 - 58}{21.0} = \res{1.07\ \text{K/W}} \\[4pt]
+\text{outer} &= \frac{58 - 25}{21.0} = \res{1.57\ \text{K/W}} \\[4pt]
+\text{sum} &= \frac{55.5}{21.0} = \res{2.64\ \text{K/W}} \\[4pt]
+\text{expected} &= 16 + 4 \times 1.165 = \res{20.7\ \text{W}}
 \end{aligned}
 $$
 

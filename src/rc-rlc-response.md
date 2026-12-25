@@ -66,7 +66,7 @@ $$
 $$
 \begin{aligned}
 \text{time constant} &= 10{,}000\ \text{Ω} \times 100\ \text{nF} \\
-&= 1\ \text{ms}
+&= \res{1\ \text{ms}}
 \end{aligned}
 $$
 
@@ -82,23 +82,12 @@ This counts from a supply that rises at once. If the supply rises slowly, the ca
 
 Tolerances: the resistor may differ by 5 % and the capacitor by 20 %, each in both directions.
 
-Both low (the earliest end of reset):
+The two extreme cases:
 
-$$
-\begin{aligned}
-0.95 \times 0.80 &= 0.76 \\
-0.76 \times 1.2\ \text{ms} &= 0.91\ \text{ms}
-\end{aligned}
-$$
-
-Both high (the latest end of reset):
-
-$$
-\begin{aligned}
-1.05 \times 1.20 &= 1.26 \\
-1.26 \times 1.2\ \text{ms} &= 1.51\ \text{ms}
-\end{aligned}
-$$
+| Case | Both factors | End of reset |
+|---|---|---|
+| Both low<br>(earliest) | 0.95 x 0.80<br>= 0.76 | 0.76 x 1.2 ms<br>= **0.91 ms** |
+| Both high<br>(latest) | 1.05 x 1.20<br>= 1.26 | 1.26 x 1.2 ms<br>= **1.51 ms** |
 
 Here we assume that the input switches at exactly 1.26 V. A data sheet usually gives two limits instead: surely 0 below one voltage, surely 1 above another. A real chip may switch anywhere between them. For the earliest end of reset, use the lower limit. With 30 % it is 0.357 x 0.76 ms = 0.27 ms.
 
@@ -174,7 +163,7 @@ $$
 (2 \pi f)^2 &= 9.87 \times 10^{18} \\[3pt]
 (2 \pi f)^2\,C &= 9.87 \times 10^{18} \times 5 \times 10^{-12} \\
 &= 4.93 \times 10^7 \\[3pt]
-L &= \frac{1}{4.93 \times 10^7} = 2.0 \times 10^{-8}\ \text{H} \approx 20\ \text{nH}
+L &= \frac{1}{4.93 \times 10^7} = 2.0 \times 10^{-8}\ \text{H} \approx \res{20\ \text{nH}}
 \end{aligned}
 $$
 
@@ -189,7 +178,7 @@ As a rough rule, a loose wire has about 1 nH for each millimetre. 20 nH suggests
 $$
 \begin{aligned}
 RC &= \frac{1.0\ \text{ns}}{1.61} = 0.62\ \text{ns} \\[4pt]
-R &= \frac{0.62\ \text{ns}}{5\ \text{pF}} = 124\ \text{Ω}
+R &= \frac{0.62\ \text{ns}}{5\ \text{pF}} = \res{124\ \text{Ω}}
 \end{aligned}
 $$
 

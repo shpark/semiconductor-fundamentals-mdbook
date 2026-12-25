@@ -38,10 +38,10 @@ $$
 *Illustrative numbers.* From 0.70 V to 0.80 V. The regulator changes 5 mV per µs. The command takes 8 µs on the bus. Settling takes 10 µs.
 
 $$
-\begin{aligned}
-\frac{100\ \text{mV}}{5\ \text{mV per µs}} &= 20\ \text{µs} \\[4pt]
-8 + 20 + 10 &= 38\ \text{µs}
-\end{aligned}
+\begin{blocks}
+\text{ramp} &= 100\ \text{mV} / (5\ \text{mV per µs}) = 20\ \text{µs} \\
+\text{total} &= \term{8}{bus} + \term{20}{ramp} + \term{10}{settling} = \res{38\ \text{µs}}
+\end{blocks}
 $$
 
 A fixed wait of 40 µs is just enough here. If another board uses a regulator with 2.5 mV per µs, the ramp takes 40 µs, and the total is 58 µs. The same firmware then switches the clock while the voltage is still rising. It may work on fast chips and fail on slow ones. A "voltage ready" signal or a reading of the voltage is better than a fixed time.
@@ -50,37 +50,22 @@ A fixed wait of 40 µs is just enough here. If another board uses a regulator wi
 
 A job needs 1.6 billion clock cycles. $a\,C$ = 1 nF (activity factor times capacitance, chapter 14). Leakage power is 0.10 W at 0.80 V and 0.06 W at 0.70 V.
 
-**High**, time 1.0 s:
+High takes 1.0 s and Middle takes 1.6 s. The energy is dynamic power plus leakage power, multiplied by the time:
 
-$$
-\begin{aligned}
-\text{dynamic} &= 1\ \text{nF} \times 0.80^2 \times 1.6\ \text{GHz} \\
-&= 1.024\ \text{W} \\[4pt]
-\text{energy} &= (1.024 + 0.10) \times 1.0 \\
-&= 1.124\ \text{J}
-\end{aligned}
-$$
-
-**Middle**, time 1.6 s:
-
-$$
-\begin{aligned}
-\text{dynamic} &= 1\ \text{nF} \times 0.70^2 \times 1.0\ \text{GHz} \\
-&= 0.490\ \text{W} \\[4pt]
-\text{energy} &= (0.490 + 0.06) \times 1.6 \\
-&= 0.880\ \text{J}
-\end{aligned}
-$$
+| Point | Dynamic power | Energy |
+|---|---|---|
+| **High** | 1 nF x 0.80²<br>x 1.6 GHz<br>= 1.024 W | (1.024 + 0.10)&nbsp;W<br>x 1.0 s<br>= **1.124 J** |
+| **Middle** | 1 nF x 0.70²<br>x 1.0 GHz<br>= 0.490 W | (0.490 + 0.06)&nbsp;W<br>x 1.6 s<br>= **0.880 J** |
 
 Middle saves 22 % of the energy and takes 60 % longer.
 
 Now add another part of the system, a display or memory of 0.5 W, that must stay on until the job is done:
 
 $$
-\begin{aligned}
-\text{High} &= 1.124 + 0.5 \times 1.0 = 1.624\ \text{J} \\[4pt]
-\text{Middle} &= 0.880 + 0.5 \times 1.6 = 1.680\ \text{J}
-\end{aligned}
+\begin{blocks}
+\text{High} &= \term{1.124}{chip} + \key{0.5 \times 1.0}{other part} = \res{1.624\ \text{J}} \\
+\text{Middle} &= \term{0.880}{chip} + \key{0.5 \times 1.6}{other part} = \res{1.680\ \text{J}}
+\end{blocks}
 $$
 
 Now High wins. "Finish quickly and sleep" is called **race to idle**. The right choice depends on the *whole* system.
@@ -156,8 +141,8 @@ $$
 \begin{aligned}
 \text{power, Low} &= 0.60^2 \times 0.6 = 0.216 \\[4pt]
 \text{power, High} &= 0.80^2 \times 1.6 = 1.024 \\[4pt]
-\text{power ratio} &= \frac{1.024}{0.216} = 4.7 \\[4pt]
-\text{energy ratio, one cycle} &= \frac{0.64}{0.36} = 1.8
+\text{power ratio} &= \frac{1.024}{0.216} = \res{4.7} \\[4pt]
+\text{energy ratio, one cycle} &= \frac{0.64}{0.36} = \res{1.8}
 \end{aligned}
 $$
 

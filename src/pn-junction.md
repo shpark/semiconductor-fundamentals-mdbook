@@ -49,11 +49,9 @@ At a constant current, the forward voltage of a silicon diode falls by roughly 2
 
 $$
 \begin{aligned}
-\text{change in voltage} &= 540 - 650 \\
-&= -110\ \text{mV} \\[4pt]
-\text{change in temperature} &= \frac{-110}{-2} \\
-&= +55\ \text{degrees} \\[4pt]
-\text{temperature} &= 25 + 55 = 80\ \text{°C}
+\text{voltage change} &= 540 - 650 = -110\ \text{mV} \\[4pt]
+\text{temperature rise} &= \frac{-110}{-2} = +55\ \text{degrees} \\[4pt]
+\text{temperature} &= 25 + 55 = \res{80\ \text{°C}}
 \end{aligned}
 $$
 
@@ -61,9 +59,8 @@ What if the real slope of this diode is -1.8 mV per degree?
 
 $$
 \begin{aligned}
-\text{change in temperature} &= \frac{-110}{-1.8} \\
-&= +61.1\ \text{degrees} \\[4pt]
-\text{temperature} &= 86.1\ \text{°C}
+\text{temperature rise} &= \frac{-110}{-1.8} = +61.1\ \text{degrees} \\[4pt]
+\text{temperature} &= 25 + 61.1 = \res{86.1\ \text{°C}}
 \end{aligned}
 $$
 

@@ -64,7 +64,13 @@ All figures are inline SVG and follow the light or dark theme (`theme/diagrams.c
 
 Formulas are LaTeX: `$...$` in a sentence, and `$$...$$` in its own paragraph. `tools/math.mjs` turns them into MathML during the build, so readers need no script and no internet. It uses [Temml](https://temml.org/) 0.14.1 (MIT licence), stored in `tools/vendor/temml/`. A LaTeX mistake stops the build. Write `\$` for a dollar sign.
 
-Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts, and for worked calculations. Write several steps with `aligned`, lined up at the equals sign, one step per line. Put values that are only listed into a table. Keep reports, logs, program output, code and bit patterns as plain text. Under a root sign or in brackets, write `L / C` and not a tall fraction: some fonts cannot stretch the signs.
+Use LaTeX for definitions, general formulas, fractions, roots, powers and subscripts, and for worked calculations. Put values that are only listed into a table. Keep reports, logs, program output, code and bit patterns as plain text. Under a root sign or in brackets, write `L / C` and not a tall fraction: some fonts cannot stretch the signs.
+
+Worked calculations: a calculation ends with its number and unit; pass, fail, OK or "too late" goes into the sentence next to it. The final result is bold: `\res{+2\ \text{ps}}`. Choose the form by what the reader needs:
+
+- **Labelled blocks** when the numbers need names: `\begin{blocks} ... \end{blocks}` inside `$$`, with `\term{25}{logic}` for a number and its name and `\key{5}{buffer}` for the one term that the text is about. Exactly one `&` in each line, at the equals sign. Long lines wrap by themselves.
+- **A simple formula** (`aligned`, the last step and the result on one line) when the units already explain the numbers, for one or two steps, or for a real fraction. `\\[4pt]` before a new left side adds a little space.
+- **A side-by-side table** for the same calculation in several cases, one row for each case. In a cell, `<br>` separates the calculation from its result. No ledger tables that add up line by line.
 
 ## Check
 

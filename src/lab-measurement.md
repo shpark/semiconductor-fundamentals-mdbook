@@ -73,7 +73,7 @@ A result without uncertainty cannot be compared with a limit. Collect the main p
 *Illustrative example:* a delay measurement has 2 ps repeatability (one sigma), 3 ps cable matching and 6 ps instrument accuracy.
 
 $$
-\sqrt{4 + 9 + 36} = \sqrt{49} = 7\ \text{ps}
+\sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = \res{7\ \text{ps}}
 $$
 
 The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result does *not* safely pass: 5 ps of distance is less than one sigma. Repeating 100 times reduces only the 2 ps part. The total becomes 6.7 ps.
@@ -87,7 +87,7 @@ $$
 \text{instrument} &= \frac{0.35}{1.5\ \text{GHz}} = 233\ \text{ps} \\[4pt]
 \text{real}^2 &= 290^2 - 233^2 \\
 &= 84{,}100 - 54{,}289 = 29{,}811 \\[4pt]
-\text{real} &= \sqrt{29{,}811} \approx 173\ \text{ps}
+\text{real} &= \sqrt{29{,}811} \approx \res{173\ \text{ps}}
 \end{aligned}
 $$
 
@@ -113,10 +113,8 @@ If the instrument's jitter is random and independent:
 
 $$
 \begin{aligned}
-\text{Lab A} &= \sqrt{1.8^2 - 0.5^2} \\
-&= \sqrt{2.99} = 1.73\ \text{ps} \\[4pt]
-\text{Lab B} &= \sqrt{3.1^2 - 2.4^2} \\
-&= \sqrt{3.85} = 1.96\ \text{ps}
+\text{Lab A} &= \sqrt{1.8^2 - 0.5^2} = \sqrt{2.99} = \res{1.73\ \text{ps}} \\[4pt]
+\text{Lab B} &= \sqrt{3.1^2 - 2.4^2} = \sqrt{3.85} = \res{1.96\ \text{ps}}
 \end{aligned}
 $$
 
@@ -163,10 +161,8 @@ The right one: the loop is smaller, so it adds less ringing. It is not free of e
 
 $$
 \begin{aligned}
-\text{without} &= 2.2 \times 200 \times 2\ \text{pF} \\
-&= 0.88\ \text{ns} \\[4pt]
-\text{with} &= 2.2 \times 200 \times 12\ \text{pF} \\
-&= 5.28\ \text{ns}
+\text{without} &= 2.2 \times 200 \times 2\ \text{pF} = \res{0.88\ \text{ns}} \\[4pt]
+\text{with} &= 2.2 \times 200 \times 12\ \text{pF} = \res{5.28\ \text{ns}}
 \end{aligned}
 $$
 

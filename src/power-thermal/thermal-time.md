@@ -6,18 +6,16 @@
 
 A pot of water does not boil at once. The stove must first bring energy into it. The same is true for a chip and its heat sink.
 
-**Thermal capacitance**, $C_{\text{th}}$, is the energy needed to warm a body by one kelvin, in joules per kelvin (J/K). It is the mass multiplied by a number for the material, the *specific heat*. Rounded values, in joules per gram and kelvin: copper 0.39, aluminium 0.90, silicon 0.70.
+**Thermal capacitance**, $C_{\text{th}}$, is the energy needed to warm a body by one kelvin, in joules per kelvin (J/K). It is the mass multiplied by a number for the material, the *specific heat*. Rounded values, in joules per gram and kelvin: copper 0.39, aluminium 0.90, silicon 0.70. For a heat sink with 52 g of copper, and a die of 10 x 10 x 0.7 mm (0.16 g):
 
 $$
 \begin{aligned}
-&\text{52 g of copper:}\\
-&\quad 52 \times 0.39 \approx 20\ \text{J/K} \\[4pt]
-&\text{die of }10 \times 10 \times 0.7\ \text{mm:}\\
-&\quad 0.16\ \text{g} \times 0.70 \approx 0.1\ \text{J/K}
+\text{heat sink} &= 52 \times 0.39 \approx \res{20\ \text{J/K}} \\[4pt]
+\text{die} &= 0.16 \times 0.70 \approx \res{0.1\ \text{J/K}}
 \end{aligned}
 $$
 
-The heat sink can store 200 times more energy per degree than the die. This will be important.
+The heat sink can store about 200 times more energy per degree than the die. This will be important.
 
 ## The thermal RC
 
@@ -48,20 +46,19 @@ Two things are easy to miss:
 
 ## Worked example: warm up and cool down
 
-The example chip starts at 25 °C, the temperature of the air. At time 0 a constant 20 W begins. (We hold leakage constant here. The next chapter lets it change.) From the start to the final value, the change is 50 K.
+The example chip starts at 25 °C, the temperature of the air. At time 0 a constant 20 W begins. (We hold leakage constant here. The next chapter lets it change.) From the start to the final value, the change is 50 K. The final value is:
 
 $$
-\begin{aligned}
-&\text{final value:}\\
-&\quad 25 + 20 \times 2.5 = 75\ \text{°C} \\[4pt]
-&\text{after 50 s:}\\
-&\quad 25 + 0.632 \times 50 = 56.6\ \text{°C} \\[4pt]
-&\text{after 100 s:}\\
-&\quad 25 + 0.865 \times 50 \approx 68.2\ \text{°C} \\[4pt]
-&\text{after 250 s:}\\
-&\quad 25 + 0.993 \times 50 = 74.7\ \text{°C}
-\end{aligned}
+25 + 20 \times 2.5 = \res{75\ \text{°C}}
 $$
+
+On the way there, with $\tau$ = 50 s:
+
+| Time | Part done | Temperature |
+|---|---|---|
+| 50 s | 63.2 % | 25 + 0.632 x 50<br>= **56.6 °C** |
+| 100 s | 86.5 % | 25 + 0.865 x 50<br>≈ **68.2 °C** |
+| 250 s | 99.3 % | 25 + 0.993 x 50<br>= **74.7 °C** |
 
 Now the power is switched off at 75 °C. After 50 s, 63.2 % of the way down is done: 75 - 31.6 = 43.4 °C.
 
@@ -115,16 +112,13 @@ After 1 second, one stage says 26.0 °C and two stages say about 36 °C. If you 
 
 ### A short burst
 
-The chip is in steady state. For 10 ms, an *extra* 60 W is switched on. The sink cannot react in this time. Only the first stage counts:
+The chip is in steady state. For 10 ms, an *extra* 60 W is switched on. The sink cannot react in this time. Only the first stage counts. We need its final rise, and the part of it that is done after 10 ms:
 
 $$
 \begin{aligned}
-&\text{final rise of this stage:}\\
-&\quad 60 \times 0.5 = 30\ \text{K} \\[4pt]
-&\text{part done after 10 ms:}\\
-&\quad 1 - e^{-0.010/0.05} = 18\ \% \\[4pt]
-&\text{rise after 10 ms:}\\
-&\quad 0.18 \times 30 = 5.4\ \text{K}
+\text{final rise} &= 60 \times 0.5 = 30\ \text{K} \\[4pt]
+\text{part done} &= 1 - e^{-0.010/0.05} = 18\ \% \\[4pt]
+\text{rise after 10 ms} &= 0.18 \times 30 = \res{5.4\ \text{K}}
 \end{aligned}
 $$
 
@@ -195,13 +189,13 @@ At 50 s they show 56.6 and 63.5 °C, so they are about **7 K** apart.
 <details><summary>Solution</summary>
 
 $$
-R_{\text{th}} = \frac{60 - 30}{12} = 2.5\ \text{K/W}
+R_{\text{th}} = \frac{60 - 30}{12} = \res{2.5\ \text{K/W}}
 $$
 
 The part done at 40 s is 19 / 30 = 63 %, so $\tau$ = 40 s.
 
 $$
-C_{\text{th}} = \frac{\tau}{R_{\text{th}}} = \frac{40}{2.5} = 16\ \text{J/K}
+C_{\text{th}} = \frac{\tau}{R_{\text{th}}} = \frac{40}{2.5} = \res{16\ \text{J/K}}
 $$
 
 Three numbers from one curve. This is a common way to characterize a cooler. It works well when one stage dominates.

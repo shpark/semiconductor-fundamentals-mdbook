@@ -65,23 +65,22 @@ In this model, DJ is a value that the instrument fits, often written DJ(δδ). I
 Take 7 sigma for the random part on the early side:
 
 $$
-\begin{aligned}
-\text{early side} &= \frac{6}{2} + 7 \times 1.2 \\[4pt]
-&= 3 + 8.4 = 11.4\ \text{ps} \\[4pt]
-\text{slack} &= 15 - 11.4 = +3.6\ \text{ps}
-\end{aligned}
+\begin{blocks}
+\text{early side} &= \term{6 / 2}{half of DJ} + \term{7 \times 1.2}{random, 7 sigma} = 3 + 8.4 = 11.4\ \text{ps} \\
+\text{slack} &= \term{15}{without jitter} - \key{11.4}{jitter} = \res{+3.6\ \text{ps}}
+\end{blocks}
 $$
 
 The path passes. If a noisy supply doubles both parts:
 
 $$
 \begin{aligned}
-\text{early side} &= 6 + 16.8 = 22.8\ \text{ps} \\[4pt]
-\text{slack} &= 15 - 22.8 = -7.8\ \text{ps}
+\text{early side} &= 6 + 16.8 = 22.8\ \text{ps} \\
+\text{slack} &= 15 - 22.8 = \res{-7.8\ \text{ps}}
 \end{aligned}
 $$
 
-And hold? The slack is 25 + 10 - 28 - 0 = +7 ps in both cases, if all the jitter comes from the common source.
+Now the setup check fails. And hold? The slack is 25 + 10 - 28 - 0 = +7 ps in both cases, if all the jitter comes from the common source.
 
 This gives a diagnostic idea: **a problem that is caused by jitter of the common clock behaves like a setup problem.** It disappears with a longer period.
 
@@ -146,17 +145,12 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 
 <details><summary>Solution</summary>
 
-For an RJ of 1.5 ps, 67 ps remain:
+Subtract the total jitter from the bit time of 100 ps:
 
-$$
-12 + 14 \times 1.5 = 33\ \text{ps}
-$$
-
-For an RJ of 3 ps, 46 ps remain:
-
-$$
-12 + 14 \times 3.0 = 54\ \text{ps}
-$$
+| RJ (RMS) | Total jitter | Remaining |
+|---|---|---|
+| 1.5 ps | 12 + 14 x 1.5<br>= **33 ps** | 100 - 33<br>= **67 ps** |
+| 3 ps | 12 + 14 x 3.0<br>= **54 ps** | 100 - 54<br>= **46 ps** |
 
 1.5 ps more RMS costs 21 ps of opening. Small RMS numbers matter.
 

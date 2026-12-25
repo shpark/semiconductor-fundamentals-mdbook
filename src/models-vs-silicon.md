@@ -65,15 +65,15 @@ $$
 
 $$
 \begin{aligned}
-\text{slope} &= \frac{550 - 130}{500 - 100} = \frac{420}{400} = 1.05 \\[4pt]
-\text{offset} &= 130 - 1.05 \times 100 = 25\ \text{ps}
+\text{slope} &= \frac{550 - 130}{500 - 100} = \frac{420}{400} = \res{1.05} \\[4pt]
+\text{offset} &= 130 - 1.05 \times 100 = \res{25\ \text{ps}}
 \end{aligned}
 $$
 
 Check with path B. The result is correct:
 
 $$
-25 + 1.05 \times 300 = 340\ \text{ps}
+25 + 1.05 \times 300 = \res{340\ \text{ps}}
 $$
 
 Two separate stories: everything is 5 % slower, *and* there are 25 ps that do not depend on the path. If somebody "corrects" the model by one factor of 1.10, path C is right, and path A is wrong by 20 ps.
@@ -111,7 +111,7 @@ For this circuit the model itself predicts how the delay reacts: +1.5 % for 10 m
 Together, this is about 7.2 %:
 
 $$
-1.030 \times 1.015 \times 1.025 = 1.0716
+1.030 \times 1.015 \times 1.025 = \res{1.0716}
 $$
 
 The corrected model predicts 7.2 %. The bench shows 8 %. Only 0.8 % is left, and the measurement itself repeats to within 1 %.
@@ -186,10 +186,9 @@ Path E. It lies far above the line that describes all the others. The longest pa
 
 $$
 \begin{aligned}
-\text{slope} &= \frac{634 - 214}{600 - 200} = \frac{420}{400} = 1.05 \\[4pt]
-\text{offset} &= 214 - 1.05 \times 200 = 4\ \text{ps} \\[4pt]
-\text{prediction} &= 4 + 1.05 \times 400 \\
-&= 424\ \text{ps}
+\text{slope} &= \frac{634 - 214}{600 - 200} = \frac{420}{400} = \res{1.05} \\[4pt]
+\text{offset} &= 214 - 1.05 \times 200 = \res{4\ \text{ps}} \\[4pt]
+\text{prediction} &= 4 + 1.05 \times 400 = \res{424\ \text{ps}}
 \end{aligned}
 $$
 

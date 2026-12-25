@@ -82,9 +82,15 @@ The die is 10 mm x 10 mm, so its area is 0.0001 m². All values are illustrative
 | Copper, 3 mm | 0.003 / (400 x 0.0001) | 0.075 | 1.5 K |
 | Spreading into a wide sink | given | 0.24 | 4.8 K |
 | Fins to air, 0.025 m², $h = 20$ | 1 / (20 x 0.025) | 2.0 | 40 K |
-| **Sum** | | **2.5** | **50 K** |
 
-In 25 °C air, the hot side is at 25 + 50 = **75 °C**.
+Resistances in one line are added. With 20 W, and air of 25 °C:
+
+$$
+\begin{blocks}
+\text{sum} &= \term{0.058}{silicon} + \term{0.125}{paste} + \term{0.075}{copper} + \term{0.24}{spreading} + \key{2.0}{fins to air} \approx \res{2.5\ \text{K/W}} \\
+\text{hot side} &= \term{25}{air} + \term{20 \times 2.5}{rise} = 25 + 50 = \res{75\ \text{°C}}
+\end{blocks}
+$$
 
 **Spreading resistance** appears where heat goes from a small area into a large one. The outer parts of the sink are far away, so they help less. The simple formula for a flat layer does not work here. Engineers use longer approximate formulas, a simulation or a measurement.
 
@@ -174,10 +180,10 @@ Now let the fan stop, so that $h$ falls to 5. The last step becomes 8.0 K/W, and
 <details><summary>Solution</summary>
 
 $$
-\begin{aligned}
-\text{sink} &= 25 + 30 \times 2.0 = 85\ \text{°C} \\[4pt]
-\text{junction} &= 85 + 30 \times 0.5 = 100\ \text{°C}
-\end{aligned}
+\begin{blocks}
+\text{sink} &= \term{25}{air} + \term{30 \times 2.0}{sink to air} = \res{85\ \text{°C}} \\
+\text{junction} &= \term{85}{sink} + \term{30 \times 0.5}{junction to sink} = \res{100\ \text{°C}}
+\end{blocks}
 $$
 
 Resistances stay, and all differences grow in proportion to the power. (The 30 W must be the *total* power at the new temperature, including the higher leakage.)
@@ -189,13 +195,11 @@ Resistances stay, and all differences grow in proportion to the power. (The 30 W
 <details><summary>Solution</summary>
 
 $$
-\begin{aligned}
-R &= \frac{0.001}{5 \times 0.0001} = 2.0\ \text{K/W} \\[4pt]
-\text{sum} &= 2.5 - 0.125 + 2.0\\
-&= 4.375\ \text{K/W} \\[4pt]
-\text{junction} &= 25 + 20 \times 4.375\\
-&= 112.5\ \text{°C}
-\end{aligned}
+\begin{blocks}
+\text{pad} &= 0.001 / (5 \times 0.0001) = \res{2.0\ \text{K/W}} \\
+\text{new sum} &= \term{2.5}{old sum} - \term{0.125}{paste} + \key{2.0}{pad} = \res{4.375\ \text{K/W}} \\
+\text{junction} &= \term{25}{air} + \term{20 \times 4.375}{rise} = \res{112.5\ \text{°C}}
+\end{blocks}
 $$
 
 The paste had only 0.125 K/W. The pad has a better $k$ than the paste, but it is 20 times thicker. Thickness and conductivity must be looked at together.

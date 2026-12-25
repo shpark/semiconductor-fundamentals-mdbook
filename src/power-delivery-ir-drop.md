@@ -48,16 +48,11 @@ This may be the most useful question of the chapter. "800 mV" can mean:
 *Illustrative numbers.* The set value is 800 mV with a tolerance of ±1 %. The path has 2 mΩ, and there is no remote sensing. The current is 12 A. The droop below the steady level is 40 mV.
 
 $$
-\begin{aligned}
-\text{regulator, lowest} &= 800 - 8 \\
-&= 792\ \text{mV} \\[4pt]
-\text{static loss} &= 12\ \text{A} \times 2\ \text{mΩ} \\
-&= 24\ \text{mV} \\[4pt]
-\text{steady at the chip} &= 792 - 24 \\
-&= 768\ \text{mV} \\[4pt]
-\text{during the droop} &= 768 - 40 \\
-&= 728\ \text{mV}
-\end{aligned}
+\begin{blocks}
+\text{static loss} &= 12\ \text{A} \times 2\ \text{mΩ} = 24\ \text{mV} \\
+\text{steady at the chip} &= \term{800}{set value} - \term{8}{tolerance} - \term{24}{static loss} = \res{768\ \text{mV}} \\
+\text{during the droop} &= \term{768}{steady} - \key{40}{droop} = \res{728\ \text{mV}}
+\end{blocks}
 $$
 
 The logic needs at least 740 mV at its clock frequency. The steady voltage is good, and a meter would show "768 mV, pass". For some nanoseconds, the logic gets 12 mV too little.
@@ -122,15 +117,15 @@ What helps?
 
 $$
 \begin{aligned}
-2\ \text{A} \times 2\ \text{mΩ} &= 4\ \text{mV} \\
-12\ \text{A} \times 2\ \text{mΩ} &= 24\ \text{mV}
+2\ \text{A} \times 2\ \text{mΩ} &= \res{4\ \text{mV}} \\
+12\ \text{A} \times 2\ \text{mΩ} &= \res{24\ \text{mV}}
 \end{aligned}
 $$
 
 This gives 796 mV and 776 mV. Both values in the figure are correct. The droop is:
 
 $$
-776 - 736 = 40\ \text{mV}
+776 - 736 = \res{40\ \text{mV}}
 $$
 
 </details>
@@ -143,8 +138,8 @@ $$
 \begin{aligned}
 \text{charge} &= 10\ \text{A} \times 1\ \text{ns} = 10\ \text{nC} \\[4pt]
 \text{dip} &= \frac{10\ \text{nC}}{200\ \text{nF}} \\[4pt]
-&= 0.05\ \text{V} = 50\ \text{mV} \\[4pt]
-\text{needed} &= \frac{10\ \text{nC}}{0.030\ \text{V}} = 333\ \text{nF}
+&= 0.05\ \text{V} = \res{50\ \text{mV}} \\[4pt]
+\text{needed} &= \frac{10\ \text{nC}}{0.030\ \text{V}} = \res{333\ \text{nF}}
 \end{aligned}
 $$
 
@@ -158,8 +153,8 @@ At the chip both need the same 770 mV. So the chips are alike, and the paths dif
 
 $$
 \begin{aligned}
-\text{board A:}\quad \frac{20\ \text{mV}}{10\ \text{A}} &= 2.0\ \text{mΩ} \\[4pt]
-\text{board B:}\quad \frac{45\ \text{mV}}{10\ \text{A}} &= 4.5\ \text{mΩ}
+\text{board A:}\quad \frac{20\ \text{mV}}{10\ \text{A}} &= \res{2.0\ \text{mΩ}} \\[4pt]
+\text{board B:}\quad \frac{45\ \text{mV}}{10\ \text{A}} &= \res{4.5\ \text{mΩ}}
 \end{aligned}
 $$
 

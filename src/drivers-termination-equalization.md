@@ -126,8 +126,8 @@ Driver and resistor together have 56 Ω in the slow corner and 47 Ω in the fast
 
 $$
 \begin{aligned}
-\text{slow} &= \frac{56 - 50}{106} = +0.06 \\[4pt]
-\text{fast} &= \frac{47 - 50}{97} = -0.03
+\text{slow} &= \frac{56 - 50}{106} = \res{+0.06} \\[4pt]
+\text{fast} &= \frac{47 - 50}{97} = \res{-0.03}
 \end{aligned}
 $$
 
@@ -141,9 +141,9 @@ The exact external 40 Ω dominate. The driver changes by a large percentage, but
 
 $$
 \begin{aligned}
-\text{high level} &= 1.1 \times \frac{50}{90} = 0.611\ \text{V} \\[4pt]
-V_{\text{ref}} &= \frac{0.611}{2} = 0.306\ \text{V} \\[4pt]
-\text{current} &= \frac{1.1\ \text{V}}{90\ \text{Ω}} = 12.2\ \text{mA}
+\text{high level} &= 1.1 \times \frac{50}{90} = \res{0.611\ \text{V}} \\[4pt]
+V_{\text{ref}} &= \frac{0.611}{2} = \res{0.306\ \text{V}} \\[4pt]
+\text{current} &= \frac{1.1\ \text{V}}{90\ \text{Ω}} = \res{12.2\ \text{mA}}
 \end{aligned}
 $$
 

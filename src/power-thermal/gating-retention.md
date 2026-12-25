@@ -48,18 +48,13 @@ All values are invented. While it waits, the block has:
 | Retention | 0.05 W | 0.09 mJ |
 | Power gated | 0.02 W | 0.90 mJ |
 
-Milliwatt-seconds and millijoules are the same, so W x ms = mJ.
+Milliwatt-seconds and millijoules are the same, so W x ms = mJ. The break-even time is the extra energy divided by the power saved:
 
-$$
-\begin{aligned}
-&\text{retention instead of clock gating:}\\
-&\quad \frac{0.09}{0.50 - 0.05} = 0.20\ \text{ms} \\[4pt]
-&\text{power gating instead of clock gating:}\\
-&\quad \frac{0.90}{0.50 - 0.02} = 1.9\ \text{ms} \\[4pt]
-&\text{power gating instead of retention:}\\
-&\quad \frac{0.90 - 0.09}{0.05 - 0.02} = 27\ \text{ms}
-\end{aligned}
-$$
+| Choice | Extra energy / power saved |
+|---|---|
+| Retention instead of clock gating | 0.09 / (0.50 - 0.05)<br>= **0.20 ms** |
+| Power gating instead of clock gating | 0.90 / (0.50 - 0.02)<br>= **1.9 ms** |
+| Power gating instead of retention | (0.90 - 0.09) / (0.05 - 0.02)<br>= **27 ms** |
 
 <figure class="diagram" style="--min:484px">
 <svg class="dia" viewBox="31 22 541 296" style="max-width:541px" role="img" aria-labelledby="gr-be-t gr-be-d" xmlns="http://www.w3.org/2000/svg">
@@ -115,8 +110,8 @@ When the power switches are turned on, the empty capacitance of the block fills.
 
 $$
 \begin{aligned}
-\text{in 20 ns:}\quad &\frac{80\ \text{nC}}{20\ \text{ns}} = 4.0\ \text{A} \\[4pt]
-\text{in 400 ns:}\quad &\frac{80\ \text{nC}}{400\ \text{ns}} = 0.2\ \text{A}
+\text{in 20 ns:}\quad &\frac{80\ \text{nC}}{20\ \text{ns}} = \res{4.0\ \text{A}} \\[4pt]
+\text{in 400 ns:}\quad &\frac{80\ \text{nC}}{400\ \text{ns}} = \res{0.2\ \text{A}}
 \end{aligned}
 $$
 
@@ -177,13 +172,11 @@ A wrong order acts on every entry and exit, so the length should not matter. Thi
 
 <details><summary>Solution</summary>
 
-$$
-\begin{aligned}
-\text{clock gated:}\quad &0.50 \times 3 = 1.50\ \text{mJ} \\[4pt]
-\text{retention:}\quad &0.05 \times 3 + 0.09 = 0.24\ \text{mJ} \\[4pt]
-\text{power gated:}\quad &0.02 \times 3 + 0.90 = 0.96\ \text{mJ}
-\end{aligned}
-$$
+| State | Resting for 3 ms | Entry and exit | Energy |
+|---|---|---|---|
+| Clock gated | 0.50 x 3<br>= 1.50 mJ | about 0 | **1.50 mJ** |
+| Retention | 0.05 x 3<br>= 0.15 mJ | 0.09 mJ | **0.24 mJ** |
+| Power gated | 0.02 x 3<br>= 0.06 mJ | 0.90 mJ | **0.96 mJ** |
 
 Retention is best and saves **1.26 mJ**.
 
@@ -193,14 +186,10 @@ Retention is best and saves **1.26 mJ**.
 
 <details><summary>Solution</summary>
 
-$$
-\begin{aligned}
-&\text{against clock gating:}\\
-&\quad \frac{0.90}{1.00 - 0.04} = 0.94\ \text{ms} \\[4pt]
-&\text{against retention:}\\
-&\quad \frac{0.90 - 0.09}{0.10 - 0.04} = 13.5\ \text{ms}
-\end{aligned}
-$$
+| Power gating against | Extra energy / power saved |
+|---|---|
+| Clock gating | 0.90 / (1.00 - 0.04)<br>= **0.94 ms** |
+| Retention | (0.90 - 0.09) / (0.10 - 0.04)<br>= **13.5 ms** |
 
 Both are half as long as before. A sleep policy that was adjusted on a cold laboratory table is not the best one for a hot product.
 

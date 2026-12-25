@@ -44,19 +44,17 @@ A **phase interpolator** mixes two clocks, for example the taps at $T/8$ and $2T
 
 We want a quarter period, 200 ps.
 
-$$
-\begin{aligned}
-\text{at 25 °C:}\quad \frac{80}{4} &= 20\ \text{elements} \\[4pt]
-\text{at 100 °C:}\quad \frac{72}{4} &= 18\ \text{elements}
-\end{aligned}
-$$
+| Condition | Elements for a quarter period | Their delay |
+|---|---|---|
+| 25 °C | 80 / 4 = **20** | 20&nbsp;x&nbsp;10.0&nbsp;ps<br>= 200 ps |
+| 100 °C | 72 / 4 = **18** | 18&nbsp;x&nbsp;11.1&nbsp;ps<br>≈ 200 ps |
 
 Both give 200 ps.
 
 If firmware keeps the code 20 while the chip warms up:
 
 $$
-20 \times 11.1\ \text{ps} = 222\ \text{ps}
+20 \times 11.1\ \text{ps} = \res{222\ \text{ps}}
 $$
 
 The error is +22 ps.
@@ -131,7 +129,7 @@ After element **6**, because $6 \times T/8 = 3T/4$. When the voltage changes slo
 $$
 \begin{aligned}
 \text{one element} &= \frac{500}{62} = 8.06\ \text{ps} \\[4pt]
-\frac{62}{4} &= 15.5
+\frac{62}{4} &= \res{15.5}
 \end{aligned}
 $$
 
@@ -139,8 +137,8 @@ The codes 15 and 16 are equally near:
 
 $$
 \begin{aligned}
-15 \times 8.06 &= 121\ \text{ps} \\
-16 \times 8.06 &= 129\ \text{ps}
+15 \times 8.06 &= \res{121\ \text{ps}} \\
+16 \times 8.06 &= \res{129\ \text{ps}}
 \end{aligned}
 $$
 

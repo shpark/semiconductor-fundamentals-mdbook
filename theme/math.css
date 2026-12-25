@@ -20,6 +20,8 @@ math .mark, .content .key { background: color-mix(in srgb, currentColor 20%, tra
 .blocks math { display: inline; font-family: "Open Sans", sans-serif; font-size: 1em; width: auto; min-width: 0; }
 .blocks .sum-name { display: flex; justify-content: flex-end; align-items: center; height: 2.75em; white-space: nowrap; }
 .blocks .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 7px .35em; min-height: 2.75em; }
+/* A line without blocks needs less height. */
+.blocks .plain { min-height: 1.8em; height: auto; }
 .blocks .group { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
 .blocks i { font-style: normal; }
 .blocks sup { font-size: .7em; }
@@ -31,6 +33,7 @@ math .mark, .content .key { background: color-mix(in srgb, currentColor 20%, tra
   .blocks { display: block; width: auto; }
   .blocks .sum-name { justify-content: flex-start; height: 1.7em; white-space: normal; }
   .blocks .sum-name:not(:first-child):not(:empty) { margin-top: 16px; }
-  .blocks .sum-name:empty { height: 7px; }
+  .blocks .sum-name.plain { height: 1.7em; min-height: 0; }
+  .blocks .sum-name:empty { height: 4px; }
   .blocks .block { padding: 3px 6px 4px; }
 }

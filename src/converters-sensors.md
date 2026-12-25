@@ -57,9 +57,9 @@ A sensor measures *its own place*. A large chip can have differences of tens of 
 $$
 \begin{aligned}
 \text{gain} &= \frac{826 - 208}{800 - 200} = \frac{618}{600} \\[4pt]
-&= 1.03\ \text{codes per mV} \\[4pt]
+&= \res{1.03\ \text{codes per mV}} \\[4pt]
 \text{offset} &= 208 - 1.03 \times 200 \\
-&= 208 - 206 = 2\ \text{codes}
+&= 208 - 206 = \res{2\ \text{codes}}
 \end{aligned}
 $$
 
@@ -137,8 +137,8 @@ There are 64 codes, 0 to 63, and therefore 63 steps between the ends:
 
 $$
 \begin{aligned}
-\text{step} &= \frac{615 - 300}{63} = 5\ \text{mV} \\[4pt]
-\text{code} &= \frac{480 - 300}{5} = 36
+\text{step} &= \frac{615 - 300}{63} = \res{5\ \text{mV}} \\[4pt]
+\text{code} &= \frac{480 - 300}{5} = \res{36}
 \end{aligned}
 $$
 

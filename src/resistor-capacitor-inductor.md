@@ -71,10 +71,7 @@ This explains why a voltmeter can show a perfect supply while the chip fails. Th
 **Resistance**, after the step:
 
 $$
-\begin{aligned}
-0.002\ \text{Ω} \times 15\ \text{A} &= 0.030\ \text{V} \\
-&= 30\ \text{mV}
-\end{aligned}
+0.002\ \text{Ω} \times 15\ \text{A} = 0.030\ \text{V} = \res{30\ \text{mV}}
 $$
 
 **Inductance**, during the step:
@@ -83,8 +80,7 @@ $$
 \begin{aligned}
 \frac{\text{change in current}}{\text{time}} &= \frac{10\ \text{A}}{20\ \text{ns}} \\[4pt]
 &= 0.5\ \text{A for each ns} \\[4pt]
-0.1\ \text{nH} \times 0.5\ \text{A/ns} &= 0.05\ \text{V} \\
-&= 50\ \text{mV}
+0.1\ \text{nH} \times 0.5\ \text{A/ns} &= 0.05\ \text{V} = \res{50\ \text{mV}}
 \end{aligned}
 $$
 
@@ -96,7 +92,7 @@ $$
 \begin{aligned}
 \text{change in voltage} &= \frac{10\ \text{A} \times 20\ \text{ns}}{4\ \text{µF}} \\[4pt]
 &= \frac{200\ \text{nC}}{4\ \text{µF}} \\[4pt]
-&= 0.05\ \text{V} = 50\ \text{mV}
+&= 0.05\ \text{V} = \res{50\ \text{mV}}
 \end{aligned}
 $$
 
@@ -117,7 +113,7 @@ $$
 **Calculate.** The probe has an input resistance of 1 MΩ. Divider:
 
 $$
-1.8\ \text{V} \times \frac{1{,}000}{100 + 1{,}000} = 1.64\ \text{V}
+1.8\ \text{V} \times \frac{1{,}000}{100 + 1{,}000} = \res{1.64\ \text{V}}
 $$
 
 This is still a good 1. So the probe's resistance alone does not explain it. Now suppose that the line has an additional leakage to ground through dirt on the board, 150 kΩ.
@@ -125,7 +121,7 @@ This is still a good 1. So the probe's resistance alone does not explain it. Now
 Without the probe:
 
 $$
-1.8 \times \frac{150}{100 + 150} = 1.08\ \text{V}
+1.8 \times \frac{150}{100 + 150} = \res{1.08\ \text{V}}
 $$
 
 With the probe, 150 kΩ and 1 MΩ are in parallel:
@@ -133,7 +129,7 @@ With the probe, 150 kΩ and 1 MΩ are in parallel:
 $$
 \begin{aligned}
 \frac{150 \times 1{,}000}{1{,}150} &= 130.4\ \text{kΩ} \\[4pt]
-1.8 \times \frac{130.4}{100 + 130.4} &= 1.02\ \text{V}
+1.8 \times \frac{130.4}{100 + 130.4} &= \res{1.02\ \text{V}}
 \end{aligned}
 $$
 
@@ -182,9 +178,9 @@ $$
 &= 80\ \text{mA in 0.5 ns} \\
 &= 0.16\ \text{A/ns} \\[4pt]
 \text{voltage} &= 1\ \text{nH} \times 0.16\ \text{A/ns} \\
-&= 0.16\ \text{V} = 160\ \text{mV} \\[4pt]
+&= 0.16\ \text{V} = \res{160\ \text{mV}} \\[4pt]
 \text{four pins} &= 0.25\ \text{nH} \times 0.16\ \text{A/ns} \\
-&= 40\ \text{mV}
+&= \res{40\ \text{mV}}
 \end{aligned}
 $$
 
@@ -198,8 +194,8 @@ The chip's own ground moves by 160 mV against the board. This is called **ground
 
 $$
 \begin{aligned}
-\frac{0.06\ \text{V}}{6\ \text{A}} &= 10\ \text{mΩ} \\[4pt]
-\frac{0.03\ \text{V}}{3\ \text{A}} &= 10\ \text{mΩ}
+\frac{0.06\ \text{V}}{6\ \text{A}} &= \res{10\ \text{mΩ}} \\[4pt]
+\frac{0.03\ \text{V}}{3\ \text{A}} &= \res{10\ \text{mΩ}}
 \end{aligned}
 $$
 

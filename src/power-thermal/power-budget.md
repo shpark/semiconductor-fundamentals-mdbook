@@ -19,8 +19,8 @@ For example, a chip at 0.80 V takes 25 A, for 3 s:
 
 $$
 \begin{aligned}
-P &= 0.80\ \text{V} \times 25\ \text{A} = 20\ \text{W} \\
-E &= 20\ \text{W} \times 3\ \text{s} = 60\ \text{J}
+P &= 0.80\ \text{V} \times 25\ \text{A} = \res{20\ \text{W}} \\
+E &= 20\ \text{W} \times 3\ \text{s} = \res{60\ \text{J}}
 \end{aligned}
 $$
 
@@ -59,9 +59,16 @@ First $V^2 f$ = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by $C_{\text{eff}}$ 
 | Clock network | 4 nF | 1.0 | 4.0 nF | 5.12 W |
 | Logic | 60 nF | 0.12 | 7.2 nF | 9.22 W |
 | Memory | 13 nF | 0.10 | 1.3 nF | 1.66 W |
-| **Dynamic** | | | **12.5 nF** | **16.0 W** |
-| Leakage at 75 °C | | | | 4.0 W |
-| **Total** | | | | **20.0 W** |
+
+The leakage at 75 °C is 4.0 W. Together:
+
+$$
+\begin{blocks}
+C_{\text{eff}} &= 4.0 + 7.2 + 1.3 = \res{12.5\ \text{nF}} \\
+\text{dynamic} &= \term{5.12}{clock} + \term{9.22}{logic} + \term{1.66}{memory} = \res{16.0\ \text{W}} \\
+\text{total} &= \term{16.0}{dynamic} + \term{4.0}{leakage} = \res{20.0\ \text{W}}
+\end{blocks}
+$$
 
 The model puts the short-circuit part into $C_{\text{eff}}$. The current is 20 / 0.80 = 25 A.
 
@@ -202,10 +209,9 @@ Before using C, check that the chip works at 0.60 V and 1.0 GHz, including the s
 $$
 \begin{aligned}
 \text{dynamic} &= 15 \times 0.75^2 \times 1.8 \\
-&= 15 \times 0.5625 \times 1.8 \\
-&= 15.19\ \text{W} \\[4pt]
-\text{total} &= 15.19 + 3.3 = 18.49\ \text{W} \\[4pt]
-\text{current} &= \frac{18.49}{0.75} = 24.7\ \text{A}
+&= 15 \times 0.5625 \times 1.8 = \res{15.19\ \text{W}} \\[4pt]
+\text{total} &= 15.19 + 3.3 = \res{18.49\ \text{W}} \\[4pt]
+\text{current} &= \frac{18.49}{0.75} = \res{24.7\ \text{A}}
 \end{aligned}
 $$
 

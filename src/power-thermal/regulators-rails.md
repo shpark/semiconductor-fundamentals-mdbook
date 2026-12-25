@@ -52,8 +52,8 @@ The complete path from the regulator to the transistors, with all its wires, pla
 
 $$
 \begin{aligned}
-\text{from 1.2 V to 0.8 V:}\quad &\frac{0.8}{1.2} = 67\ \% \\[4pt]
-\text{from 12 V to 0.8 V:}\quad &\frac{0.8}{12} = 7\ \%
+\text{from 1.2 V to 0.8 V:}\quad &\frac{0.8}{1.2} = \res{67\ \%} \\[4pt]
+\text{from 12 V to 0.8 V:}\quad &\frac{0.8}{12} = \res{7\ \%}
 \end{aligned}
 $$
 
@@ -101,14 +101,12 @@ After a protection event some regulators try again, and others stay off until a 
 The example chip takes 20 W and 25 A at the regulator output (point B).
 
 $$
-\begin{aligned}
-\text{point A:}\quad &\frac{20}{0.90} = 22.2\ \text{W} \\[4pt]
-\text{input current:}\quad &\frac{22.2}{12} = 1.85\ \text{A} \\[4pt]
-\text{point B:}\quad &0.800\ \text{V} \times 25\ \text{A}\\
-&\quad = 20.0\ \text{W} \\[4pt]
-\text{point C:}\quad &(0.800 - 0.015) \times 25\\
-&\quad = 19.6\ \text{W}
-\end{aligned}
+\begin{blocks}
+\text{point A} &= \term{20\ \text{W}}{output power} / \term{0.90}{efficiency} = \res{22.2\ \text{W}} \\
+\text{input current} &= 22.2\ \text{W} / 12\ \text{V} = \res{1.85\ \text{A}} \\
+\text{point B} &= 0.800\ \text{V} \times 25\ \text{A} = \res{20.0\ \text{W}} \\
+\text{point C} &= (\term{0.800}{volts at B} - \term{0.015}{IR drop}) \times 25\ \text{A} = \res{19.6\ \text{W}}
+\end{blocks}
 $$
 
 Between A and C are 2.6 W, about 12 % of the input. If one laboratory measures at A and another at C, they will argue about a difference that is not in the chip. (The book gives 20 W as the chip's power and neglects the small part in the wiring.)
@@ -182,9 +180,9 @@ From the sense point to the die: 25 x 0.2 milliohm = 5 mV. The die gets **0.795 
 
 $$
 \begin{aligned}
-\text{chip} &= 0.80 \times 0.5 = 0.4\ \text{W} \\[4pt]
-\text{input} &= 0.4 + 0.6 = 1.0\ \text{W} \\[4pt]
-\text{efficiency} &= \frac{0.4}{1.0} = 40\ \%
+\text{chip} &= 0.80 \times 0.5 = \res{0.4\ \text{W}} \\[4pt]
+\text{input} &= 0.4 + 0.6 = \res{1.0\ \text{W}} \\[4pt]
+\text{efficiency} &= \frac{0.4}{1.0} = \res{40\ \%}
 \end{aligned}
 $$
 

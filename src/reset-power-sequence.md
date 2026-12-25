@@ -62,25 +62,26 @@ In the figure: supplies valid (power good) at 5 ms, clock stable at 6 ms, reset 
 After power good, at least 1 ms is needed:
 
 $$
-8 - 5 = 3\ \text{ms} \quad \text{(OK)}
+\begin{blocks}
+\text{real} &= \term{8}{reset release} - \term{5}{power good} = \res{3\ \text{ms}}
+\end{blocks}
 $$
 
 After the stable clock, 100 cycles of 40 ns are needed:
 
 $$
-\begin{aligned}
-\text{needed} &= 100 \times 40\ \text{ns} = 4\ \text{µs} \\
-&= 0.004\ \text{ms} \\[4pt]
-\text{real} &= 8 - 6 = 2\ \text{ms} \quad \text{(OK)}
-\end{aligned}
+\begin{blocks}
+\text{needed} &= 100 \times 40\ \text{ns} = 4\ \text{µs} = 0.004\ \text{ms} \\
+\text{real} &= \term{8}{reset release} - \term{6}{clock stable} = \res{2\ \text{ms}}
+\end{blocks}
 $$
 
-Another board has a slower crystal circuit. Its clock is stable at 7.999 ms in cold conditions:
+Both times are long enough. Another board has a slower crystal circuit. Its clock is stable at 7.999 ms in cold conditions:
 
 $$
 \begin{aligned}
-8.000 - 7.999 &= 0.001\ \text{ms} = 1\ \text{µs} \\
-&= 25\ \text{cycles}
+\text{real} &= 8.000 - 7.999 = 0.001\ \text{ms} \\
+&= 1\ \text{µs} = \res{25\ \text{cycles}}
 \end{aligned}
 $$
 
@@ -150,8 +151,8 @@ The last condition is the **stable clock at 6 ms**. Reset could be released at 7
 $$
 \begin{aligned}
 \text{charge} &= 20\ \text{nF} \times 0.8\ \text{V} = 16\ \text{nC} \\[4pt]
-\text{in 10 ns:}\quad \frac{16\ \text{nC}}{10\ \text{ns}} &= 1.6\ \text{A} \\[4pt]
-\text{in 2 µs:}\quad \frac{16\ \text{nC}}{2\ \text{µs}} &= 0.008\ \text{A} = 8\ \text{mA}
+\text{in 10 ns:}\quad \frac{16\ \text{nC}}{10\ \text{ns}} &= \res{1.6\ \text{A}} \\[4pt]
+\text{in 2 µs:}\quad \frac{16\ \text{nC}}{2\ \text{µs}} &= 0.008\ \text{A} = \res{8\ \text{mA}}
 \end{aligned}
 $$
 

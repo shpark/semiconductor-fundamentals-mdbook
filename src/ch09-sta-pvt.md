@@ -122,21 +122,19 @@ Repair: at least 8 ps of additional *minimum* delay in this path, for example an
 Slow corner:
 
 $$
-\begin{aligned}
-1.1 \times (50 + 425) &= 522.5\ \text{ps} \\[4pt]
-510 - (522.5 + 30) &= 510 - 552.5 \\
-&= -42.5\ \text{ps}
-\end{aligned}
+\begin{blocks}
+\text{latest arrival} &= 1.1 \times (50 + 425) = 522.5\ \text{ps} \\
+\text{setup slack} &= \term{510}{capture edge} - (\term{522.5}{arrival} + \term{30}{setup}) = 510 - 552.5 = \res{-42.5\ \text{ps}}
+\end{blocks}
 $$
 
 Fast corner:
 
 $$
-\begin{aligned}
-0.8 \times (25 + 10) &= 28\ \text{ps} \\[4pt]
-28 - (28 + 10) &= 28 - 38 \\
-&= -10\ \text{ps}
-\end{aligned}
+\begin{blocks}
+\text{earliest arrival} &= 0.8 \times (25 + 10) = 28\ \text{ps} \\
+\text{hold slack} &= \term{28}{arrival} - (\term{28}{hold} + \term{10}{skew}) = 28 - 38 = \res{-10\ \text{ps}}
+\end{blocks}
 $$
 
 With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. The normal values hide the setup violation completely, and they show a hold violation of only 3 ps instead of 10.
@@ -147,23 +145,10 @@ With the normal values the slacks were +5 and -3 ps. Each check has its own dang
 
 <details><summary>Solution</summary>
 
-Two cycles:
-
-$$
-\begin{aligned}
-1{,}000 - 30 - (50 + 620) &= 970 - 670 \\
-&= +300\ \text{ps}
-\end{aligned}
-$$
-
-One cycle:
-
-$$
-\begin{aligned}
-500 - 30 - (50 + 620) &= 470 - 670 \\
-&= -200\ \text{ps}
-\end{aligned}
-$$
+| Time allowed | Setup slack |
+|---|---|
+| Two cycles | <span class="key">1,000</span> - 30 - (50 + 620)<br>= 970 - 670 = **+300 ps** |
+| One cycle | <span class="key">500</span> - 30 - (50 + 620)<br>= 470 - 670 = **-200 ps** |
 
 The exception is right only if the result is really used after two cycles. Suspect that in the failing mode it is used after *one* cycle. Then the true slack is -200 ps, and the tool was told not to look.
 

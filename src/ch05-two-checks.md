@@ -51,26 +51,26 @@ Illustrative values, used again in chapters 6 to 9:
 Setup check at FF B:
 
 $$
-\begin{aligned}
-\text{latest arrival} &= 50 + 425 = 475\ \text{ps} \\[4pt]
-\text{needed at the latest} &= 500 - 30 = 470\ \text{ps} \\[4pt]
-\text{setup slack} &= 470 - 475 \\
-&= -5\ \text{ps} \quad \text{VIOLATION}
-\end{aligned}
+\begin{blocks}
+\text{latest arrival} &= \term{50}{clock-to-Q} + \term{425}{logic} = 475\ \text{ps} \\
+\text{needed at the latest} &= \term{500}{next edge} - \term{30}{setup} = 470\ \text{ps} \\
+\text{setup slack} &= 470 - 475 = \res{-5\ \text{ps}}
+\end{blocks}
 $$
+
+The setup slack is negative: a violation.
 
 Hold check at FF B:
 
 $$
-\begin{aligned}
-\text{earliest arrival} &= 25 + 10 = 35\ \text{ps} \\[4pt]
-\text{old value needed until} &= 0 + 28 = 28\ \text{ps} \\[4pt]
-\text{hold slack} &= 35 - 28 \\
-&= +7\ \text{ps} \quad \text{pass}
-\end{aligned}
+\begin{blocks}
+\text{earliest arrival} &= \term{25}{clock-to-Q} + \term{10}{logic} = 35\ \text{ps} \\
+\text{old value needed until} &= \term{0}{same edge} + \term{28}{hold} = 28\ \text{ps} \\
+\text{hold slack} &= 35 - 28 = \res{+7\ \text{ps}}
+\end{blocks}
 $$
 
-As a picture:
+The hold check passes. As a picture:
 
 {{#include diagrams/ch05-slacks.html}}
 
@@ -84,8 +84,8 @@ Double the period to 1,000 ps:
 
 $$
 \begin{aligned}
-\text{setup slack} &= 1{,}000 - 505 = +495\ \text{ps} \\[4pt]
-\text{hold slack} &= 35 - 28 = +7\ \text{ps}
+\text{setup slack} &= 1{,}000 - 505 = \res{+495\ \text{ps}} \\[4pt]
+\text{hold slack} &= 35 - 28 = \res{+7\ \text{ps}}
 \end{aligned}
 $$
 

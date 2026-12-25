@@ -69,7 +69,7 @@ This one line explains much of this book. More load: slower. More current: faste
 | 0.72 V | 0.37 V | $0.37^2 = 0.1369$ |
 
 $$
-\text{current ratio} = \frac{0.1369}{0.2025} = 0.676
+\text{current ratio} = \frac{0.1369}{0.2025} = \res{0.676}
 $$
 
 The voltage fell by 10 %. The current fell by 32 %. Now the delay, $C\,V / I$:
@@ -77,7 +77,7 @@ The voltage fell by 10 %. The current fell by 32 %. Now the delay, $C\,V / I$:
 $$
 \begin{aligned}
 \text{delay ratio} &= \frac{0.72 / 0.80}{0.676} \\[4pt]
-&= \frac{0.90}{0.676} = 1.33
+&= \frac{0.90}{0.676} = \res{1.33}
 \end{aligned}
 $$
 
@@ -87,7 +87,7 @@ $$
 \begin{aligned}
 0.37 / 0.45 &= 0.822 \\
 0.822^{1.3} &\approx 0.775 \\
-0.90 / 0.775 &\approx 1.16
+0.90 / 0.775 &\approx \res{1.16}
 \end{aligned}
 $$
 
@@ -111,8 +111,8 @@ $$
 
 $$
 \begin{aligned}
-\text{cold:}\quad \frac{0.12\ \text{V}}{4\ \text{mA}} &= 30\ \text{ohms} \\[4pt]
-\text{hot:}\quad \frac{0.17\ \text{V}}{4\ \text{mA}} &= 42.5\ \text{ohms}
+\text{cold:}\quad \frac{0.12\ \text{V}}{4\ \text{mA}} &= \res{30\ \text{ohms}} \\[4pt]
+\text{hot:}\quad \frac{0.17\ \text{V}}{4\ \text{mA}} &= \res{42.5\ \text{ohms}}
 \end{aligned}
 $$
 
@@ -123,7 +123,7 @@ The resistance rises by 42 %. Mobility falls with temperature (chapter 10), so a
 $$
 \begin{aligned}
 42.5 \times 1.2 \times 4\ \text{mA} &= 51\ \text{ohms} \times 4\ \text{mA} \\
-&= 0.204\ \text{V}
+&= \res{0.204\ \text{V}}
 \end{aligned}
 $$
 
@@ -172,14 +172,14 @@ $$
 \text{charge} &= 2\ \text{fF} \times 0.75\ \text{V} \\
 &= 1.5\ \text{fC} \\[4pt]
 \text{time} &= \frac{1.5\ \text{fC}}{50\ \text{µA}} \\[4pt]
-&= 0.03\ \text{ns} = 30\ \text{ps}
+&= 0.03\ \text{ns} = \res{30\ \text{ps}}
 \end{aligned}
 $$
 
 The unit fC is the femtocoulomb. With 5 fF, the charge is 3.75 fC:
 
 $$
-\text{time} = \frac{3.75\ \text{fC}}{50\ \text{µA}} = 75\ \text{ps}
+\text{time} = \frac{3.75\ \text{fC}}{50\ \text{µA}} = \res{75\ \text{ps}}
 $$
 
 The time grows with the load, 2.5 times.

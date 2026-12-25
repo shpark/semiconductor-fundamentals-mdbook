@@ -54,7 +54,7 @@ For $t_{\text{r}}$ = 200 ps, the MTBF is about 4 minutes:
 $$
 \begin{aligned}
 e^{200 / 10} &= e^{20} = 4.85 \times 10^8 \\[3pt]
-\text{MTBF} &= \frac{4.85 \times 10^8}{2 \times 10^6} = 243\ \text{s}
+\text{MTBF} &= \frac{4.85 \times 10^8}{2 \times 10^6} = \res{243\ \text{s}}
 \end{aligned}
 $$
 
@@ -63,7 +63,7 @@ For $t_{\text{r}}$ = 400 ps, it is about 3,700 years:
 $$
 \begin{aligned}
 e^{400 / 10} &= e^{40} = 2.35 \times 10^{17} \\[3pt]
-\text{MTBF} &= \frac{2.35 \times 10^{17}}{2 \times 10^6} = 1.2 \times 10^{11}\ \text{s}
+\text{MTBF} &= \frac{2.35 \times 10^{17}}{2 \times 10^6} = \res{1.2 \times 10^{11}\ \text{s}}
 \end{aligned}
 $$
 
@@ -142,7 +142,7 @@ $$
 $$
 \begin{aligned}
 e^{150 / 10} &= e^{15} = 3.27 \times 10^6 \\[3pt]
-\text{MTBF} &= \frac{3.27 \times 10^6}{4 \times 10^6} = 0.82\ \text{s}
+\text{MTBF} &= \frac{3.27 \times 10^6}{4 \times 10^6} = \res{0.82\ \text{s}}
 \end{aligned}
 $$
 

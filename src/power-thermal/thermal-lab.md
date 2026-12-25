@@ -58,11 +58,9 @@ If one of them reports a problem, do not trust the page.
 $$
 \begin{aligned}
 \text{power} &= 16 + 4 = 20\ \text{W} \\[4pt]
-\text{steady state} &= 25 + 2.5 \times 20\\
-&= 75\ \text{°C} \\[4pt]
+\text{steady state} &= 25 + 2.5 \times 20 = \res{75\ \text{°C}} \\[4pt]
 \tau &= 2.5 \times 20 = 50\ \text{s} \\[4pt]
-\text{after 50 s} &= 25 + 0.632 \times 50\\
-&= 56.6\ \text{°C}
+\text{after 50 s} &= 25 + 0.632 \times 50 = \res{56.6\ \text{°C}}
 \end{aligned}
 $$
 
@@ -86,8 +84,8 @@ The rise falls from 50 to 25 K, which is exactly half. But this is a coincidence
 
 $$
 \begin{aligned}
-12.5 \times 0.64 \times 1.25 &= 10.0\ \text{W} \\[4pt]
-12.5 \times 0.3969 \times 2.0 &= 9.9\ \text{W}
+\text{power, 0.80 V} &= 12.5 \times 0.64 \times 1.25 = \res{10.0\ \text{W}} \\[4pt]
+\text{power, 0.63 V} &= 12.5 \times 0.3969 \times 2.0 = \res{9.9\ \text{W}}
 \end{aligned}
 $$
 

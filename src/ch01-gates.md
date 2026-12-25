@@ -58,13 +58,13 @@ R\,C &= 2{,}000 \times 5 \times 10^{-15}\ \text{s} \\
 $$
 
 $$
-\text{delay} = 0.69 \times 10\ \text{ps} = 6.9\ \text{ps}
+\text{delay} = 0.69 \times 10\ \text{ps} = \res{6.9\ \text{ps}}
 $$
 
 Connect twice as many inputs, so $C$ = 10 fF:
 
 $$
-\text{delay} = 0.69 \times 20\ \text{ps} = 13.8\ \text{ps}
+\text{delay} = 0.69 \times 20\ \text{ps} = \res{13.8\ \text{ps}}
 $$
 
 The gate did not change, but its delay doubled, because its *load* doubled. The number of inputs that an output drives is called its **fan-out**. So "the delay of a NAND gate" is not one number. It depends on what it drives. Chapter 2 continues from here.

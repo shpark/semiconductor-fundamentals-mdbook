@@ -55,6 +55,7 @@
 | temperature inversion | 온도 역전 | junction temperature | 접합 온도 |
 | case / ambient / heat sink | 케이스 / 주변 / 방열판 | thermal resistance | 열저항 |
 | thermal runaway / hotspot | 열 폭주 / hotspot | throttling / power capping | throttling / 전력 제한 |
+| buffer | 버퍼 | logic | 로직 |
 | steady state | 정상 상태 | shunt / sense wire | 션트 저항 / 센스 배선 |
 | aging / burn-in / stress | 노화 / burn-in / 스트레스 | acceleration factor / activation energy | 가속 계수 / 활성화 에너지 |
 | accuracy / precision / resolution | 정확도 / 정밀도 / 분해능 | calibration | 보정(캘리브레이션) |

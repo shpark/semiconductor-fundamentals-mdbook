@@ -29,12 +29,11 @@ The frequency may be too high to count directly. A **divider** produces one edge
 
 $$
 \begin{aligned}
-\text{period} &= 101 \times (10 + 10) \\
-&= 2{,}020\ \text{ps} \\[4pt]
+\text{period} &= 101 \times (10 + 10) = 2{,}020\ \text{ps} \\[4pt]
 \text{frequency} &= \frac{1}{2{,}020\ \text{ps}} \approx 495\ \text{MHz} \\[4pt]
 \text{after the divider} &= \frac{495}{16} \approx 30.9\ \text{MHz} \\[4pt]
 \text{count in 10 µs} &= 30.9\ \text{million} \times 0.00001 \\
-&\approx 309
+&\approx \res{309}
 \end{aligned}
 $$
 
@@ -73,8 +72,8 @@ P &= 2 - N \\[6pt]
 \text{in B:}\quad 80N + 20\,(2 - N) &= 112 \\
 80N + 40 - 20N &= 112 \\
 60N &= 72 \\
-N &= 1.2 \\[6pt]
-P &= 2 - 1.2 = 0.8
+N &= \res{1.2} \\[6pt]
+P &= 2 - 1.2 = \res{0.8}
 \end{aligned}
 $$
 
@@ -118,7 +117,7 @@ The exchange separates the first idea from the other two. It costs one afternoon
 **Result.** The low values stay at site 2. The next measurement is the voltage at the chip: 799 mV and 798 mV. The difference of 1 mV explains only about 0.2 %. The temperature is equal too. Finally, the engineers measure the window: site 2 uses a clock divider setting that gives 9.7 µs instead of 10 µs.
 
 $$
-\frac{309 \times 9.7}{10} = 299.7 \approx 300
+\frac{309 \times 9.7}{10} = 299.7 \approx \res{300}
 $$
 
 **Lesson.** The chips were equal, and even the voltage was right. The *ruler* was shorter. A count has a meaning only together with its window.
@@ -157,38 +156,11 @@ $$
 
 Use $P = A / 50 - N$, where $A$ is the period of ring A, and put it into B.
 
-Die 1 is **SS**:
-
-$$
-\begin{aligned}
-P &= 2.4 - N \\[4pt]
-80N + 48 - 20N &= 120 \\
-60N &= 72 \\[4pt]
-N &= 1.2, \quad P = 1.2
-\end{aligned}
-$$
-
-Die 2 is **FS**:
-
-$$
-\begin{aligned}
-P &= 2.0 - N \\[4pt]
-80N + 40 - 20N &= 88 \\
-60N &= 48 \\[4pt]
-N &= 0.8, \quad P = 1.2
-\end{aligned}
-$$
-
-Die 3 is **TT**:
-
-$$
-\begin{aligned}
-P &= 2.0 - N \\[4pt]
-80N + 40 - 20N &= 100 \\
-60N &= 60 \\[4pt]
-N &= 1.0, \quad P = 1.0
-\end{aligned}
-$$
+| Die | Equations | Result |
+|---|---|---|
+| 1: **SS** | $P = 2.4 - N$<br>$80N + 48 - 20N = 120$<br>$60N = 72$ | $N = 1.2$<br>$P = 1.2$ |
+| 2: **FS** | $P = 2.0 - N$<br>$80N + 40 - 20N = 88$<br>$60N = 48$ | $N = 0.8$<br>$P = 1.2$ |
+| 3: **TT** | $P = 2.0 - N$<br>$80N + 40 - 20N = 100$<br>$60N = 60$ | $N = 1.0$<br>$P = 1.0$ |
 
 A factor above 1 means more delay, so slow. Dies 2 and 3 have the same ring A.
 
@@ -200,10 +172,9 @@ A factor above 1 means more delay, so slow. Dies 2 and 3 have the same ring A.
 
 $$
 \begin{aligned}
-\text{fastest clock} &= 30.9 \times 1.4 \\
-&= 43.26\ \text{MHz} \\[4pt]
+\text{fastest clock} &= 30.9 \times 1.4 = 43.26\ \text{MHz} \\[4pt]
 \text{counts in 10 µs} &= 432.6 \\[4pt]
-\frac{4{,}095}{432.6} &= 9.47
+\frac{4{,}095}{432.6} &= \res{9.47}
 \end{aligned}
 $$
 

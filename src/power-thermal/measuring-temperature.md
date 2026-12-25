@@ -22,15 +22,12 @@ They measure close to the transistors, and they are fast. Their limits:
 
 **Calibration** means comparing a sensor with a better reference. **Trimming** then stores a correction in the chip. One comparison can repair an offset. Two are needed for offset and gain.
 
-**Worked example.** At a known 25.0 °C, the sensor reads 22. At a known 100.0 °C, it reads 93. What is the true temperature when it reads 70?
+**Worked example.** At a known 25.0 °C, the sensor reads 22. At a known 100.0 °C, it reads 93. What is the true temperature when it reads 70? First we need the real change per count:
 
 $$
 \begin{aligned}
-&\text{real change per count:}\\
-&\quad \frac{100 - 25}{93 - 22} = \frac{75}{71} = 1.056\ \text{K} \\[4pt]
-&\text{true temperature:}\\
-&\quad 25 + (70 - 22) \times 1.056\\
-&\quad = 75.7\ \text{°C}
+\text{per count} &= \frac{100 - 25}{93 - 22} = \frac{75}{71} = 1.056\ \text{K} \\[4pt]
+\text{true} &= 25 + (70 - 22) \times 1.056 = \res{75.7\ \text{°C}}
 \end{aligned}
 $$
 
@@ -104,7 +101,7 @@ T_{\text{J}} = \text{chamber air} + P \times \text{resistance}
 $$
 
 $$
-85\ \text{°C} + 8\ \text{W} \times 2.5\ \text{K/W} = 105\ \text{°C}
+85\ \text{°C} + 8\ \text{W} \times 2.5\ \text{K/W} = \res{105\ \text{°C}}
 $$
 
 The resistance is not that of the laboratory table, because the fan in the chamber moves the air.
@@ -120,19 +117,19 @@ We measured TJ = 75 °C ± 2 K, TA = 25 °C ± 1 K and P = 20 W ± 1.2 %.
 The difference is 50 K. Its uncertainty is
 
 $$
-\sqrt{2^2 + 1^2} = 2.2\ \text{K}
+\sqrt{2^2 + 1^2} = \res{2.2\ \text{K}}
 $$
 
 This is 4.5 % of 50 K. The power has 1.2 %. Together:
 
 $$
-\sqrt{4.5^2 + 1.2^2} \approx 4.6\ \%
+\sqrt{4.5^2 + 1.2^2} \approx \res{4.6\ \%}
 $$
 
 $$
 \begin{aligned}
-\theta &= \frac{50}{20} = 2.5\ \text{K/W} \\[4pt]
-&\quad \pm 0.12\ \text{K/W}
+\theta &= \frac{50}{20} = \res{2.5\ \text{K/W}} \\[4pt]
+\text{uncertainty} &= 2.5 \times 0.046 \approx \res{0.12\ \text{K/W}}
 \end{aligned}
 $$
 
@@ -202,10 +199,8 @@ The error is -3 K at 25 °C and -7 K at 100 °C. It is largest where it matters 
 
 $$
 \begin{aligned}
-\text{per count} &= \frac{90 - 30}{91 - 34} = \frac{60}{57}\\
-&= 1.053\ \text{K} \\[4pt]
-\text{true} &= 30 + (80 - 34) \times 1.053\\
-&= 78.4\ \text{°C}
+\text{per count} &= \frac{90 - 30}{91 - 34} = \frac{60}{57} = 1.053\ \text{K} \\[4pt]
+\text{true} &= 30 + (80 - 34) \times 1.053 = \res{78.4\ \text{°C}}
 \end{aligned}
 $$
 

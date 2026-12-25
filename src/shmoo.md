@@ -154,7 +154,7 @@ $$
 \text{test time} &= 30 \times 1{,}785\ \text{s} \\
 &= 53{,}550\ \text{s} = 14.9\ \text{hours} \\[4pt]
 \text{temperature} &= 3 \times 0.5\ \text{h} = 1.5\ \text{hours} \\[4pt]
-\text{total} &\approx 16.4\ \text{hours}
+\text{total} &= 14.9 + 1.5 = \res{16.4\ \text{hours}}
 \end{aligned}
 $$
 

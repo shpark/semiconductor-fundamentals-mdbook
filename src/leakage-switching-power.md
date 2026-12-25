@@ -79,8 +79,7 @@ Each step of 500 MHz adds 0.40 A. The line continues to zero frequency:
 
 $$
 \begin{aligned}
-\text{current at 0 MHz} &= 0.70 - 0.40 \\
-&= 0.30\ \text{A}
+\text{current at 0 MHz} &= 0.70 - 0.40 = \res{0.30\ \text{A}}
 \end{aligned}
 $$
 
@@ -88,13 +87,10 @@ This is the static part. The rest is dynamic. At 1,000 MHz:
 
 $$
 \begin{aligned}
-\text{dynamic current} &= 1.10 - 0.30 \\
-&= 0.80\ \text{A} \\[4pt]
-\text{static power} &= 0.80\ \text{V} \times 0.30\ \text{A} \\
-&= 0.24\ \text{W} \\[4pt]
-\text{dynamic power} &= 0.80\ \text{V} \times 0.80\ \text{A} \\
-&= 0.64\ \text{W} \\[4pt]
-\text{total} &= 0.88\ \text{W}
+\text{dynamic current} &= 1.10 - 0.30 = 0.80\ \text{A} \\[4pt]
+\text{static power} &= 0.80\ \text{V} \times 0.30\ \text{A} = \res{0.24\ \text{W}} \\
+\text{dynamic power} &= 0.80\ \text{V} \times 0.80\ \text{A} = \res{0.64\ \text{W}} \\
+\text{total} &= 0.24 + 0.64 = \res{0.88\ \text{W}}
 \end{aligned}
 $$
 
@@ -103,7 +99,7 @@ The dynamic part also gives $a\,C$, the capacitance that is really switched in e
 $$
 \begin{aligned}
 a\,C &= \frac{P_{\text{dynamic}}}{V^2 f} = \frac{0.64\ \text{W}}{(0.80\ \text{V})^2 \times 10^9\ \text{Hz}} \\[4pt]
-&= 1.0 \times 10^{-9}\ \text{F} = 1\ \text{nF}
+&= 1.0 \times 10^{-9}\ \text{F} = \res{1\ \text{nF}}
 \end{aligned}
 $$
 
@@ -180,8 +176,8 @@ It is the current at zero frequency: the static part, 0.30 A. A chip with twice 
 
 $$
 \begin{aligned}
-25 + 3 \times 15 &= 70\ \text{°C} \\[4pt]
-\frac{95 - 50}{15} &= 3\ \text{W}
+\text{chip temperature} &= 25 + 3 \times 15 = \res{70\ \text{°C}} \\[4pt]
+\text{allowed power} &= \frac{95 - 50}{15} = \res{3\ \text{W}}
 \end{aligned}
 $$
 
@@ -196,13 +192,10 @@ At 50 °C air, 3 W is exactly the limit, with no margin. And at a higher chip te
 1 mW during 1 ms is 1 µJ (microjoule).
 
 $$
-\begin{aligned}
-\text{A:}\quad &100\ \text{mW} \times 1\ \text{ms} \\
-&\quad + 5\ \text{mW} \times 99\ \text{ms} \\
-&= 100 + 495 = 595\ \text{µJ} \\[4pt]
-\text{B:}\quad &100\ \text{mW} \times 1\ \text{ms} + 50\ \text{µJ} \\
-&= 100 + 50 = 150\ \text{µJ}
-\end{aligned}
+\begin{blocks}
+\text{energy A} &= \term{100\ \text{mW} \times 1\ \text{ms}}{work} + \key{5\ \text{mW} \times 99\ \text{ms}}{leakage} = 100 + 495 = \res{595\ \text{µJ}} \\
+\text{energy B} &= \term{100\ \text{mW} \times 1\ \text{ms}}{work} + \term{50\ \text{µJ}}{restart} = 100 + 50 = \res{150\ \text{µJ}}
+\end{blocks}
 $$
 
 **B** uses about a quarter. If the work came every 5 ms, A would use 100 + 5 x 4 = 120 µJ, and B still 150 µJ. The answer depends on the waiting time.

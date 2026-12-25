@@ -54,29 +54,19 @@ A useful test: change only the *neighbours'* data and keep the victim's data the
 **A lonely 1 after many 0s:**
 
 $$
-\begin{aligned}
-\text{voltage} &= 0 + 0.60 \times (1 - 0) = 0.60\ \text{V} \\
-\text{margin} &= 0.10\ \text{V}
-\end{aligned}
+\begin{blocks}
+\text{voltage} &= \term{0}{start} + \term{0.60}{part covered} \times (\term{1}{target} - \term{0}{start}) = \res{0.60\ \text{V}} \\
+\text{margin} &= \term{0.60}{voltage} - \term{0.50}{decision level} = \res{0.10\ \text{V}}
+\end{blocks}
 $$
 
-**A 1 after a 1:**
+The other cases work in the same way:
 
-$$
-\begin{aligned}
-\text{voltage} &= 0.60 + 0.60 \times (1 - 0.60) = 0.84\ \text{V} \\
-\text{margin} &= 0.34\ \text{V}
-\end{aligned}
-$$
-
-**A lonely 0 after many 1s:**
-
-$$
-\begin{aligned}
-\text{voltage} &= 1 - 0.60 \times (1 - 0) = 0.40\ \text{V} \\
-\text{margin} &= 0.10\ \text{V}
-\end{aligned}
-$$
+| Case | Voltage | Margin |
+|---|---|---|
+| Lonely 1 after many 0s | **0.60 V** | **0.10 V** |
+| A 1 after a 1 | 0.60 + 0.60 x (1 - 0.60)<br>= **0.84 V** | 0.84 - 0.50<br>= **0.34 V** |
+| Lonely 0 after many 1s | 1 - 0.60 x (1 - 0)<br>= **0.40 V** | 0.50 - 0.40<br>= **0.10 V** |
 
 The worst margin is 0.10 V, although the driver sends a full volt. Now add crosstalk of 0.04 V and a Vref error of 0.03 V: 0.03 V remain for noise. With 5 mV RMS, this is 6 sigma: about one error in a billion of such worst-case bits (chapter 23).
 

@@ -55,8 +55,8 @@ What could it be? Calculate the resistance that would take the difference:
 
 $$
 \begin{aligned}
-260 - 41 &\approx 220\ \text{mA} \\[4pt]
-\frac{0.80\ \text{V}}{0.22\ \text{A}} &= 3.6\ \text{Ω}
+\text{extra current} &= 260 - 41 \approx 220\ \text{mA} \\[4pt]
+\text{resistance} &= \frac{0.80\ \text{V}}{0.22\ \text{A}} = \res{3.6\ \text{Ω}}
 \end{aligned}
 $$
 
@@ -132,7 +132,7 @@ Without the limit:
 $$
 \begin{aligned}
 \text{current} &= \frac{0.80\ \text{V}}{0.2\ \text{Ω}} = 4\ \text{A} \\[4pt]
-\text{power} &= 0.80 \times 4 = 3.2\ \text{W}
+\text{power} &= 0.80 \times 4 = \res{3.2\ \text{W}}
 \end{aligned}
 $$
 
@@ -140,8 +140,8 @@ With the limit:
 
 $$
 \begin{aligned}
-\text{voltage} &= 0.5\ \text{A} \times 0.2\ \text{Ω} = 0.10\ \text{V} \\[4pt]
-\text{power} &= 0.10 \times 0.5 = 0.05\ \text{W}
+\text{voltage} &= 0.5\ \text{A} \times 0.2\ \text{Ω} = \res{0.10\ \text{V}} \\[4pt]
+\text{power} &= 0.10 \times 0.5 = \res{0.05\ \text{W}}
 \end{aligned}
 $$
 

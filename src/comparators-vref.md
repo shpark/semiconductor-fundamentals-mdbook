@@ -53,8 +53,8 @@ The error-free range that we saw reaches from 420 to 540 mV.
 
 $$
 \begin{aligned}
-\text{width} &= 540 - 420 = 120\ \text{mV} \\[4pt]
-\text{centre} &= \frac{420 + 540}{2} = 480\ \text{mV}
+\text{width} &= 540 - 420 = \res{120\ \text{mV}} \\[4pt]
+\text{centre} &= \frac{420 + 540}{2} = \res{480\ \text{mV}}
 \end{aligned}
 $$
 

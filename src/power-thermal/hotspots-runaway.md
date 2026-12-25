@@ -18,7 +18,7 @@ T_{\text{hotspot}} &= T_{\text{average}} \\
 $$
 
 $$
-75\ \text{°C} + 1\ \text{W} \times 8\ \text{K/W} = 83\ \text{°C}
+75\ \text{°C} + 1\ \text{W} \times 8\ \text{K/W} = \res{83\ \text{°C}}
 $$
 
 The local resistance of 8 K/W is invented. In real chips it is simulated or measured. It depends on the size of the unit, on the thickness of the die and on the time.

@@ -63,7 +63,7 @@ $$
 \begin{aligned}
 \text{wafer area} &= 3.14 \times 150 \times 150 \\
 &= 70{,}650\ \text{mm}^2 \\[4pt]
-\frac{70{,}650}{100} &\approx 706\ \text{positions}
+\text{positions} &= \frac{70{,}650}{100} \approx \res{706}
 \end{aligned}
 $$
 
@@ -79,8 +79,8 @@ where $m$ is the average number of fatal defects in each die. Here $m = 0.1$:
 
 $$
 \begin{aligned}
-\text{yield} &= \frac{1}{2.718^{0.1}} \approx 0.905 \\[4pt]
-\text{good dies} &= 640 \times 0.905 \approx 579
+\text{yield} &= \frac{1}{2.718^{0.1}} \approx \res{0.905} \\[4pt]
+\text{good dies} &= 640 \times 0.905 \approx \res{579}
 \end{aligned}
 $$
 

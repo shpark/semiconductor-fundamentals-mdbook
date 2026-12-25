@@ -74,12 +74,11 @@ Why? It is unlikely that all the errors are bad in the same chip at once. Some e
 **Part 1: the levels.** A path has a mean delay of 100 ps. The sigmas are 4 ps for lots, 2 ps for wafers, 2 ps for dies, and 1 ps for local variation.
 
 $$
-\begin{aligned}
-\text{squares:}\quad 16 + 4 + 4 + 1 &= 25 \\[4pt]
-\text{total sigma} &= 5\ \text{ps} \\[4pt]
-\text{mean} + 3\ \text{sigma} &= 100 + 15 \\
-&= 115\ \text{ps}
-\end{aligned}
+\begin{blocks}
+\text{sum of squares} &= \key{4^2}{lots} + \term{2^2}{wafers} + \term{2^2}{dies} + \term{1^2}{local} = 16 + 4 + 4 + 1 = 25 \\
+\text{total sigma} &= \sqrt{25} = \res{5\ \text{ps}} \\
+\text{mean} + 3\ \text{sigma} &= 100 + 3 \times 5 = \res{115\ \text{ps}}
+\end{blocks}
 $$
 
 The simple sum would be 9 ps. Now remove the *smallest* source completely: $\sqrt{24} = 4.9$ ps. Almost nothing changes. Halve the *largest* one instead: 4 + 4 + 4 + 1 = 13, and the square root is 3.6 ps. **Work on the largest contribution first.**
@@ -90,7 +89,7 @@ If all gates move together (global):
 
 $$
 \begin{aligned}
-\sigma_{\text{path}} &= 25 \times 0.4 = 10\ \text{ps} \\
+\sigma_{\text{path}} &= 25 \times 0.4 = \res{10\ \text{ps}} \\
 &= 10\ \%\ \text{of}\ 100\ \text{ps}
 \end{aligned}
 $$
@@ -100,7 +99,7 @@ If every gate moves alone (local, random):
 $$
 \begin{aligned}
 \sigma_{\text{path}} &= \sqrt{25} \times 0.4 = 5 \times 0.4 \\
-&= 2\ \text{ps} = 2\ \%\ \text{of}\ 100\ \text{ps}
+&= \res{2\ \text{ps}} = 2\ \%\ \text{of}\ 100\ \text{ps}
 \end{aligned}
 $$
 
@@ -185,8 +184,8 @@ Compare the columns: about 92, 96, 100, 104 and 108 ps. A random spread would mi
 
 | | Squares | Total sigma | Mean + 3 sigma |
 |---|---|---|---|
-| Before | 36 + 64 = 100 | 10 ps | 200 + 30 = 230 ps |
-| After | 36 + 16 = 52 | 7.2 ps | 200 + 21.6 = 221.6 ps |
+| Before | 36 + 64<br>= 100 | 10 ps | 200 + 30<br>= 230 ps |
+| After | 36 + 16<br>= 52 | 7.2 ps | 200 + 21.6<br>= 221.6 ps |
 
 The local part was the larger one, so the change helped. A second halving of the local sigma, to 2 ps, gives $\sqrt{40} = 6.3$ ps. The benefit becomes small, because the global part now dominates.
 

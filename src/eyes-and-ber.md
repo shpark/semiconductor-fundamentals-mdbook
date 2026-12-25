@@ -60,7 +60,7 @@ $$
 This is the **rule of three** (more in chapter 44). It assumes that errors are independent. To show $10^{-12}$, we need $3 \times 10^{12}$ bits without an error. At 10 Gb/s:
 
 $$
-\frac{3 \times 10^{12}}{10^{10}\ \text{per second}} = 300\ \text{s} = 5\ \text{minutes}
+\frac{3 \times 10^{12}}{10^{10}\ \text{per second}} = \res{300\ \text{s}} = 5\ \text{minutes}
 $$
 
 ## Worked example: from errors to a statement
@@ -76,19 +76,19 @@ $$
 Lane 9:
 
 $$
-\frac{3}{4.8 \times 10^{12}} = 6 \times 10^{-13}
+\frac{3}{4.8 \times 10^{12}} = \res{6 \times 10^{-13}}
 $$
 
 The others, each (95 % confidence):
 
 $$
-\text{below } \frac{3}{4.8 \times 10^{12}} = 6 \times 10^{-13}
+\text{below } \frac{3}{4.8 \times 10^{12}} = \res{6 \times 10^{-13}}
 $$
 
 All 15 together, as an average:
 
 $$
-\text{below } \frac{3}{7.2 \times 10^{13}} = 4 \times 10^{-14}
+\text{below } \frac{3}{7.2 \times 10^{13}} = \res{4 \times 10^{-14}}
 $$
 
 Surprise: lane 9 is measured at about the same number that is only an *upper limit* for each other lane. So we have not proved that lane 9 is different from each single lane. But 0 errors in 15 lanes together, and 3 in one, is a strong hint. If all lanes were equal, three errors in the same lane by chance would be rare: the second and third must hit the same lane as the first, 1/16 x 1/16, which is 1 in 256.
@@ -162,7 +162,7 @@ $$
 \begin{aligned}
 \text{bits} &= \frac{3}{10^{-13}} = 3 \times 10^{13} \\[4pt]
 \text{time} &= \frac{3 \times 10^{13}}{3.2 \times 10^{10}\ \text{per second}} \\[4pt]
-&= 938\ \text{s} \approx 16\ \text{minutes}
+&= 938\ \text{s} \approx \res{16\ \text{minutes}}
 \end{aligned}
 $$
 

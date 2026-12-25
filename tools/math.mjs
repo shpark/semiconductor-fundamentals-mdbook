@@ -47,10 +47,10 @@ const plain = text => { if (!text.trim() || /[\\$]/.test(text)) throw new Error(
 // Plain numbers with units become text, so that they line up with the blocks. Everything else is MathML.
 function value(tex) {
   const res = tex.trim().match(/^\\res\{([\s\S]*)\}$/);
-  const text = (res ? res[1] : tex).replace(/\\text\{([^{}]*)\}/g, (_, s) => s.replace(/[A-Za-z]/g, c => "\u0001" + c))
+  const text = (res ? res[1] : tex).replace(/\\text\{([^{}]*)\}/g, (_, s) => s.replace(/[A-Za-z]/g, c => "\u0001" + c).replace(/-/g, "\u0002"))
     .replace(/\{,\}/g, ",").replace(/\\times/g, "×").replace(/\\%/g, "%").replace(/\\[ ,]/g, "\u00a0").replace(/-/g, "−").trim();
-  if (/[\\{}^_$&<>]|(?<!\u0001)[A-Za-z]/.test(text)) return temmlHtml(tex, false);
-  const html = safe(text.replace(/\u0001/g, "").replace(/(?<=[\d)%])\s*([+−×/])\s*(?=[\d(])/g, " $1 "));
+  if (/[\\{}^_$&<>]|(?<!\u0001)[A-Za-z]/.test(text)) return temmlHtml(/\\frac/.test(tex) ? "\\displaystyle " + tex : tex, false);
+  const html = safe(text.replace(/\u0001/g, "").replace(/\u0002/g, "-").replace(/(?<=[\d)%])\s*([+−×/])\s*(?=[\d(])/g, " $1 "));
   return res ? `<strong>${html}</strong>` : `<span>${html}</span>`;
 }
 
@@ -92,7 +92,8 @@ function blockLines(tex) {
     const [left, ...right] = split(row, "&");
     if (right.length !== 1) throw new Error("each line of blocks needs exactly one &");
     const name = left.join("").trim();
-    return `<div class="sum-name">${name ? value(name) : ""}</div><div class="sum">${side(right[0])}</div>`;
+    const plain = /\\(term|key)\b/.test(right[0].join("")) ? "" : " plain"; // a line without blocks is lower
+    return `<div class="sum-name${plain}">${name ? value(name) : ""}</div><div class="sum${plain}">${side(right[0])}</div>`;
   }).join("") + `</div>`;
 }
 function render(tex, displayMode) {
@@ -105,7 +106,7 @@ function render(tex, displayMode) {
 const PARTS = /^([ \t>]*)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t>]*\2[^\n]*$|<!--[\s\S]*?-->|(`+)[^`][\s\S]*?\3|\\\$|\$\$([\s\S]+?)\$\$|\$([^\s$](?:[^$\n]*[^\s$])?)\$|\$/gm;
 
 // A calculation in a table cell with a line break, such as "| 35 + 5 - 38<br>= **+2 ps** |", keeps its lines in one piece.
-const cells = text => text.replace(/^\|.*<br>.*$/gm, row => row.split(/(?<!\\)\|/).map(cell => !/<br>/.test(cell) ? cell
+const cells = text => text.replace(/^\|.*<br>.*$/gm, row => row.split(/(?<!\\)\|/).map(cell => !/<br>/.test(cell) ? cell.replace(/^(\s*(?:\*\*)?[\d.,]+) (\S{1,4}\s*)$/, "$1\u00a0$2")
   : cell.replace(/(?<=^|[\s(*])-(?=\s?[\d(<])/g, "−").replace(/(?<=\S) (?=[+−×/=<>] ?\S)|(?<=[+−×/=]) (?=\S)|(?<=\d) (?=[A-Za-zµΩ°%])/g, "\u00a0")).join("|"));
 
 function convert(text, where) {

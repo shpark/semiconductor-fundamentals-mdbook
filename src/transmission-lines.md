@@ -51,14 +51,14 @@ The echo travels back to the driver. If the driver's resistance is not equal to 
 $$
 \begin{aligned}
 \text{first wave} &= 1.00 \times \frac{50}{25 + 50} \\
-&= 0.667\ \text{V}
+&= \res{0.667\ \text{V}}
 \end{aligned}
 $$
 
 The reflection is +1 at the load. At the driver it is:
 
 $$
-\frac{25 - 50}{25 + 50} = -0.333
+\frac{25 - 50}{25 + 50} = \res{-0.333}
 $$
 
 **At the load:** ($T_{\text{d}}$ is the time that the wave needs for the wire in one direction. The drawing writes Td.)
@@ -95,7 +95,7 @@ Now use a driver of 50 Ω. The first wave is 0.5 V. It doubles at the open end t
 $$
 \begin{aligned}
 \text{one way} &= \frac{0.60\ \text{ns}}{2} = 300\ \text{ps} \\[4pt]
-\text{distance} &= \frac{300}{6.5} \approx 46\ \text{mm}
+\text{distance} &= \frac{300}{6.5} \approx \res{46\ \text{mm}}
 \end{aligned}
 $$
 
@@ -108,7 +108,7 @@ $$
 0.10 &= \frac{R - 50}{R + 50} \\[4pt]
 R - 50 &= 0.10\,R + 5 \\
 0.90\,R &= 55 \\
-R &= 61\ \text{Ω}
+R &= \res{61\ \text{Ω}}
 \end{aligned}
 $$
 
@@ -184,8 +184,8 @@ $$
 \begin{aligned}
 \text{first wave} &= 1.2 \times \frac{50}{100} = 0.60\ \text{V} \\[4pt]
 \text{reflection} &= \frac{75 - 50}{125} = 0.20 \\[4pt]
-\text{at the load} &= 0.60 \times 1.20 = 0.72\ \text{V} \\[4pt]
-\text{divider} &= 1.2 \times \frac{75}{75 + 50} = 0.72\ \text{V}
+\text{at the load} &= 0.60 \times 1.20 = \res{0.72\ \text{V}} \\[4pt]
+\text{divider} &= 1.2 \times \frac{75}{75 + 50} = \res{0.72\ \text{V}}
 \end{aligned}
 $$
 
@@ -199,8 +199,8 @@ They are equal at once, because the driver is matched and absorbs the echo.
 
 $$
 \begin{aligned}
-\text{one way} &= 25 \times 6.5 = 163\ \text{ps} \\[4pt]
-\text{forth and back} &= 325\ \text{ps}
+\text{one way} &= 25 \times 6.5 = \res{163\ \text{ps}} \\[4pt]
+\text{forth and back} &= \res{325\ \text{ps}}
 \end{aligned}
 $$
 

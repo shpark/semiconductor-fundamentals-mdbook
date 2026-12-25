@@ -52,34 +52,21 @@ Here $V$ is the supply voltage and $V_{\text{t}}$ is the threshold. The second p
 Mobility part, the same at every voltage:
 
 $$
-(398 / 298)^{1.5} = 1.336^{1.5} = 1.54
+(398 / 298)^{1.5} = 1.336^{1.5} = \res{1.54}
 $$
 
 This is 54 % slower.
 
 Threshold at 125 °C: 0.30 - 0.10 = 0.20 V.
 
-At 0.80 V, the overdrive goes from 0.50 to 0.60 V:
+At 0.80 V, the overdrive goes from 0.50 to 0.60 V. At 0.50 V, it goes from 0.20 to 0.30 V. The overdrive part, and both parts together:
 
-$$
-\begin{aligned}
-(0.50 / 0.60)^{1.5} &= 0.76 \\
-\text{together: } 1.54 \times 0.76 &= 1.17
-\end{aligned}
-$$
+| Supply | Overdrive part | Together |
+|---|---|---|
+| 0.80 V | (0.50 / 0.60)<sup>1.5</sup><br>= 0.76 | 1.54 × 0.76<br>= **1.17** |
+| 0.50 V | (0.20 / 0.30)<sup>1.5</sup><br>= 0.544 | 1.54 × 0.544<br>= **0.84** |
 
-Hot is 17 % slower.
-
-At 0.50 V, the overdrive goes from 0.20 to 0.30 V:
-
-$$
-\begin{aligned}
-(0.20 / 0.30)^{1.5} &= 0.544 \\
-\text{together: } 1.54 \times 0.544 &= 0.84
-\end{aligned}
-$$
-
-Hot is faster: the delay is 16 % shorter.
+At 0.80 V, hot is 17 % slower. At 0.50 V, hot is faster: the delay is 16 % shorter.
 
 The same chip and the same 100 degrees, and opposite results.
 
@@ -162,7 +149,7 @@ At 0.7 V: hot 1.35, cold 1.10. **Hot is slower by 1.35 / 1.10 = 1.23.** To find 
 Overdrive: 0.65 - 0.30 = 0.35 V, and 0.65 - 0.20 = 0.45 V.
 
 $$
-1.54 \times 0.686 = 1.06
+1.54 \times 0.686 = \res{1.06}
 $$
 
 Hot is still about 6 % slower. The crossing between 25 and 125 °C is a little lower, near 0.60 V in this model.

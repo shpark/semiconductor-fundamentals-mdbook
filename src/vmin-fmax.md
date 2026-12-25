@@ -64,9 +64,9 @@ Too little guardband: failures in the field. Too much: every chip wastes power f
 
 | Start from | Vmin | With guardband |
 |---|---|---|
-| Highest measured part | 701 mV | 701 + 50 = 751 mV |
-| Mean + 3 sigma | 682 + 24 = 706 mV | 706 + 50 = 756 mV |
-| Mean + 4 sigma | 682 + 32 = 714 mV | 714 + 50 = 764 mV |
+| Highest measured part | 701 mV | 701 + 50<br>= **751 mV** |
+| Mean + 3 sigma | 682 + 24<br>= 706 mV | 706 + 50<br>= **756 mV** |
+| Mean + 4 sigma | 682 + 32<br>= 714 mV | 714 + 50<br>= **764 mV** |
 
 Which is right? The highest of 100 parts is not the highest of a million. If we sell a million parts and accept that a few dozen may be above the limit, 4 sigma is a reasonable start: about 32 of a million (one side) for a bell curve. But the bell must be checked, and 100 parts cannot show the far tail. A production test that rejects parts above 714 mV closes this gap. Then the guardband protects the shipped parts.
 
@@ -128,11 +128,11 @@ Vmin at 1.6 GHz is **0.70 V**. Fmax at 0.76 V is **1.8 GHz**. At 0.60 V the part
 
 $$
 \begin{aligned}
-\text{steps} &= \frac{320}{5} = 64 \\[4pt]
+\text{steps} &= \frac{320}{5} = \res{64} \\[4pt]
 \text{linear} &= 64 \times 40\ \text{s} = 2{,}560\ \text{s} \\
-&\approx 43\ \text{minutes} \\[4pt]
+&\approx \res{43\ \text{minutes}} \\[4pt]
 \text{binary} &= 6 \times 40\ \text{s} = 240\ \text{s} \\
-&= 4\ \text{minutes}
+&= \res{4\ \text{minutes}}
 \end{aligned}
 $$
 

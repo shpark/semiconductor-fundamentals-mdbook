@@ -67,16 +67,18 @@ The SS model corner of this process lies at -10 %. We have only -8.5 %. Use the 
 
 $$
 \begin{aligned}
-\text{change in current} &= 0.5 - (-8.5) \\
-&= 9.0\ \% \\[4pt]
-\text{change in Vmin} &= 691 - 664 \\
-&= 27\ \text{mV} \\[4pt]
+\text{change in current} &= 0.5 - (-8.5) = 9.0\ \% \\[4pt]
+\text{change in Vmin} &= 691 - 664 = 27\ \text{mV} \\[4pt]
 \text{slope} &= \frac{27}{9.0} \\
-&= 3.0\ \text{mV for each }\% \\[4pt]
-\text{missing distance} &= 10 - 8.5 = 1.5\ \% \\[4pt]
-\text{estimate at }{-10}\ \% &= 691 + 1.5 \times 3.0 \\
-&= 695.5\ \text{mV}
+&= \res{3.0\ \text{mV for each }\%} \\[4pt]
+\text{missing distance} &= 10 - 8.5 = 1.5\ \%
 \end{aligned}
+$$
+
+$$
+\begin{blocks}
+\text{estimate at }{-10}\ \% &= \term{691}{SS wafer} + \key{1.5 \times 3.0}{missing distance} = \res{695.5\ \text{mV}}
+\end{blocks}
 $$
 
 The margin at the corner is 720 - 695.5 = 24.5 mV, *for the mean*. Single dies vary around the mean. If their sigma is 6 mV, a die at 3 sigma is at 695.5 + 18 = 713.5 mV. Only 6.5 mV remain. This is the number to discuss, and not the comfortable first difference of 720 - 664 = 56 mV.
@@ -153,8 +155,8 @@ SS, FF and FS are equally near: each misses by 1 and 2. **SF is least near**, wi
 $$
 \begin{aligned}
 \text{slope} &= \frac{72 - 40}{8} \\
-&= 4\ \text{mA for each percent} \\[4pt]
-\text{at }{+10}\ \% &= 72 + 2 \times 4 = 80\ \text{mA}
+&= \res{4\ \text{mA for each percent}} \\[4pt]
+\text{at }{+10}\ \% &= 72 + 2 \times 4 = \res{80\ \text{mA}}
 \end{aligned}
 $$
 

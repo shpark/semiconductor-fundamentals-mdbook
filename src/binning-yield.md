@@ -139,7 +139,7 @@ One place makes nearly all failures. The parts come from the same lots everywher
 $$
 \begin{aligned}
 \text{bad share} &= \frac{2}{972.2} = 0.00206 \\[4pt]
-&\approx 2{,}060\ \text{DPPM}
+&\approx \res{2{,}060\ \text{DPPM}}
 \end{aligned}
 $$
 

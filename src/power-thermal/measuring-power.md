@@ -15,14 +15,12 @@ Before you choose an instrument, answer four questions:
 
 ## The tools
 
-**Shunt.** A small, exact resistor in the current path. Measure the small voltage across it, and divide by the resistance.
+**Shunt.** A small, exact resistor in the current path. Measure the small voltage across it, and divide by the resistance. At 25 A, the voltage and the power lost in the shunt are:
 
 $$
 \begin{aligned}
-&\text{voltage at 25 A:}\\
-&\quad 25\ \text{A} \times 1\ \text{milliohm} = 25\ \text{mV} \\[4pt]
-&\text{lost in the shunt:}\\
-&\quad 25 \times 0.025 = 0.63\ \text{W}
+\text{voltage} &= 25\ \text{A} \times 1\ \text{milliohm} = \res{25\ \text{mV}} \\[4pt]
+\text{lost power} &= 25 \times 0.025 = \res{0.63\ \text{W}}
 \end{aligned}
 $$
 
@@ -48,25 +46,23 @@ The two sense wires must be connected directly at the resistor, separate from th
 
 $$
 \begin{aligned}
-\text{at 25 A:}\quad &\frac{0.05}{25} = 0.2\ \% \\[4pt]
-\text{at 1 A:}\quad &\frac{0.05}{1} = 5\ \%
+\text{at 25 A:}\quad &\frac{0.05}{25} = \res{0.2\ \%} \\[4pt]
+\text{at 1 A:}\quad &\frac{0.05}{1} = \res{5\ \%}
 \end{aligned}
 $$
 
 The same equipment is good for full load and bad for idle.
 
-**Average of the product.** Assume that a chip switches between two states of equal length: 40 A at 0.76 V, and 10 A at 0.82 V.
+**Average of the product.** Assume that a chip switches between two states of equal length: 40 A at 0.76 V, and 10 A at 0.82 V. We can multiply first, or average first:
 
 $$
-\begin{aligned}
-&\text{right:}\\
-&\quad \frac{40 \times 0.76 + 10 \times 0.82}{2} = 19.3\ \text{W} \\[4pt]
-&\text{wrong, average }I \times \text{average }V\text{:}\\
-&\quad 25 \times 0.79 = 19.75\ \text{W}
-\end{aligned}
+\begin{blocks}
+\text{multiply first} &= (\term{40 \times 0.76}{state 1} + \term{10 \times 0.82}{state 2}) / 2 = \res{19.3\ \text{W}} \\
+\text{average first} &= \term{25}{average current} \times \term{0.79}{average voltage} = \res{19.75\ \text{W}}
+\end{blocks}
 $$
 
-Multiply first, then average. Or make sure that the voltage is really constant.
+The first result is right, the second is wrong. Multiply first, then average. Or make sure that the voltage is really constant.
 
 **Sampling in step.** The workload repeats every 10 ms, and the telemetry samples every 10 ms. Then each sample sees the same phase of the workload. The result looks perfectly steady and can be totally wrong. This is called **aliasing**. Change the sampling time a little. If the value changes, do not trust either.
 
@@ -130,10 +126,10 @@ We do this twice with the example chip. First, a temperature control holds the j
 
 | Junction | 1 GHz | 2 GHz | Slope | Value at zero |
 |---|---|---|---|---|
-| Held at 75 °C | 12 W | 20 W | 8 W/GHz | $12 - 8 = 4$ W, correct |
-| Free temperature | 10 W | 20 W | 10 W/GHz | $10 - 10 = 0$ W, **wrong!** |
+| Held at 75 °C | 12 W | 20 W | 8 W per GHz | 12 - 8<br>= **4 W** |
+| Not held | 10 W | 20 W | 10 W per GHz | 10 - 10<br>= **0 W** |
 
-In the second series, the leakage **has vanished**. The chip did not change. It was cooler at 1 GHz, so it leaked less. The method calls everything that grows with the clock "dynamic", also the additional leakage.
+The 4 W are correct, the 0 W are wrong: in the second series, the leakage **has vanished**. The chip did not change. It was cooler at 1 GHz, so it leaked less. The method calls everything that grows with the clock "dynamic", also the additional leakage.
 
 The points themselves give a warning. With the clock stopped, 1.1 W are measured, not 0. If a line does not fit an independent point, do not use the line.
 
@@ -142,10 +138,7 @@ The points themselves give a warning. With the clock stopped, 1.1 W are measured
 Every result needs an **uncertainty**. If the error sources are independent of each other, add their squares and take the root (*root sum square*). Here the shunt has 1.0 %, the amplifier gain 0.5 % and the voltage 0.3 %:
 
 $$
-\begin{aligned}
-\sqrt{1.0^2 + 0.5^2 + 0.3^2} &= \sqrt{1.34} \\
-&= 1.16\ \%
-\end{aligned}
+\sqrt{1.0^2 + 0.5^2 + 0.3^2} = \sqrt{1.34} = \res{1.16\ \%}
 $$
 
 For 20 W, the result is 20.0 W ± 0.2 W.
@@ -218,15 +211,10 @@ A repeated reading shows only the *random* part. If you read ten times and alway
 
 $$
 \begin{aligned}
-\text{slope} &= \frac{17.4 - 10.6}{1.8 - 1.0}\\
-&= 8.5\ \text{W/GHz} \\[4pt]
-\text{constant} &= 10.6 - 8.5 \times 1.0\\
-&= 2.1\ \text{W}
+\text{slope} &= \frac{17.4 - 10.6}{1.8 - 1.0} = \res{8.5\ \text{W/GHz}} \\[4pt]
+\text{constant} &= 10.6 - 8.5 \times 1.0 = \res{2.1\ \text{W}} \\[4pt]
+C_{\text{eff}} &= \frac{8.5}{0.80^2} = \res{13.3\ \text{nF}}
 \end{aligned}
-$$
-
-$$
-C_{\text{eff}} = \frac{8.5}{0.80^2} = 13.3\ \text{nF}
 $$
 
 With only two points, you cannot see whether they really lie on a line. Measure a third one, and one with the clock stopped.

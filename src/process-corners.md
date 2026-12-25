@@ -180,15 +180,13 @@ Die A lies outside the shaded area, which holds most of the dies, so it is rarer
 
 <details><summary>Solution</summary>
 
-$$
-\begin{aligned}
-\text{TT:} & & 5 \times (10 + 10) &= 100\ \text{ps} \\
-\text{SS:} & & 5 \times (12 + 12) &= 120\ \text{ps} \\
-\text{FF:} & & 5 \times (8 + 8) &= 80\ \text{ps} \\
-\text{SF:} & & 5 \times (8 + 12) &= 100\ \text{ps} \\
-\text{FS:} & & 5 \times (12 + 8) &= 100\ \text{ps}
-\end{aligned}
-$$
+| Corner | Period |
+|---|---|
+| TT | 5 x (10 + 10) = **100 ps** |
+| SS | 5 x (12 + 12) = **120 ps** |
+| FF | 5 x (8 + 8) = **80 ps** |
+| SF | 5 x (8 + 12) = **100 ps** |
+| FS | 5 x (12 + 8) = **100 ps** |
 
 TT, SF and FS give the same period. The ring cannot separate them. A second monitor is needed that depends mostly on one transistor type.
 

@@ -48,7 +48,7 @@ And while it was not locked, the output may have been *too fast*. Logic that run
 *Illustrative numbers.* Reference 25 MHz, target 2,000 MHz, $M$ = 1. The oscillator must run between 1,500 and 3,000 MHz.
 
 $$
-N = \frac{2{,}000}{25} = 80
+N = \frac{2{,}000}{25} = \res{80}
 $$
 
 The oscillator runs at 2,000 MHz, which is in range.

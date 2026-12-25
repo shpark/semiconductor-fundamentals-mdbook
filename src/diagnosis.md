@@ -104,7 +104,7 @@ The chip temperature is controlled and equal. But the voltage is 7 mV lower.
 **Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %, where $e$ = 2.718. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
 
 $$
-1 - 0.95^{10} = 1 - 0.60 = 40\ \%
+1 - 0.95^{10} = 1 - 0.60 = \res{40\ \%}
 $$
 
 So "success" with one of ten settings is no surprise at all.
@@ -155,8 +155,8 @@ The errors follow **board 2**, for both chips. It does not follow that board 2 i
 
 $$
 \begin{aligned}
-\text{below 5 \%:}\quad 3 \times 4\ \text{hours} &= 12\ \text{hours} \\[4pt]
-\text{below 1 \%:}\quad 4.6 \times 4\ \text{hours} &= 18.4\ \text{hours}
+\text{time for 5 \%} &= 3 \times 4\ \text{hours} = \res{12\ \text{hours}} \\[4pt]
+\text{time for 1 \%} &= 4.6 \times 4\ \text{hours} = \res{18.4\ \text{hours}}
 \end{aligned}
 $$
 

@@ -63,7 +63,7 @@ $$
 \begin{aligned}
 \text{silicon atoms} &= 5 \times 10^{22} \\
 \text{phosphorus atoms} &= 5 \times 10^{16} \\[3pt]
-\text{ratio} &= \frac{5 \times 10^{22}}{5 \times 10^{16}} = 10^6
+\text{ratio} &= \frac{5 \times 10^{22}}{5 \times 10^{16}} = \res{10^6}
 \end{aligned}
 $$
 
@@ -73,7 +73,7 @@ $$
 \begin{aligned}
 \text{before} &\approx 10^{10} \\
 \text{after} &\approx 5 \times 10^{16} \\[3pt]
-\text{factor} &= \frac{5 \times 10^{16}}{10^{10}} = 5{,}000{,}000
+\text{factor} &= \frac{5 \times 10^{16}}{10^{10}} = \res{5{,}000{,}000}
 \end{aligned}
 $$
 
@@ -92,7 +92,7 @@ $$
 At a doping of $10^{18}$ per cm³:
 
 $$
-\text{atoms} = \frac{20{,}000 \times 10^{18}}{10^{21}} = 20
+\text{atoms} = \frac{20{,}000 \times 10^{18}}{10^{21}} = \res{20}
 $$
 
 On average 20 atoms. One transistor gets 16 of them and its neighbour 24, by chance. They have different thresholds, although their masks are equal. This is one source of the *random local variation* in chapter 16. Many modern transistors use a channel with almost no doping, which makes this source smaller.
@@ -152,9 +152,9 @@ The atom marked P (phosphorus) is the donor. The extra electron can move away. T
 $$
 \begin{aligned}
 \text{volume} &= 10{,}000\ \text{nm}^3 \\[3pt]
-\text{atoms} &= \frac{10{,}000 \times 3 \times 10^{18}}{10^{21}} = 30 \\[3pt]
+\text{atoms} &= \frac{10{,}000 \times 3 \times 10^{18}}{10^{21}} = \res{30} \\[3pt]
 \sigma &= \sqrt{30} \approx 5.5 \\[3pt]
-\text{percent} &= 5.5 / 30 \approx 18\ \%
+\text{percent} &= 5.5 / 30 \approx \res{18\ \%}
 \end{aligned}
 $$
 

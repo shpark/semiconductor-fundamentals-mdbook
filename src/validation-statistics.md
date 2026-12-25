@@ -11,7 +11,7 @@ Suppose that 26 % of all parts were bad. The chance that 10 random parts are all
 $$
 \begin{aligned}
 & 0.74 \times 0.74 \times \dots \ \text{(10 times)} \\
-&\quad = 0.74^{10} = 0.049 \approx 5\ \%
+&\quad = 0.74^{10} = 0.049 \approx \res{5\ \%}
 \end{aligned}
 $$
 
@@ -74,14 +74,12 @@ Many failures need *two* conditions at once, for example low voltage and cold. A
 
 "Pass" is one bit of information. "Passes with 42 mV of margin" is a number, and numbers can be averaged, compared and extended.
 
-*Illustrative example:* 30 parts all pass at 0.70 V. The rule of three says only: fewer than about 10 % bad. But each part's Vmin was measured: mean 640 mV, sigma 9 mV.
+*Illustrative example:* 30 parts all pass at 0.70 V. The rule of three says only: fewer than about 10 % bad. But each part's Vmin was measured: mean 640 mV, sigma 9 mV. How many sigma is the limit of 700 mV away from the mean?
 
 $$
-\begin{aligned}
-\text{distance to the limit} &= 700 - 640 \\
-&= 60\ \text{mV} \\[4pt]
-\frac{60}{9} &= 6.7\ \text{sigma}
-\end{aligned}
+\begin{blocks}
+\text{distance} &= (\term{700}{limit} - \term{640}{mean Vmin}) / \term{9}{sigma} = 60 / 9 = \res{6.7\ \text{sigma}}
+\end{blocks}
 $$
 
 This is far better evidence. It has a price: we must believe that the bell curve continues beyond 30 parts, and that no second group with another mechanism exists. A look at a **histogram** (how many parts have each value) can show a second hump.
@@ -91,7 +89,7 @@ This is far better evidence. It has a price: we must believe that the bell curve
 *Illustrative numbers.* We want to show with 95 % confidence that fewer than 1 % of start-ups fail. How many start-ups without a failure?
 
 $$
-\frac{3}{n} = 0.01 \quad \rightarrow \quad n = 300\ \text{start-ups}
+\frac{3}{n} = 0.01 \quad \rightarrow \quad n = \res{300\ \text{start-ups}}
 $$
 
 At 20 s each: 100 minutes. This is easy. Now for 0.01 %: 30,000 start-ups, and 167 hours. With 10 boards in parallel: 17 hours.
@@ -154,8 +152,8 @@ No. The bar for 30 parts ends at 9.5 %. For 5 %: 3 / 0.05 = **60 parts** (exactl
 
 $$
 \begin{aligned}
-\text{measured} &= \frac{2}{5 \times 10^{12}} = 4.0 \times 10^{-13} \\[4pt]
-\text{upper limit} &= \frac{6.3}{5 \times 10^{12}} = 1.26 \times 10^{-12}
+\text{measured} &= \frac{2}{5 \times 10^{12}} = \res{4.0 \times 10^{-13}} \\[4pt]
+\text{upper limit} &= \frac{6.3}{5 \times 10^{12}} = \res{1.26 \times 10^{-12}}
 \end{aligned}
 $$
 

@@ -26,16 +26,10 @@ Suppose that throttling starts at 95 °C and ends at 95 °C. At this temperature
 
 Take the example chip with a weak fan. The total resistance is 4 K/W, and $\tau$ is 4 x 20 = 80 s. To keep the calculation short, leakage is held at 6 W. For each clock, the formula gives the power, and the temperature at which the chip would end:
 
-$$
-\begin{aligned}
-&\text{full speed, 2 GHz:} \\
-&\quad 16 + 6 = 22\ \text{W} \\
-&\quad \text{end: }25 + 4 \times 22 = 113\ \text{°C} \\[4pt]
-&\text{throttled, 1 GHz:} \\
-&\quad 8 + 6 = 14\ \text{W} \\
-&\quad \text{end: }25 + 4 \times 14 = 81\ \text{°C}
-\end{aligned}
-$$
+| Clock | Power | End temperature |
+|---|---|---|
+| Full speed, 2 GHz | 16 + 6<br>= 22 W | 25 + 4 x 22<br>= **113 °C** |
+| Throttled, 1 GHz | 8 + 6<br>= 14 W | 25 + 4 x 14<br>= **81 °C** |
 
 One end is above 95 °C, the other below 85 °C. So the chip swings between them for ever.
 
@@ -45,16 +39,12 @@ $$
 t = \tau \times \ln\frac{\text{distance at the start}}{\text{distance at the end}}
 $$
 
-where both distances are measured from the final value. ($\ln$ is the natural logarithm, a key on most calculators.)
+where both distances are measured from the final value. ($\ln$ is the natural logarithm, a key on most calculators.) The final values here are 113 °C and 81 °C:
 
-$$
-\begin{aligned}
-&\text{warm up from 85 to 95 °C:}\\
-&\quad 80 \times \ln(28 / 18) = 35\ \text{s} \\[4pt]
-&\text{cool down from 95 to 85 °C:}\\
-&\quad 80 \times \ln(14 / 4) = 100\ \text{s}
-\end{aligned}
-$$
+| Way | Start | End | Time |
+|---|---|---|---|
+| Warm up, 85 to 95 °C | 113 - 85<br>= 28 K | 113 - 95<br>= 18 K | 80 x ln(28 / 18)<br>= **35 s** |
+| Cool down, 95 to 85 °C | 95 - 81<br>= 14 K | 85 - 81<br>= 4 K | 80 x ln(14 / 4)<br>= **100 s** |
 
 <figure class="diagram" style="--min:582px">
 <svg class="dia" viewBox="24 32 650 276" style="max-width:650px" role="img" aria-labelledby="tc-saw-t tc-saw-d" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +93,7 @@ The average clock of the swinging chip is
 $$
 \begin{aligned}
 &\frac{35.3\ \text{s} \times 2\ \text{GHz} + 100.2\ \text{s} \times 1\ \text{GHz}}{135.5\ \text{s}}\\
-&\quad = 1.26\ \text{GHz}
+&\quad = \res{1.26\ \text{GHz}}
 \end{aligned}
 $$
 
@@ -113,15 +103,13 @@ The average speed is almost the same. But the second chip has a *constant* speed
 
 ## How far below the limit must we react?
 
-The limit applies to the hottest transistor. The guard sees only a sensor. Between them are several gaps:
+The limit applies to the hottest transistor. The guard sees only a sensor. Between them are several gaps. The sensor may read 2 K too low. The hotspot may be 6 K hotter than the sensor's place. The temperature may rise by 2 K more before the reaction takes effect. So throttling must start at this reading, or lower:
 
-| Step | Temperature |
-|---|---:|
-| Limit of the junction | 105 °C |
-| Sensor may read too low by | -2 K |
-| Hotspot may be hotter than the sensor's place | -6 K |
-| Further rise before the reaction takes effect | -2 K |
-| **Start to throttle at a reading of** | **95 °C or lower** |
+$$
+\begin{blocks}
+\text{threshold} &= \term{105}{junction limit} - \term{2}{sensor error} - \term{6}{hotspot} - \term{2}{further rise} = \res{95\ \text{°C}}
+\end{blocks}
+$$
 
 Every kelvin of uncertainty costs performance. So a better calibrated sensor is not a luxury. It allows a higher threshold with the same safety.
 
@@ -204,12 +192,10 @@ The chip spends more time at full speed, so the average clock **goes up**: (71 x
 <details><summary>Solution</summary>
 
 $$
-\begin{aligned}
-\text{overshoot} &= 100\ \text{K/s} \times 0.020\ \text{s}\\
-&= 2\ \text{K} \\[4pt]
-\text{threshold} &= 110 - 5 - 10 - 2\\
-&= 93\ \text{°C}
-\end{aligned}
+\begin{blocks}
+\text{overshoot} &= 100\ \text{K/s} \times 0.020\ \text{s} = 2\ \text{K} \\
+\text{threshold} &= \term{110}{limit} - \key{5}{sensor error} - \term{10}{hotspot} - \term{2}{overshoot} = \res{93\ \text{°C}}
+\end{blocks}
 $$
 
 With ±2 K, the threshold is **96 °C**, 3 K higher. At 2.5 K/W, this means 1.2 W more steady power.

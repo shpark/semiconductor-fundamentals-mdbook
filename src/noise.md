@@ -53,7 +53,7 @@ An **offset** is a constant error. Averaging does not touch it. A thousand readi
 Independent random sources add by squares, as in chapter 16. For 3 mV and 4 mV RMS:
 
 $$
-\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5\ \text{mV RMS}
+\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \res{5\ \text{mV RMS}}
 $$
 
 Interference with a known worst value is different. It is added directly, because it can always arrive at the bad moment. So a typical budget is:
@@ -71,10 +71,10 @@ where $D$ is the sum of the worst known disturbances and $\sigma$ is the random 
 The random parts together are 5 mV RMS. First the margin after the known part, then the same margin in sigma:
 
 $$
-\begin{aligned}
-60 - 15 - 10 &= 35\ \text{mV} \\[4pt]
-\frac{35}{5} &= 7\ \text{sigma}
-\end{aligned}
+\begin{blocks}
+\text{margin left} &= \term{60}{signal} - \term{15}{crosstalk} - \term{10}{supply ripple} = \res{35\ \text{mV}} \\
+\text{in sigma} &= 35 / 5 = \res{7\ \text{sigma}}
+\end{blocks}
 $$
 
 7 sigma is far. Errors from this cause are very rare, about 1 in $10^{12}$.
@@ -82,7 +82,7 @@ $$
 Now the signal shrinks by 15 mV at a slow, cold corner:
 
 $$
-\frac{45 - 25}{5} = 4\ \text{sigma}
+\frac{45 - 25}{5} = \res{4\ \text{sigma}}
 $$
 
 This means about 1 error in 32,000.
@@ -148,7 +148,7 @@ The averages lie around 502 mV, so the offset is **2 mV**. With 1,600 readings, 
 $$
 \begin{aligned}
 \sqrt{4 + 9 + 36} &= \sqrt{49} \\
-&= 7\ \text{mV RMS}
+&= \res{7\ \text{mV RMS}}
 \end{aligned}
 $$
 
@@ -157,7 +157,7 @@ With the 6 mV source halved:
 $$
 \begin{aligned}
 \sqrt{4 + 9 + 9} &= \sqrt{22} \\
-&\approx 4.7\ \text{mV RMS}
+&\approx \res{4.7\ \text{mV RMS}}
 \end{aligned}
 $$
 

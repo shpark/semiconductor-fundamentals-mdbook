@@ -91,8 +91,8 @@ $$
 P &= 2.01 - N \\[6pt]
 \text{B:}\quad 80\,N + 20 \times (2.01 - N) &= 112 \\
 60\,N + 40.2 &= 112 \\
-N &= 71.8 / 60 = 1.197 \\
-P &= 0.813
+N &= 71.8 / 60 = \res{1.197} \\
+P &= \res{0.813}
 \end{aligned}
 $$
 
@@ -110,49 +110,21 @@ You measure the high time on a clock test output. Good parts: 50 % of the period
 
 <details><summary>Solution</summary>
 
-(a) $T$ = 1 / 1.6 GHz = 625 ps.
+(a) $T$ = 1 / 1.6 GHz = 625 ps. The slack is the high time minus the 285 ps of the path:
 
-Good part:
-
-$$
-\begin{aligned}
-\text{high time} &= 0.50 \times 625 = 312.5\ \text{ps} \\[4pt]
-\text{slack} &= 312.5 - 285 = +27.5\ \text{ps}
-\end{aligned}
-$$
-
-Part 17:
-
-$$
-\begin{aligned}
-\text{high time} &= 0.43 \times 625 = 268.75\ \text{ps} \\[4pt]
-\text{slack} &= 268.75 - 285 = -16.25\ \text{ps}
-\end{aligned}
-$$
+| Part | High time | Slack |
+|---|---|---|
+| Good part | 0.50 x 625<br>= 312.5 ps | 312.5 - 285<br>= **+27.5 ps** |
+| Part 17 | 0.43 x 625<br>= 268.75 ps | 268.75 - 285<br>= **-16.25 ps** |
 
 {{#include diagrams/capstone-half-cycle.html}}
 
-(b) At 1.6 GHz, part 17 loses 312.5 - 268.75 = 43.75 ps of high time. The clock buffers take away about the same *time* at any frequency (chapter 17), so the percentage changes a little with the clock. The high time must be at least 285 ps.
+(b) At 1.6 GHz, part 17 loses 312.5 - 268.75 = 43.75 ps of high time. The clock buffers take away about the same *time* at any frequency (chapter 17), so the percentage changes a little with the clock. The high time must be at least 285 ps. So half a period needs 285 ps in the good part, and 43.75 ps more in part 17:
 
-Good part:
-
-$$
-\begin{aligned}
-\frac{T}{2} &= 285\ \text{ps} \\[4pt]
-T &= 570\ \text{ps} \\[4pt]
-\frac{1}{T} &= 1.75\ \text{GHz}
-\end{aligned}
-$$
-
-Part 17:
-
-$$
-\begin{aligned}
-\frac{T}{2} &= 285 + 43.75 = 328.75\ \text{ps} \\[4pt]
-T &= 657.5\ \text{ps} \\[4pt]
-\frac{1}{T} &= 1.52\ \text{GHz}
-\end{aligned}
-$$
+| Part | Half period | Period | Highest clock |
+|---|---|---|---|
+| Good part | 285 ps | 570 ps | **1.75 GHz** |
+| Part 17 | 285 + 43.75<br>= 328.75 ps | 657.5 ps | **1.52 GHz** |
 
 (c) Yes. In the row at 0.70 V, the good part passes at 1.6 and fails at 1.8 GHz. Part 17 passes at 1.4 and fails at 1.6 GHz.
 
@@ -263,25 +235,14 @@ At 1.8 GHz the period is 556 ps. The high time is 278 ps for the good part and a
 
 <details><summary>Solution</summary>
 
-With the high time of 57 %, the low time is 43 %:
+With the high time of 57 %, the low time is 43 %. With the corrected clock, it is 50 %:
 
-$$
-\begin{aligned}
-\text{low time} &= 0.43 \times 625 = 268.75\ \text{ps} \\[4pt]
-\text{slack} &= 268.75 - 260 = +8.75\ \text{ps}
-\end{aligned}
-$$
+| Clock | Low time | Slack |
+|---|---|---|
+| Not corrected | 0.43 x 625<br>= 268.75 ps | 268.75 - 260<br>= **+8.75 ps** |
+| Corrected | 0.50 x 625<br>= 312.5 ps | 312.5 - 260<br>= **+52.5 ps** |
 
-With the corrected clock:
-
-$$
-\begin{aligned}
-\text{low time} &= 0.50 \times 625 = 312.5\ \text{ps} \\[4pt]
-\text{slack} &= 312.5 - 260 = +52.5\ \text{ps}
-\end{aligned}
-$$
-
-It passes, but with little margin. If only pass and fail are recorded, nobody sees it.
+Without the correction, the path passes, but with little margin. If only pass and fail are recorded, nobody sees it.
 
 </details>
 

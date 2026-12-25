@@ -36,12 +36,21 @@ For setup, a later capture is a gift: more time. For hold it is a burden: FF B s
 
 Take the path of chapter 5: $T$ = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28 (all ps, illustrative). Now the capture clock is 10 ps late.
 
-| | Setup slack | Hold slack |
-|---|---|---|
-| No skew | 500 - 505 = **-5 ps**, violation | 35 - 28 = **+7 ps**, pass |
-| +10 ps | 510 - 505 = **+5 ps**, pass | 35 - 38 = **-3 ps**, violation |
+$$
+\begin{blocks}
+\text{setup slack} &= (\term{500}{period} + \key{10}{skew}) - (\term{50}{clock-to-Q} + \term{425}{logic} + \term{30}{setup}) = 510 - 505 = \res{+5\ \text{ps}} \\
+\text{hold slack} &= (\term{25}{clock-to-Q} + \term{10}{logic}) - (\term{28}{hold} + \key{10}{skew}) = 35 - 38 = \res{-3\ \text{ps}}
+\end{blocks}
+$$
 
-The setup problem is repaired and a hold problem has appeared. **Skew did not create time. It moved 10 ps from the hold side to the setup side.**
+Compare this with the result of chapter 5:
+
+| Skew | Setup slack | Hold slack |
+|---|---|---|
+| 0 | -5 ps | +7 ps |
+| +10 ps | +5 ps | -3 ps |
+
+Without skew, setup is violated and hold passes. With +10 ps, the setup problem is repaired and a hold problem has appeared. **Skew did not create time. It moved 10 ps from the hold side to the setup side.**
 
 The same result as a waveform:
 
@@ -59,9 +68,9 @@ Write each check as a limit for the skew:
 $$
 \begin{aligned}
 \text{setup:}\quad t_{\text{skew}} - 5 &\ge 0 \\
-t_{\text{skew}} &\ge +5\ \text{ps} \\[4pt]
+t_{\text{skew}} &\ge \res{+5\ \text{ps}} \\[4pt]
 \text{hold:}\quad 7 - t_{\text{skew}} &\ge 0 \\
-t_{\text{skew}} &\le +7\ \text{ps}
+t_{\text{skew}} &\le \res{+7\ \text{ps}}
 \end{aligned}
 $$
 
@@ -69,13 +78,11 @@ So any skew from +5 to +7 ps passes. This book calls the range the **safe skew w
 
 Notice the sum of the two slacks:
 
-$$
-\begin{aligned}
-\text{skew } 0\text{:}& &{-5} + 7 &= 2\ \text{ps} \\[4pt]
-\text{skew } {+6}\text{:}& &{+1} + 1 &= 2\ \text{ps} \\[4pt]
-\text{skew } {+10}\text{:}& &{+5} - 3 &= 2\ \text{ps}
-\end{aligned}
-$$
+| Skew | Setup slack + hold slack |
+|---|---|
+| 0 | -5 + 7<br>= **2 ps** |
+| +6 ps | 1 + 1<br>= **2 ps** |
+| +10 ps | 5 - 3<br>= **2 ps** |
 
 The sum is always 2 ps, because skew takes from one side exactly what it gives to the other. The sum is also the width of the window. If it is negative, *no* skew can save the path.
 

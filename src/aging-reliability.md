@@ -52,7 +52,7 @@ $$
 &= 0.000536 \\[4pt]
 \frac{E_{\text{a}}}{k} &= \frac{0.7}{0.0000862} = 8{,}121 \\[4pt]
 x &= 8{,}121 \times 0.000536 = 4.35 \\[4pt]
-\text{AF} &= 2.718^{4.35} \approx 78
+\text{AF} &= 2.718^{4.35} \approx \res{78}
 \end{aligned}
 $$
 
@@ -64,10 +64,10 @@ What if $E_{\text{a}}$ is really 0.5 eV? The product is 5,800 x 0.000536 = 3.11,
 
 ## Aging as a line in the budget
 
-If the slowest path becomes 3 % slower over ten years, this must be in the guardband on day one. With a path of 475 ps:
+If the slowest path becomes 3 % slower over ten years, this must be in the guardband on day one. A path of 475 ps then loses this much setup slack:
 
 $$
-475\ \text{ps} \times 0.03 \approx 14\ \text{ps less setup slack}
+475\ \text{ps} \times 0.03 \approx \res{14\ \text{ps}}
 $$
 
 Hold can suffer too. If one clock branch ages more than the other, because it was stopped at a constant level for years, the *skew* changes. So "aging only makes things slower, therefore hold is safe" is not always true.
@@ -134,8 +134,7 @@ $$
 \begin{aligned}
 \text{device-hours} &= 500{,}000 \times 8{,}760 \\
 &= 4.38 \times 10^9 \\[4pt]
-\text{failures} &= 4.38 \times 20 \\
-&\approx 88\ \text{in a year}
+\text{failures in a year} &= 4.38 \times 20 \approx \res{88}
 \end{aligned}
 $$
 

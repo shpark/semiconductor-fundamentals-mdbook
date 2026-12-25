@@ -90,23 +90,21 @@ For the failing path, $t_{\text{cq,max}} + t_{\text{logic,max}}$ is 560 ps with 
 
 <details><summary>Solution</summary>
 
-**1. Slack.**
+**1. Slack.** Period minus the path delay and the setup time:
 
-$$
-\begin{aligned}
-\text{slack, board 3} &= 625 - (560 + 30) \\
-&= +35\ \text{ps} \quad \text{pass} \\[4pt]
-\text{slack, board 7} &= 625 - (600 + 30) \\
-&= -5\ \text{ps} \quad \text{VIOLATION}
-\end{aligned}
-$$
+| Board | Setup slack |
+|---|---|
+| 3 | 625 - (560 + 30)<br>= 625 - 590 = **+35 ps** |
+| 7 | 625 - (600 + 30)<br>= 625 - 630 = **-5 ps** |
+
+Board 3 passes. Board 7 has a setup violation of 5 ps.
 
 **2. Resistance.**
 
 $$
 \begin{aligned}
-\text{board 3:}\quad \frac{(770 - 750)\ \text{mV}}{10\ \text{A}} &= 2\ \text{mΩ} \\[4pt]
-\text{board 7:}\quad \frac{(770 - 720)\ \text{mV}}{10\ \text{A}} &= 5\ \text{mΩ}
+\text{board 3:}\quad \frac{(770 - 750)\ \text{mV}}{10\ \text{A}} &= \res{2\ \text{mΩ}} \\[4pt]
+\text{board 7:}\quad \frac{(770 - 720)\ \text{mV}}{10\ \text{A}} &= \res{5\ \text{mΩ}}
 \end{aligned}
 $$
 

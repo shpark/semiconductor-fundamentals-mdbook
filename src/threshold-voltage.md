@@ -49,24 +49,17 @@ For validation this has a consequence. Each kind may need its own manufacturing 
 
 Compare $V_{\text{t}}$ = 0.35 V with $V_{\text{t}}$ = 0.26 V.
 
-$$
-\begin{aligned}
-\text{overdrive:}\quad 0.75 - 0.35 &= 0.40\ \text{V} \\
-0.75 - 0.26 &= 0.49\ \text{V}
-\end{aligned}
-$$
+| Threshold | Overdrive |
+|---|---|
+| 0.35 V | 0.75 - 0.35<br>= **0.40 V** |
+| 0.26 V | 0.75 - 0.26<br>= **0.49 V** |
 
 $$
 \begin{aligned}
-\text{current ratio} &= (0.49 / 0.40)^{1.5} \\[3pt]
-&= 1.225^{1.5} = 1.36
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-\text{delay ratio} &= \frac{1}{1.36} = 0.74 \\[4pt]
-\text{leakage steps} &= \frac{90\ \text{mV}}{90\ \text{mV}} = 1
+\text{current ratio} &= (0.49 / 0.40)^{1.5} \\
+&= 1.225^{1.5} = \res{1.36} \\[4pt]
+\text{delay ratio} &= \frac{1}{1.36} = \res{0.74} \\[4pt]
+\text{leakage steps} &= \frac{90\ \text{mV}}{90\ \text{mV}} = \res{1}
 \end{aligned}
 $$
 
@@ -77,10 +70,9 @@ The delay is 26 % shorter. One step means 10 times more leakage.
 **How many?** A block has 1,000 gates, and each leaks 1 unit. If 5 % are changed to low $V_{\text{t}}$:
 
 $$
-\begin{aligned}
-950 \times 1 + 50 \times 10 &= 950 + 500 \\
-&= 1{,}450\ \text{units}
-\end{aligned}
+\begin{blocks}
+\text{leakage} &= \term{950 \times 1}{unchanged gates} + \key{50 \times 10}{changed gates} = 950 + 500 = \res{1{,}450\ \text{units}}
+\end{blocks}
 $$
 
 Only 5 % of the gates add 45 % more leakage.
@@ -108,10 +100,10 @@ Only 5 % of the gates add 45 % more leakage.
 Laboratory 2 used a high drain voltage. DIBL lowers the result. If the shift is 45 mV for each volt of drain voltage:
 
 $$
-\begin{aligned}
-0.70\ \text{V} \times 45\ \text{mV/V} &= 31.5\ \text{mV} \\[4pt]
-0.342\ \text{V} - 0.311\ \text{V} &= 31\ \text{mV}
-\end{aligned}
+\begin{blocks}
+\text{expected shift} &= \term{0.70\ \text{V}}{extra drain voltage} \times \term{45\ \text{mV/V}}{DIBL} = \res{31.5\ \text{mV}} \\
+\text{measured shift} &= \term{0.342\ \text{V}}{laboratory 1} - \term{0.311\ \text{V}}{laboratory 2} = \res{31\ \text{mV}}
+\end{blocks}
 $$
 
 The two results agree. The limit was written for the low drain voltage.
@@ -156,7 +148,7 @@ $$
 \begin{aligned}
 45 / 90 &= 0.5\ \text{(half a decade)} \\
 \text{factor} &= 10^{0.5} = \sqrt{10} = 3.16 \\
-\text{leakage} &= 2 \times 3.16 \approx 6.3\ \text{µA}
+\text{leakage} &= 2 \times 3.16 \approx \res{6.3\ \text{µA}}
 \end{aligned}
 $$
 
