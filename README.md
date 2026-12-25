@@ -6,7 +6,7 @@ A book for people who test real chips, or work with those who do. It starts with
 
 You need basic arithmetic, but no programming or electronics experience. The book has 57 chapters with exercises and worked solutions, five interactive experiments, an exit check and a glossary.
 
-Live: https://semiconductor-fundamentals.pages.dev (the old address, https://digital-logic-and-timing.pages.dev, redirects there)
+Live: https://semiconductor-fundamentals.pages.dev
 
 **Status:** written by AI models. Not yet reviewed by a human. The build, links, figures and the self-tests of all five experiments have been checked in a browser. The calculated numbers in all chapters were recalculated with scripts. AI reviewers compared about 100 important statements with public sources, and 46 findings were corrected (December 2026). Still open: a review by a human expert, and the JEDEC standards, which nobody could open. The first page of the book tells readers that no expert has reviewed it.
 
