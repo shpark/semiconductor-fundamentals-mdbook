@@ -7,7 +7,7 @@
 .diagram::before { content: "Scroll sideways to see the whole figure."; content: "Scroll sideways to see the whole figure." / "";
   display: block; overflow: hidden; position: sticky; left: 0; font-size: .85em; line-height: 1.6; font-style: italic;
   max-height: clamp(0px, (var(--min) - 100cqw) * 999, 3.2em); }
-/* One style for all figures, like a datasheet: one letter size, one line width, black and grey only. */
+/* One style for all figures, like a datasheet: one letter size, one line width, black and grey first. */
 .dia text { fill: currentColor; font: 14px "Open Sans", system-ui, sans-serif; }
 .dia .name { font-weight: 600; }                       /* names of blocks and states */
 .dia .num { font-variant-numeric: tabular-nums; }
@@ -24,6 +24,7 @@
 .dia .changing { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
 .dia .unknown { fill: currentColor; fill-opacity: .3; stroke: currentColor; stroke-width: 1.6; }
 .dia .window { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; }   /* setup and hold time */
+.dia .red { fill: #d0402b; fill-opacity: .3; }          /* rare: one highlight, for a problem. Its label must say the same */
 /* On paper every figure is black on white, also when the reader prints from a dark theme with backgrounds on. */
 @media print {
   .diagram, .navy .diagram, .coal .diagram, .ayu .diagram, html:not(.js) .diagram { --min: 0px !important; --bg: #fff; color: #000; background: #fff; overflow: visible; break-inside: avoid; }

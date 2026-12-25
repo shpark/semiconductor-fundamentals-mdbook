@@ -43,10 +43,10 @@ def ber_bathtub(f):
         f.line(*p)
         for q in p:
             f.dot(*q, 4)
-    f.line((180, 80), (520, 80), cls="axis", arrow="both")
-    f.line((213, 204), (487, 204), cls="axis", arrow="both")
-    f.lab(350, 100, "72 ps open at 10⁻³")
-    f.lab(350, 194, "58 ps open at 10⁻⁹")
+    f.line((176, 60), (524, 60), cls="axis", arrow="both")
+    f.line((211, 220), (489, 220), cls="axis", arrow="both")
+    f.lab(350, 81, "72 ps open at 10⁻³")
+    f.lab(350, 209, "58 ps open at 10⁻⁹")
 
 
 @figure

@@ -24,9 +24,21 @@ button { cursor: pointer; }
 .card { background: var(--panel); padding: 12px; border-radius: 4px; font-size: .9rem; }
 .card strong { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .ok { color: var(--ok); } .bad { color: var(--bad); font-weight: 600; }
-svg { display: block; width: 100%; height: auto; }
-.scroll { overflow-x: auto; } .scroll svg { min-width: 620px; }
-svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+svg { display: block; width: 100%; max-width: 760px; height: auto; }
+.scroll { overflow-x: auto; } .scroll svg { min-width: 680px; }
+svg text { fill: currentColor; font: 14px system-ui, sans-serif; }
+/* The same plain look as the figures in the book. */
+.num { font-variant-numeric: tabular-nums; }
+.lab { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.second { stroke-dasharray: 7 4; } .third { stroke-dasharray: 2 4; }
+.axis { stroke: currentColor; stroke-width: 1; fill: none; }
+.grid { stroke: currentColor; stroke-width: 1; opacity: .2; }
+.guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; }
+.window { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; fill: none; }
+.shade { fill: currentColor; fill-opacity: .12; }
+.changing { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dot { fill: currentColor; }
 table { border-collapse: collapse; font-size: .9rem; }
 td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
 .note { color: var(--soft); font-size: .9rem; }
@@ -68,9 +80,9 @@ td, th { border: 1px solid var(--soft); padding: 4px 8px; text-align: left; }
 <p id="event" role="status"></p>
 
 <h2>Junction temperature</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="Temperature plot, scrolls sideways"><svg id="plotT" viewBox="0 0 860 280" role="img" aria-label="Junction temperature against time"></svg></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Temperature plot, scrolls sideways"><svg id="plotT" viewBox="0 0 760 280" role="img" aria-label="Junction temperature against time"></svg></div>
 <h2>Total power</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="Power plot, scrolls sideways"><svg id="plotP" viewBox="0 0 860 240" role="img" aria-label="Total power against time"></svg></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Power plot, scrolls sideways"><svg id="plotP" viewBox="0 0 760 240" role="img" aria-label="Total power against time"></svg></div>
 <p class="note">Solid: present values. Dotted: the curve you kept. Dashed level lines: steady state (when there is one) and the shutdown at 125 °C.</p>
 
 <h2>Sanity checks</h2>
@@ -183,23 +195,33 @@ function read() {
   for (const k of CHOICES) p[k] = $(k).value;
   return p;
 }
-function text(x, y, s, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
-function line(x1, y1, x2, y2, extra) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${extra || ""}/>`; }
-function plot(id, key, height, lo, hi, step, unit, color, p, sim, levels) {
-  const L = 64, R = 840, top = 14, bottom = height - 46;
+function text(x, y, s, anchor, cls) { return `<text class="${cls || ""}" x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, cls) { return `<line class="${cls || "axis"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+/* Plot frame: axes at the left and bottom, ticks outside, pale grid. xt, yt: ticks as [pixel, label]. */
+function frame(x0, x1, y0, y1, xt, yt, xName, yName) {
+  let s = "";
+  for (const [p] of xt) if (p > x0 + 1) s += line(p, y0, p, y1, "grid");
+  for (const [p] of yt) if (p < y0 - 1) s += line(x0, p, x1, p, "grid");
+  for (const [p, name] of xt) s += line(p, y0, p, y0 + 5) + text(p, y0 + 21, name, "middle", "num");
+  for (const [p, name] of yt) s += line(x0 - 5, p, x0, p) + text(x0 - 10, p + 5, name, "end", "num");
+  s += `<path class="wave" d="M${x0} ${y1}V${y0}H${x1}"/>` + text((x0 + x1) / 2, y0 + 45, xName, "middle");
+  return s + `<text transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">${yName}</text>`;
+}
+function plot(id, key, height, lo, hi, step, name, p, sim, levels) {
+  const L = 74, R = 745, top = 14, bottom = height - 54;
   const X = t => L + t / p.dur * (R - L), Y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
-  const curve = (s, extra) => {
+  const curve = (s, cls) => {
     let d = "";
     for (let i = 0; i < s.t.length && s.t[i] <= p.dur + 1e-9; i++) d += (d ? "L" : "M") + X(s.t[i]).toFixed(1) + " " + Y(Math.min(Math.max(s[key][i], lo), hi)).toFixed(1);
-    return `<path d="${d}" fill="none" ${extra}/>`;
+    return `<path class="${cls}" d="${d}"/>`;
   };
-  let g = "";
-  for (let v = lo; v <= hi + 1e-9; v += step) g += line(L, Y(v), R, Y(v), 'opacity="0.2"') + text(L - 8, Y(v) + 4, v, "end");
-  for (let i = 0; i <= 5; i++) g += line(X(p.dur * i / 5), bottom, X(p.dur * i / 5), bottom + 5) + text(X(p.dur * i / 5), bottom + 20, p.dur * i / 5, "middle");
-  g += text((L + R) / 2, height - 8, "time (s)", "middle") + text(L + 6, top + 12, unit);
-  for (const [v, name] of levels) if (v !== null && v >= lo && v <= hi) g += line(L, Y(v), R, Y(v), 'stroke-dasharray="8 5" opacity="0.7"') + text(R, Y(v) - 5, name, "end");
-  if (kept) g += curve(kept, 'stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"');
-  g += curve(sim, `stroke="var(${color})" stroke-width="3"`);
+  const xt = [0, 1, 2, 3, 4, 5].map(i => [X(p.dur * i / 5), p.dur * i / 5]), yt = [];
+  for (let v = lo; v <= hi + 1e-9; v += step) yt.push([Y(v), v]);
+  let g = frame(L, R, bottom, top, xt, yt, "Time (s)", name);
+  for (const [v] of levels) if (v !== null && v >= lo && v <= hi) g += line(L, Y(v), R, Y(v), "guide");
+  if (kept) g += curve(kept, "wave third");
+  g += curve(sim, "wave");
+  for (const [v, label] of levels) if (v !== null && v >= lo && v <= hi) g += text(R - 6, Y(v) - 6, label, "end", "lab");
   $(id).innerHTML = g;
 }
 function tauCheck(p, sim, end) {
@@ -243,9 +265,9 @@ function update() {
   $("event").className = note ? "bad" : "";
   $("chkSS").textContent = steadyCheck(p, sim, end);
   $("chkTau").textContent = end === null ? "Not possible: there is no steady state." : tauCheck(p, sim, end);
-  plot("plotT", "T", 280, 0, 140, 20, "°C", "--b", p, sim, [[end, end === null ? "" : "steady state " + end.toFixed(1) + " °C"], [T_TRIP, "shutdown 125 °C"]]);
+  plot("plotT", "T", 280, 0, 140, 20, "Junction temperature (°C)", p, sim, [[end, end === null ? "" : "steady state " + end.toFixed(1) + " °C"], [T_TRIP, "shutdown 125 °C"]]);
   const most = Math.max(...sim.P, ...(kept ? kept.P : [0]), 10), step = most > 40 ? 20 : most > 20 ? 10 : 5;
-  plot("plotP", "P", 240, 0, Math.ceil(most / step + 0.1) * step, step, "W", "--a", p, sim, []);
+  plot("plotP", "P", 240, 0, Math.ceil(most / step + 0.1) * step, step, "Total power (W)", p, sim, []);
 }
 $("controls").addEventListener("input", update);
 $("keep").addEventListener("click", () => { kept = current; update(); });

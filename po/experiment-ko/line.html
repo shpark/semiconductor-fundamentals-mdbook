@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- translated from 6987a5ad64b250a8 -->
+<!-- translated from b643438782d8ce09 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -19,8 +19,20 @@ input[type=range] { padding: 0; } button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--a); outline-offset: 2px; }
 .card { background: var(--panel); padding: 12px; border-radius: 4px; }
 .card strong { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-svg { display: block; width: 100%; height: auto; } .scroll { overflow-x: auto; } .scroll svg { min-width: 560px; }
-svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+svg { display: block; width: 100%; max-width: 760px; height: auto; } .scroll { overflow-x: auto; } .scroll svg { min-width: 680px; }
+svg text { fill: currentColor; font: 14px system-ui, sans-serif; }
+/* The same plain look as the figures in the book. */
+.num { font-variant-numeric: tabular-nums; }
+.lab { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.second { stroke-dasharray: 7 4; } .third { stroke-dasharray: 2 4; }
+.axis { stroke: currentColor; stroke-width: 1; fill: none; }
+.grid { stroke: currentColor; stroke-width: 1; opacity: .2; }
+.guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; }
+.window { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; fill: none; }
+.shade { fill: currentColor; fill-opacity: .12; }
+.changing { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dot { fill: currentColor; }
 .note { color: var(--soft); font-size: .9rem; }
 </style>
 </head>
@@ -42,7 +54,7 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
   <div class="card">최종 전압 <strong id="fv"></strong></div>
 </div>
 <h2>시간에 따른 전압</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="전압 그래프, 옆으로 스크롤 가능"><svg id="plot" viewBox="0 0 860 330" role="img" aria-label="시간에 따른 드라이버와 부하의 전압"></svg></div>
+<div class="scroll" tabindex="0" role="region" aria-label="전압 그래프, 옆으로 스크롤 가능"><svg id="plot" viewBox="0 0 760 324" role="img" aria-label="시간에 따른 드라이버와 부하의 전압"></svg></div>
 <p class="note">실선: 부하의 전압. 점선: 배선의 드라이버 쪽 끝 전압. 시간 축의 길이는 항상 배선 지연의 12배입니다.</p>
 <h2>모델</h2>
 <p>첫 파동 = 1.00 V x 50 / (드라이버 저항 + 50). 한쪽 끝의 반사 = (R - 50) / (R + 50). 개방된 끝에서는 +1입니다.</p>
@@ -79,16 +91,25 @@ const $ = id => document.getElementById(id);
 function volt(x) { return x.toFixed(3) + " V"; }
 function fill(q) { $("s").value = q.s; $("l").value = q.l === Infinity ? "open" : String(q.l); $("d").value = q.d; }
 function read() { return { s: Number($("s").value), l: $("l").value === "open" ? Infinity : Number($("l").value), d: Number($("d").value) }; }
-function draw(q) {
-  const X = t => 70 + t / 12 * 740, Y = v => 270 - v / 2 * 240;
+function text(x, y, s, anchor, cls) { return `<text class="${cls || ""}" x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, cls) { return `<line class="${cls || "axis"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+/* Plot frame: axes at the left and bottom, ticks outside, pale grid. xt, yt: ticks as [pixel, label]. */
+function frame(x0, x1, y0, y1, xt, yt, xName, yName) {
   let s = "";
-  for (let i = 0; i <= 4; i++) s += `<line x1="70" x2="810" y1="${Y(i / 2)}" y2="${Y(i / 2)}" stroke="var(--line)"/><text x="62" y="${Y(i / 2) + 4}" text-anchor="end">${(i / 2).toFixed(1)}</text>`;
-  for (let t = 0; t <= 12; t += 2) s += `<text x="${X(t)}" y="290" text-anchor="middle">${t * q.d}</text>`;
-  s += `<text x="440" y="314" text-anchor="middle">시간 (ps)</text><text x="70" y="16">전압 (V)</text>`;
+  for (const [p] of xt) if (p > x0 + 1) s += line(p, y0, p, y1, "grid");
+  for (const [p] of yt) if (p < y0 - 1) s += line(x0, p, x1, p, "grid");
+  for (const [p, name] of xt) s += line(p, y0, p, y0 + 5) + text(p, y0 + 21, name, "middle", "num");
+  for (const [p, name] of yt) s += line(x0 - 5, p, x0, p) + text(x0 - 10, p + 5, name, "end", "num");
+  s += `<path class="wave" d="M${x0} ${y1}V${y0}H${x1}"/>` + text((x0 + x1) / 2, y0 + 45, xName, "middle");
+  return s + `<text transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">${yName}</text>`;
+}
+function draw(q) {
+  const L = 70, R = 740, top = 14, bottom = 270, X = t => L + t / 12 * (R - L), Y = v => bottom - v / 2 * (bottom - top - 6);
+  let s = frame(L, R, bottom, top, [0, 2, 4, 6, 8, 10, 12].map(t => [X(t), t * q.d]), [0, 0.5, 1, 1.5, 2].map(v => [Y(v), v.toFixed(1)]), "시간 (ps)", "전압 (V)");
   const load = loadSteps(q, 6), drv = driverSteps(q, 6);
   let a = `M${X(0)} ${Y(0)}`, b = `M${X(0)} ${Y(0)}`;
   for (let i = 0; i < 6; i++) { a += `H${X(2 * i + 1)}V${Y(load[i])}`; b += `H${X(2 * i)}V${Y(drv[i])}`; }
-  s += `<path d="${b}H${X(12)}" fill="none" stroke="var(--b)" stroke-width="2.5" stroke-dasharray="8 5"/><path d="${a}H${X(12)}" fill="none" stroke="var(--a)" stroke-width="3"/>`;
+  s += `<path class="wave second" d="${b}H${X(12)}"/><path class="wave" d="${a}H${X(12)}"/>`;
   $("plot").innerHTML = s;
 }
 function update() {

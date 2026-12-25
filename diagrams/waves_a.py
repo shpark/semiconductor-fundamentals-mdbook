@@ -158,8 +158,7 @@ def ch04_window():
             [(-75, 0), (80, W)])
     f.bus("D", [(-75, -30, "changing", "may change"), (-30, 28, "stable", "must be stable"),
                 (28, 80, "changing", "may change")])
-    f.band("D", -30, 0, "window")
-    f.band("D", 0, 28, "window")
+    f.band("D", -30, 28, "window")
     f.strip(2)
     f.span(-30, 0, "{t_setup}")
     f.span(0, 28, "{t_hold}")

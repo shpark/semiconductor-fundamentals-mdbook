@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- translated from f22b007e5f566aee -->
+<!-- translated from f88e7b59ae046458 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -20,8 +20,20 @@ input[type=range] { padding: 0; } button { cursor: pointer; }
 .card { background: var(--panel); padding: 12px; border-radius: 4px; }
 .card strong { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .ok { color: var(--ok); } .bad { color: var(--bad); }
-svg { display: block; width: 100%; height: auto; } .scroll { overflow-x: auto; } .scroll svg { min-width: 560px; }
-svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+svg { display: block; width: 100%; max-width: 760px; height: auto; } .scroll { overflow-x: auto; } .scroll svg { min-width: 680px; }
+svg text { fill: currentColor; font: 14px system-ui, sans-serif; }
+/* The same plain look as the figures in the book. */
+.num { font-variant-numeric: tabular-nums; }
+.lab { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.second { stroke-dasharray: 7 4; } .third { stroke-dasharray: 2 4; }
+.axis { stroke: currentColor; stroke-width: 1; fill: none; }
+.grid { stroke: currentColor; stroke-width: 1; opacity: .2; }
+.guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; }
+.window { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; fill: none; }
+.shade { fill: currentColor; fill-opacity: .12; }
+.changing { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dot { fill: currentColor; }
 .note { color: var(--soft); font-size: .9rem; }
 </style>
 </head>
@@ -44,8 +56,8 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
   <div class="card">경로의 지연 계수 <strong id="k"></strong></div>
 </div>
 <h2>전압에 따른 가장 긴 경로 지연</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="지연 그래프, 옆으로 스크롤 가능"><svg id="plot" viewBox="0 0 860 320" role="img" aria-label="섭씨 영하 40도, 25도, 125도에서 전원 전압에 따른 가장 긴 경로 지연"></svg></div>
-<p class="note">실선: 25 °C. 긴 파선: 125 °C. 점선: -40 °C. 원은 현재 설정한 점입니다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="지연 그래프, 옆으로 스크롤 가능"><svg id="plot" viewBox="0 0 760 324" role="img" aria-label="섭씨 영하 40도, 25도, 125도에서 전원 전압에 따른 가장 긴 경로 지연"></svg></div>
+<p class="note">실선: 25 °C. 긴 파선: 125 °C. 점선: -40 °C. 굵은 점은 현재 설정한 점입니다.</p>
 <h2>모델</h2>
 <p>경로 지연 = 표준 지연 x (NMOS 계수 + PMOS 계수) / 2 x 환경 계수.</p>
 <p>환경 계수 = V / (V - Vt)<sup>1.5</sup> x (절대 온도 / 298)<sup>1.5</sup>. 이 값을 0.80 V, 25 °C에서의 값으로 나눕니다. Vt는 0.30 V이며, 25 °C에서 1도 올라갈 때마다 0.001 V씩 낮아집니다. 절대 온도는 섭씨온도 + 273입니다.</p>
@@ -77,18 +89,27 @@ function num(x) { const r = Math.round(x * 10) / 10; return (r > 0 ? "+" : "") +
 function show(el, x) { const ok = x >= -1e-9; el.textContent = num(x) + " ps: " + (ok ? "통과" : "위반"); el.className = ok ? "ok" : "bad"; }
 function fill(q) { for (const f of ["n", "p", "v", "t", "c"]) $(f).value = String(q[f]); }
 function read() { const q = {}; for (const f of ["n", "p", "v", "t", "c"]) q[f] = Number($(f).value); return q; }
-function draw(q) {
-  const X = v => 70 + (v - 0.5) / 0.4 * 740, Y = d => 270 - d / 1800 * 250;
+function text(x, y, s, anchor, cls) { return `<text class="${cls || ""}" x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, cls) { return `<line class="${cls || "axis"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+/* Plot frame: axes at the left and bottom, ticks outside, pale grid. xt, yt: ticks as [pixel, label]. */
+function frame(x0, x1, y0, y1, xt, yt, xName, yName) {
   let s = "";
-  for (let d = 0; d <= 1800; d += 300) s += `<line x1="70" x2="810" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)"/><text x="62" y="${Y(d) + 4}" text-anchor="end">${d}</text>`;
-  for (let i = 0; i <= 4; i++) s += `<text x="${X(0.5 + i / 10)}" y="290" text-anchor="middle">0.${5 + i}0</text>`;
-  s += `<text x="440" y="312" text-anchor="middle">전원 전압 (V)</text><text x="70" y="13">지연 (ps)</text>`;
-  for (const [t, dash] of [[25, ""], [125, "12 6"], [-40, "2 5"]]) {
+  for (const [p] of xt) if (p > x0 + 1) s += line(p, y0, p, y1, "grid");
+  for (const [p] of yt) if (p < y0 - 1) s += line(x0, p, x1, p, "grid");
+  for (const [p, name] of xt) s += line(p, y0, p, y0 + 5) + text(p, y0 + 21, name, "middle", "num");
+  for (const [p, name] of yt) s += line(x0 - 5, p, x0, p) + text(x0 - 10, p + 5, name, "end", "num");
+  s += `<path class="wave" d="M${x0} ${y1}V${y0}H${x1}"/>` + text((x0 + x1) / 2, y0 + 45, xName, "middle");
+  return s + `<text transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">${yName}</text>`;
+}
+function draw(q) {
+  const L = 80, R = 740, top = 14, bottom = 270, X = v => L + 10 + (v - 0.5) / 0.4 * (R - L - 20), Y = d => bottom - d / 1800 * (bottom - top - 6);
+  let s = frame(L, R, bottom, top, [0.5, 0.6, 0.7, 0.8, 0.9].map(v => [X(v), v.toFixed(2)]), [0, 300, 600, 900, 1200, 1500, 1800].map(d => [Y(d), d]), "전원 전압 (V)", "지연 (ps)");
+  for (const [t, cls] of [[25, "wave"], [125, "wave second"], [-40, "wave third"]]) {
     let d = "";
     for (let i = 0; i <= 40; i++) { const v = 0.5 + i / 100; d += (i ? "L" : "M") + X(v).toFixed(1) + " " + Y(475 * factor({ n: q.n, p: q.p, v: v, t: t })).toFixed(1); }
-    s += `<path d="${d}" fill="none" stroke="${t === 25 ? "var(--fg)" : t === 125 ? "var(--b)" : "var(--a)"}" stroke-width="3" stroke-dasharray="${dash}"/>`;
+    s += `<path class="${cls}" d="${d}"/>`;
   }
-  s += `<circle cx="${X(q.v)}" cy="${Y(475 * factor(q))}" r="8" fill="none" stroke="var(--fg)" stroke-width="3"/>`;
+  s += `<circle class="dot" cx="${X(q.v)}" cy="${Y(475 * factor(q))}" r="5"/>`;
   $("plot").innerHTML = s;
 }
 function update() {

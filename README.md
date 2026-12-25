@@ -51,7 +51,8 @@ python3 diagrams/build.py
 
 All figures share one plain style, like a datasheet. Keep to it:
 
-- Black and grey only. Letters are 14 px, lines 1.6 px, and axes, guides and dimension lines 1 px.
+- Black and grey first. Colour is a rare exception: one highlight (`red`, for a problem) that the reader should see before anything else, or a figure that is hard to read without it. A label or the caption must say the same.
+- Letters are 14 px (subscripts and small labels 12 px), lines 1.6 px, and axes, guides and dimension lines 1 px.
 - One filled arrowhead. Names of blocks and states may be bold; nothing else is.
 - Plots: axis lines at the left and bottom, ticks outside, a pale grid, and titles like "Clock frequency (GHz)". The first curve is solid, the second dashed, the third dotted.
 - Waveforms: signal names at the left, time axis on top, sloped edges. Grey: may be changing. Dark grey: undecided. Dotted box: setup or hold time.

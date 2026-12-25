@@ -19,14 +19,14 @@ input[type=range] { padding: 0; } button { cursor: pointer; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { min-width: 40px; height: 32px; text-align: center; border: 1px solid var(--line); font-size: .9rem; }
-th { font-weight: 600; } td.p { color: var(--ok); background: var(--panel); font-weight: 700; } td.f { color: var(--bad); }
+th { font-weight: 600; } td.p { background: color-mix(in srgb, var(--fg) 12%, var(--bg)); }
 .note { color: var(--soft); font-size: .9rem; }
 </style>
 </head>
 <body>
 <p><a href="../shmoo.html">Back to the book</a></p>
 <h1>Experiment: make a shmoo plot</h1>
-<p>Each cell is one test at one voltage and one frequency. P means pass, a dot means fail.</p>
+<p>Each cell is one test at one voltage and one frequency. P means pass, F means fail.</p>
 <div class="controls" id="controls">
   <label>Part <select id="part"><option value="normal">A: normal part</option><option value="hold">B</option><option value="wall">C</option><option value="hole">D</option></select></label>
   <label>Process <select id="k"><option value="1">TT: delay x 1.0</option><option value="1.1">SS: delay x 1.1</option><option value="0.9">FF: delay x 0.9</option></select></label>
@@ -73,7 +73,7 @@ function update() {
   s += "</tr></thead><tbody>";
   for (let v = 90; v >= 55; v -= 5) {
     s += `<tr><th scope="row">${(v / 100).toFixed(2)}</th>`;
-    for (let f = 10; f <= 23; f++) { const ok = pass(q, v / 100, f / 10); all++; if (ok) count++; s += ok ? '<td class="p">P</td>' : '<td class="f">.</td>'; }
+    for (let f = 10; f <= 23; f++) { const ok = pass(q, v / 100, f / 10); all++; if (ok) count++; s += ok ? '<td class="p">P</td>' : '<td class="f">F</td>'; }
     s += "</tr>";
   }
   $("grid").innerHTML = s + "</tbody>";

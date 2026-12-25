@@ -25,9 +25,22 @@ button { cursor: pointer; }
 .card strong { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .ok { color: var(--ok); } .bad { color: var(--bad); }
 #error { color: var(--bad); font-weight: 600; min-height: 1.5em; }
-svg { display: block; width: 100%; height: auto; }
-.scroll { overflow-x: auto; } .scroll svg { min-width: 620px; }
-svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
+svg { display: block; width: 100%; max-width: 760px; height: auto; }
+.scroll { overflow-x: auto; } .scroll svg { min-width: 680px; }
+svg text { fill: currentColor; font: 14px system-ui, sans-serif; }
+/* The same plain look as the figures in the book. Red only marks a violation. */
+.num { font-variant-numeric: tabular-nums; }
+.lab { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.wave { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+.second { stroke-dasharray: 7 4; } .third { stroke-dasharray: 2 4; }
+.axis { stroke: currentColor; stroke-width: 1; fill: none; }
+.grid { stroke: currentColor; stroke-width: 1; opacity: .2; }
+.guide { stroke: currentColor; stroke-width: 1; opacity: .65; stroke-dasharray: 4 4; }
+.window { stroke: currentColor; stroke-width: 1; stroke-dasharray: 2 2; fill: none; }
+.shade { fill: currentColor; fill-opacity: .12; }
+.changing { fill: currentColor; fill-opacity: .12; stroke: currentColor; stroke-width: 1.6; }
+.dot { fill: currentColor; }
+.red { fill: var(--bad); fill-opacity: .4; }
 .note { color: var(--soft); font-size: .9rem; }
 </style>
 </head>
@@ -61,12 +74,12 @@ svg text { fill: var(--fg); font: 13px system-ui, sans-serif; }
 <p id="window"></p>
 
 <h2>Data and clock edges, to scale</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="Timing diagram, scrolls sideways"><svg id="wave" viewBox="0 0 860 260" role="img" aria-label="Timing diagram of launch clock, capture clock and data"></svg></div>
-<p class="note">Crossed area: data may be changing. Shaded bands: data must be stable (hold after the first capture edge, setup before the next one).</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Timing diagram, scrolls sideways"><svg id="wave" viewBox="0 0 760 248" role="img" aria-label="Timing diagram of launch clock, capture clock and data"></svg></div>
+<p class="note">Grey: data may be changing. Dotted boxes: data must be stable (hold after the first capture edge, setup before the next one). Red: both at the same time, a violation. The dashed lines are the two capture edges.</p>
 
 <h2>Both slacks against skew</h2>
-<div class="scroll" tabindex="0" role="region" aria-label="Slack plot, scrolls sideways"><svg id="plot" viewBox="0 0 860 260" role="img" aria-label="Setup slack and hold slack against skew"></svg></div>
-<p class="note">Solid line: setup slack. Dashed line: hold slack. The vertical line is your present skew. Both checks pass where both lines are at or above zero.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Slack plot, scrolls sideways"><svg id="plot" viewBox="0 0 760 274" role="img" aria-label="Setup slack and hold slack against skew"></svg></div>
+<p class="note">Solid line: setup slack. Dashed line: hold slack. The vertical line and the dots are your present skew. Shaded: both checks pass, because both lines are at or above zero.</p>
 
 <h2>What this model leaves out</h2>
 <p class="note">This is a teaching model with invented numbers. Delays are fixed, edges are perfectly sharp, and there is no jitter. The buffer always keeps the short route the fastest and the long route the slowest. "Conditions" change clock-to-Q, logic and buffer delays, but not setup, hold or skew. A violation means "captured value not guaranteed", not "always wrong".</p>
@@ -123,51 +136,75 @@ function show(el, x) {
   el.textContent = num(x) + " ps: " + (passes(x) ? "pass" : "VIOLATION");
   el.className = passes(x) ? "ok" : "bad";
 }
-function text(x, y, s, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
-function line(x1, y1, x2, y2, extra) { return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" ${extra || ""}/>`; }
+function text(x, y, s, anchor, cls) { return `<text class="${cls || ""}" x="${x}" y="${y}" text-anchor="${anchor || "start"}">${s}</text>`; }
+function line(x1, y1, x2, y2, cls) { return `<line class="${cls || "axis"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }
+/* About n round values from lo to hi. */
+function ticks(lo, hi, n) {
+  const rough = (hi - lo) / n, ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map(k => k * ten).find(s => s >= rough * 0.999), out = [];
+  for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + 1e-9 * step; i++) out.push(Number((i * step).toPrecision(10)));
+  return out;
+}
+/* Plot frame: axes at the left and bottom, ticks outside, pale grid. xt, yt: ticks as [pixel, label]. */
+function frame(x0, x1, y0, y1, xt, yt, xName, yName) {
+  let s = "";
+  for (const [p] of xt) if (p > x0 + 1) s += line(p, y0, p, y1, "grid");
+  for (const [p] of yt) if (p < y0 - 1) s += line(x0, p, x1, p, "grid");
+  for (const [p, name] of xt) s += line(p, y0, p, y0 + 5) + text(p, y0 + 21, name, "middle", "num");
+  for (const [p, name] of yt) s += line(x0 - 5, p, x0, p) + text(x0 - 10, p + 5, name, "end", "num");
+  s += `<path class="wave" d="M${x0} ${y1}V${y0}H${x1}"/>` + text((x0 + x1) / 2, y0 + 45, xName, "middle");
+  return s + `<text transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)" text-anchor="middle">${yName}</text>`;
+}
 
 function drawWave(p) {
   const e = earliest(p), l = latest(p), next = p.T + p.skew;
   const t0 = Math.min(0, p.skew) - 0.06 * p.T;
   const t1 = Math.max(p.T, next, l) + 0.08 * p.T;
-  const L = 110, R = 850, X = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (R - L);
+  const L = 120, R = 750, X = t => L + (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * (R - L);
   const clock = (first, y) => {
     // Sloped edges: the time of an edge is the middle of the slope.
     const half = Math.min(4, p.T / (t1 - t0) * (R - L) / 8);
     let d = `M${X(t0)} ${y}`, high = false;
     for (let i = 0, edge = first; i < 400 && edge < t1; i++, edge += p.T / 2) {
       high = !high;
-      d += `H${X(edge) - half}L${Math.min(X(edge) + half, R)} ${high ? y - 28 : y}`;
+      d += `H${X(edge) - half}L${Math.min(X(edge) + half, R)} ${high ? y - 24 : y}`;
     }
-    return `<path d="${d}H${R}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+    return `<path class="wave" d="${d}H${R}"/>`;
   };
-  const band = (a, b, name) => `<rect x="${X(a)}" y="142" width="${Math.max(X(b) - X(a), 1)}" height="66" fill="var(--b)" opacity="0.3"/>` + text((X(a) + X(b)) / 2, 226, name, "middle");
-  let s = text(0, 48, "launch clock") + clock(0, 54) + text(0, 108, "capture clock") + clock(p.skew, 114) + text(0, 180, "data");
-  s += band(p.skew, p.skew + p.ho, "hold") + band(next - p.su, next, "setup");
-  const xe = X(e), xl = X(l), end = Math.max(X(p.T + e), xl);
-  s += line(X(t0), 152, xe, 152) + line(X(t0), 198, xe, 198);
-  s += `<rect x="${xe}" y="152" width="${Math.max(xl - xe, 1)}" height="46" fill="none" stroke="currentColor"/>`;
-  for (let x = xe; x + 14 <= xl; x += 14) s += line(x, 198, x + 14, 152, 'opacity="0.5"') + line(x, 152, x + 14, 198, 'opacity="0.5"');
-  s += line(xl, 152, end, 152) + line(xl, 198, end, 198);
-  s += line(X(p.skew), 66, X(p.skew), 208, 'stroke-dasharray="4 4"') + line(X(next), 66, X(next), 208, 'stroke-dasharray="4 4"');
-  s += text(L, 252, `Data may change from ${num(e)} ps and is stable from ${num(l)} ps. Capture edges: ${num(p.skew)} and ${num(next)} ps.`);
+  const top = 158, bottom = 182, xe = X(e), xl = X(l), end = Math.max(X(p.T + e), xl);
+  const box = (cls, a, b, more, least) => `<rect class="${cls}" x="${X(a)}" y="${top - more}" width="${Math.max(X(b) - X(a), least)}" height="${bottom - top + 2 * more}"/>`;
+  let s = text(108, 19, "time (ps)", "end", "num") + line(L, 32, R, 32);
+  for (const t of ticks(t0, t1, 7)) s += line(X(t), 25, X(t), 32) + text(X(t), 19, t, "middle", "num");
+  s += line(X(p.skew), 32, X(p.skew), 192, "guide") + line(X(next), 32, X(next), 192, "guide");
+  s += text(108, 59, "launch clock", "end") + clock(0, 66) + text(108, 115, "capture clock", "end") + clock(p.skew, 122) + text(108, 175, "data", "end");
+  s += line(L, top, xe, top, "wave") + line(L, bottom, xe, bottom, "wave") + line(xl, top, end, top, "wave") + line(xl, bottom, end, bottom, "wave");
+  s += box("changing", e, l, 0, 1);
+  const windows = [[p.skew, p.skew + p.ho, "hold"], [next - p.su, next, "setup"]];
+  for (const [a, b, name] of windows) {
+    const from = Math.max(a, e), to = Math.min(b, l);
+    if (to - from > 1e-9) s += box("red", from, to, 0, 2);
+    s += box("window", a, b, 5, 1) + text((X(a) + X(b)) / 2, 207, name, "middle");
+  }
+  if (xl - xe > 220) s += text((xe + xl) / 2, 175, "may be changing", "middle");
+  s += text(L, 236, `Data may change from ${num(e)} ps and is stable from ${num(l)} ps. Capture edges: ${num(p.skew)} and ${num(next)} ps.`);
   $("wave").innerHTML = s;
 }
 function drawPlot(p) {
   const s0 = setupSlack(Object.assign({}, p, { skew: 0 })), h0 = holdSlack(Object.assign({}, p, { skew: 0 }));
   /* setup slack = s0 + skew, hold slack = h0 - skew */
   const a = -40, b = 40, ys = [s0 + a, s0 + b, h0 - a, h0 - b, 0];
-  const lo = Math.min(...ys) - 5, hi = Math.max(...ys) + 5;
-  const X = v => 70 + (v - a) / (b - a) * 760, Y = v => 215 - (v - lo) / (hi - lo) * 195;
+  const lo = Math.min(...ys) - 5, hi = Math.max(...ys) + 5, L = 80, R = 690, top = 14, bottom = 220;
+  const X = v => L + (v - a) / (b - a) * (R - L), Y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
   let s = "";
   const left = Math.max(-s0, a), right = Math.min(h0, b);
-  if (right >= left) s += `<rect x="${X(left)}" y="20" width="${Math.max(X(right) - X(left), 2)}" height="195" fill="var(--ok)" opacity="0.25"/>`;
-  s += line(70, Y(0), 830, Y(0)) + text(64, Y(0) + 4, "0", "end");
-  s += text(64, 28, num(hi), "end") + text(64, 215, num(lo), "end");
-  for (let v = a; v <= b; v += 10) s += line(X(v), 215, X(v), 220) + text(X(v), 234, num(v), "middle");
-  s += `<line x1="${X(a)}" y1="${Y(s0 + a)}" x2="${X(b)}" y2="${Y(s0 + b)}" stroke="var(--a)" stroke-width="3"/>`;
-  s += `<line x1="${X(a)}" y1="${Y(h0 - a)}" x2="${X(b)}" y2="${Y(h0 - b)}" stroke="var(--b)" stroke-width="3" stroke-dasharray="9 6"/>`;
-  s += line(X(p.skew), 20, X(p.skew), 215, 'stroke-width="2"') + text(450, 254, "skew (ps)", "middle");
+  if (right >= left) s += `<rect class="shade" x="${X(left)}" y="${top}" width="${Math.max(X(right) - X(left), 2)}" height="${bottom - top}"/>`;
+  s += frame(L, R, bottom, top, ticks(a, b, 8).map(v => [X(v), num(v)]), ticks(lo, hi, 5).map(v => [Y(v), num(v)]), "Skew (ps)", "Slack (ps)");
+  s += line(L, Y(0), R, Y(0)) + line(X(p.skew), top, X(p.skew), bottom, "guide");
+  s += line(X(a), Y(s0 + a), X(b), Y(s0 + b), "wave") + line(X(a), Y(h0 - a), X(b), Y(h0 - b), "wave second");
+  for (const v of [s0 + p.skew, h0 - p.skew]) s += `<circle class="dot" cx="${X(p.skew)}" cy="${Y(v)}" r="4"/>`;
+  /* names at the right end; move them apart if they would touch */
+  let ns = Y(s0 + b), nh = Y(h0 - b);
+  if (Math.abs(ns - nh) < 18) { const mid = Math.min(Math.max((ns + nh) / 2, top + 9), bottom - 9), way = ns < nh ? -9 : 9; ns = mid + way; nh = mid - way; }
+  s += text(R + 8, ns + 5, "setup") + text(R + 8, nh + 5, "hold");
   $("plot").innerHTML = s;
 }
 function update() {
