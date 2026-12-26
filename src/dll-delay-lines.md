@@ -4,7 +4,7 @@
 
 ## A chain of small delays
 
-A **delay line** is a row of equal delay elements, for example buffers. A selector, controlled by a **code**, chooses after how many elements the signal is taken. More elements, more delay.
+A **delay line** is a row of equal delay elements, for example buffers. A selector, controlled by a **code**, chooses after how many elements the signal is taken.
 
 The problem is familiar. If one element has 10 ps in a typical chip, it may have 8 ps in a fast one and 13 ps in a slow, hot one. "Code 25" means 250 ps in one chip and 325 ps in another. A code is **not** a time.
 
@@ -48,8 +48,6 @@ We want a quarter period, 200 ps.
 |---|---|---|
 | 25 °C | 80 / 4 = **20** | 20&nbsp;x&nbsp;10.0&nbsp;ps<br>= 200 ps |
 | 100 °C | 72 / 4 = **18** | 18&nbsp;x&nbsp;11.1&nbsp;ps<br>≈ 200 ps |
-
-Both give 200 ps.
 
 If firmware keeps the code 20 while the chip warms up:
 

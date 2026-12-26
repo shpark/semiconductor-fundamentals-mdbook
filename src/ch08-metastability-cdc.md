@@ -34,7 +34,7 @@ $$
 \text{MTBF} = \frac{e^{t_{\text{r}} / \tau}}{T_{\text{w}} \times f_{\text{clock}} \times f_{\text{data}}}
 $$
 
-- **$e^x$** is $e$ to the power $x$, with $e = 2.718$. It grows very fast: each extra $\tau$ of settling time multiplies the MTBF by about 2.7.
+- **$e^{t_{\text{r}} / \tau}$** grows very fast: each extra $\tau$ of settling time multiplies the MTBF by $e$, about 2.7.
 - **$t_{\text{r}}$** is the time available to settle: roughly the period minus clock-to-Q and the setup time of FF 2.
 - **$\tau$** (tau) and **$T_{\text{w}}$** describe the flip-flop: how fast it decides, and how wide its critical window is.
 - **$f_{\text{data}}$** is how often the input changes per second. $f_{\text{clock}}$ is the clock frequency.

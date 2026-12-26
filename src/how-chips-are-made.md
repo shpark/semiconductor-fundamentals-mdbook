@@ -86,7 +86,7 @@ $$
 
 Now a die with four times the area: 0.4 defects on average, and a yield of $1 / 2.718^{0.4} = 0.67$. A big die loses twice: fewer positions, and a smaller share of good ones.
 
-(2.718 is a constant, $e$, that appears in many natural processes. You can use the numbers as they are. Real defects come in groups, so companies use other formulas too.)
+(The constant 2.718 is $e$. Real defects come in groups, so companies use other formulas too.)
 
 ## Defect or variation?
 

@@ -49,8 +49,6 @@ $$
 f = \frac{1}{2 \pi \sqrt{L C}}
 $$
 
-where $\pi$ is about 3.14.
-
 This formula is also a detective's tool. Measure the frequency, estimate $C$, and you learn $L$. Then you can ask which wire is long enough to have it.
 
 For a simple series circuit, ringing disappears when
@@ -76,7 +74,7 @@ $$
 t = R\,C \times \ln\frac{1}{1 - p}
 $$
 
-where ln is the natural logarithm on a calculator. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$. The reset ends after 1.2 ms.
+where ln is the natural logarithm. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$. The reset ends after 1.2 ms.
 
 This counts from a supply that rises at once. If the supply rises slowly, the capacitor follows it, and reset can end before the supply is valid. A supervisor chip, which measures the supply, is safer.
 

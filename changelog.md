@@ -10,6 +10,12 @@ For each reader-facing release, add a dated entry here, newest first. Summarize 
 | New lessons or labs | Minor |
 | New edition or substantial restructuring | Major |
 
+## v0.1.1 — 2026-12-26
+
+Both the English and Korean editions.
+
+- **Less explaining of the obvious:** removed or shortened 27 passages that explained school maths, such as what CV² or 10⁹ means, or that only repeated the calculation above them. Nothing about chips, circuits or measurements was removed.
+
 ## v0.1.0 — 2026-12-26
 
 Technical review, revision [`5e5604d`](https://github.com/shpark/semiconductor-fundamentals-mdbook/commit/5e5604da541ad3a297cb0c183858de31b7e9f5dd). All changes below are in both the English and Korean editions.

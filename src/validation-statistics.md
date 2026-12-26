@@ -31,7 +31,7 @@ with 95 % confidence.
 
 For $n$ = 100: 3 %. For $n$ = 1,000: 0.3 %. For small $n$ it is too rough: for 10 parts, it gives 30 % instead of 26 %.
 
-Where does the 3 come from? If we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %, where $e$ = 2.718.
+Where does the 3 come from? If we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %.
 
 If failures did appear, the limits are
 

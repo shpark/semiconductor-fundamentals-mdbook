@@ -55,8 +55,6 @@ $$
 (398 / 298)^{1.5} = 1.336^{1.5} = \res{1.54}
 $$
 
-This is 54 % slower.
-
 Threshold at 125 °C: 0.30 - 0.10 = 0.20 V.
 
 At 0.80 V, the overdrive goes from 0.50 to 0.60 V. At 0.50 V, it goes from 0.20 to 0.30 V. The overdrive part, and both parts together:

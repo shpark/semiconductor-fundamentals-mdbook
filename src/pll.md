@@ -14,7 +14,7 @@ Inside the chip, an oscillator can run at 2,000 MHz. But alone, its frequency ch
 4. The **loop filter** smooths these commands.
 5. The **controlled oscillator** changes its frequency. In analog PLLs it is a VCO, voltage-controlled oscillator. In digital ones it is often a DCO.
 
-After some time, both pulses arrive together, again and again. The PLL is **locked**. Many PLLs first divide the reference by a number $M$. With $M$ = 1 it is used directly. After lock,
+After some time, both pulses arrive together, again and again. The PLL is **locked**. Many PLLs first divide the reference by a number $M$. After lock,
 
 $$
 \text{output frequency} = \frac{\text{reference}}{M} \times N

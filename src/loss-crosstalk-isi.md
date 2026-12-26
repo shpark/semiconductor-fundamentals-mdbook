@@ -70,7 +70,7 @@ The other cases work in the same way:
 
 The worst margin is 0.10 V, although the driver sends a full volt. Now add crosstalk of 0.04 V and a Vref error of 0.03 V: 0.03 V remain for noise. With 5 mV RMS, this is 6 sigma: about one error in a billion of such worst-case bits (chapter 23).
 
-**Faster by one third.** The bit becomes shorter, and now only 50 % is covered. A lonely 1 then reaches 0.50 V, and its margin is 0. The link fails completely. In this model, a data rate about 32 % higher lowers the covered part from 60 % to 50 %, and the whole margin is gone.
+**Faster by one third.** The bit becomes shorter, and now only 50 % is covered. A lonely 1 then reaches 0.50 V, and its margin is 0. The link fails completely.
 
 ## Official term or teaching label?
 

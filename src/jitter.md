@@ -145,8 +145,6 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 
 <details><summary>Solution</summary>
 
-Subtract the total jitter from the bit time of 100 ps:
-
 | RJ (RMS) | Total jitter | Remaining |
 |---|---|---|
 | 1.5 ps | 12 + 14 x 1.5<br>= **33 ps** | 100 - 33<br>= **67 ps** |

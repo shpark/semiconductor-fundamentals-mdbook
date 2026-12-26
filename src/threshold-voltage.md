@@ -65,7 +65,7 @@ $$
 
 The delay is 26 % shorter. One step means 10 times more leakage.
 
-26 % less delay for 10 times the leakage. This is why low-$V_{\text{t}}$ gates are used only where they are needed.
+This is why low-$V_{\text{t}}$ gates are used only where they are needed.
 
 **How many?** A block has 1,000 gates, and each leaks 1 unit. If 5 % are changed to low $V_{\text{t}}$:
 

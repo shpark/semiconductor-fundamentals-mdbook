@@ -5,6 +5,7 @@ Corrections are welcome, above all from people who design or test chips. Name th
 ## Rules for the text
 
 - **Reader:** knows only arithmetic. No calculus, no logarithm without an explanation, no electronics. Explain every term at its first use.
+- **Do not explain school maths or common sense:** no "$C V^2$ means $C \times V \times V$", no powers of ten in words, no calculator keys, and no sentence that only repeats the calculation or table above it. The reader is an adult who chose a technical book.
 - **Independent:** no company, product, real foundry process or local path. The reader needs no other book.
 - **Language:** simple, clear English in short sentences, without idioms.
 - **Numbers:** invented, chosen for easy arithmetic, and labelled "illustrative". Never use real confidential data.

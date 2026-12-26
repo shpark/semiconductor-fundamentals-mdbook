@@ -39,7 +39,7 @@ $$
 t = \tau \times \ln\frac{\text{distance at the start}}{\text{distance at the end}}
 $$
 
-where both distances are measured from the final value. ($\ln$ is the natural logarithm, a key on most calculators.) The final values here are 113 °C and 81 °C:
+where both distances are measured from the final value. ($\ln$ is the natural logarithm.) The final values here are 113 °C and 81 °C:
 
 | Way | Start | End | Time |
 |---|---|---|---|

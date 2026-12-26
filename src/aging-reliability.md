@@ -36,7 +36,7 @@ x &= \frac{E_{\text{a}}}{k} \times (1 / T_{\text{use}} - 1 / T_{\text{stress}})
 \end{aligned}
 $$
 
-Here $x$ is only a short name for the exponent. $T$ is absolute temperature, $k = 8.62 \times 10^{-5}$ eV per degree, $e = 2.718$. $E_{\text{a}}$ is the *activation energy* of the mechanism, given in electronvolts (eV), an energy unit. It is different for each mechanism. An AF is only valid for the mechanism for which it was determined. If the stress is too strong, it causes failures that never happen in real use.
+$T$ is absolute temperature, $k = 8.62 \times 10^{-5}$ eV per degree, $e = 2.718$. $E_{\text{a}}$ is the *activation energy* of the mechanism, given in electronvolts (eV), an energy unit. It is different for each mechanism. An AF is only valid for the mechanism for which it was determined. If the stress is too strong, it causes failures that never happen in real use.
 
 **Burn-in** uses the same idea for the early failures: parts run hot and at a raised voltage for some hours, so that weak ones fail before shipping. It costs money and uses a little of the life of good parts.
 

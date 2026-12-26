@@ -17,8 +17,6 @@ $$
 E = C V^2
 $$
 
-Letters side by side are multiplied: $C V^2$ means $C \times V \times V$.
-
 Half of it becomes heat during the rise, and the other half during the fall.
 
 Now count how often this happens. The **activity factor**, here called $a$, is the average number of full up-and-down cycles per clock period. A clock wire has $a = 1$. Typical data wires have much less, for example 0.1.

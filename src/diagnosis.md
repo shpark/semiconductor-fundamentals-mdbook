@@ -101,7 +101,7 @@ The chip temperature is controlled and equal. But the voltage is 7 mV lower.
 
 **Symptom.** A link has an error every 20 minutes on average. An engineer changes the driver setting. For the next hour, no error. "Fixed."
 
-**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %, where $e$ = 2.718. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
+**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
 
 $$
 1 - 0.95^{10} = 1 - 0.60 = \res{40\ \%}

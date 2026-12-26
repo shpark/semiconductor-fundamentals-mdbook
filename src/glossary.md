@@ -1,7 +1,5 @@
 # Glossary
 
-The last column links to the chapter that explains the term.
-
 | Term | Meaning | Chapter |
 |---|---|---|
 | Acceleration factor | How much faster a stress test ages a part than normal use | [40](aging-reliability.md) |

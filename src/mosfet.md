@@ -93,8 +93,6 @@ $$
 
 16 % slower. The exact law matters for the size. Both say the same thing: near the threshold, a small voltage loss costs a lot of speed.
 
-($0.822^{1.3}$ needs a calculator. The meaning of a power between 1 and 2 is simply "a curve between a straight line and a square".)
-
 ## Official term or teaching label?
 
 - **Common:** MOSFET, gate, source, drain, body or bulk, channel, overdrive, cut-off, linear or triode region, saturation.

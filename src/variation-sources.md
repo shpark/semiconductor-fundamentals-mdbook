@@ -31,7 +31,7 @@ The difference decides what to do. A pattern has a cause that can perhaps be rep
 
 Suppose that five dies have path delays of 94, 98, 100, 102 and 106 ps.
 
-The **mean** is the sum divided by the number: 500 / 5 = 100 ps. The mean says where the crowd is. It does not say how wide it is.
+The **mean** is 500 / 5 = 100 ps. It says where the crowd is. It does not say how wide it is.
 
 The **standard deviation**, written **sigma** ($\sigma$ in formulas), measures the width:
 

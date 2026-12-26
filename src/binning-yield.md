@@ -42,7 +42,7 @@ A test has a **limit**, for example "Fmax must be at least 2.0 GHz". The measure
 
 If we make the limit stricter, for example 2.05 GHz for a promise of 2.0 GHz, we get fewer escapes and more overkill. The difference between test limit and promise is again a **guardband**.
 
-Escapes are counted in **DPPM**, defective parts per million. 50 DPPM means that 50 of a million shipped parts are bad.
+Escapes are counted in **DPPM**, defective parts per million.
 
 A test can only find what it looks for. **Test coverage** says which part of the possible faults, *in a certain fault model*, a test would detect. "99 % coverage" is a statement about the model, not about all physical faults.
 

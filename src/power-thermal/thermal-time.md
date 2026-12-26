@@ -37,7 +37,7 @@ After one $\tau$, 63.2 % of the change is done. After each further $\tau$, 63.2 
 |---|---|---|---|---|---|
 | Part of the change that is done | 63.2 % | 86.5 % | 95.0 % | 98.2 % | 99.3 % |
 
-For any time $t$ the part is $1 - e^{-t/\tau}$. The number $e$ is about 2.718, and most calculators have a key $e^x$. You can solve most tasks with the table.
+For any time $t$ the part is $1 - e^{-t/\tau}$. You can solve most tasks with the table.
 
 Two things are easy to miss:
 

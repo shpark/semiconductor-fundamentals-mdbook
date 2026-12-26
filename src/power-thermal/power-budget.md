@@ -52,7 +52,7 @@ It is often convenient to use one number, the **effective capacitance** $C_{\tex
 
 The next chapters use one invented chip. It runs at 0.80 V and 2.0 GHz.
 
-First $V^2 f$ = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by $C_{\text{eff}}$ in nF to get watts, because *nano* (n, one billionth) and *giga* (G, one billion) cancel.
+First $V^2 f$ = 0.64 x 2.0 = 1.28 (in V² GHz). Multiply it by $C_{\text{eff}}$ in nF to get watts, because nano and giga cancel.
 
 | Part | $C$ | $a$ | $C_{\text{eff}}$ | Power |
 |---|---|---|---|---|

@@ -26,7 +26,7 @@ $$
 \text{BER} = \frac{\text{wrong bits}}{\text{all bits}}
 $$
 
-A "contour at BER $10^{-9}$" is the line on which one bit in a billion is wrong. ($10^{-9}$ is one divided by $10^9$.)
+A "contour at BER $10^{-9}$" is the line on which one bit in a billion is wrong.
 
 ## The bathtub
 

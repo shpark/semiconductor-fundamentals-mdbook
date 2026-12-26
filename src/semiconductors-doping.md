@@ -25,8 +25,6 @@ A useful picture is a full row of seats with one empty seat. When the people mov
 
 But this is rare. Pure silicon at room temperature has about 10,000,000,000 ($10^{10}$) free electrons in a cubic centimetre. That sounds like many. The same volume has about $5 \times 10^{22}$ atoms. So only about one atom in 5,000,000,000,000 has given one.
 
-($10^{10}$ means a 1 with ten zeros. $10^{22}$ is a 1 with twenty-two zeros.)
-
 ## Doping: a few guests change everything
 
 **Doping** means adding a very small amount of another element.

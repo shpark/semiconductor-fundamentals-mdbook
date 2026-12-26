@@ -33,7 +33,7 @@ Leakage current through transistors that are off grows roughly *exponentially* w
 |---|---|---|---|---|---|
 | Leakage of the example chip | 1 W | 2 W | 4 W | 8 W | 16 W |
 
-For temperatures between these values, use this formula. Most calculators have a key $x^y$ for it. $T$ is the temperature in °C.
+For temperatures between these values, use this formula. $T$ is the temperature in °C.
 
 $$
 \text{leakage} = 4\ \text{W} \times 2^{(T - 75) / 25}

@@ -48,7 +48,7 @@ All values are invented. While it waits, the block has:
 | Retention | 0.05 W | 0.09 mJ |
 | Power gated | 0.02 W | 0.90 mJ |
 
-Milliwatt-seconds and millijoules are the same, so W x ms = mJ. The break-even time is the extra energy divided by the power saved:
+Milliwatt-seconds and millijoules are the same, so W x ms = mJ. The break-even times are:
 
 | Choice | Extra energy / power saved |
 |---|---|
