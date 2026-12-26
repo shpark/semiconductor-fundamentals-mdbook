@@ -1,0 +1,21 @@
+# Changelog
+
+This book has its own version number. The English and Korean editions share it.
+
+For each reader-facing release, add a dated entry here, newest first. Summarize what changed and why. Update the version in the README and tag the same commit with the matching `vX.Y.Z` in Git.
+
+| Change | Version increment |
+|---|---|
+| Fixes and clarifications | Patch |
+| New lessons or labs | Minor |
+| New edition or substantial restructuring | Major |
+
+## v0.1.0 — 2026-12-26
+
+Technical review, revision [`5e5604d`](https://github.com/shpark/semiconductor-fundamentals-mdbook/commit/5e5604da541ad3a297cb0c183858de31b7e9f5dd). All changes below are in both the English and Korean editions.
+
+- **Navigation:** from step 7 of the first milestone, a link at the bottom of each chapter leads to the next step, and the last one leads to the Board 7 case. Readers no longer have to return to the introduction each time.
+- **Capstone:** the case now gives the measured regulator output and says how the parts were chosen. The retest at the original chip voltage stays an open question, because the first version claimed more than its tests showed.
+- **Timing and circuits:** added half-cycle paths, which the capstone needs, and the conditions for Gray code, false paths and multicycle paths. Corrected the PN junction balance, the equalizer's decision level and the sensor temperature example.
+- **Measurement:** uncertainty terms are now clearly one sigma each, the bit error rate between measured points is marked as an inference, and the Vmin search counts its steps correctly.
+- **Experiment tasks:** the timing task shows the results for both buffer positions, and the thermal task asks for more than one physical explanation of the same curve.
