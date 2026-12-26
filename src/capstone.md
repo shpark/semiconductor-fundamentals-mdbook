@@ -10,7 +10,7 @@ A colleague writes:
 
 > Part 17 is broken. The self-test fails in the cold. The other 29 are fine. I think it is an SS part. Can we replace it and go on?
 
-The chip controls an electric motor. Its core should run at 1.6 GHz with a regulator setting of 0.70 V, from -10 to 85 °C.
+The chip controls an electric motor. Its core should run at 1.6 GHz with a regulator setting of 0.70 V, from -10 to 85 °C. The thirty parts were taken at random from one production lot.
 
 **Your task.** What is fact here, and what is interpretation? Which four questions do you ask?
 
@@ -36,7 +36,8 @@ You measure:
 | | Part 17 on its board | Typical other part on its board |
 |---|---|---|
 | Regulator setting | 700 mV | 700 mV |
-| Voltage at the chip, during the test | 689 mV | 697 mV |
+| Voltage at the regulator output, during the test | 700 mV | 700 mV |
+| Voltage at the chip, at the same time | 689 mV | 697 mV |
 | Current | 5.0 A | 5.0 A |
 
 You also exchange the parts between the two boards. Part 17 fails on both. The lowest working voltage, *measured at the chip*, at 1.6 GHz and -10 °C is
@@ -48,7 +49,7 @@ You also exchange the parts between the two boards. Part 17 fails on both. The l
 
 <details><summary>Solution</summary>
 
-(a) 11 mV / 5 A = **2.2 mΩ**, and 3 mV / 5 A = **0.6 mΩ**.
+(a) From the *measured* regulator output to the chip: 11 mV / 5 A = **2.2 mΩ**, and 3 mV / 5 A = **0.6 mΩ**. The setting alone would not be enough, because the real output can differ from it.
 
 (b) No. The failure follows the part. But the board makes it 8 mV worse, and this deserves its own note. Two things can be wrong at once.
 
@@ -156,6 +157,8 @@ Result of the case: code 11 gives 49 % and passes 1,000 of 1,000 runs. Code 7 fa
 
 The last test is the strongest. It creates the failure in a healthy part with the suspected cause *only*.
 
+**What is still open?** These tests ran with 0.70 V at the chip. On its own board, part 17 gets only 689 mV, and there the path is slower. With code 11, the slack at 0.70 V is 0.49 x 625 - 285 = +21.25 ps. How much of it is left at 689 mV is not known. So repeat the A-B-A on the original board before you say that the repair works there.
+
 </details>
 
 ## Stage 7: how large is the problem?
@@ -164,9 +167,11 @@ The last test is the strongest. It creates the failure in a healthy part with th
 
 <details><summary>Solution</summary>
 
-(a) Measured: 3.3 %. With one failure, the upper limit (95 %) is about 4.7 / 30 = **16 %**. The estimate is very uncertain. Both numbers are too high to ignore.
+(a) Measured: 3.3 %. With one failure, the upper limit (95 %) is about 4.7 / 30 = **16 %**. The estimate is very uncertain. It is valid only because the parts were taken at random, and only for their lot. Other lots may be different, so it is not yet a limit for all production. Both numbers are too high to ignore.
 
 (b) Parts from the SF *and* FS wafers of a skew lot, with measured process data, cold and hot, at the lowest voltage. For FS, the *low* time may become too short, so look for paths that use it. Record the high time of all parts, not only pass or fail.
+
+These parts are chosen on purpose. They test the mechanism, so do not count them in a failure rate. For the rate, ask for a separate random sample from several normal lots.
 
 (c) Do not choose a new fixed code: it would help part 17 and harm FS parts. Firmware should **measure and adjust each part**, and repeat it if the temperature changes much. Then the margin should be measured again. In a later chip version, the path could get a whole period.
 
@@ -184,15 +189,15 @@ There is a second risk. Good parts have a mean Vmin of 668 mV and a sigma of 9 m
 
 One possible report:
 
-> **Summary.** Part 17 (1 of 30) fails the self-test at 1.6 GHz, 0.70 V, -10 °C. The cause is a short clock high time (43 % instead of 50 %).
+> **Summary.** Part 17 (1 of 30) fails the self-test at 1.6 GHz, 0.70 V at the chip, -10 °C. The cause is a short clock high time (43 %, not 50 %).
 >
-> **Evidence.** The failure follows the part. The shmoo is setup-like. Monitors show slow NMOS and fast PMOS (SF, NMOS first). The failing path has only the high time: calculated slack -16 ps. Correcting the high time to 49 % removes the failure, returning to 43 % brings it back. A typical part set to 43 % fails too.
+> **Evidence.** The failure follows the part. The shmoo is setup-like. Monitors show slow NMOS, fast PMOS (SF, NMOS first). Half-cycle slack is -16 ps. At that voltage, 49 % passes and 43 % fails again. A typical part set to 43 % fails too.
 >
-> **Not known.** The share in production (1 of 30; up to 16 % is possible). FS parts have not been tested.
+> **Not known.** Production share: 1 of 30 from one lot (up to 16 % there). The repair at 689 mV on its board. FS parts.
 >
-> **Side finding.** Board resistance was 2.2 instead of 0.6 mΩ; this costs 8 mV. On such a board, good parts have only 21 mV of margin (2.3 sigma).
+> **Side finding.** Its board has 2.2 instead of 0.6 mΩ, which costs 8 mV. Good parts have only 21 mV margin there (2.3 sigma).
 >
-> **Next.** Per-part duty-cycle calibration in firmware. Test of SF and FS wafers, cold and hot. Record the high time of every part.
+> **Next.** Per-part duty-cycle calibration in firmware. Retest part 17 on its board. Test SF and FS wafers, cold and hot, and random parts from several lots. Record every high time.
 
 Check your own text: could a reader repeat the test? Is every sentence either a measurement or marked as a conclusion?
 
@@ -246,12 +251,12 @@ Without the correction, the path passes, but with little margin. If only pass an
 
 </details>
 
-**3. Decide.** The project leader asks: "The new firmware passes on part 17 and ten other parts. Can we ship on Monday?" Give an answer in four sentences.
+**3. Decide.** The project leader asks: "With 0.70 V at the chip, the new firmware passes on part 17 and on ten other parts, taken at random from the same lot. Can we ship on Monday?" Give an answer in four sentences.
 
 <details><summary>Solution</summary>
 
-For example: "The repair is proved for part 17, and we understand the mechanism. Ten other parts without a failure exclude only failure shares above about 26 %, and no FS part has been tested. The missing tests are SF and FS parts, cold and hot, with the high time recorded. I recommend to ship after these tests, or on Monday only to a group that accepts this written risk."
+For example: "The repair is proved for part 17 at 0.70 V at the chip, but not at the 689 mV that it gets on its own board. Ten random parts without a failure exclude only failure shares above about 26 % in this lot, and no FS part has been tested. The missing tests are part 17 on its own board, SF and FS parts, cold and hot, and random parts from other lots. I recommend to ship after these tests, or on Monday only to a group that accepts this written risk."
 
-The number: $0.74^{10}$ is about 5 %. Part 17 does not count, because it was not chosen at random.
+The number: $0.74^{10}$ is about 5 %. Part 17 does not count, because it was chosen for its failure. If the ten parts had been picked by hand, the 26 % would not be valid either.
 
 </details>

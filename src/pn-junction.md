@@ -6,7 +6,9 @@
 
 The N side has many free electrons. The P side has many holes. At the border, electrons wander into the P side and holes wander into the N side, just as smoke spreads in a room. This spreading is called **diffusion**. When an electron meets a hole, it fills it, and both disappear as moving charges.
 
-But the fixed atoms stay (chapter 10). Near the border, the N side now has uncovered *positive* atoms, and the P side has uncovered *negative* ones. These charges push back. They stop more electrons from entering the P side.
+But the fixed atoms stay (chapter 10). Near the border, the N side now has uncovered *positive* atoms, and the P side has uncovered *negative* ones. These charges make an electric field. It pushes electrons back to the N side and holes back to the P side. This movement in a field is called **drift**.
+
+Diffusion does not stop. But the field grows until drift carries back as much charge as diffusion brings across. The two currents are then equal and opposite, and the *net* current is zero.
 
 The result is a thin zone without moving charges, called the **depletion region**. It behaves like an insulator. The voltage across it is the **built-in potential**, often about 0.6 to 0.9 V in silicon. A voltmeter does not show it, because the metal contacts have voltages of their own that cancel it.
 
@@ -101,13 +103,13 @@ An error of 6 degrees, from a small error in one constant. If we calibrate at 25
 
 ## Check yourself
 
-1. Why does the depletion region stop growing by itself?
+1. Why does the depletion region stop growing by itself? What is zero then?
 2. Which way does a diode conduct?
 3. Why can an unpowered chip receive power through a signal pin?
 
 <details><summary>Answer</summary>
 
-1. The uncovered fixed charges push back and stop further diffusion.
+1. The field of the uncovered charges grows until drift balances diffusion. Both continue, but the *net* current is zero.
 2. When P is positive compared with N, by enough voltage.
 3. The protection diode from the pin to the supply line conducts when the pin is higher than the supply.
 

@@ -161,3 +161,5 @@ $$
 Board B has 2.5 mΩ too much. Look for a bad contact in the socket, a poor solder joint or a wrong part. Measure the voltage step by step along the path, at the same current. The section with the unexpected drop is the place. "Chip B has a higher Vmin" would have been the wrong report.
 
 </details>
+
+[First milestone · step 11 of 14](lab-measurement.md)

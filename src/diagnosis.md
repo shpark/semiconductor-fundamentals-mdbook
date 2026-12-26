@@ -175,3 +175,5 @@ If several repairs were tried, demand the stricter value. Better: find a stress 
 **Next:** which test and which address or block fails first? Run a memory test alone. Then start at 0.80 V and lower the voltage only after the start. If it then passes at 0.75 V, the problem is in *starting* and not in running.
 
 </details>
+
+[First milestone · solve the Board 7 case](index.html#end-task-the-board-that-needs-more-voltage)

@@ -60,10 +60,10 @@ The report also shows where to work. The adder takes 240 of 385 ps. Saving 5 ps 
 
 Some paths cannot fail, although their numbers look bad. The designer can write an exception:
 
-- **False path:** this path never matters, so ignore it. Example: a setting that is written once before the block starts.
-- **Multicycle path:** the result is used only after several cycles, so give it more time. The hold rule must then be written with care too, because it is a separate check.
+- **False path:** this path never matters, so ignore it. Example: a setting that is written once before the block starts. This is right only if the setting is stable before the first clock edge that uses it, in every operating mode.
+- **Multicycle path:** the result is used only after several cycles, so the setup check moves to a later edge. The path still has a setup check and a hold check. The edge for hold must be chosen with care too, because it is a separate check.
 
-An exception removes a check. If it is wrong, the report stays clean and the chip fails. "All slacks are positive" therefore means "with the rules that we gave".
+An exception removes a check or makes it easier. If it is wrong, the report stays clean and the chip fails. "All slacks are positive" therefore means "with the rules that we gave".
 
 ## What software sees
 
@@ -167,3 +167,5 @@ Everything so far happened inside one chip. Now let the wire between the two fli
 If you understand why +6 ps was the best choice between +5 and +7, you already know the main idea. Chapters 32 to 35 continue from here.
 
 The timing part of the book ends here. The next chapters open the transistor, to find out *why* chips differ and why voltage and temperature matter.
+
+[First milestone · step 9 of 14](process-corners.md)

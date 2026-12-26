@@ -62,7 +62,7 @@ Setup: stable from 370, needed from 400 - 25 = 375. Slack **+5 ps**. Hold: the o
 
 <details><summary>Answer</summary>
 
-Metastability is handled for **each bit**, but the **value is not safe**. When several bits change together, some may arrive one cycle earlier than others, and the reader sees a number that never existed. Use **Gray code** if the counter moves by one, or a **handshake** or asynchronous FIFO.
+Metastability is handled for **each bit**, but the **value is not safe**. When several bits change together, some may arrive one cycle earlier than others, and the reader sees a number that never existed. Use **Gray code** if the counter moves by one, or a **handshake** or asynchronous FIFO. Gray code is safe only if each bit comes directly from a flip-flop, the **delays of the bits differ by less than one sending period**, and the counter cannot go through a full round unseen.
 
 </details>
 

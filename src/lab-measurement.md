@@ -70,13 +70,15 @@ Ripple of 10 mV on a supply of 0.8 V needs care:
 
 A result without uncertainty cannot be compared with a limit. Collect the main parts, and add independent ones by squares:
 
-*Illustrative example:* a delay measurement has 2 ps repeatability (one sigma), 3 ps cable matching and 6 ps instrument accuracy.
+*Illustrative example:* a delay measurement has three independent parts: 2 ps repeatability, 3 ps cable matching and 6 ps from the instrument. Each number is one sigma.
 
 $$
 \sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = \res{7\ \text{ps}}
 $$
 
 The report says: 105 ps ± 7 ps (one sigma). If the limit is 110 ps, the result does *not* safely pass: 5 ps of distance is less than one sigma. Repeating 100 times reduces only the 2 ps part. The total becomes 6.7 ps.
+
+Data sheets often give a *limit*, for example ±6 ps, and not one sigma. Do not put a limit into this formula. Convert it first: if every value inside ±$a$ is equally likely, one sigma is $a / \sqrt{3}$.
 
 ## Worked example: how fast is the edge?
 
@@ -179,3 +181,5 @@ Most of the signal is picked up by the probe's loop. The real ripple is not simp
 Make the loop small: a coaxial connection soldered at the capacitor, or a ground spring. Repeat the zero test until it shows, for example, below 3 mV. Then measure again.
 
 </details>
+
+[First milestone · step 12 of 14](vmin-fmax.md)

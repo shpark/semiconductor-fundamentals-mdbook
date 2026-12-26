@@ -83,7 +83,7 @@ Check with a third point: apply 500 mV and expect 2 + 515 = 517. If the ADC says
 
 **Symptom.** Firmware limits the clock when the chip is above 100 °C. In a hot chamber, some chips slow down at a sensor reading of 101 °C, although a thermocouple on the package shows 88 °C. "The sensors are wrong by 13 degrees."
 
-**Are the two readings comparable?** The thermocouple measures the *outside* of the package. The sensor sits in the silicon next to the processor. The chip uses 6 W. If the thermal resistance from the silicon to the top of the package is 2 degrees per watt, a difference of 12 degrees is normal.
+**Are the two readings comparable?** The thermocouple measures the *outside* of the package. The sensor sits in the silicon next to the processor. The chip uses 6 W. On this board and with this cooling, a thermal test chip in the same package was 2 degrees warmer than the package top for each watt of *total* power. So a difference of about 12 degrees is expected. (This is a psi-JT value, chapter 50. It is not the thermal resistance to the top, because only a part of the heat goes that way.)
 
 **Discriminating test.** Reduce the power to nearly zero and wait until everything has the same temperature. Then both should agree.
 
@@ -92,11 +92,11 @@ chamber 85 °C, chip almost off, after 30 minutes:
 thermocouple  85.1 °C      sensor  86.0 °C
 ```
 
-The sensor error is about 1 degree, not 13. The rest was real heat.
+At low power, the sensor error is about 1 degree, not 13. Together with the expected 12 degrees, this explains the difference.
 
-**But do not stop.** A one-point check at 85 °C does not test the slope. At 25 °C the sensor shows 25.5 °C. Both ends are good, so the reading near 100 °C is credible.
+**But do not stop.** A one-point check at 85 °C does not test the slope. At 25 °C the sensor shows 25.5 °C, so the slope is good too. Both checks were made with the chip almost off. Under load, noise or a voltage drop on the sensor's supply could add an error. To test this, switch the load off and read the sensor quickly, many times. An electrical error disappears at once. Real heat fades more slowly.
 
-**Statement.** "At low power, the sensor agrees with the thermocouple within 1 degree at 25 and 85 °C. The difference of 13 degrees under load is consistent with 6 W across the package." The slowdown is correct behaviour. The question for the product is cooling.
+**Statement.** "At low power, the sensor agrees with the thermocouple within 1 degree at 25 and 85 °C. The difference of 13 degrees at 6 W is consistent with the measured behaviour of this package. The accuracy under load has not been tested yet." Until then, keep the clock limit. If the test under load is good too, the slowdown is correct behaviour, and the question for the product is cooling.
 
 ## What software sees
 

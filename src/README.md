@@ -50,7 +50,7 @@ Read in this order:
 | 13 | [38. Shmoo plots](shmoo.md) | What the shape of a failure suggests |
 | 14 | [43. Diagnosis: from symptom to cause](diagnosis.md) | How to choose the next test |
 
-The numbers are the chapter numbers in the full book. The path skips some chapters, and the "next" button follows the full book. After steps 7 to 14, **come back to this page** for the next link.
+The numbers in the links are chapter numbers. The “next” button follows the full book. From step 7, use the first milestone link at the bottom of each chapter to stay on this path.
 
 **Words from chapters that you skip.** These short meanings are enough for the first milestone:
 

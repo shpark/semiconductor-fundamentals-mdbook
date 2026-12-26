@@ -112,6 +112,15 @@ This is why the skewed corners exist. They matter most where the *balance* of th
 - the input voltage at which a gate decides between 0 and 1;
 - memory cells and latches, in which an NMOS and a PMOS work against each other.
 
+**What the short pulse costs a path.** Take a half-cycle path (chapter 5) at the end of this chain. It starts at the rising edge and is captured at the falling edge, so it has only the high time. Assume that it needs 200 ps in total, including clock-to-Q and setup:
+
+| Corner | High time | Setup slack |
+|---|---|---|
+| TT | 250 ps | 250 - 200<br>= **+50 ps** |
+| SF | 250 - 80<br>= 170 ps | 170 - 200<br>= **-30 ps** |
+
+For simplicity, the path itself is equally slow in both rows. A slower clock helps here. The buffers still take away about 80 ps, not a fixed percentage. So half a period must be at least 200 + 80 = 280 ps, and $T$ at least 560 ps.
+
 ## Official term or teaching label?
 
 - **Common in industry:** process corner; TT, SS, FF, SF, FS; skewed or cross corner; NMOS-first order.
@@ -207,3 +216,5 @@ A good set:
 Also good: "Is 0.90 V the setting of the supply, or was it measured at the chip?" (chapter 29).
 
 </details>
+
+[First milestone · step 10 of 14](power-delivery-ir-drop.md)

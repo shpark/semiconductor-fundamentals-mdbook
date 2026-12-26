@@ -141,3 +141,5 @@ Board Z has errors only when data arrives from a sensor with its own clock.
 *Z: suspect the crossing between the two clocks.* A slower clock makes the errors rarer, but there is no frequency at which they stop, and they follow the data from the unrelated clock. Next: look at how the signal enters the clock domain. This is the subject of chapter 8. Another frequency changes the rate, but it does not repair the crossing.
 
 </details>
+
+[First milestone · step 8 of 14](ch09-sta-pvt.md)

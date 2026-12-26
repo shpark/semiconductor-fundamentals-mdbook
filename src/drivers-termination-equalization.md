@@ -58,9 +58,17 @@ Without DFE: the lowest 1 is 0.60 and the highest 0 is 0.40. The opening is 0.20
 
 With DFE: if the last bit was 1, subtract 0.40 V. Now every 0 gives 0.00 and every 1 gives 0.60. The opening is 0.60 V. The best level is 0.30 V, and the margin is **0.30 V**: three times more.
 
-This is the ideal case. In reality the voltage has not always settled, and older bits leave something too. Then the worst margin with a correction of 0.40 V is only 0.14 V. A correction of 0.24 V, the leftover of a single 1 (0.40 x 0.60), is better here: it gives 0.22 V, about twice the margin without DFE.
+This is the ideal case. In reality the voltage has not always settled, and older bits leave something too. Then the worst margin with a correction of 0.40 V is only 0.14 V. A correction of 0.24 V, the leftover of a single 1 (0.40 x 0.60), can be better, but only if the level moves too:
 
-**An error.** The last bit was 0, but was decided as 1. The receiver subtracts 0.40 V by mistake. A new 1 gives 0.60 - 0.40 = 0.20 V, below 0.30: a second error follows.
+| Correction | Range of 0 | Range of 1 | Level | Worst margin |
+|---|---|---|---|---|
+| 0.40 V | -0.16 to 0.16 V | 0.44 to 0.76 V | 0.30 V | 0.14 V |
+| 0.24 V | 0 to 0.16 V | 0.60 to 0.76 V | 0.30 V, not moved | 0.14 V |
+| 0.24 V | 0 to 0.16 V | 0.60 to 0.76 V | 0.38 V, the new middle | **0.22 V** |
+
+With the new level, the margin is about twice the margin without DFE. Correction and level must be adjusted together.
+
+**An error.** Go back to the ideal case, with a correction of 0.40 V and a level of 0.30 V. The last bit was 0, but was decided as 1. The receiver subtracts 0.40 V by mistake. A new 1 gives 0.60 - 0.40 = 0.20 V, below 0.30: a second error follows.
 
 ## Training
 

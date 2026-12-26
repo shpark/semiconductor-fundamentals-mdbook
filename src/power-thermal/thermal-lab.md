@@ -130,11 +130,13 @@ One stage: about 26 °C. Two stages: about 36 °C. The die warms by about 10 K (
 
 </details>
 
-**7. Diagnose from a curve.** Someone sends you a curve: 25 °C at the start, 75 °C at the end, but 56.6 °C is reached only after 100 s instead of 50 s. The power is constant 20 W. What is different, and what is not? Find it with one control.
+**7. Diagnose from a curve.** Someone sends you a curve: 25 °C at the start, 75 °C at the end, but 56.6 °C is reached only after 100 s instead of 50 s. The power is constant 20 W. What is different, and what is not? Find it with one control. Then name two changes of the hardware that could cause it.
 
 <details><summary>Solution</summary>
 
-The final temperature is the same, so the thermal *resistance* is still 2.5 K/W. The time constant is 100 s, so the *capacitance* is 100 / 2.5 = **40 J/K**, twice the start value. The heat sink is heavier. Set the heat capacity to 40, fixed leakage and 10 minutes to confirm it.
+The final temperature is the same, so the thermal *resistance* is still 2.5 K/W. The time constant is 100 s, so the *effective* heat capacity in this one-stage model is 100 / 2.5 = **40 J/K**, twice the start value. Set the heat capacity to 40, fixed leakage and 10 minutes, and you get the same curve.
+
+The curve does not say *which* part stores the heat. A heavier heat sink is one explanation. Another is a metal plate or frame that warms up together with the old sink, while the total resistance stays the same. To decide, look at the hardware, or measure the temperature at several places during the warm-up.
 
 </details>
 

@@ -80,10 +80,16 @@ A synchronizer may deliver a change one cycle earlier or later. For one bit this
 | One slow level (button, "ready") | Two-flip-flop synchronizer |
 | A short pulse | Change a level for each event (toggle) and synchronize that, or use a handshake |
 | A value of several bits, sometimes | **Handshake:** hold the value still, synchronize one "valid" bit, wait for an acknowledgement |
-| A counter that moves by one | **Gray code**, in which only one bit changes for each step |
+| A counter that moves by one | **Gray code**, in which only one bit changes for each step. It has conditions, see below |
 | A stream of data | **Asynchronous FIFO**: a small buffer that is written with one clock and read with the other. Its position counters cross in Gray code |
 
 Two conditions apply to the two-flip-flop synchronizer. Inside a chip, the signal must come directly from a flip-flop of the sending domain, not from gates. A synchronizer can pass on a glitch as a real event. And each level must last longer than one period of the receiving clock. Two periods is a safe rule.
+
+A counter in Gray code needs more than the code:
+
+- Each bit comes directly from a flip-flop of the sender and has its own synchronizer.
+- The delays of the bits differ by less than one period of the *sending* clock. Suppose that the counter goes 00, 01, 11. If the first change arrives after the second, the reader can see 10, a number that the counter has not reached. The ordinary timing check does not compare these delays, so the design team must limit them separately.
+- The reader may miss some steps. But the counter must not go through a full round unseen. An asynchronous FIFO prevents this: it stops writing when it is full.
 
 ## Reset has the same problem
 
@@ -107,7 +113,7 @@ The usual solution: let reset begin immediately, but pass its *release* through 
 
 1. No. The first flip-flop can still become metastable. The circuit gives it time to settle, so the undecided value very rarely reaches the rest of the logic.
 2. s1 may still be undecided. Two users might read two different values.
-3. Only one bit changes for each step. If it is seen early or late, the reader gets the old or the new number, and both are real values.
+3. Only one bit changes for each step. If it is seen early or late, the reader gets the old or the new number, and both are real values. This is true only if the delays of the bits differ by less than one sending period.
 
 </details>
 
@@ -160,6 +166,6 @@ The pulse is 1 / 800 MHz = 1.25 ns wide. The slow clock looks only every 1 / 200
 
 If the pulses come at random moments, about 1.25 / 5 = **25%** are seen.
 
-Repair: let the sender change a level (0 to 1, or 1 to 0) for each event. The level stays, so the receiver sees every change, if the events are far enough apart. If they are not, use a counter in Gray code or an asynchronous FIFO. More synchronizer stages would not help. They reduce metastability, and that is not the problem here.
+Repair: let the sender change a level (0 to 1, or 1 to 0) for each event. The level stays, so the receiver sees every change, if the events are far enough apart. If they are not, use a counter in Gray code, with the conditions of this chapter, or an asynchronous FIFO. More synchronizer stages would not help. They reduce metastability, and that is not the problem here.
 
 </details>

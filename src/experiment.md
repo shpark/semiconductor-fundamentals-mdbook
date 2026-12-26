@@ -36,7 +36,7 @@ Setup slack is $-5 + t_{\text{skew}}$, and hold slack is $7 - t_{\text{skew}}$. 
 
 </details>
 
-**4. Repair hold without breaking setup.** Set the skew to +10 ps. Compare the buffer in the short route with the buffer in both routes. Then switch the conditions to "slow". What do you learn?
+**4. Repair hold without breaking setup.** Set the skew to +10 ps. Compare the buffer in the short route with the buffer in both routes. Then switch the conditions to "slow" and compare both buffers again. What do you learn?
 
 <details><summary>Solution</summary>
 
@@ -46,7 +46,12 @@ Setup slack is $-5 + t_{\text{skew}}$, and hold slack is $7 - t_{\text{skew}}$. 
 | Short route only | +5 ps | +2 ps |
 | Both routes | -4 ps | +2 ps |
 
-The short route is the right place. But under slow conditions, setup slack is 510 - 1.1 x 475 - 30 = **-42.5 ps**. The repair was good for hold here, but the path still needs a longer period, or faster logic, to pass setup under slow conditions. Now try "fast": hold slack is 0.8 x 40 - 38 = **-6 ps**, so hold needs a larger buffer too. No period repairs that.
+The short route is the right place. Under slow conditions, setup slack is:
+
+- buffer in the short route only: 510 - 1.1 x 475 - 30 = **-42.5 ps**;
+- buffer in both routes: 510 - 1.1 x 484 - 30 = **-52.4 ps**.
+
+The repair was good for hold here, but the path still needs a longer period, or faster logic, to pass setup under slow conditions. Now try "fast": with either buffer, hold slack is 0.8 x 40 - 38 = **-6 ps**, so hold needs a larger buffer too. No period repairs that.
 
 </details>
 

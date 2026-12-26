@@ -150,7 +150,7 @@ A burst every few hours is not a rate of independent errors. It is an *event*. A
 
 <details><summary>Solution</summary>
 
-The centre is (21 + 79) / 2 = **50 ps**, with a margin of **29 ps** on each side. After a drift to 70 ps, 9 ps remain on the right. The BER is still below $10^{-9}$, and nobody notices. This is why margin should be measured, and not only errors.
+The centre is (21 + 79) / 2 = **50 ps**, with a margin of **29 ps** on each side. After a drift to 70 ps, 9 ps remain on the right. The table has no value at 70 ps. If the walls keep falling towards the middle, the BER there is still below $10^{-9}$, and an ordinary error count may show nothing. This is an inference. Only a measurement at 70 ps can confirm it. This is why margin should be measured, and not only errors.
 
 </details>
 

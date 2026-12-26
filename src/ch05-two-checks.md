@@ -93,7 +93,7 @@ The hold slack is unchanged.
 
 Setup compares an edge with the *next* edge, so $T$ matters. Hold compares things that happen around the *same* edge, so $T$ does not matter. A hold violation cannot be repaired with a slower clock. A chip that has one may fail at every frequency.
 
-(This is the ordinary case: both flip-flops use the same edge of the same clock. Special cases, such as launching on one edge and capturing on the opposite one, have other relations.)
+This is the ordinary case: both flip-flops use the same edge of the same clock. A path can also start at a rising edge and be captured at the next *falling* edge. It is called a **half-cycle path**, and it has only the high time of the clock. Its setup slack is the high time minus clock-to-Q, logic and setup time. So the shape of the clock matters too, not only $T$. Chapter 17 shows an example.
 
 ## What software sees
 

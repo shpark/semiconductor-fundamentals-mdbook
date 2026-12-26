@@ -35,7 +35,7 @@ Write all six beside the number.
 
 **Linear search:** start high, go down in small steps, stop at the first failure. Simple and slow.
 
-**Binary search:** test the middle, then the middle of the remaining half. For a range of 160 mV with steps of 5 mV there are 32 steps. A binary search needs only 5 tests. But it assumes *one* boundary: everything above passes and everything below fails. With a hole in the pass region, it can give a wrong answer without any warning.
+**Binary search:** first test both ends. The top must pass and the bottom must fail. Then test the middle, then the middle of the remaining half. A range of 160 mV with steps of 5 mV has 32 intervals. After the two ends, only 5 more tests are needed. But this assumes *one* boundary: everything above passes and everything below fails. With a hole in the pass region, it can give a wrong answer without any warning.
 
 A good practice: binary search to come near, then a linear check over several steps on both sides.
 
@@ -122,23 +122,24 @@ Vmin at 1.6 GHz is **0.70 V**. Fmax at 0.76 V is **1.8 GHz**. At 0.60 V the part
 
 </details>
 
-**2. Calculate.** A search range goes from 600 to 920 mV in steps of 5 mV. One test takes 40 s, including a restart. Compare the longest linear search with a binary search.
+**2. Calculate.** A search range goes from 600 to 920 mV in steps of 5 mV. Both ends are already tested: 920 mV passes and 600 mV fails. One test takes 40 s, including a restart. Compare the longest linear search with a binary search.
 
 <details><summary>Solution</summary>
 
 $$
 \begin{aligned}
-\text{steps} &= \frac{320}{5} = \res{64} \\[4pt]
-\text{linear} &= 64 \times 40\ \text{s} = 2{,}560\ \text{s} \\
-&\approx \res{43\ \text{minutes}} \\[4pt]
+\text{intervals} &= \frac{320}{5} = \res{64} \\[4pt]
+\text{settings between the ends} &= 64 - 1 = 63 \\[4pt]
+\text{linear} &= 63 \times 40\ \text{s} = 2{,}520\ \text{s} \\
+&= \res{42\ \text{minutes}} \\[4pt]
 \text{binary} &= 6 \times 40\ \text{s} = 240\ \text{s} \\
 &= \res{4\ \text{minutes}}
 \end{aligned}
 $$
 
-The binary search needs only 6 tests, because 64 = $2^6$.
+The binary search needs only 6 tests, because each test halves the number of intervals and 64 = $2^6$. Both searches start with the same knowledge: the two ends.
 
-Add, for example, 6 linear tests near the result: 8 minutes together. This is still five times faster, and it finds small holes near the boundary.
+Add, for example, 6 linear tests near the result: 8 minutes together. This is still about five times faster, and it finds small holes near the boundary.
 
 </details>
 
@@ -153,3 +154,5 @@ Add, for example, 6 linear tests near the result: 8 minutes together. This is st
 Also possible: starting needs a higher voltage than running. Test: start at a high voltage, then lower to the test voltage. For a product that starts at this voltage, the *starting* limit is the real one.
 
 </details>
+
+[First milestone · step 13 of 14](shmoo.md)

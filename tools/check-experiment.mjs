@@ -46,6 +46,16 @@ if (scripts.length !== 1) {
       for (const [name, want, got] of wrong) fail(`case ${JSON.stringify(change)}: ${name} slack is ${got}, expected ${want}`);
     }
 
+    // Task 4 compares both buffer placements before and after changing corner.
+    for (const [buf, k, setup, hold] of [
+      ["short", 1.1, -42.5, 6], ["both", 1.1, -52.4, 6],
+      ["short", 0.8, 100, -6], ["both", 0.8, 92.8, -6],
+    ]) {
+      const p = { ...BASE, skew: 10, buf, k };
+      if (Math.abs(setupSlack(p) - setup) > 1e-6 || Math.abs(holdSlack(p) - hold) > 1e-6)
+        fail(`Task 4, buffer ${buf}, factor ${k}: expected ${setup}/${hold} ps`);
+    }
+
     // The page must also report success itself, and draw its start values.
     const report = getElementById("selftest").textContent;
     if (!report.includes(`${EXPECTED_CASES} of ${EXPECTED_CASES} `) && !report.includes(`${EXPECTED_CASES}개 중 ${EXPECTED_CASES}개`)) fail(`the page reports: "${report}"`);
