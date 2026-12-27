@@ -27,6 +27,11 @@
       box.append(row);
       const c = { row, input, mark, why, on: false, right: answers.children[i].querySelector("input").checked, reason: () => content(answers.children[i]) };
       input.addEventListener("click", () => toggle(c)); // a second click on the same choice takes it back
+      if (!many) { // browsers ignore the space key on a radio button that is already chosen
+        let taken = false;
+        input.addEventListener("keydown", e => { if (e.key === " " && c.on && !e.repeat) { e.preventDefault(); taken = true; toggle(c); } });
+        input.addEventListener("keyup", e => { if (e.key === " " && taken) { e.preventDefault(); taken = false; } });
+      }
       return c;
     });
     if (at && figure) {

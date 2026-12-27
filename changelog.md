@@ -10,6 +10,12 @@ For each reader-facing release, add a dated entry here, newest first. Summarize 
 | New lessons or labs | Minor |
 | New edition or substantial restructuring | Major |
 
+## v0.2.2 — 2026-12-27
+
+Both the English and Korean editions.
+
+- **Quizzes with the keyboard:** in a question with one right answer, pressing the space key again now takes the choice back, as a second click already did.
+
 ## v0.2.1 — 2026-12-27
 
 Both the English and Korean editions.
