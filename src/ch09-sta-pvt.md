@@ -73,19 +73,65 @@ An exception removes a check or makes it easier. If it is wrong, the report stay
 
 ## Check yourself
 
-1. Why does STA not need input values?
-2. Which delays, minimum or maximum, belong in a hold report?
-3. A report shows no violations. Name two kinds of problem that can still exist.
+<div class="quiz">
+
+**1.** Why does STA not need input values?
+
+- [ ] It adds up delays along paths and looks at the extremes
+- [ ] It tries all input values itself
+- [ ] Input values do not affect timing
 
 <details><summary>Answer</summary>
 
-1. It adds up delays along paths, whatever the data is, and looks at the extremes.
-2. The minimum delays along the data path.
-3. For example: wrong logic, a wrong exception, an unsafe clock domain crossing, or operation outside the checked conditions.
+- [x] The result covers any data.
+- [ ] There are far too many. STA does not simulate the logic.
+- [ ] They do in the real chip. STA covers them with the extremes.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which delays belong to the data path in a hold report?
+
+- [ ] Maximum
+- [ ] Typical
+- [ ] Minimum
+
+<details><summary>Answer</summary>
+
+- [ ] These belong in a setup report.
+- [ ] A typical value does not cover the fastest case.
+- [x] Hold fails when data comes too early.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** A report shows no violations. Which problems can still exist? Select all that are true.
+
+- [ ] Wrong logic
+- [ ] A path marked as an exception by mistake
+- [ ] A negative setup slack in a checked corner
+- [ ] An unsafe clock domain crossing
+
+<details><summary>Answer</summary>
+
+- [x] STA checks when a value arrives, not whether it is right.
+- [x] The tool was told not to look there.
+- [ ] This would be in the report.
+- [x] Two unrelated clocks have no fixed distance to check.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read a report.** This invented report is for a hold check. Fill in the slack. Is it a violation, and what would you change?
 
@@ -105,7 +151,17 @@ HOLD CHECK     launch: bit3_reg    capture: bit4_reg
   slack = arrival - needed until          ?
 ```
 
+- [ ] +8 ps, no violation
+- [ ] -8 ps, use a slower clock
+- [ ] -8 ps, add minimum delay to this path
+- [ ] -8 ps, use a faster buffer
+
 <details><summary>Solution</summary>
+
+- [ ] For hold, the slack is arrival minus needed time: 35 - 43.
+- [ ] The slack is right, but the report contains no clock period.
+- [x] The new value comes 8 ps too early.
+- [ ] Then the new value would come even earlier.
 
 Slack = 35 - 43 = **-8 ps**: a violation. The new value comes 8 ps too early.
 
@@ -115,9 +171,23 @@ Repair: at least 8 ps of additional *minimum* delay in this path, for example an
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate two corners.** Take the path of chapter 6 with +10 ps skew: $T$ = 500, clock-to-Q 25/50, logic 10/425, setup 30, hold 28. In the slow corner, multiply clock-to-Q and logic delays by 1.1. In the fast corner, multiply them by 0.8. Keep setup, hold and skew constant (a simplification; real ones change too). Find the setup slack in the slow corner and the hold slack in the fast corner.
 
+- [ ] Setup +5 ps, hold -3 ps
+- [ ] Setup -42.5 ps, hold -10 ps
+- [ ] Setup -45.5 ps, hold -2 ps
+- [ ] Setup -52.5 ps, hold 0 ps
+
 <details><summary>Solution</summary>
+
+- [ ] These are the slacks with the normal values.
+- [x] Slow: 510 - 552.5. Fast: 28 - 38.
+- [ ] Setup and hold times are kept constant here. Only clock-to-Q and logic are multiplied.
+- [ ] This leaves out the skew of +10 ps.
 
 Slow corner:
 
@@ -140,6 +210,8 @@ $$
 With the normal values the slacks were +5 and -3 ps. Each check has its own dangerous corner. The normal values hide the setup violation completely, and they show a hold violation of only 3 ps instead of 10.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A path has $t_{\text{cq,max}}$ = 50 and $t_{\text{logic,max}}$ = 620 ps, with $T$ = 500, $t_{\text{setup}}$ = 30 and no skew or uncertainty. The designer marked it as a multicycle path with two cycles, and the report is clean. The product sometimes calculates wrong sums, but only in one operating mode. Calculate the slack with two cycles and with one. What do you suspect, and what do you ask?
 

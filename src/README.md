@@ -155,7 +155,7 @@ Chapters 1 to 9 use the transistor only as a switch. This is enough to understan
 
 **Other short routes.** For laboratory work, take the first milestone above and then the second. For timing only: chapters 1 to 9. For process variation: chapters 1, 2, 10, 12, 13 and 16 to 20. For power and heat: chapters 14, 29 to 31 and 46 to 57.
 
-Allow about 30 minutes for each chapter, and as much again for its exercises. **Do the exercises with paper.** Each chapter has three, with worked solutions: usually one drawing or table to read, one calculation, and one diagnosis or decision. Five interactive experiments run in your browser without an internet connection.
+Allow about 30 minutes for each chapter, and as much again for its exercises. Most questions let you choose: decide first, with paper for the calculations, and then click. You see at once whether you are right and why. Each chapter has three exercises: usually one drawing or table to read, one calculation, and one diagnosis or decision. Where a list of choices would give the idea away, the exercise asks for your own answer and has a worked solution. Five interactive experiments run in your browser without an internet connection.
 
 ## One set of symbols
 

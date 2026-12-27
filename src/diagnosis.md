@@ -127,42 +127,108 @@ So "success" with one of ten settings is no surprise at all.
 
 ## Check yourself
 
-1. Why is "where does it *not* fail?" a useful question?
-2. What does A-B-A add to a simple before-and-after comparison?
-3. A test fits all your explanations. What is it worth?
+<div class="quiz">
+
+**1.** Why is "where does it *not* fail?" a useful question?
+
+- [ ] It keeps the report positive
+- [ ] It shows which boards can be shipped
+- [ ] The difference to the good cases limits the causes
 
 <details><summary>Answer</summary>
 
-1. The difference between good and bad cases limits the possible causes.
-2. It shows that the effect returns with the change, so that it is not chance or a drift.
-3. Nothing for the decision between them.
+- [ ] Its value is technical.
+- [ ] A board that does not fail today may still have the problem.
+- [x] A cause must explain both groups.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** What does A-B-A add to a simple before-and-after comparison?
+
+- [ ] The effect returns with the change
+- [ ] Twice as much data for the average
+- [ ] A second cause
+
+<details><summary>Answer</summary>
+
+- [x] So it is not chance or a drift.
+- [ ] More data at B alone would not exclude a drift.
+- [ ] It tests one cause more strictly.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A test fits all your explanations. What is it worth?
+
+- [ ] It proves all of them
+- [ ] It does not help to decide between them
+- [ ] It makes the most likely one certain
+
+<details><summary>Answer</summary>
+
+- [ ] They cannot all be the cause.
+- [x] A useful test has different results for different causes.
+- [ ] It raises none above the others.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the data.** Two chips (X, Y) and two boards (1, 2) give these error counts: X on 1: 0; X on 2: 85; Y on 1: 0; Y on 2: 91. What follows, and what does not?
+<div class="quiz">
+
+**1. Read the data.** Two chips (X, Y) and two boards (1, 2) give these error counts: X on 1: 0; X on 2: 85; Y on 1: 0; Y on 2: 91. What follows?
+
+- [ ] Board 2 is broken
+- [ ] Chip Y is worse than chip X
+- [ ] The errors follow board 2 or its surroundings
 
 <details><summary>Solution</summary>
+
+- [ ] Its supply, cable, position or temperature may differ. Exchange those next.
+- [ ] Both have no errors on board 1, and 85 against 91 is a small difference.
+- [x] Both chips show it.
 
 The errors follow **board 2**, for both chips. It does not follow that board 2 is broken. Its *surroundings* may differ: supply, cable, position, temperature. Exchange those next. Also, only two chips were used, and both could be fine on board 2 if they had more margin.
 
 </details>
 
-**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? ($1 / e^3$ = 5 %, $1 / e^{4.6}$ = 1 %.)
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? ($1 / e^3$ = 5 %, $1 / e^{4.61}$ = 1 %.)
+
+- [ ] 4 and 18.5 hours
+- [ ] 12 and 18.5 hours
+- [ ] 80 and 400 hours
 
 <details><summary>Solution</summary>
+
+- [ ] After 4 hours, chance is still 37 %.
+- [x] 3 and 4.61 times the average time between failures, rounded up.
+- [ ] This divides by 5 % and 1 %. The probability falls much faster.
 
 $$
 \begin{aligned}
 \text{time for 5 \%} &= 3 \times 4\ \text{hours} = \res{12\ \text{hours}} \\[4pt]
-\text{time for 1 \%} &= 4.6 \times 4\ \text{hours} = \res{18.4\ \text{hours}}
+\text{time for 1 \%} &= 4.61 \times 4\ \text{hours} = 18.44\ \text{hours} \approx \res{18.5\ \text{hours}}
 \end{aligned}
 $$
 
 If several repairs were tried, demand the stricter value. Better: find a stress that makes the original failure frequent, and test the repair there.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A chip fails at 0.75 V and passes at 0.80 V. At half the clock it still fails at 0.75 V. When hot, it passes at 0.75 V. The monitor says typical. Give two candidate mechanisms, one mechanism that you exclude, and the next test.
 

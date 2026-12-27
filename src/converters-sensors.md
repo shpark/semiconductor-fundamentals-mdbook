@@ -107,31 +107,97 @@ At low power, the sensor error is about 1 degree, not 13. Together with the expe
 
 ## Check yourself
 
-1. A 12-bit ADC has a range of 2.048 V. How large is one LSB?
-2. A reading is wrong by 5 mV at 0.1 V and at 0.9 V. Offset or gain?
-3. Why can an ADC miss a supply dip?
+<div class="quiz">
+
+**1.** A 12-bit ADC has a range of 2.048 V. How large is one LSB?
+
+- [ ] 0.5 mV
+- [ ] 2 mV
+- [ ] 171 mV
 
 <details><summary>Answer</summary>
 
-1. 2,048 mV / 4,096 = 0.5 mV.
-2. Offset, because the error is the same at both ends.
-3. The dip can start and end between two samples. A filter can also make it smaller.
+- [x] 2,048 mV / 4,096.
+- [ ] This is for 10 bits.
+- [ ] This divides by the number of bits, not of codes.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A reading is wrong by 5 mV at 0.1 V and at 0.9 V. What kind of error is it?
+
+- [ ] Gain
+- [ ] Noise
+- [ ] Offset
+
+<details><summary>Answer</summary>
+
+- [ ] Then the error would grow with the voltage.
+- [ ] Then the error would change from reading to reading.
+- [x] It is the same at both ends.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why can an ADC miss a supply dip?
+
+- [ ] The dip is smaller than one LSB
+- [ ] It can start and end between two samples
+- [ ] An ADC measures only rising voltages
+
+<details><summary>Answer</summary>
+
+- [ ] Even a deep dip can be missed.
+- [x] A filter can also make it smaller.
+- [ ] It samples whatever voltage is there.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** What code does the ideal converter give at 430 mV? And the one with the offset? For which part of the inputs do the two codes differ?
+<div class="quiz all">
+
+**1. Read the figure.** What code does the ideal converter give at 430 mV? And the one with the offset? For which part of the inputs do the two codes differ? Select all that are true.
+
+- [ ] The ideal converter gives 4
+- [ ] The one with the offset gives 5
+- [ ] The codes differ for all inputs
+- [ ] The codes differ for a little less than half of the inputs
 
 <details><summary>Solution</summary>
+
+- [x] Code 4 covers 400 to 500 mV.
+- [ ] Its code 4 starts only at 450 mV, so it gives 3.
+- [ ] The two steps overlap in the second half of each step.
+- [x] 50 mV after each of the 7 steps: 350 of 800 mV.
 
 Ideal: **4** (400 to 500 mV). With the offset, code 4 starts at 450 mV, so 430 mV gives **3**. The codes differ in the first 50 mV after each of the 7 ideal steps: 350 of 800 mV, a little less than half.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A DAC for Vref has 6 bits and a range from 300 to 615 mV, both ends included. How large is one step? Which code gives 480 mV?
 
+- [ ] 4.92 mV, code 37
+- [ ] 5 mV, code 36
+- [ ] 5 mV, code 96
+
 <details><summary>Solution</summary>
+
+- [ ] 64 codes have only 63 steps between the ends.
+- [x] (615 - 300) / 63, and (480 - 300) / 5.
+- [ ] The range starts at 300 mV, not at 0.
 
 There are 64 codes, 0 to 63, and therefore 63 steps between the ends:
 
@@ -146,9 +212,23 @@ Dividing by 64 would give 4.92 mV and a small growing error. Always ask whether 
 
 </details>
 
-**3. Decide.** You must find out how deep a supply dip of about 30 ns is, inside the chip. You have an ADC with one sample every 2 µs, a droop detector with an adjustable limit, and the ability to repeat the event exactly. Propose two methods.
+</div>
+
+<div class="quiz all">
+
+**3. Decide.** You must find out how deep a supply dip of about 30 ns is, inside the chip. You have an ADC with one sample every 2 µs, a droop detector with an adjustable limit, and the ability to repeat the event exactly. Which methods work? Select all that are true.
+
+- [ ] Average many ADC samples
+- [ ] Lower the detector limit step by step
+- [ ] Repeat the event and take each ADC sample 2 ns later
+- [ ] Let the ADC run freely and keep the lowest value of one event
 
 <details><summary>Solution</summary>
+
+- [ ] The average hides the dip.
+- [x] The last limit that still reports is near the depth.
+- [x] Together the samples draw the dip, if the sampling moment itself is short.
+- [ ] With one sample every 2 µs, the dip is usually missed.
 
 **A. Droop detector.** Repeat the event and lower the limit step by step, until the detector no longer reports. The last limit that reports is near the depth.
 
@@ -157,3 +237,5 @@ Dividing by 64 would give 4.92 mV and a small growing error. Always ask whether 
 Doing both is a good check, because they have different errors.
 
 </details>
+
+</div>

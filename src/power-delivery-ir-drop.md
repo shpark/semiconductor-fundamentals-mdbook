@@ -97,23 +97,77 @@ What helps?
 
 ## Check yourself
 
-1. Why does ground also count in IR drop?
-2. Which loss can remote sensing not correct?
-3. A supply falls from 800 to 780 mV when the current rises from 0 to 20 A. What is the resistance? Is this a fault?
+<div class="quiz">
+
+**1.** Why does ground also count in IR drop?
+
+- [ ] Ground wires are thinner
+- [ ] The transistors see the difference between supply and ground
+- [ ] The regulator measures only ground
 
 <details><summary>Answer</summary>
 
-1. The transistors see the difference between supply and ground. A rising ground reduces it.
-2. Fast droop, and the loss behind the sense point.
-3. 1 mΩ. It could be path loss or an intended load line. Check the specification.
+- [ ] Even with equal wires it counts.
+- [x] A rising ground reduces it.
+- [ ] It controls the supply voltage.
 
 </details>
 
+</div>
+
+<div class="quiz all">
+
+**2.** Which losses can remote sensing not correct? Select all that are true.
+
+- [ ] Fast droop
+- [ ] Steady loss between regulator and sense point
+- [ ] Loss behind the sense point
+
+<details><summary>Answer</summary>
+
+- [x] It is over before the regulator reacts.
+- [ ] This is what remote sensing is for.
+- [x] The regulator cannot see it.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A supply falls from 800 to 780 mV when the current rises from 0 to 20 A. What do you conclude?
+
+- [ ] 1 mΩ, so the board has a fault
+- [ ] 39 mΩ, so the board has a fault
+- [ ] 1 mΩ, path loss or an intended load line
+
+<details><summary>Answer</summary>
+
+- [ ] It may be intended.
+- [ ] Use the *change* of the voltage, 20 mV, not its value.
+- [x] Check the specification.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** Check the two steady values with a resistance of 2 mΩ. How deep is the droop below the new steady level?
 
+- [ ] 64 mV
+- [ ] 60 mV
+- [ ] 40 mV
+- [ ] 24 mV
+
 <details><summary>Solution</summary>
+
+- [ ] This measures from the regulator setting, not from the new steady level.
+- [ ] This measures from the *old* steady level, 796 mV.
+- [x] The new steady level is 800 - 24 = 776 mV, and the lowest point is 736 mV.
+- [ ] This is the steady loss at 12 A.
 
 $$
 \begin{aligned}
@@ -130,9 +184,21 @@ $$
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A chip has 200 nF of capacitance on the die. The current jumps by 10 A. The package can help only after 1 ns. Estimate the first dip. How much capacitance is needed for a dip of at most 30 mV?
 
+- [ ] 50 mV, and 120 nF
+- [ ] 50 mV, and 333 nF
+- [ ] 20 mV, and 133 nF
+
 <details><summary>Solution</summary>
+
+- [ ] A smaller dip needs *more* capacitance.
+- [x] The charge is 10 nC.
+- [ ] Voltage is charge divided by capacitance, 10 / 200, not the other way round.
 
 $$
 \begin{aligned}
@@ -144,6 +210,8 @@ $$
 $$
 
 </details>
+
+</div>
 
 **3. Diagnose.** Two boards run the same program with the same chip type. Board A needs a regulator setting of 790 mV, board B needs 815 mV. The meter at the chip shows 770 mV on both boards at these settings. The current is 10 A. What do you conclude, and where do you look?
 

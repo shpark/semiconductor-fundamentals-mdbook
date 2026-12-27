@@ -143,31 +143,95 @@ We can now find the value for *our* system: (84 - 25) / 2 = 29.5 K/W. This is be
 
 ## Check yourself
 
-1. Name two things outside the chip that change theta-JA.
-2. When is theta-JC the right number?
-3. Why is psi-JT not a real thermal resistance?
+<div class="quiz all">
+
+**1.** What changes theta-JA without any change of the chip? Select all that are true.
+
+- [ ] The copper in the board
+- [ ] The power of the chip, doubled
+- [ ] The air speed
 
 <details><summary>Answer</summary>
 
-1. For example the copper in the board, the air speed, the size of the box, or hot neighbours.
-2. When almost all heat leaves through that side of the case, as with a good heat sink or a cold plate on it.
-3. It divides by the total power, and not by the heat that really flows from the junction to the top.
+- [x] It spreads the heat.
+- [ ] The temperature rise doubles too, so the ratio hardly changes.
+- [x] Moving air takes more heat away.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** When is theta-JC the right number?
+
+- [ ] For a small package without a heat sink
+- [ ] Always, because it is printed on the data sheet
+- [ ] When almost all heat leaves through that side of the case
+
+<details><summary>Answer</summary>
+
+- [ ] There, much of the heat goes into the board.
+- [ ] It is valid only for its own condition.
+- [x] As with a good heat sink on it.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why is psi-JT not a real thermal resistance?
+
+- [ ] It divides by the total power
+- [ ] It has another unit
+- [ ] It is measured without power
+
+<details><summary>Answer</summary>
+
+- [x] Only a part of the heat flows from the junction to the top.
+- [ ] The unit is the same: K/W.
+- [ ] Without power there is no difference to measure.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** A large heat sink is now pressed on the top of the package. How does the share of heat through the top change? Which of the two numbers, theta-JC or psi-JT, becomes the better one?
 
+- [ ] The share falls; psi-JT
+- [ ] The share grows; psi-JT
+- [ ] The share grows; theta-JC
+
 <details><summary>Solution</summary>
+
+- [ ] The way up now has a lower resistance, so more heat takes it.
+- [ ] The value of the data sheet was measured without the sink.
+- [x] Its condition is now nearly true.
 
 The way up now has a much lower resistance, so most of the heat goes through the top. **Theta-JC** becomes the better number, because its condition is nearly true. The psi-JT from the data sheet was measured without the sink, and it no longer fits.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** The example chip has TJ limit 105 °C and a total resistance of 2.5 K/W, measured in our system. The air in the box can reach 45 °C. What is the highest steady power? And with a reserve of 10 K?
 
+- [ ] 42 W, and 38 W
+- [ ] 24 W, and 20 W
+- [ ] 24 W, and 28 W
+
 <details><summary>Solution</summary>
+
+- [ ] The air is at 45 °C, so only 60 K are left.
+- [x] 60 and 50 K, divided by 2.5 K/W. This is the total, with leakage.
+- [ ] A reserve lowers the allowed power.
 
 $$
 \begin{blocks}
@@ -180,12 +244,26 @@ The power is the total, including leakage at the high temperature. The example c
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** Package X has theta-JA 32 K/W "on a 4-layer board, still air". Package Y has theta-JA 25 K/W "at 2 m/s air speed". Your product has no fan. A colleague chooses Y, because 25 is less than 32. What do you say?
 
+- [ ] Y is better, by 7 K/W
+- [ ] X is better, because it was measured in still air
+- [ ] Open until you have the value of Y in still air
+
 <details><summary>Solution</summary>
+
+- [ ] Moving air lowers theta-JA, and this product has none.
+- [ ] The right condition does not make its value lower than that of Y.
+- [x] Or until both are measured on your board.
 
 The numbers cannot be compared, because the conditions are different. Moving air lowers theta-JA. In still air, Y may be better or worse than X.
 
 Ask for the still-air value of Y on the same type of board. If there is none, ask for a thermal model of both packages or measure both on your board. Until then the choice is open.
 
 </details>
+
+</div>

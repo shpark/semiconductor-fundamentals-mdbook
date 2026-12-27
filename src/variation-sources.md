@@ -146,21 +146,65 @@ This is not a random spread. It has a pattern: the edge is slow.
 
 ## Check yourself
 
-1. Lot-to-lot variation is global. What does this mean for two gates in the same die?
-2. Two independent sigmas are 3 ps and 4 ps. What is the total sigma?
-3. Why does the percentage of random variation shrink in a long path?
+<div class="quiz">
+
+**1.** Lot-to-lot variation is global. What does this mean for two gates in the same die?
+
+- [ ] One becomes faster and the other slower
+- [ ] Both move in the same direction
+- [ ] They have exactly the same delay
 
 <details><summary>Answer</summary>
 
-1. Both move in the same direction by a similar percentage.
-2. $\sqrt{9 + 16} = \sqrt{25} = 5$ ps. The simple sum, 7 ps, would be too large.
-3. Fast and slow gates partly cancel. The delay grows with the number of gates, but the random sigma grows only with its square root.
+- [ ] That is local variation.
+- [x] They change by a similar percentage.
+- [ ] Local variation still makes them differ.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Two independent sigmas are 3 ps and 4 ps. What is the total sigma?
+
+- [ ] 7 ps
+- [ ] 3.5 ps
+- [ ] 5 ps
+
+<details><summary>Answer</summary>
+
+- [ ] Independent parts rarely reach their extremes together, so they do not simply add.
+- [ ] The total is larger than each part.
+- [x] $\sqrt{9 + 16}$.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why does the percentage of random variation shrink in a long path?
+
+- [ ] Fast and slow gates partly cancel
+- [ ] Long paths use better transistors
+- [ ] The random sigma stays constant
+
+<details><summary>Answer</summary>
+
+- [x] The delay grows with the number of gates, the random sigma only with its square root.
+- [ ] The effect appears with identical transistors.
+- [ ] It grows too, but more slowly than the delay.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read a wafer map.** The numbers are delays in ps for the dies of a small invented wafer. Is the variation mostly random or systematic? Describe the pattern.
+<div class="quiz">
+
+**1. Read a wafer map.** The numbers are delays in ps for the dies of a small invented wafer. What do you see?
 
 | | x1 | x2 | x3 | x4 | x5 |
 |---|---|---|---|---|---|
@@ -170,7 +214,15 @@ This is not a random spread. It has a pattern: the edge is slow.
 | **y4** | 93 | 96 | 100 | 103 | 108 |
 | **y5** | - | 95 | 100 | 104 | - |
 
+- [ ] Random variation
+- [ ] A pattern from the centre to the edge
+- [ ] A pattern from left to right
+
 <details><summary>Solution</summary>
+
+- [ ] High and low values would be mixed everywhere.
+- [ ] Then x1 and x5 would be alike.
+- [x] The delay grows by about 4 ps for each column and hardly changes up and down.
 
 It is mostly **systematic**. The delay grows from left to right by about 4 ps for each column. Up and down, it changes by only about 1 ps, and without a pattern.
 
@@ -178,9 +230,23 @@ Compare the columns: about 92, 96, 100, 104 and 108 ps. A random spread would mi
 
 </details>
 
-**2. Calculate.** A delay has a mean of 200 ps. Global sigma is 6 ps and local sigma is 8 ps, and they are independent. Find the total sigma and the mean + 3 sigma. Then a design change makes the path from gates that are four times larger in area, and the local sigma halves. Find the new values.
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** A delay has a mean of 200 ps. Global sigma is 6 ps and local sigma is 8 ps, and they are independent. Then the gates are made four times larger in area, and the local sigma halves. What is the mean + 3 sigma before and after?
+
+- [ ] 242 and 230 ps
+- [ ] 230 and 221.6 ps
+- [ ] 230 and 215 ps
+- [ ] 210 and 207.2 ps
 
 <details><summary>Solution</summary>
+
+- [ ] This adds the two sigmas directly.
+- [x] The total sigma falls from 10 to 7.2 ps.
+- [ ] Only the local part halves, not the total.
+- [ ] This is the mean plus one sigma.
 
 | | Squares | Total sigma | Mean + 3 sigma |
 |---|---|---|---|
@@ -193,12 +259,26 @@ The local part was the larger one, so the change helped. A second halving of the
 
 </details>
 
-**3. Decide.** A colleague tests 5 dies from the centre of one wafer. The delays are between 99 and 101 ps. The colleague writes: "The process spread is about 1 %. A limit of 103 ps is safe." What is wrong, and which samples would you ask for?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** A colleague tests 5 dies from the centre of one wafer. The delays are between 99 and 101 ps. The colleague writes: "The process spread is about 1 %. A limit of 103 ps is safe." Which samples do you ask for next?
+
+- [ ] 50 more dies from the same centre
+- [ ] The same 5 dies, measured 20 times
+- [ ] Dies from several zones, wafers and lots
 
 <details><summary>Solution</summary>
+
+- [ ] They show the difference between near neighbours more exactly, and nothing else.
+- [ ] This shows the spread of the measurement, not of the process.
+- [x] These levels are missing, and they are often the larger ones.
 
 The five dies show only the variation between near neighbours. Three levels are missing: other lots, other wafers, and other zones of the wafer. These are often the larger ones.
 
 Ask for dies from the centre, middle and edge, from several wafers and at least a few lots. Skew lots (chapter 18) can add more extreme parts on purpose. Until then, the honest sentence is: "Five neighbouring dies differ by about 1 %. The spread of the process is not known."
 
 </details>
+
+</div>

@@ -124,31 +124,95 @@ The failing production parts have the code 63, the end of the range. The two unu
 
 ## Check yourself
 
-1. Zero failures in 600 tests. What can you claim?
-2. Why are 100 repeats on one chip not 100 chips?
-3. What does a histogram show that mean and sigma hide?
+<div class="quiz">
+
+**1.** Zero failures in 600 tests. What can you claim with 95 % confidence?
+
+- [ ] The rate is 0
+- [ ] The rate is below 0.17 %
+- [ ] The rate is below 0.5 %
 
 <details><summary>Answer</summary>
 
-1. The rate is below about 0.5 %, with 95 % confidence, for the tested conditions.
-2. They show the variation of one chip in time and say nothing about other chips.
-3. For example two groups, a long tail, or single extreme parts.
+- [ ] A small rate would look the same.
+- [ ] This is 1 / 600. The rule of three uses 3 / 600.
+- [x] For the tested conditions.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why are 100 repeats on one chip not 100 chips?
+
+- [ ] They say nothing about other chips
+- [ ] The chip becomes warm
+- [ ] Repeats are less accurate
+
+<details><summary>Answer</summary>
+
+- [x] They show the variation of one chip in time.
+- [ ] Even at constant temperature it is one chip.
+- [ ] They may be very accurate, for this chip.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** What does a histogram show that mean and sigma hide? Select all that are true.
+
+- [ ] Two groups
+- [ ] The centre of the data
+- [ ] Single extreme parts
+
+<details><summary>Answer</summary>
+
+- [x] Their common mean may lie where no part is.
+- [ ] The mean shows this.
+- [x] They only make sigma a little larger.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** A colleague has tested 30 parts without a failure and wants to promise "less than 5 % bad". Is this supported? How many parts would be needed?
 
+- [ ] Yes, 30 are enough
+- [ ] No, 20 more are needed for 50 together
+- [ ] No, 60 are needed
+
 <details><summary>Solution</summary>
+
+- [ ] The bar for 30 parts ends at 9.5 %.
+- [ ] 3 / 50 is still 6 %.
+- [x] 3 / 0.05, all without a failure.
 
 No. The bar for 30 parts ends at 9.5 %. For 5 %: 3 / 0.05 = **60 parts** (exactly: 59) without a failure.
 
 </details>
 
-**2. Calculate.** A lane is tested with $5 \times 10^{12}$ bits, and 2 errors appear. What is the measured BER? What is the upper limit with 95 % confidence? Is "below $10^{-12}$" shown?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** A lane is tested with $5 \times 10^{12}$ bits, and 2 errors appear. Is "BER below $10^{-12}$" shown with 95 % confidence?
+
+- [ ] Yes, the measured BER is $4 \times 10^{-13}$
+- [ ] Yes, the upper limit is $6 \times 10^{-13}$
+- [ ] No, the upper limit is $1.26 \times 10^{-12}$
 
 <details><summary>Solution</summary>
+
+- [ ] The true value may be higher than the measured one.
+- [ ] 3 / N is the rule for *zero* errors.
+- [x] For two errors the limit is $6.3 / N$.
 
 $$
 \begin{aligned}
@@ -161,9 +225,21 @@ $$
 
 </details>
 
-**3. Decide.** You have 200 machine hours. Plan A: 5 parts x 40 hours at room temperature. Plan B: 50 parts x 4 hours, spread over cold, room and hot, and two voltages. When is A better, and when is B?
+</div>
+
+<div class="quiz all">
+
+**3. Decide.** You have 200 machine hours. Plan A: 5 parts x 40 hours at room temperature. Plan B: 50 parts x 4 hours, spread over cold, room and hot, and two voltages. For which questions is plan B better? Select all that are true.
+
+- [ ] Do parts differ from each other?
+- [ ] Does a slow memory leak stop the software after 10 hours?
+- [ ] Does a failure depend on temperature or voltage?
 
 <details><summary>Solution</summary>
+
+- [x] It has ten times more parts.
+- [ ] No run of plan B is this long.
+- [x] Plan A has only one condition.
 
 **B** is better for most questions: ten times more parts and six conditions. It finds differences between parts and condition-dependent failures.
 
@@ -172,3 +248,5 @@ $$
 A mix is sensible: 40 parts x 4 hours and 2 parts x 20 hours.
 
 </details>
+
+</div>

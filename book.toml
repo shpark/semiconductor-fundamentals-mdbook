@@ -20,5 +20,5 @@ before = ["links"] # so that it sees the chapter text only, not the included fig
 default-theme = "light"
 preferred-dark-theme = "navy"
 no-section-label = false
-additional-css = ["theme/diagrams.css", "theme/math.css", "theme/language.css"]
-additional-js = ["theme/language.js"]
+additional-css = ["theme/diagrams.css", "theme/math.css", "theme/language.css", "theme/quiz.css"]
+additional-js = ["theme/language.js", "theme/quiz.js"]

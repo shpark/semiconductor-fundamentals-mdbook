@@ -154,31 +154,97 @@ First wave: 50 / 150 = 0.333 V, doubled: **0.667 V**. Reflection at the driver: 
 
 ## Check yourself
 
-1. Why can the driver not feel the load immediately?
-2. A wave of 0.4 V arrives at an open end. Which voltage appears there?
-3. Does a wire with double length have a double $Z_0$?
+<div class="quiz">
+
+**1.** Why can the driver not feel the load immediately?
+
+- [ ] The wave needs time to the far end and back
+- [ ] The load has a high resistance
+- [ ] The capacitance of the wire hides the load
 
 <details><summary>Answer</summary>
 
-1. The wave needs time to the far end, and the echo needs time to return.
-2. 0.8 V.
-3. No. $Z_0$ depends on the cross-section.
+- [x] Until then, the driver sees only $Z_0$.
+- [ ] This is true for any load.
+- [ ] Then more distance would not matter, but it does.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A wave of 0.4 V arrives at an open end. Which voltage appears there?
+
+- [ ] 0 V
+- [ ] 0.4 V
+- [ ] 0.8 V
+
+<details><summary>Answer</summary>
+
+- [ ] This is a short circuit.
+- [ ] This is a matched end, without an echo.
+- [x] Wave and echo add.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What happens to $Z_0$ if the wire is twice as long?
+
+- [ ] It doubles
+- [ ] It stays the same
+- [ ] It halves
+
+<details><summary>Answer</summary>
+
+- [ ] Resistance does that. $Z_0$ is not a resistance along the wire.
+- [x] It depends on the cross-section.
+- [ ] Capacitance *and* inductance grow with the length, and their ratio stays.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** $T_{\text{d}}$ is 200 ps. How high is the overshoot? From which time on does the voltage stay within 5 % of 1 V?
 
+- [ ] 33 %, from 600 ps
+- [ ] 33 %, from 1,000 ps
+- [ ] 133 %, from 1,000 ps
+
 <details><summary>Solution</summary>
+
+- [ ] The step at $3\,T_{\text{d}}$ is still 11 % too low.
+- [x] From $5\,T_{\text{d}}$ the values are 1.037 and 0.988 V.
+- [ ] Overshoot is counted from the final value of 1 V.
 
 The overshoot is **0.333 V, or 33 %**. The step at $3\,T_{\text{d}}$ is 11 % too low. From **$5\,T_{\text{d}}$ = 1,000 ps** the values are 1.037 and 0.988 V, both within 5 %.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** $Z_0$ = 50 Ω, and the load is 75 Ω. The driver has 50 Ω and a step of 1.2 V. Find the voltage at the load after $1\,T_{\text{d}}$. Compare it with the final voltage from the divider.
 
+- [ ] 0.60 V, and later 0.72 V
+- [ ] 0.72 V, already the final voltage
+- [ ] 0.48 V, and later 0.72 V
+- [ ] 1.44 V, and later 0.72 V
+
 <details><summary>Solution</summary>
+
+- [ ] The echo appears at the load together with the wave.
+- [x] The driver is matched and absorbs the echo.
+- [ ] A load above $Z_0$ reflects with a plus sign.
+- [ ] The first wave is only half of the step, because the driver divides with the line.
 
 $$
 \begin{aligned}
@@ -193,9 +259,21 @@ They are equal at once, because the driver is matched and absorbs the echo.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** A 25 mm trace has 6.5 ps per mm. The signal has a rise time of 1.5 ns. Must the engineer treat it as a transmission line? What if a new driver has a rise time of 0.2 ns?
 
+- [ ] Yes in both cases
+- [ ] No in both cases
+- [ ] No with 1.5 ns, yes with 0.2 ns
+
 <details><summary>Solution</summary>
+
+- [ ] 1.5 ns is far longer than the time forth and back, 325 ps.
+- [ ] 0.2 ns is shorter than the time forth and back.
+- [x] The rise time decides, not the clock frequency.
 
 $$
 \begin{aligned}
@@ -209,3 +287,5 @@ $$
 With 0.2 ns the return time is longer than the edge: it is a line, and it needs matching. The clock frequency has not changed at all. A "better", faster driver can create a signal problem.
 
 </details>
+
+</div>

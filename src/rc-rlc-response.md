@@ -123,23 +123,79 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 ## Check yourself
 
-1. $R$ = 50 Ω and $C$ = 4 pF. What is the time constant?
-2. After $2\,RC$, how much is still missing?
-3. Why can a stronger driver make a signal worse?
+<div class="quiz">
+
+**1.** $R$ = 50 Ω and $C$ = 4 pF. What is the time constant?
+
+- [ ] 12.5 ps
+- [ ] 200 ps
+- [ ] 138 ps
 
 <details><summary>Answer</summary>
 
-1. 200 ps.
-2. About 14 %.
-3. It has less resistance, so less damping. The faster edge can overshoot and ring.
+- [ ] This divides. The time constant is the product.
+- [x] 50 Ω x 4 pF.
+- [ ] This is the time to 50 %, 0.69 $RC$.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** After $2\,RC$, how much is still missing?
+
+- [ ] 0 %
+- [ ] 37 %
+- [ ] 14 %
+
+<details><summary>Answer</summary>
+
+- [ ] The curve comes nearer and nearer but needs about 5 $RC$ to be within 1 %.
+- [ ] This is after one $RC$.
+- [x] 37 % of 37 %.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why can a stronger driver make a signal worse?
+
+- [ ] Less resistance means less damping
+- [ ] It fills the capacitance more slowly
+- [ ] It adds capacitance to the load
+
+<details><summary>Answer</summary>
+
+- [x] The faster edge can overshoot and ring.
+- [ ] It fills it faster.
+- [ ] The ringing comes from the inductance and the missing damping.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the ringing figure.** What is the overshoot in percent? What is the ringing frequency? After which time does the solid curve stay within 15 % of 1 V?
 
+- [ ] 150 %, 500 MHz, 2.3 ns
+- [ ] 50 %, 1 GHz, 2.3 ns
+- [ ] 50 %, 500 MHz, 1.5 ns
+- [ ] 50 %, 500 MHz, 2.3 ns
+
 <details><summary>Solution</summary>
+
+- [ ] Overshoot is measured from the final value: 0.5 V above 1 V.
+- [ ] From 1 to 3 ns is one full cycle, so 2 ns.
+- [ ] At 2 ns the curve is 25 % away again.
+- [x] After the extreme at 2 ns, the next one is only 12.5 % away.
+
+<!-- -->
 
 - Overshoot: 0.5 V above 1 V, so **50 %**.
 - Peaks at 1 ns and 3 ns: 2 ns for one cycle, so **500 MHz**.
@@ -147,13 +203,25 @@ If the chip needs 1.0 ms of reset after its clock is stable, this circuit is not
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A ringing of 500 MHz is seen at a load of 5 pF. Solve the ringing formula for the inductance, and estimate it:
 
 $$
 L = \frac{1}{(2 \pi f)^2\,C}
 $$
 
+- [ ] 2 nH
+- [ ] 20 nH
+- [ ] 800 nH
+
 <details><summary>Solution</summary>
+
+- [ ] A factor of 10 is lost. $5 \times 10^{-12}$ x $9.87 \times 10^{18}$ is $4.93 \times 10^7$.
+- [x] This suggests about 2 cm of loose wire, for example the ground wire of a probe.
+- [ ] This uses $f$ in place of $2 \pi f$.
 
 $$
 \begin{aligned}
@@ -169,9 +237,23 @@ As a rough rule, a loose wire has about 1 nH for each millimetre. 20 nH suggests
 
 </details>
 
-**3. Decide.** An edge must cross 80 % of the supply within 1.0 ns. The load is 5 pF. Reaching 80 % takes $1.61\,RC$. What is the largest driver resistance? The available settings are 60, 80, 120 and 240 Ω. Which one would you choose, and why not simply the lowest?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** An edge must cross 80 % of the supply within 1.0 ns. The load is 5 pF. Reaching 80 % takes $1.61\,RC$. Which driver setting do you choose?
+
+- [ ] 60 Ω
+- [ ] 80 Ω
+- [ ] 120 Ω
+- [ ] 240 Ω
 
 <details><summary>Solution</summary>
+
+- [ ] It is fast enough, but has less damping and larger current pulses than needed.
+- [x] 0.64 ns, with room for variation.
+- [ ] 0.97 ns: it fits, but with almost no margin.
+- [ ] 1.9 ns, too slow.
 
 $$
 \begin{aligned}
@@ -183,3 +265,5 @@ $$
 120 Ω fits, but with almost no margin: 1.61 x 0.6 = 0.97 ns. **80 Ω** gives 1.61 x 0.4 = 0.64 ns and leaves room for variation. 60 Ω is faster still, but it has less damping and larger current pulses. Confirm the choice with a measurement at the load.
 
 </details>
+
+</div>

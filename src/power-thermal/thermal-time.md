@@ -160,23 +160,75 @@ Data sheets express this with a curve of **transient thermal impedance**, $Z_{\t
 
 ## Check yourself
 
-1. The power is doubled. What happens to the final temperature rise and to the time constant?
-2. A heat sink with the same resistance but twice the mass is mounted. What changes?
-3. Why is the die much faster than the sink?
+<div class="quiz">
+
+**1.** The power is doubled. What happens to the final temperature rise and to the time constant?
+
+- [ ] Both double
+- [ ] The rise doubles, the time constant stays
+- [ ] The rise doubles, the time constant halves
 
 <details><summary>Answer</summary>
 
-1. The rise doubles. The time constant stays.
-2. The final temperature stays. The time constant doubles.
-3. Its mass, and therefore its thermal capacitance, is far smaller. Its resistance to the sink is also small.
+- [ ] The time constant contains only resistance and capacitance.
+- [x] The curve has the same shape and twice the height.
+- [ ] It is steeper, but it also has further to go.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A heat sink with the same resistance but twice the mass is mounted. What changes?
+
+- [ ] The final temperature falls
+- [ ] Nothing
+- [ ] The time constant doubles
+
+<details><summary>Answer</summary>
+
+- [ ] It depends on the resistance alone.
+- [ ] More mass takes longer to warm up.
+- [x] The final temperature stays.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why is the die much faster than the sink?
+
+- [ ] Its mass is far smaller
+- [ ] Its power is higher
+- [ ] Silicon conducts heat better than metal
+
+<details><summary>Answer</summary>
+
+- [x] So its thermal capacitance is too.
+- [ ] The same heat flows through both.
+- [ ] Copper conducts better.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** At which time does each curve reach 65 °C, roughly? How many degrees apart are they at 50 s?
 
+- [ ] 55 s and 80 s; 7 K
+- [ ] 80 s and 55 s; 7 K
+- [ ] 50 s and 40 s; 10 K
+
 <details><summary>Solution</summary>
+
+- [ ] The dashed curve starts with a quick step, so it arrives first.
+- [x] At 50 s they show 56.6 and 63.5 °C.
+- [ ] These are the time constants, where only 63 % is done.
 
 65 °C is 80 % of the way from 25 to 75 °C. The solid curve reaches it at about **80 s**: $1 - e^{-80/50} = 0.80$. The dashed curve reaches it at about **55 s**: it must do 30 of its 40 slow kelvins, and $1 - e^{-55/40} = 0.75$.
 
@@ -184,9 +236,21 @@ At 50 s they show 56.6 and 63.5 °C, so they are about **7 K** apart.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A chip is at 30 °C in air of 30 °C. A constant 12 W begins. After 40 s it is at 49 °C, and after a very long time at 60 °C. Find $R_{\text{th}}$, $\tau$ and $C_{\text{th}}$.
 
+- [ ] 2.5 K/W, 40 s, 100 J/K
+- [ ] 5 K/W, 40 s, 8 J/K
+- [ ] 2.5 K/W, 40 s, 16 J/K
+
 <details><summary>Solution</summary>
+
+- [ ] The capacitance is $\tau$ *divided* by $R_{\text{th}}$.
+- [ ] The rise counts from the air: 60 - 30.
+- [x] After 40 s, 19 of 30 K are done: 63 %.
 
 $$
 R_{\text{th}} = \frac{60 - 30}{12} = \res{2.5\ \text{K/W}}
@@ -201,6 +265,8 @@ $$
 Three numbers from one curve. This is a common way to characterize a cooler. It works well when one stage dominates.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A log with one value per second shows a flat 88 °C. But the hardware sets a "105 °C reached" bit about twice per minute. The workload has bursts of 20 ms. Is the bit wrong?
 

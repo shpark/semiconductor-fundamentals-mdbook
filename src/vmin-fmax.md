@@ -100,31 +100,97 @@ Which is right? The highest of 100 parts is not the highest of a million. If we 
 
 ## Check yourself
 
-1. The clock is slowed from 1.2 to 0.8 GHz, and Vmin does not change. What does this say?
-2. Why is a reset needed between search steps?
-3. Name three facts that belong beside a Vmin number.
+<div class="quiz">
+
+**1.** The clock is slowed from 1.2 to 0.8 GHz, and Vmin does not change. What does this say?
+
+- [ ] The setup limit is reached
+- [ ] The limit is a floor
+- [ ] The measurement is wrong
 
 <details><summary>Answer</summary>
 
-1. The limit is a floor, not a setup limit. Look at memories, latches and hold.
-2. An earlier failure can leave a bad state, which makes later steps fail too.
-3. For example: test content, frequency, temperature, place of the voltage measurement, step size, number of repeats.
+- [ ] A setup limit would move down with a slower clock.
+- [x] Look at memories, latches and hold.
+- [ ] A constant limit is a normal result at low frequency.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why is a reset needed between search steps?
+
+- [ ] To cool the chip
+- [ ] To load the next voltage
+- [ ] An earlier failure can leave a bad state
+
+<details><summary>Answer</summary>
+
+- [ ] A reset is much too short for this.
+- [ ] The voltage comes from the regulator.
+- [x] Later steps would then fail too.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** Which facts belong beside a Vmin number? Select all that are true.
+
+- [ ] The frequency
+- [ ] The place of the voltage measurement
+- [ ] The temperature
+- [ ] The highest voltage that passed
+
+<details><summary>Answer</summary>
+
+- [x] Vmin usually rises with it.
+- [x] The regulator and the chip see different voltages.
+- [x] It moves the limit, in either direction.
+- [ ] This is Vmax. It says nothing about the lower limit.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** What is Vmin at 1.6 GHz? What is Fmax at 0.76 V? A colleague wants to run at 1.0 GHz with 0.60 V. What do you say?
+<div class="quiz all">
+
+**1. Read the figure.** What is Vmin at 1.6 GHz? What is Fmax at 0.76 V? A colleague wants to run at 1.0 GHz with 0.60 V. What do you say? Select all that are true.
+
+- [ ] Vmin at 1.6 GHz is 0.70 V
+- [ ] Fmax at 0.76 V is 1.6 GHz
+- [ ] 0.60 V is enough at 1.0 GHz
 
 <details><summary>Solution</summary>
+
+- [x] The lowest passing voltage at this frequency.
+- [ ] It still passes at 1.8 GHz.
+- [ ] This is below the floor of 0.62 V. The part fails at every measured frequency.
 
 Vmin at 1.6 GHz is **0.70 V**. Fmax at 0.76 V is **1.8 GHz**. At 0.60 V the part is below the floor of 0.62 V. It fails at every frequency that was measured.
 
 </details>
 
-**2. Calculate.** A search range goes from 600 to 920 mV in steps of 5 mV. Both ends are already tested: 920 mV passes and 600 mV fails. One test takes 40 s, including a restart. Compare the longest linear search with a binary search.
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** A search range goes from 600 to 920 mV in steps of 5 mV. Both ends are already tested: 920 mV passes and 600 mV fails. One test takes 40 s, including a restart. How long are the longest linear search and a binary search?
+
+- [ ] 43 and 21 minutes
+- [ ] 42 and 4 minutes
+- [ ] 42 minutes and 40 seconds
 
 <details><summary>Solution</summary>
+
+- [ ] A binary search halves the range in *each* step, not once.
+- [x] 63 tests against 6, because 64 = $2^6$.
+- [ ] One test is not enough to choose among 64 intervals.
 
 $$
 \begin{aligned}
@@ -142,6 +208,8 @@ The binary search needs only 6 tests, because each test halves the number of int
 Add, for example, 6 linear tests near the result: 8 minutes together. This is still about five times faster, and it finds small holes near the boundary.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Searching downwards gives Vmin = 700 mV. Searching upwards from 600 mV, the first pass is at 715 mV. The step is 5 mV. Give two explanations and a test for each.
 

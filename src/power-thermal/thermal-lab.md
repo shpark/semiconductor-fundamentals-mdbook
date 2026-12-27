@@ -142,17 +142,59 @@ The curve does not say *which* part stores the heat. A heavier heat sink is one 
 
 ## Check yourself
 
-1. Which controls change the steady state, and which one changes only the time?
-2. Why does the 63.2 % check need fixed leakage?
-3. The page shows a steady state of 118 °C. Is the design acceptable?
+<div class="quiz">
+
+**1.** Which control changes only the time and not the steady state?
+
+- [ ] The resistance
+- [ ] The heat capacity
+- [ ] The cap
 
 <details><summary>Answer</summary>
 
-1. Workload, voltage, clock, air, resistance and cap change the steady state. The heat capacity changes only the time.
-2. The rule is exact only for constant power. With real leakage the power grows during the warm-up.
-3. The model finds a balance, but it says nothing about the limits of a real chip. Compare with its maximum junction temperature, and add reserves for the sensor, the hotspot and hotter air.
+- [ ] It changes the final temperature too.
+- [x] It decides how long the way takes, not where it ends.
+- [ ] It limits the power, and so the final temperature.
 
 </details>
+
+</div>
+
+<div class="quiz">
+
+**2.** Why does the 63.2 % check need fixed leakage?
+
+- [ ] The rule is exact only for constant power
+- [ ] Leakage changes the heat capacity
+- [ ] Without it there is no steady state
+
+<details><summary>Answer</summary>
+
+- [x] With real leakage the power grows during the warm-up.
+- [ ] It changes the power.
+- [ ] There usually is one, a little higher.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** The page shows a steady state of 118 °C. Is the design acceptable?
+
+- [ ] Yes, there is a balance
+- [ ] No, above 100 °C every chip fails
+- [ ] The page cannot say
+
+<details><summary>Answer</summary>
+
+- [ ] A balance can lie far above the limit of the chip.
+- [ ] Limits differ from product to product.
+- [x] Compare with the maximum junction temperature, and add reserves for sensor, hotspot and hotter air.
+
+</details>
+
+</div>
 
 ## Limits of the model
 

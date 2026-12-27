@@ -81,25 +81,81 @@ Firmware reads and writes registers. It never sees a gate, but it sees three con
 
 ## Check yourself
 
-1. Which switch pulls a CMOS output to 0, and when does it conduct?
-2. A NAND gate has inputs A = 1 and B = 0. What is the output, and which switches conduct?
-3. Why does a gate become slower when it drives more inputs?
+<div class="quiz">
+
+**1.** Which switch pulls a CMOS output to 0, and when does it conduct?
+
+- [ ] The PMOS, when its control is low
+- [ ] The NMOS, when its control is high
+- [ ] The NMOS, when its control is low
 
 <details><summary>Answer</summary>
 
-1. The NMOS. It conducts when its control is high.
-2. The output is 1. PMOS B conducts, because B = 0. NMOS A conducts too, but NMOS B does not, so the path to ground is broken.
-3. Each input adds capacitance. More charge must flow through the same resistance, and that takes longer.
+- [ ] The PMOS pulls the output up to 1.
+- [x] It connects the output to ground.
+- [ ] The switch is right, but with a low control it is open.
 
 </details>
 
+</div>
+
+<div class="quiz all">
+
+**2.** A NAND gate has inputs A = 1 and B = 0. Select all that are true.
+
+- [ ] The output is 1
+- [ ] NMOS B conducts
+- [ ] PMOS B conducts
+- [ ] NMOS A conducts
+
+<details><summary>Answer</summary>
+
+- [x] A NAND is 0 only while both inputs are 1.
+- [ ] B = 0, so it is open and breaks the path to ground.
+- [x] A PMOS conducts when its control is low.
+- [x] A = 1, but it is in series with the open NMOS B.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why does a gate become slower when it drives more inputs?
+
+- [ ] Its resistance grows
+- [ ] The supply voltage falls
+- [ ] More charge must flow through the same resistance
+
+<details><summary>Answer</summary>
+
+- [ ] The switch is the same, so its resistance is too.
+- [ ] That can happen too, but the gate would be slower even with a perfect supply.
+- [x] Each input adds capacitance.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the waveform.** A and B are the inputs of a NAND gate. A is high from 100 to 400 ps, and B is high from 200 to 500 ps. (a) When is the output low, if the gate has no delay? (b) When is it low, if every output change comes 10 ps after its cause?
 
 {{#include diagrams/ch01-ex-nand.html}}
 
+- [ ] (a) 100 to 500 ps, (b) 110 to 510 ps
+- [ ] (a) 200 to 400 ps, (b) 210 to 410 ps
+- [ ] (a) 200 to 400 ps, (b) 210 to 400 ps
+- [ ] (a) 200 to 400 ps, (b) 200 to 410 ps
+
 <details><summary>Solution</summary>
+
+- [ ] This is the time in which *at least one* input is high.
+- [x] Both inputs are high from 200 to 400 ps, and both output edges move by 10 ps.
+- [ ] The rising edge of the output comes 10 ps later too.
+- [ ] The falling edge of the output comes 10 ps later too.
 
 (a) A NAND is 0 only while both inputs are 1. Both are high from 200 ps (when B rises) to 400 ps (when A falls). So the output is low from 200 to 400 ps.
 
@@ -107,15 +163,31 @@ Firmware reads and writes registers. It never sees a gate, but it sees three con
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate a delay.** A gate with $R$ = 3,000 ohm drives four inputs of 1 fF each through a wire of 2 fF. (a) What is the delay with the simple formula? (b) A designer moves two of the inputs to another gate. What is it now?
 
+- [ ] (a) 18 ps, (b) 12 ps
+- [ ] (a) 12.4 ps, (b) 6.2 ps
+- [ ] (a) 8.3 ps, (b) 4.1 ps
+- [ ] (a) 12.4 ps, (b) 8.3 ps
+
 <details><summary>Solution</summary>
+
+- [ ] These are the values of $R\,C$. The factor 0.69 is missing.
+- [ ] The delay does not halve, because the wire is still there.
+- [ ] This leaves out the capacitance of the wire.
+- [x] The capacitance falls from 6 fF to 4 fF.
 
 (a) $C$ = 4 x 1 + 2 = 6 fF. $R\,C = 3{,}000 \times 6 \times 10^{-15}\ \text{s}$ = 18 ps. Delay = 0.69 x 18 = 12.4 ps.
 
 (b) $C$ = 2 x 1 + 2 = 4 fF. $R\,C$ = 12 ps. Delay = 8.3 ps. The delay did not halve, because the wire is still there.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A board has an unused input pin. Firmware reads it as 0 on some boards and 1 on others. The value sometimes changes when someone touches the board. A colleague says that the input register is broken. What is more likely, and what do you do?
 

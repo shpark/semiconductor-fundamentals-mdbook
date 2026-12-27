@@ -144,7 +144,7 @@ const spelled = en => Object.entries(WORDS).filter(([, w]) => new RegExp(`\\b(${
 // \term{number}{name} in a formula: the name is translated, the number is not.
 const BLOCK = /\\(term|key)\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}\s*\{([^{}]*)\}/g;
 const formulas = text => [...text.matchAll(/\$\$([\s\S]+?)\$\$|(?<!\\)\$([^$\n]+)\$/g)].map(m => (m[1] ?? m[2]).replace(BLOCK, "\\$1{$2}{T}").replace(/\\text\{(?:[^{}])*\}/g, "T").replace(/\s+/g, ""));
-const shape = block => block.split("\n").map(line => line.match(/^\s*(#+ |[-*] |\d+\. |> ?|\||```)?/)[1]?.trim() ?? "").filter(Boolean).join(" ");
+const shape = block => block.split("\n").map(line => line.match(/^\s*(#+ |[-*] (?:\[[ x]\] )?|\d+\. |> ?|\||```)?/)[1]?.trim() ?? "").filter(Boolean).join(" ");
 const tags = text => text.match(/<\/?[a-z][^>]*>/g) ?? [];
 
 // Differences between an English paragraph and its translation. Empty list: fine.

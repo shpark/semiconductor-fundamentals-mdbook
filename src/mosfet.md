@@ -137,23 +137,77 @@ This is above the limit.
 
 ## Check yourself
 
-1. Why does no current flow from source to drain when the gate is at 0 V?
-2. An NMOS has $V_{\text{t}}$ = 0.4 V, $V_{\text{GS}}$ = 0.9 V, $V_{\text{DS}}$ = 0.1 V. Which region?
-3. What happens to the delay of a gate if its load capacitance doubles?
+<div class="quiz">
+
+**1.** Why does almost no current flow from source to drain when the gate is at 0 V?
+
+- [ ] The silicon between them is an insulator
+- [ ] There is no channel, and one of the two junctions is in reverse
+- [ ] The gate oxide stops the current
 
 <details><summary>Answer</summary>
 
-1. There is no channel, and one of the two PN junctions is always in reverse. Only a very small leakage remains.
-2. Linear. The overdrive is 0.5 V, and $V_{\text{DS}}$ is much smaller.
-3. It roughly doubles, because twice the charge must be moved with the same current.
+- [ ] It is doped and conducts. The junctions block.
+- [x] Only a very small leakage remains.
+- [ ] The oxide lies between gate and channel, not between source and drain.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** An NMOS has $V_{\text{t}}$ = 0.4 V, $V_{\text{GS}}$ = 0.9 V, $V_{\text{DS}}$ = 0.1 V. Which region?
+
+- [ ] Cutoff
+- [ ] Saturation
+- [ ] Linear
+
+<details><summary>Answer</summary>
+
+- [ ] $V_{\text{GS}}$ is above $V_{\text{t}}$.
+- [ ] This needs $V_{\text{DS}}$ of at least 0.5 V.
+- [x] The overdrive is 0.5 V, and $V_{\text{DS}}$ is much smaller.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What happens to the delay of a gate if its load capacitance doubles?
+
+- [ ] It roughly doubles
+- [ ] It stays the same
+- [ ] It roughly halves
+
+<details><summary>Answer</summary>
+
+- [x] Twice the charge must be moved with the same current.
+- [ ] The current is the same, but there is more to fill.
+- [ ] More capacitance never makes an edge faster.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the curves.** Use the figure ($V_{\text{t}}$ = 0.4 V). For $V_{\text{GS}}$ = 1.2 V, at about which $V_{\text{DS}}$ does saturation begin? What is the current ratio in saturation between $V_{\text{GS}}$ = 1.2 V and 0.8 V in the figure?
 
+- [ ] 1.2 V, ratio 1.5
+- [ ] 0.8 V, ratio 2
+- [ ] 0.8 V, ratio 4
+- [ ] 0.4 V, ratio 4
+
 <details><summary>Solution</summary>
+
+- [ ] Saturation begins at the overdrive, $V_{\text{GS}} - V_{\text{t}}$, and the current follows its square.
+- [ ] The overdrive doubles, but the current grows with its square.
+- [x] 1.2 - 0.4 = 0.8 V, and 160 µA against 40 µA.
+- [ ] This is where saturation begins for $V_{\text{GS}}$ = 0.8 V.
 
 Saturation begins at $V_{\text{DS}}$ = $V_{\text{GS}} - V_{\text{t}}$ = 1.2 - 0.4 = **0.8 V**.
 
@@ -161,9 +215,23 @@ The square law gives $0.8^2 / 0.4^2 = 0.64 / 0.16$ = **4**. The figure shows 160
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A gate drives 2 fF (femtofarad, $10^{-15}$ farad) through 0.75 V with an average current of 50 µA. Find the time. Then the wire becomes longer, and the load is 5 fF.
 
+- [ ] 40 ps, then 100 ps
+- [ ] 30 ps, then 75 ps
+- [ ] 30 ps, then 30 ps
+- [ ] 30 ps, then 12 ps
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the voltage: charge is $C \times V$.
+- [x] 1.5 fC and 3.75 fC, moved with 50 µA.
+- [ ] The larger load needs more charge at the same current.
+- [ ] A larger load takes longer, not shorter.
 
 $$
 \begin{aligned}
@@ -183,6 +251,8 @@ $$
 The time grows with the load, 2.5 times.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Two chips drive the same load. Chip X is slower only when the output rises. Chip Y is slower for both edges. Give a possible transistor-level explanation for each, and one non-transistor explanation for Y.
 

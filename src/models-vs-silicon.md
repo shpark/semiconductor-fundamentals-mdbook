@@ -158,31 +158,95 @@ At 0.80 V the hot path is slower: the factor rises from 1.000 to 1.174, and setu
 
 ## Check yourself
 
-1. Why is a corner pessimistic for the random local variation of one long path?
-2. All paths are 20 ps slower than the model, short and long ones. Slope or offset?
-3. You run 1,000 Monte Carlo samples and see no failure. Can you promise less than 1 failure in a million?
+<div class="quiz">
+
+**1.** Why is a corner pessimistic for the random local variation of one long path?
+
+- [ ] The corner makes all devices slow together
+- [ ] The corner uses a higher temperature
+- [ ] Long paths have no local variation
 
 <details><summary>Answer</summary>
 
-1. If the corner contains local variation, it makes all devices slow together. Random local errors partly cancel in reality.
-2. Offset. Look for something that is common and fixed, for example in the measurement.
-3. No. 1,000 samples can say something about events near 1 in 1,000. Chapter 44 gives a rule.
+- [x] In reality, random local errors partly cancel.
+- [ ] This is true without any change of temperature.
+- [ ] Each gate has it. The sum varies relatively less.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** All paths are 20 ps slower than the model, short and long ones. What is this?
+
+- [ ] A slope error
+- [ ] An offset
+- [ ] Random variation
+
+<details><summary>Answer</summary>
+
+- [ ] Then long paths would miss by more.
+- [x] Look for something common and fixed, for example in the measurement.
+- [ ] Then the differences would not all be equal.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** You run 1,000 Monte Carlo samples and see no failure. Can you promise less than 1 failure in a million?
+
+- [ ] Yes, zero failures is the best result
+- [ ] Yes, if the model is right
+- [ ] No
+
+<details><summary>Answer</summary>
+
+- [ ] A rate of 1 in 10,000 would usually give zero failures here too.
+- [ ] Even a perfect model needs enough samples.
+- [x] 1,000 samples can say something about events near 1 in 1,000.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** In the plot, which path should be examined first, and why not simply the path with the largest delay?
+<div class="quiz">
+
+**1. Read the figure.** In the plot, which path should be examined first?
+
+- [ ] The path with the largest delay
+- [ ] Path E
+- [ ] The path nearest to the model value
 
 <details><summary>Solution</summary>
+
+- [ ] It lies on the line, so a common cause already explains its difference.
+- [x] It lies far above the line that describes all the others.
+- [ ] The common line explains this one too.
 
 Path E. It lies far above the line that describes all the others. The longest path lies on the line, so a common cause already explains its difference. For path E something *else* must be true: another wire, another cell, or an error in its measurement.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Model values of two paths are 200 and 600 ps. Silicon gives 214 and 634 ps. Find slope and offset. Predict a path of 400 ps. The measurement of that path is 455 ps. What do you say?
 
+- [ ] Prediction 420 ps: change the model for all paths
+- [ ] Prediction 424 ps: change the model for all paths
+- [ ] Prediction 424 ps: repeat the measurement of this path
+
 <details><summary>Solution</summary>
+
+- [ ] The offset of 4 ps is missing, and one unusual path says nothing about all the others.
+- [ ] The two other paths fit the line. The problem belongs to this path.
+- [x] It is 31 ps above the common line. If this stays, look for a special cause.
 
 $$
 \begin{aligned}
@@ -196,12 +260,28 @@ The measured 455 ps is 31 ps above the prediction. This path does not follow the
 
 </details>
 
-**3. Decide.** A colleague multiplies the model by 1.08 until it fits one die at one voltage, and calls it "calibrated". What can go wrong? Which three measurements would test the new model?
+</div>
+
+<div class="quiz all">
+
+**3. Decide.** A colleague multiplies the model by 1.08 until it fits one die at one voltage, and calls it "calibrated". Which measurements would test the new model? Select all that are true.
+
+- [ ] The same die at another voltage
+- [ ] The same die at the same voltage, with more readings
+- [ ] The same die at another temperature
+- [ ] A die with another process position
 
 <details><summary>Solution</summary>
+
+- [x] The factor may hide a low voltage on this bench.
+- [ ] The model was adjusted exactly here, so it must fit.
+- [x] At low voltage, the direction may even be different.
+- [x] A model earns trust by predicting points that it has not seen.
 
 The factor hides the cause. If the reason was a low voltage on this bench, the factor is wrong on every other bench. If the reason was temperature, it can even have the wrong direction at low voltage.
 
 Test the new model where it was **not** adjusted: at another voltage, at another temperature, and on a die with another process position. A model earns trust by predicting points that it has not seen.
 
 </details>
+
+</div>

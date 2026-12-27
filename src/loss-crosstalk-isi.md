@@ -110,31 +110,95 @@ Five distant lanes cause no error, although they use more power than two near on
 
 ## Check yourself
 
-1. How do you distinguish ISI from random noise?
-2. Two pieces of a channel have 4 dB and 8 dB loss. What remains of the voltage?
-3. Which pattern is critical for a slow channel?
+<div class="quiz">
+
+**1.** How do you distinguish ISI from random noise?
+
+- [ ] ISI is always larger
+- [ ] ISI repeats with the same pattern
+- [ ] ISI disappears with averaging
 
 <details><summary>Answer</summary>
 
-1. ISI repeats exactly with the same pattern. Noise changes from time to time.
-2. 12 dB together: 25 %.
-3. A single bit that differs after a long run of equal bits.
+- [ ] Either can be larger.
+- [x] Noise changes from time to time.
+- [ ] Noise does. ISI stays, because it repeats exactly.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Two pieces of a channel have 4 dB and 8 dB loss. What remains of the voltage?
+
+- [ ] 6 %
+- [ ] 40 %
+- [ ] 25 %
+
+<details><summary>Answer</summary>
+
+- [ ] This is the share of the *power*.
+- [ ] This is the second piece alone.
+- [x] 12 dB together, twice 6 dB.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Which pattern is critical for a slow channel?
+
+- [ ] A single different bit after a long run of equal bits
+- [ ] A long run of equal bits
+- [ ] 0 and 1 alternating
+
+<details><summary>Answer</summary>
+
+- [x] The voltage starts far away and has only one bit time to move.
+- [ ] The voltage has time to arrive.
+- [ ] The voltage stays near the middle, so each bit starts from nearer.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** What is the received voltage of the last 0? Is it decided correctly? Would two more 0s before it change the value?
+<div class="quiz">
+
+**1. Read the figure.** What is the received voltage of the last 0, and what would two more 0s before it do?
+
+- [ ] 0.38 V, a wrong decision; two more 0s would not change it
+- [ ] 0.38 V, a right decision; two more 0s would bring it near 0
+- [ ] 0.38 V, a right decision; two more 0s would raise it
 
 <details><summary>Solution</summary>
+
+- [ ] It is below 0.50 V, so it is a 0.
+- [x] The bits before decide where the voltage starts.
+- [ ] More 0s give the voltage more time to fall.
 
 0.38 V, below 0.50 V, so it is correctly a 0, with 0.12 V of margin. If more 0s came before it, the start voltage would be low already, and the value would be near 0. The bits before decide.
 
 </details>
 
-**2. Calculate.** In another channel, 70 % of the distance is covered in each bit. Calculate the worst margin for a lonely 1 with a decision level at 0.50 V. How does the margin change if the level is wrongly set to 0.56 V? Which bits suffer?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** In another channel, 70 % of the distance is covered in each bit. What is the margin of a lonely 1 with a decision level at 0.50 V, and which bits suffer if the level is wrongly set to 0.56 V?
+
+- [ ] 0.20 V, the lonely 0
+- [ ] 0.70 V, the lonely 1
+- [ ] 0.20 V, the lonely 1
 
 <details><summary>Solution</summary>
+
+- [ ] Its margin becomes better: 0.26 V.
+- [ ] This is the voltage. The margin is its distance from the level.
+- [x] Its margin falls to 0.14 V, and the worse one decides.
 
 | | Lonely 1 | Lonely 0 |
 |---|---|---|
@@ -145,6 +209,8 @@ Five distant lanes cause no error, although they use more power than two near on
 The lonely 1 suffers. The better margin of the 0 does not help, because the worse one decides.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A link has errors only for the data word 0x00000001 when it follows many zeros. It fails more at higher speed and less with a shorter cable. The error count does not change when the neighbouring cables are switched off. Which effect, and which two repairs?
 

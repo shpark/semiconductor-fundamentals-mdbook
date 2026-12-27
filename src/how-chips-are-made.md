@@ -129,35 +129,101 @@ A slow *process* would slow down everything. Here one place is slow in a normal 
 
 ## Check yourself
 
-1. Why can transistors be fast while wires are slow in the same chip?
-2. Does "5 nm" tell the length of a gate?
-3. One path in one chip is slow, and its monitors are typical. Variation or defect?
+<div class="quiz">
+
+**1.** Why can transistors be fast while wires are slow in the same chip?
+
+- [ ] They are made in different steps with independent errors
+- [ ] Fast transistors load the wires more
+- [ ] They are measured at different voltages
 
 <details><summary>Answer</summary>
 
-1. They are made in different steps, FEOL and BEOL, with independent errors.
-2. No. It is a generation name.
-3. A defect is more plausible, for example a via with high resistance. Local variation is possible if the difference is small.
+- [x] FEOL makes the transistors, BEOL the wires.
+- [ ] The wire itself is slow here, whatever drives it.
+- [ ] The difference is real, not a matter of measurement.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** What does "5 nm" tell you?
+
+- [ ] The length of a gate
+- [ ] The width of the thinnest wire
+- [ ] The name of a generation
+
+<details><summary>Answer</summary>
+
+- [ ] Real gates have other lengths.
+- [ ] No single dimension has this size.
+- [x] It is not a measured length.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** One path in one chip is much slower than expected, and the monitors of this chip are typical. What is more plausible?
+
+- [ ] A slow process
+- [ ] A defect
+- [ ] An error in the model
+
+<details><summary>Answer</summary>
+
+- [ ] The monitors would be slow too.
+- [x] For example a via with high resistance. Local variation is possible if the difference is small.
+- [ ] Then the same path would be slow in all chips.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** At which step is a die tested for the first time as a complete circuit? Name a fault that this step cannot find, but final test can.
+<div class="quiz all">
+
+**1. Read the figure.** A die is tested for the first time as a complete circuit at wafer test. Which faults can wafer test not find, but final test can? Select all that are true.
+
+- [ ] A crack from cutting
+- [ ] A short between two wires on the die
+- [ ] A bad connection between die and package
 
 <details><summary>Solution</summary>
+
+- [x] The wafer is cut after the wafer test.
+- [ ] It exists already on the wafer.
+- [x] The connection is made later.
 
 At **wafer test**. It cannot find damage that happens later: a crack from cutting, or a bad connection between die and package.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Use the simple yield formula with 0.1 defects per cm². Compare one die of 2 cm² with two dies of 1 cm² each that are tested before they are combined in one package. Which share of the silicon area is good? Use $1 / 2.718^{0.2} = 0.819$.
 
+- [ ] The same: 81.9 % for both
+- [ ] 81.9 % for the large die, 90.5 % for the small ones
+- [ ] 90.5 % for the large die, 81.9 % for the small ones
+
 <details><summary>Solution</summary>
+
+- [ ] A defect in one small die leaves the other one usable.
+- [x] The bad small dies are removed before they are combined.
+- [ ] The larger die has more area in which a defect can fall.
 
 One large die: **81.9 %** of the area is good. Small dies: **90.5 %**, if bad ones are removed by the wafer test. The small dies win here in silicon area. But joining them costs area and work, and the joining step can fail too.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Wafer test gives 90 % good dies. In final test 6 % of the packaged parts fail, mostly at cold and with an open pin. What do you suspect, and which evidence do you need?
 

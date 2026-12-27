@@ -150,23 +150,75 @@ The slow start passes, so the third explanation is weak. The fault bit is clear,
 
 ## Check yourself
 
-1. Why is a linear regulator from 12 V to 0.80 V a bad idea for 25 A?
-2. Does remote sense at the package correct the IR drop inside the die?
-3. The rail voltage falls by 12 mV when the load rises by 24 A. Is this a fault?
+<div class="quiz">
+
+**1.** Why is a linear regulator from 12 V to 0.80 V a bad idea for 25 A?
+
+- [ ] It cannot reach 0.80 V
+- [ ] It would lose 280 W as heat
+- [ ] It makes too much ripple
 
 <details><summary>Answer</summary>
 
-1. It would lose (12 - 0.8) x 25 = 280 W as heat to deliver 20 W.
-2. No. It corrects only up to the point where it measures.
-3. Perhaps not. A load line of 0.5 mV per ampere gives exactly 12 mV. Compare with the regulator setting.
+- [ ] It can, but at a price.
+- [x] (12 - 0.8) x 25, to deliver 20 W.
+- [ ] It has less ripple than a switching regulator.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Does remote sense at the package correct the IR drop inside the die?
+
+- [ ] Yes, the whole path
+- [ ] Only when the current is constant
+- [ ] No, only up to the point where it measures
+
+<details><summary>Answer</summary>
+
+- [ ] The regulator knows only the voltage at the sense point.
+- [ ] Even then, the part behind the sense point stays.
+- [x] The drop behind it remains.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** The rail voltage falls by 12 mV when the load rises by 24 A. Is this a fault?
+
+- [ ] Perhaps not: it may be a load line
+- [ ] Yes, a rail must not move
+- [ ] Yes, the droop is too deep
+
+<details><summary>Answer</summary>
+
+- [x] 0.5 mV for each ampere. Compare with the regulator setting.
+- [ ] Many regulators lower the voltage with the load on purpose.
+- [ ] A droop is short. This is a steady change.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** A colleague moves the sense line from the regulator output to a point *inside* the box "Board, package". Of the 0.6 milliohm, 0.4 lie between the regulator and this point, and 0.2 lie between this point and the die. The regulator now holds 0.800 V at this point. What is the voltage at the regulator output and at the die for 25 A?
 
+- [ ] 0.800 V and 0.785 V
+- [ ] 0.815 V and 0.800 V
+- [ ] 0.810 V and 0.795 V
+
 <details><summary>Solution</summary>
+
+- [ ] The regulator holds 0.800 V at the *sense point*, not at its output.
+- [ ] This would need the sense point at the die.
+- [x] 10 mV before the sense point and 5 mV behind it.
 
 From the regulator to the sense point: 25 x 0.4 milliohm = 10 mV. The regulator output rises to **0.810 V**.
 
@@ -174,9 +226,21 @@ From the sense point to the die: 25 x 0.2 milliohm = 5 mV. The die gets **0.795 
 
 </details>
 
-**2. Calculate.** A chip is idle at 0.80 V and 0.5 A. The regulator needs 0.6 W for itself and loses little else. What are the efficiency and the input power? Which error do you make if you call the input power "idle power of the chip"?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** A chip is idle at 0.80 V and 0.5 A. The regulator needs 0.6 W for itself and loses little else. What are the efficiency and the input power?
+
+- [ ] 67 %, 0.6 W
+- [ ] 40 %, 1.0 W
+- [ ] 60 %, 1.0 W
 
 <details><summary>Solution</summary>
+
+- [ ] The input also contains the 0.4 W of the chip.
+- [x] 0.4 W of 1.0 W. Measured at the input, the chip would look 2.5 times too hungry.
+- [ ] This is the share that the regulator uses itself.
 
 $$
 \begin{aligned}
@@ -190,12 +254,26 @@ The input shows 1.0 W, which is 2.5 times the power of the chip. Measure at the 
 
 </details>
 
-**3. Decide.** A system switches off after 40 minutes in a hot room. The chip's highest temperature was 82 °C, and its limit is 105 °C. The regulator has OCP, OVP and OTP. What do you suspect, and which two measurements do you make first?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** A system switches off after 40 minutes in a hot room. The chip's highest temperature was 82 °C, and its limit is 105 °C. The regulator has OCP, OVP and OTP. Which two measurements do you make first?
+
+- [ ] The junction temperature again, and the leakage
+- [ ] The regulator's fault status, and its temperature
+- [ ] The load step, and the output capacitance
 
 <details><summary>Solution</summary>
+
+- [ ] The chip is 23 K below its limit.
+- [x] A slow failure in a hot room fits its overtemperature protection.
+- [ ] These act within microseconds, not after 40 minutes.
 
 The chip is far from its limit, but the regulator has its own temperature. A slow failure in a hot room fits its **overtemperature protection**.
 
 First, read the stored fault status of the regulator after the event. Second, measure the temperature of the regulator during a run. A quick supporting test is to blow air only at the regulator: if the system survives, the chip was not the cause. Overcurrent is less likely, because it does not need 40 minutes, but the status will tell.
 
 </details>
+
+</div>

@@ -119,31 +119,95 @@ The row at 0.90 V passes at low and middle frequencies. At 0.90 V, heat makes th
 
 ## Check yourself
 
-1. More voltage makes a failure appear, at every frequency. Setup or hold?
-2. Why is it dangerous to ignore a hole that is not at the product's frequency?
-3. What does a ragged boundary suggest?
+<div class="quiz">
+
+**1.** More voltage makes a failure appear, at every frequency. Which cause is typical?
+
+- [ ] A setup violation
+- [ ] A hold violation
+- [ ] Too much IR drop
 
 <details><summary>Answer</summary>
 
-1. A hold violation is a typical candidate. Setup would improve with voltage.
-2. Its position may depend on something that changes: the board, a divider, temperature.
-3. Noise near the limit, or points that influence each other because of a missing reset.
+- [ ] Setup would improve with more voltage.
+- [x] Fast gates make the short path too short.
+- [ ] This makes the voltage at the chip lower, not higher.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why is it dangerous to ignore a hole that is not at the product's frequency?
+
+- [ ] Every hole grows with time
+- [ ] A hole always means a defect
+- [ ] Its position may depend on something that changes
+
+<details><summary>Answer</summary>
+
+- [ ] Nothing says so. It may move.
+- [ ] It can also come from the board or the clock divider.
+- [x] For example the board, a divider or the temperature.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** What does a ragged boundary suggest? Select all that are true.
+
+- [ ] Noise near the limit
+- [ ] A missing reset between points
+- [ ] A slow process
+
+<details><summary>Answer</summary>
+
+- [x] The same point can pass once and fail once.
+- [x] Then the points influence each other.
+- [ ] This moves the whole boundary and keeps it smooth.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** In shape 1, what is the highest passing frequency at 0.70 V? In shape 3, which rows fail completely? In shape 4, which cells are the hole?
+<div class="quiz all">
+
+**1. Read the figure.** Look at shapes 1, 3 and 4. Select all that are true.
+
+- [ ] Shape 1: the highest passing frequency at 0.70 V is 1.6 GHz
+- [ ] Shape 3: only the row at 0.60 V fails completely
+- [ ] Shape 4: the hole is at 1.4 GHz
 
 <details><summary>Solution</summary>
+
+- [x] This row has four shaded cells, from 1.0 GHz on.
+- [ ] The row at 0.65 V does too.
+- [x] At 0.75 and 0.70 V.
 
 Shape 1: the row at 0.70 V has 4 shaded cells: 1.0, 1.2, 1.4 and **1.6 GHz**. Shape 3: the rows **0.65 and 0.60 V**. Shape 4: **1.4 GHz at 0.75 and 0.70 V**.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A shmoo has 17 voltages and 21 frequencies. Each point takes 3 s for the test and 2 s for reset and settling. How long does it take for one part? For 10 parts at 3 temperatures, with 30 minutes for each temperature change (all parts together)? How could you save time?
 
+- [ ] 30 minutes; 14.9 hours; fewer parts
+- [ ] 18 minutes; 10.4 hours; no reset between points
+- [ ] 30 minutes; 16.4 hours; a coarse grid first
+
 <details><summary>Solution</summary>
+
+- [ ] The three temperature changes add 1.5 hours. Fewer parts also lose information about the spread.
+- [ ] Without the reset, a failure can spoil the next points.
+- [x] Then fine steps along the boundary. Keep some points in the interior to find holes.
 
 $$
 \begin{aligned}
@@ -161,6 +225,8 @@ $$
 Save time: a coarse grid first (every second step in both directions gives 9 x 11 = 99 points, 28 %), then fine steps only along the boundary. But keep some points in the interior, or holes will be missed.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Part X has a normal slope, but it is 40 mV worse than 19 other parts. Its speed monitor reads typical. The failing test is always the same single path. Part Y is also 40 mV worse. Its monitor reads 7 % slow, and different tests fail. Which one is a slow part, which one is probably not? What next?
 

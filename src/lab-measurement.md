@@ -135,31 +135,95 @@ The corrected results are near each other. Lab B's correction is large, so its r
 
 ## Check yourself
 
-1. An oscilloscope has a bandwidth of 500 MHz. How fast is its own edge?
-2. How do you find out whether ringing comes from the probe?
-3. A reading is repeatable to 0.1 mV. Is it accurate?
+<div class="quiz">
+
+**1.** An oscilloscope has a bandwidth of 500 MHz. How fast is its own edge?
+
+- [ ] 2 ns
+- [ ] 700 ps
+- [ ] 175 ps
 
 <details><summary>Answer</summary>
 
-1. About 0.35 / 0.5 GHz = 700 ps.
-2. Shorten the ground connection, or use another probe. If the ringing changes, the probe contributes.
-3. Not necessarily. It may be wrong by the same amount every time.
+- [ ] This is the period of 500 MHz.
+- [x] 0.35 / 0.5 GHz.
+- [ ] This multiplies. The edge is 0.35 *divided* by the bandwidth.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** How do you find out whether ringing comes from the probe?
+
+- [ ] Average more traces
+- [ ] Lower the time base
+- [ ] Shorten the ground connection
+
+<details><summary>Answer</summary>
+
+- [ ] Ringing repeats exactly, so it stays.
+- [ ] This only changes the picture.
+- [x] If the ringing changes, the probe contributes.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A reading is repeatable to 0.1 mV. Is it accurate?
+
+- [ ] Yes, to 0.1 mV
+- [ ] Not necessarily
+- [ ] No, repeatable readings are never accurate
+
+<details><summary>Answer</summary>
+
+- [ ] Repeatable means precise.
+- [x] It may be wrong by the same amount every time.
+- [ ] They can be both.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** Which screen shows the signal more correctly? Can you be sure that the right one shows no measurement error at all?
+<div class="quiz">
+
+**1. Read the figure.** What can you say about the two screens?
+
+- [ ] The left one is more correct, because it shows more detail
+- [ ] The right one is more correct and free of error
+- [ ] The right one is more correct, but not free of error
 
 <details><summary>Solution</summary>
+
+- [ ] The additional ringing comes from the larger loop.
+- [ ] A small loop, the probe's capacitance and the bandwidth remain.
+- [x] Its small overshoot could be real or not.
 
 The right one: the loop is smaller, so it adds less ringing. It is not free of error. A small loop, the probe's capacitance and the bandwidth remain. The small overshoot could be real or not. An even shorter connection, or an active probe, tells more.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A driver of 200 Ω drives a node with 2 pF. A probe adds 10 pF. Compare the 10-90 % rise times ($2.2\,RC$) with and without the probe.
 
+- [ ] 0.88 and 4.4 ns
+- [ ] 0.88 and 5.28 ns
+- [ ] 0.88 and 0.73 ns
+
 <details><summary>Solution</summary>
+
+- [ ] The probe *adds* 10 pF to the 2 pF that are already there.
+- [x] Six times slower: we measure mainly the probe.
+- [ ] Capacitances side by side add. They do not become smaller.
 
 $$
 \begin{aligned}
@@ -171,6 +235,8 @@ $$
 The probe makes the edge six times slower. We measure mainly the probe. Use an active probe with, for example, 0.5 pF: 1.1 ns. Or observe the signal at a stronger buffer.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A supply seems to have 60 mV of ripple at 500 kHz. When the probe tip is connected to its own ground clip at the same place, 45 mV remain. What is the real ripple? What do you do?
 

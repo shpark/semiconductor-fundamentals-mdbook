@@ -84,27 +84,99 @@ So glitches are normal. The answer is not to remove them. It is to **look at the
 
 ## Check yourself
 
-1. Which delay tells you when the output may be used?
-2. Which delay tells you how long the old output is still safe?
-3. The final value of a block is correct, but its output pulses once on the way. Is the logic design wrong?
+<div class="quiz">
+
+**1.** Which delay tells you when the output may be used?
+
+- [ ] The propagation delay
+- [ ] The contamination delay
+- [ ] The average of both
 
 <details><summary>Answer</summary>
 
-1. The propagation delay, the maximum.
-2. The contamination delay, the minimum.
-3. No. A glitch is a normal result of routes with different delays. It becomes a problem only if something reacts to it.
+- [x] It is the maximum: after it, the output has settled.
+- [ ] After it the output may *begin* to change.
+- [ ] Some changes take longer than the average.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which delay tells you how long the old output is still safe?
+
+- [ ] The propagation delay
+- [ ] The contamination delay
+- [ ] The delay of the longest route
+
+<details><summary>Answer</summary>
+
+- [ ] By then the old value may be long gone.
+- [x] It is the minimum: before it, nothing changes at the output.
+- [ ] The first change comes over the shortest route.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** The final value of a block is correct, but its output pulses once on the way. What do you conclude?
+
+- [ ] The logic design is wrong
+- [ ] One gate is defective
+- [ ] It matters only if something reacts to the pulse
+
+<details><summary>Answer</summary>
+
+- [ ] The final value is correct. Different delays are enough for a glitch.
+- [ ] Healthy gates make glitches too.
+- [x] A glitch is a normal result of routes with different delays.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the waveform.** The input changes once, at 0 ps. The output is drawn from one measurement.
+<div class="quiz" data-at="371.9 439.7 517.2 652.8">
+
+**1. Read the waveform.** The input changes once, at 0 ps. The output is drawn from one measurement. (a) At which change has the output settled? Select it in the figure or below.
 
 {{#include diagrams/ch02-ex-glitches.html}}
 
 (a) When does the output first change, and when has it settled? (b) How many times does it change? (c) May you write "contamination delay = 18 ps, propagation delay = 47 ps" into a data sheet?
 
+- [ ] 18 ps
+- [ ] 25 ps
+- [ ] 33 ps
+- [ ] 47 ps
+
 <details><summary>Solution</summary>
+
+- [ ] This is only the first change.
+- [ ] The output is at its final value, but it leaves it again at 33 ps.
+- [ ] The output is 1 here, and it ends at 0.
+- [x] After it nothing changes any more.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+(b) What may you write into a data sheet after this measurement?
+
+- [ ] Contamination delay 18 ps, propagation delay 47 ps
+- [ ] Contamination delay at least 18 ps, propagation delay at most 47 ps
+- [ ] Neither value
+
+<details><summary>Solution</summary>
+
+- [ ] Another input value, chip or temperature may be faster or slower.
+- [ ] The other way round: one measurement cannot exclude faster or slower cases.
+- [x] One measurement shows only that the minimum is at most 18 ps and the maximum at least 47 ps.
 
 (a) First change at 18 ps, settled at 47 ps.
 
@@ -114,9 +186,23 @@ So glitches are normal. The answer is not to remove them. It is to **look at the
 
 </details>
 
-**2. Calculate a block.** A block has two routes from input to output. Route P is NAND, XOR. Route Q is INV, NAND, XOR, INV. Use the gate table. Find the minimum and maximum of each route and of the block.
+</div>
+
+<div class="quiz">
+
+**2. Calculate a block.** A block has two routes from input to output. Route P is NAND, XOR. Route Q is INV, NAND, XOR, INV. Use the gate table. What are the minimum and maximum of the block?
+
+- [ ] 20 and 34 ps
+- [ ] 30 and 50 ps
+- [ ] 20 and 50 ps
+- [ ] 50 and 84 ps
 
 <details><summary>Solution</summary>
+
+- [ ] These are the values of route P alone.
+- [ ] These are the values of route Q alone.
+- [x] The minimum comes from route P and the maximum from route Q.
+- [ ] The routes run side by side, so their delays do not add.
 
 | Route | Minimum | Maximum |
 |---|---|---|
@@ -127,9 +213,21 @@ Block: contamination delay = $\min(20, 30)$ = 20 ps. Propagation delay = $\max(3
 
 </details>
 
-**3. Decide.** A processor puts an address on several wires. A decoder, made of gates, recognises the address of a timer. The decoder output goes directly to the timer's "write now" input, which reacts to every rising edge. Sometimes the timer is overwritten although no program addressed it. Explain a likely cause and propose a fix.
+</div>
+
+<div class="quiz">
+
+**3. Decide.** A processor puts an address on several wires. A decoder, made of gates, recognises the address of a timer. The decoder output goes directly to the timer's "write now" input, which reacts to every rising edge. Sometimes the timer is overwritten although no program addressed it. Which repair do you choose?
+
+- [ ] A software delay between two accesses
+- [ ] A flip-flop between the decoder and the timer
+- [ ] Faster gates in the decoder
 
 <details><summary>Solution</summary>
+
+- [ ] The pulse comes from the address change itself, however long you wait before it.
+- [x] The decoder output is then looked at only after it has settled.
+- [ ] The address bits still arrive at different times, so a short pulse remains possible.
 
 When the address changes, its bits arrive at the decoder at slightly different times. For a moment the decoder sees an address that nobody requested. If that address selects the timer, the output pulses. An input that reacts to edges takes the glitch as a real write.
 
@@ -138,3 +236,5 @@ Fix: do not use the raw decoder output as an event. Store it in a flip-flop firs
 To support the diagnosis, check whether the false writes happen only when certain address bits change together. A software delay between accesses would not help, because the pulse comes from the address change itself.
 
 </details>
+
+</div>

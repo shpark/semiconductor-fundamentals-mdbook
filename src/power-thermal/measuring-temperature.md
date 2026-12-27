@@ -169,23 +169,75 @@ With only 2 W, the difference would be 5 K, and the same 2.2 K would be 45 % of 
 
 ## Check yourself
 
-1. Why should a chip be calibrated with little power?
-2. An infrared camera shows a shiny lid at 30 °C. What do you do before you believe it?
-3. A chamber is set to 85 °C. What must you know to find TJ?
+<div class="quiz">
+
+**1.** Why should a chip be calibrated with little power?
+
+- [ ] The sensor needs a quiet supply
+- [ ] Its own power makes the junction hotter than the reference
+- [ ] Leakage damages the sensor
 
 <details><summary>Answer</summary>
 
-1. Its own power makes the junction hotter than the reference.
-2. Put matt tape or paint with known emissivity on it, and compare with a contact sensor.
-3. The power, and the thermal resistance in this chamber. Or read a calibrated on-chip sensor.
+- [ ] That helps too, but the main error is heat.
+- [x] You would correct a real temperature difference away.
+- [ ] It only heats.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** An infrared camera shows a shiny lid at 30 °C. What do you do before you believe it?
+
+- [ ] Move the camera nearer
+- [ ] Average several pictures
+- [ ] Put matt tape on it, and compare with a contact sensor
+
+<details><summary>Answer</summary>
+
+- [ ] It then sees the same reflection, larger.
+- [ ] They all have the same error.
+- [x] A shiny surface mostly reflects the room.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A chamber is set to 85 °C. What must you know to find TJ?
+
+- [ ] The power, and the thermal resistance in this chamber
+- [ ] Nothing, TJ is 85 °C
+- [ ] Theta-JA from the data sheet
+
+<details><summary>Answer</summary>
+
+- [x] Or a calibrated sensor on the chip.
+- [ ] Only without any power.
+- [ ] It was measured on another board and in other air.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** The sensor reads 50. Is the true temperature higher or lower? Calculate it. How large is the error of the uncorrected sensor at 25 °C and at 100 °C?
 
+- [ ] 47 °C; the error is the same everywhere
+- [ ] 53 °C; the error is the same everywhere
+- [ ] 54.6 °C; the error grows towards 100 °C
+
 <details><summary>Solution</summary>
+
+- [ ] The sensor reads too low, so the true value is higher, and the slope is wrong too.
+- [ ] This corrects only the 3 K of offset.
+- [x] From -3 K at 25 °C to -7 K at 100 °C.
 
 The real line lies below the ideal one, so the sensor reads **too low**. The true value is 25 + (50 - 22) x 1.056 = **54.6 °C**.
 
@@ -193,9 +245,21 @@ The error is -3 K at 25 °C and -7 K at 100 °C. It is largest where it matters 
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Another sensor reads 34 at 30 °C and 91 at 90 °C. Find the true temperature for a reading of 80. During calibration, the chip was really 1 K hotter than assumed at both points. How does this change the answer?
 
+- [ ] 78.4 °C; the answer stays
+- [ ] 78.4 °C; the answer becomes 79.4 °C
+- [ ] 79.0 °C; the answer becomes 80.0 °C
+
 <details><summary>Solution</summary>
+
+- [ ] Both reference points move up, and the line with them.
+- [x] The same error at both points is an offset.
+- [ ] This takes one count as one kelvin. The slope is 1.053.
 
 $$
 \begin{aligned}
@@ -208,12 +272,26 @@ If the chip was 1 K hotter at both points, the real points are 31 and 91 °C. Th
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** An engineer measures a polished aluminium heat sink: the IR camera shows 34 °C, a thermocouple with good contact 66 °C. The chip uses 20 W, and the sink-to-air resistance is about 2 K/W in 25 °C air. Which value is plausible? What do you write in the report?
 
+- [ ] The camera, because it does not touch the sink
+- [ ] The average of both, 50 °C
+- [ ] The thermocouple
+
 <details><summary>Solution</summary>
+
+- [ ] Polished aluminium reflects the room.
+- [ ] Averaging a good and a bad value gives a bad one.
+- [x] 25 + 20 x 2 = 65 °C supports it. Report the camera image as not usable for absolute values.
 
 The expected value is 25 + 20 x 2 = 65 °C. This supports the **thermocouple**. Polished aluminium has a low emissivity, so the camera mostly sees the reflected room.
 
 In the report: "Sink temperature 66 °C (thermocouple, contact near the base). The IR image is not used for absolute values, because the emissivity of the polished surface is unknown. Repeat with matt tape." The estimate alone would not be a proof, but here two independent ways agree.
 
 </details>
+
+</div>

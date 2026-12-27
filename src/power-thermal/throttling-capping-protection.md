@@ -160,23 +160,75 @@ A protection that was never tested is only a hope. Test each guard separately, o
 
 ## Check yourself
 
-1. A cool chip runs below its full clock, and its power is constant at 18.0 W. Which guard is probably active?
-2. What happens if the hysteresis is zero?
-3. Why must a thermal trip not depend on firmware?
+<div class="quiz">
+
+**1.** A cool chip runs below its full clock, and its power is constant at 18.0 W. Which guard is probably active?
+
+- [ ] Thermal throttling
+- [ ] The power cap
+- [ ] The thermal trip
 
 <details><summary>Answer</summary>
 
-1. The power cap.
-2. The guard switches on and off very often around one temperature.
-3. The firmware may hang or be wrong, and that may be the very reason why the chip overheats.
+- [ ] The chip is cool.
+- [x] It holds the power at a fixed value.
+- [ ] It would switch the chip off.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** What happens if the hysteresis is zero?
+
+- [ ] The guard never ends
+- [ ] The chip becomes hotter
+- [ ] The guard switches on and off very often
+
+<details><summary>Answer</summary>
+
+- [ ] It ends as soon as the temperature falls a little.
+- [ ] The temperature stays very near the threshold.
+- [x] Always around one temperature.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why must a thermal trip not depend on firmware?
+
+- [ ] The firmware may hang or be wrong
+- [ ] Firmware cannot read a temperature
+- [ ] Firmware is not allowed to switch the supply
+
+<details><summary>Answer</summary>
+
+- [x] That may be the very reason why the chip overheats.
+- [ ] It can, and throttling often uses this.
+- [ ] Even if it may, it must be running to do so.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** The room becomes colder, and the throttled state would now end at 70 °C instead of 81 °C. Will the falling part of the curve be steeper or flatter? What about the rising part? Will the average clock go up?
 
+- [ ] Falling flatter, rising steeper, average down
+- [ ] Both steeper, average the same
+- [ ] Falling steeper, rising flatter, average up
+
 <details><summary>Solution</summary>
+
+- [ ] This would be a *warmer* room.
+- [ ] When rising, the final value is now nearer.
+- [x] 41 s instead of 100 s, and 71 s instead of 35 s.
 
 All final values move down by 11 K: 70 °C throttled and 102 °C at full speed.
 
@@ -187,9 +239,23 @@ The chip spends more time at full speed, so the average clock **goes up**: (71 x
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate a threshold.** The junction limit is 110 °C. The sensor error is ±5 K, and the hotspot can be 10 K hotter than the sensor's place. The temperature can rise with 100 K per second, and the reaction takes 20 ms. At which reading must throttling start? How much would a sensor with ±2 K give back?
 
+- [ ] 95 °C, and 3 K
+- [ ] 93 °C, and 3 K
+- [ ] 103 °C, and 3 K
+- [ ] 93 °C, and 2 K
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the overshoot of 2 K during the reaction.
+- [x] 110 - 5 - 10 - 2.
+- [ ] This leaves out the hotspot.
+- [ ] The error becomes smaller *by* 3 K, from 5 to 2.
 
 $$
 \begin{blocks}
@@ -201,6 +267,8 @@ $$
 With ±2 K, the threshold is **96 °C**, 3 K higher. At 2.5 K/W, this means 1.2 W more steady power.
 
 </details>
+
+</div>
 
 **3. Diagnose.** After a firmware update, a product switches off under heavy load. Before, it only became slower. The trip threshold in hardware is 115 °C and did not change. The throttling loop runs in firmware, now once every 2 seconds instead of every 50 ms. Explain. Which test shows it, and what is the repair?
 

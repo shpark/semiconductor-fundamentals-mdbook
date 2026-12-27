@@ -130,19 +130,65 @@ $$
 
 ## Check yourself
 
-1. Why does the ring need an odd number of inverting gates?
-2. A die has a high ring period. Is it fast or slow?
-3. Name two reasons, other than process, for a low count.
+<div class="quiz">
+
+**1.** Why does the ring need an odd number of inverting gates?
+
+- [ ] An even number would make it too fast
+- [ ] The signal must come back inverted
+- [ ] Rising and falling delays would not be equal
 
 <details><summary>Answer</summary>
 
-1. The signal must come back inverted, so that no steady state exists.
-2. Slow: each trip takes longer.
-3. For example: lower voltage, another temperature, a shorter window, or an overflow of the counter.
+- [ ] With an even number it would not oscillate at all.
+- [x] So no steady state exists.
+- [ ] They may differ in any ring.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A die has a high ring period. Is it fast or slow?
+
+- [ ] Slow
+- [ ] Fast
+- [ ] Neither: the period does not depend on speed
+
+<details><summary>Answer</summary>
+
+- [x] Each trip around the ring takes longer.
+- [ ] A high *frequency* would mean fast.
+- [ ] The period is the sum of the gate delays.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** A monitor gives a low count. Which reasons other than process are possible? Select all that are true.
+
+- [ ] A lower voltage
+- [ ] A longer window
+- [ ] An overflow of the counter
+- [ ] Another temperature
+
+<details><summary>Answer</summary>
+
+- [x] The gates become slower.
+- [ ] It gives a higher count, unless the counter overflows.
+- [x] It starts again from 0.
+- [x] It changes the delay of the gates.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the data.** Rings A and B from the text give these periods. For each die, find the direction (TT, SS, FF, SF or FS).
 
@@ -152,7 +198,17 @@ $$
 | 2 | 100 ps | 88 ps |
 | 3 | 100 ps | 100 ps |
 
+- [ ] 1: SS, 2: FF, 3: TT
+- [ ] 1: SS, 2: SF, 3: TT
+- [ ] 1: SS, 2: FS, 3: TT
+- [ ] 1: FF, 2: FS, 3: TT
+
 <details><summary>Solution</summary>
+
+- [ ] At FF, ring A would be faster than 100 ps too.
+- [ ] For die 2, $N$ = 0.8 and $P$ = 1.2. A factor below 1 means fast, so the NMOS is fast.
+- [x] Ring A is the same for dies 2 and 3. Only ring B separates them.
+- [ ] Longer periods mean slower gates.
 
 Use $P = A / 50 - N$, where $A$ is the period of ring A, and put it into B.
 
@@ -166,9 +222,23 @@ A factor above 1 means more delay, so slow. Dies 2 and 3 have the same ring A.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A 12-bit counter can count from 0 to 4,095. The divided ring clock is 30.9 MHz on a typical die, and up to 40 % faster on the fastest die at high voltage. What is the longest safe window? Use whole multiples of 10 µs.
 
+- [ ] 130 µs
+- [ ] 100 µs
+- [ ] 90 µs
+- [ ] 60 µs
+
 <details><summary>Solution</summary>
+
+- [ ] This uses the typical die. The fastest die would overflow.
+- [ ] The fastest die would reach 4,326, and the counter would show 230.
+- [x] The fastest die reaches about 3,893.
+- [ ] This is safe too, but not the longest one.
 
 $$
 \begin{aligned}
@@ -181,6 +251,8 @@ $$
 Nine steps of 10 µs fit: **90 µs**, with about 3,893 counts. A window of 100 µs would give 4,326. The counter would start again and show 4,326 - 4,096 = 230. This looks like an extremely slow die.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A chip's monitor reads 5 % slower while the main processor runs a heavy program than when it is idle. The process of a chip cannot change in a second. What are two likely causes, and how do you separate them by looking at *time*?
 

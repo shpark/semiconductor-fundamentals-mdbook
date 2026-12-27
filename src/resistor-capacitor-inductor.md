@@ -146,31 +146,97 @@ If the input decides near 1.05 V, the line is just above it without the probe, a
 
 ## Check yourself
 
-1. What cannot jump in a capacitor? And in an inductor?
-2. Two equal resistors of 100 Ω are in parallel. What is the total?
-3. Why does a voltmeter not show a drop of 50 mV that lasts 20 ns?
+<div class="quiz">
+
+**1.** What cannot jump in a capacitor, and what in an inductor?
+
+- [ ] Current, and voltage
+- [ ] Voltage, and current
+- [ ] Voltage in both
 
 <details><summary>Answer</summary>
 
-1. The voltage of a capacitor, and the current of an inductor.
-2. 50 Ω.
-3. It averages over a much longer time, typically many milliseconds.
+- [ ] It is the other way round.
+- [x] Charge needs time to flow, and a changing current needs a voltage.
+- [ ] The voltage of an inductor can jump. That is what makes it dangerous.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Two equal resistors of 100 Ω are in parallel. What is the total?
+
+- [ ] 200 Ω
+- [ ] 100 Ω
+- [ ] 50 Ω
+
+<details><summary>Answer</summary>
+
+- [ ] This is the total in series.
+- [ ] The second path lets more current through.
+- [x] Half of one of them.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why does a voltmeter not show a drop of 50 mV that lasts 20 ns?
+
+- [ ] It averages over a much longer time
+- [ ] 50 mV is below its resolution
+- [ ] Its wires block fast changes completely
+
+<details><summary>Answer</summary>
+
+- [x] Typically many milliseconds.
+- [ ] It shows a *steady* difference of 50 mV without trouble.
+- [ ] Even without the wires, the average hides the drop.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** In the divider drawing, $R_1$ = 30 Ω, $R_2$ = 90 Ω and $V_{\text{in}}$ = 1.2 V. Find $V_{\text{out}}$. Then a chip input is connected at $V_{\text{out}}$ that takes no steady current. What changes?
 
+- [ ] 0.30 V, and it falls a little
+- [ ] 0.40 V, and nothing changes
+- [ ] 0.90 V, and only the edges become slower
+
 <details><summary>Solution</summary>
+
+- [ ] This is the voltage across $R_1$, and the input takes no steady current.
+- [ ] The divider uses the *sum* of both resistors: 90 / 120.
+- [x] The capacitance of the input must be filled during an edge.
 
 $V_{\text{out}}$ = 1.2 x 90 / 120 = **0.90 V**. In the steady state nothing changes, because the input takes no current. During an edge, the capacitance of the input must be filled, so the edge becomes slower.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** An output switches 8 lines at the same time. Each line changes its current by 10 mA in 0.5 ns. All return through one ground pin with 1 nH. How large is the voltage across this pin? What happens with four ground pins, if the current is shared equally and they do not influence each other?
 
+- [ ] 20 mV, then 5 mV
+- [ ] 160 mV, then 40 mV
+- [ ] 160 mV, then 640 mV
+- [ ] 80 mV, then 20 mV
+
 <details><summary>Solution</summary>
+
+- [ ] This is the change of a single line. All eight return through the pin.
+- [x] 0.16 A/ns through 1 nH, and through 0.25 nH.
+- [ ] Inductances in parallel become smaller, not larger.
+- [ ] The 80 mA change in 0.5 ns, not in 1 ns.
 
 $$
 \begin{aligned}
@@ -187,6 +253,8 @@ $$
 The chip's own ground moves by 160 mV against the board. This is called **ground bounce**, or simultaneous switching noise.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A supply is set to 1.00 V. At the chip a meter shows 0.94 V at 6 A, and 0.97 V at 3 A. What is the resistance of the path? A colleague proposes a larger capacitor at the chip. Will it repair the meter reading?
 

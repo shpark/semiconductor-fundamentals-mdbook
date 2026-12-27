@@ -69,37 +69,129 @@ A **register** in hardware is a group of flip-flops with the same clock. A 32-bi
 
 ## Check yourself
 
-1. D changes while a latch is transparent. What does Q do?
-2. D changes in the middle of the high phase of a rising-edge flip-flop's clock. What does Q do?
-3. Why do glitches between clock edges normally do no harm?
+<div class="quiz">
+
+**1.** D changes while a latch is transparent. What does Q do?
+
+- [ ] It follows D
+- [ ] It keeps its value until the next edge
+- [ ] It changes when the latch closes
 
 <details><summary>Answer</summary>
 
-1. Q follows D.
-2. Nothing. Q changes only as a result of a rising edge.
-3. The flip-flops look only at the edge. If the logic has settled by then, the false values are never stored.
+- [x] The latch is open, so every change of D passes through.
+- [ ] That is a flip-flop. An open latch does not wait for an edge.
+- [ ] Closing only holds the value that Q already has.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** D changes in the middle of the high phase of a rising-edge flip-flop's clock. What does Q do?
+
+- [ ] It follows D
+- [ ] It changes at the falling edge
+- [ ] Nothing
+
+<details><summary>Answer</summary>
+
+- [ ] That is a latch that is transparent while the clock is high.
+- [ ] This flip-flop does not react to the falling edge.
+- [x] Q changes only as a result of a rising edge.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** The logic between two flip-flops makes a glitch. Select all that are true.
+
+- [ ] If the logic has settled before the edge, the glitch is not stored
+- [ ] The flip-flop removes the glitch from its D input
+- [ ] A transparent latch would pass the glitch on
+- [ ] The logic design must be wrong
+
+<details><summary>Answer</summary>
+
+- [x] The flip-flop looks only at the edge.
+- [ ] D still has the glitch. The flip-flop just does not look at that moment.
+- [x] While it is open, Q follows D.
+- [ ] A glitch is a normal result of routes with different delays.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the waveform.** D is high from 8 to 13, from 18 to 35, and from 55 ns onwards. Ignore delays. Q starts at 0. Give all changes of Q for (a) a latch that is transparent while CLK is 1, and (b) a rising-edge flip-flop.
+<div class="quiz all" data-at="223.3 326.7 430 533.3 636.7">
+
+**1. Read the waveform.** D is high from 8 to 13, from 18 to 35, and from 55 ns onwards. Ignore delays. Q starts at 0. (a) At which times does Q of a rising-edge flip-flop change? Select them in the figure or below.
 
 {{#include diagrams/ch03-ex-question.html}}
 
+- [ ] 10 ns
+- [ ] 20 ns
+- [ ] 30 ns
+- [ ] 40 ns
+- [ ] 50 ns
+
 <details><summary>Solution</summary>
 
-(a) Latch. At 10 it opens and D is 1: Q = 1. At 13 D falls: Q = 0. At 18 D rises: Q = 1. At 20 it closes and holds 1. At 30 it opens, D is still 1: no change. At 35 D falls: Q = 0. At 40 it closes and holds 0. At 50 it opens, D = 0: no change. At 55 D rises: Q = 1. **Changes: 10, 13, 18, 35, 55.**
+- [x] D = 1 at a rising edge: Q rises.
+- [ ] This is a falling edge.
+- [ ] D is still 1, so Q does not change.
+- [ ] This is a falling edge.
+- [x] D = 0 at a rising edge: Q falls.
 
-(b) Flip-flop. Look only at the edges. At 10, D = 1. At 30, D = 1. At 50, D = 0. **Q rises at 10 and falls at 50.**
+</details>
+
+</div>
+
+<div class="quiz">
+
+(b) When does Q change for a latch that is transparent while CLK is 1?
+
+- [ ] 8, 13, 18, 35 and 55 ns
+- [ ] 10, 13, 18, 35 and 55 ns
+- [ ] 10 and 50 ns
+- [ ] 10, 13, 18, 20, 35, 40 and 55 ns
+
+<details><summary>Solution</summary>
+
+- [ ] At 8 ns the latch is still closed. Q rises when it opens, at 10 ns.
+- [x] Q follows D while the latch is open, and catches up when it opens at 10 ns.
+- [ ] These are the changes of the flip-flop.
+- [ ] The latch closes at 20 and 40 ns. Closing does not change Q.
+
+*Latch.* At 10 it opens and D is 1: Q = 1. At 13 D falls: Q = 0. At 18 D rises: Q = 1. At 20 it closes and holds 1. At 30 it opens, D is still 1: no change. At 35 D falls: Q = 0. At 40 it closes and holds 0. At 50 it opens, D = 0: no change. At 55 D rises: Q = 1. **Changes: 10, 13, 18, 35, 55.**
+
+*Flip-flop.* Look only at the edges. At 10, D = 1. At 30, D = 1. At 50, D = 0. **Q rises at 10 and falls at 50.**
 
 {{#include diagrams/ch03-ex-answer.html}}
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Three flip-flops are connected in a row, with the same 500 MHz clock and no logic between them. A new value is captured by the first one at edge 0. When does the third one capture it? Ignore clock-to-Q.
 
+- [ ] At the same edge
+- [ ] 2 ns later
+- [ ] 4 ns later
+- [ ] 6 ns later
+
 <details><summary>Solution</summary>
+
+- [ ] At edge 0 the second one still captures the old value of the first.
+- [ ] At this edge only the second one captures it.
+- [x] The value needs one edge for each further flip-flop: 2 x 2 ns.
+- [ ] This counts the first capture as a period too. It happens at edge 0.
 
 One period is 1 / 500 MHz = 2 ns. The first captures at edge 0. At that same edge, the second still captures the *old* value of the first. It captures the new one at edge 1, and the third captures it at edge 2.
 
@@ -107,14 +199,30 @@ One period is 1 / 500 MHz = 2 ns. The first captures at edge 0. At that same edg
 
 </details>
 
-**3. Decide.** To save power, a designer stops a clock with an AND gate: `gated = CLK and EN`. CLK is high from 10 to 20 ns. EN falls at 13 ns. (a) What does the gated clock look like? (b) Why is this dangerous? (c) How does a latch that is transparent while CLK is *low* solve it, when it is placed in the EN path?
+</div>
+
+<div class="quiz all">
+
+**3. Decide.** To save power, a designer stops a clock with an AND gate: `gated = CLK and EN`. CLK is high from 10 to 20 ns. EN falls at 13 ns. Select all that are true.
+
+- [ ] The gated clock has a pulse of 3 ns
+- [ ] All flip-flops of the block will ignore such a pulse
+- [ ] A latch in the EN path, transparent while CLK is low, keeps the pulse at 10 ns
+- [ ] With this latch, the pulse at 30 ns still appears
 
 <details><summary>Solution</summary>
 
-(a) It is high from 10 to 13 ns only: a 3 ns pulse in place of a 10 ns pulse.
+- [x] It is high only from 10 to 13 ns.
+- [ ] Some may capture and others not, so the state of the block is not guaranteed.
+- [x] The latch is closed while CLK is high, so the change of EN waits until 20 ns.
+- [ ] The latch opens at 20 ns and passes EN = 0, so the next pulse does not appear.
 
-(b) Flip-flops need a clock pulse of a minimum width. With a pulse that is too short, some may capture and others not, so the block's state is not guaranteed.
+The gated clock is high from 10 to 13 ns only: a 3 ns pulse in place of a 10 ns pulse.
 
-(c) While CLK is high, the latch is closed. The change of EN at 13 ns waits at the door, and the pulse keeps its full width, 10 to 20 ns. At 20 ns CLK falls, the latch opens and passes EN = 0. The next pulse, at 30 ns, does not appear at all. The clock is stopped between pulses and never inside one. This is the usual idea of a clock gating cell.
+Flip-flops need a clock pulse of a minimum width. With a pulse that is too short, some may capture and others not, so the block's state is not guaranteed.
+
+While CLK is high, the latch is closed. The change of EN at 13 ns waits at the door, and the pulse keeps its full width, 10 to 20 ns. At 20 ns CLK falls, the latch opens and passes EN = 0. The next pulse, at 30 ns, does not appear at all. The clock is stopped between pulses and never inside one. This is the usual idea of a clock gating cell.
 
 </details>
+
+</div>

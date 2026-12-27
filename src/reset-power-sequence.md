@@ -122,31 +122,97 @@ The board will *mostly* start. A few flip-flops may not be cleared correctly. Th
 
 ## Check yourself
 
-1. Why should the end of an asynchronous reset be synchronized?
-2. Clock gating or power gating: which one keeps register values without helpers?
-3. What does "power good" not tell you?
+<div class="quiz">
+
+**1.** Why should the end of an asynchronous reset be synchronized?
+
+- [ ] So that reset also works without a clock
+- [ ] So that all flip-flops leave reset at the same edge
+- [ ] So that reset ends sooner
 
 <details><summary>Answer</summary>
 
-1. So that all flip-flops leave reset at the same clock edge, with enough distance to it.
-2. Clock gating.
-3. For example: the voltage at the chip, short dips, or whether the clock is stable.
+- [ ] The *start* of an asynchronous reset works without a clock.
+- [x] With enough distance to this edge.
+- [ ] It ends a little later.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which one keeps register values without helpers?
+
+- [ ] Clock gating
+- [ ] Power gating
+- [ ] Both
+
+<details><summary>Answer</summary>
+
+- [x] The supply stays on.
+- [ ] The values are lost, unless retention cells or a copy keep them.
+- [ ] Without a supply, a flip-flop forgets.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** What does "power good" not tell you? Select all that are true.
+
+- [ ] The voltage at the chip
+- [ ] Whether there are short dips
+- [ ] Whether the regulator output has reached its range
+- [ ] Whether the clock is stable
+
+<details><summary>Answer</summary>
+
+- [x] It watches the regulator output.
+- [x] It reacts too slowly for them.
+- [ ] This is exactly what it reports.
+- [x] It knows nothing about the clock.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** Which condition comes last before reset is released? What would you change if the start must be 1 ms faster?
+<div class="quiz">
+
+**1. Read the figure.** Which condition comes last before reset is released, and what would you change if the start must be 1 ms faster?
+
+- [ ] Power good; release reset at 5 ms
+- [ ] The stable clock; release reset at 7 ms
+- [ ] The stable clock; release reset at 6 ms
 
 <details><summary>Solution</summary>
+
+- [ ] The clock is not stable before 6 ms.
+- [x] Both rules are still met, if 6 ms is the worst case for the clock.
+- [ ] This leaves no time after the clock is stable, and it is more than was asked.
 
 The last condition is the **stable clock at 6 ms**. Reset could be released at 7 ms: 2 ms after power good and 1 ms after the stable clock. Both rules are still met with margin, *if* 6 ms is the worst case for the clock. Check this at cold and with slow parts first.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A power-gated block has 20 nF of internal capacitance. It is charged to 0.8 V. What is the average current if it is charged in 10 ns? In 2 µs?
 
+- [ ] 2 A, and 10 mA
+- [ ] 1.6 A, and 0.8 A
+- [ ] 1.6 A, and 8 mA
+
 <details><summary>Solution</summary>
+
+- [ ] This uses 1 V. The block is charged to 0.8 V.
+- [ ] 2 µs is 200 times longer than 10 ns.
+- [x] 16 nC in both cases.
 
 $$
 \begin{aligned}
@@ -159,6 +225,8 @@ $$
 1.6 A in 10 ns could disturb the neighbours. Turn the switches on slowly, and wait before using the block.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A board starts 100 % of the time from the bench supply, and 97 % from the product's own power button. Firmware is the same. Name two differences and a measurement that shows both.
 

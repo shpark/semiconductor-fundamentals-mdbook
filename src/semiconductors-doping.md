@@ -121,17 +121,59 @@ On average 20 atoms. One transistor gets 16 of them and its neighbour 24, by cha
 
 ## Check yourself
 
-1. What is the difference between a free electron and a hole?
-2. Is N-type silicon negatively charged?
-3. What happens to mobility when the chip becomes hotter?
+<div class="quiz">
+
+**1.** What is a hole?
+
+- [ ] A gap in the crystal where an atom is missing
+- [ ] An electron that has lost its charge
+- [ ] A missing electron in a bond
 
 <details><summary>Answer</summary>
 
-1. A free electron is a moving negative charge. A hole is a missing electron in a bond and acts like a moving positive charge.
-2. No. The positive fixed atoms balance the free electrons.
-3. It falls. Charges are disturbed more often by the shaking atoms.
+- [ ] All atoms are in place. An electron is missing in a bond.
+- [ ] Electrons keep their charge.
+- [x] It acts like a moving positive charge.
 
 </details>
+
+</div>
+
+<div class="quiz">
+
+**2.** Is N-type silicon negatively charged?
+
+- [ ] No
+- [ ] Yes, it has additional electrons
+- [ ] Only when current flows
+
+<details><summary>Answer</summary>
+
+- [x] The positive fixed atoms balance the free electrons.
+- [ ] Each donor atom also brings one more positive charge in its nucleus.
+- [ ] As many electrons enter as leave.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What happens to mobility when the chip becomes hotter?
+
+- [ ] It rises
+- [ ] It falls
+- [ ] It stays the same
+
+<details><summary>Answer</summary>
+
+- [ ] Heat does not clear the way. It shakes the atoms.
+- [x] Charges are disturbed more often by the shaking atoms.
+- [ ] Doping sets the number of charges, not how easily they move.
+
+</details>
+
+</div>
 
 ## Exercises
 
@@ -143,9 +185,19 @@ The atom marked P (phosphorus) is the donor. The extra electron can move away. T
 
 </details>
 
+<div class="quiz">
+
 **2. Calculate.** A volume of 50 nm x 20 nm x 10 nm is doped with $3 \times 10^{18}$ atoms per cm³. How many atoms are there on average? For such random counts, sigma ($\sigma$ in formulas) is about the square root of the average. How large is it in percent?
 
+- [ ] 30 atoms, about 5.5 %
+- [ ] 300 atoms, about 6 %
+- [ ] 30 atoms, about 18 %
+
 <details><summary>Solution</summary>
+
+- [ ] Sigma is about 5.5 *atoms*. Divide by 30 for the percentage.
+- [ ] One cm³ is $10^{21}$ nm³, not $10^{20}$.
+- [x] $\sqrt{30}$ is about 5.5, and 5.5 / 30 is 18 %.
 
 $$
 \begin{aligned}
@@ -159,6 +211,8 @@ $$
 A volume four times as large would have 120 atoms, a sigma of 11 and only 9 %. Larger transistors match better.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A resistor is made of a strip of doped silicon. Its resistance is 100 ohms at 25 °C and 112 ohms at 85 °C. A colleague says: "Heat makes more free electrons, so resistance should fall. The measurement is wrong." What do you answer?
 

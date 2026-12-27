@@ -150,6 +150,26 @@ def check_markdown(path, where):
         problem(f"{where}:{number}", "<details> is never closed")
 
 
+def check_quizzes(path, where):
+    """<div class="quiz">: a list of choices, and <details> that starts with one explanation for each of them."""
+    for quiz in re.finditer(r'^<div class="quiz([^"]*)"([^>]*)>\n(.*?)^</div>', read(path), flags=re.M | re.S):
+        line = f"{where}:{read(path)[:quiz.start()].count(chr(10)) + 1}"
+        question, _, answer = quiz[3].partition("<details>")
+        choices = re.findall(r"^- \[(.)\] ", question, flags=re.M)
+        first = next((block for block in answer.split("\n\n") if block.startswith("- [")), "")
+        reasons = re.findall(r"^- \[(.)\] ", first, flags=re.M)
+        if len(choices) < 2 or len(choices) != len(reasons):
+            problem(line, f"quiz with {len(choices)} choices and {len(reasons)} explanations")
+        if "x" in choices or "x" not in reasons or (quiz[1] != " all" and reasons.count("x") != 1):
+            problem(line, "quiz: mark the true choices in the explanations, and only one unless it has class \"quiz all\"")
+        after = answer.partition(first)[2].lstrip("\n") if first else ""
+        if after.startswith("- "):
+            problem(line, "quiz: the solution starts with a list, which joins the explanations; put <!-- --> between them")
+        at = re.search(r'data-at="([^"]*)"', quiz[2])
+        if at and len(at[1].split()) != len(choices):
+            problem(line, "quiz: data-at needs one position for each choice")
+
+
 def check_local_paths(path, where):
     for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         for match in LOCAL_PATH.finditer(line):
@@ -236,6 +256,7 @@ def main():
         where = f"src/{path.relative_to(src).as_posix()}"
         if path.is_file() and path.suffix == ".md":
             check_markdown(path, where)
+            check_quizzes(path, where)
         if path.is_file() and path.suffix in TEXT_FILES:
             check_local_paths(path, where)
     pages = links = 0

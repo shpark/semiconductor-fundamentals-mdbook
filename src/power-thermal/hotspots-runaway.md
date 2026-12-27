@@ -178,23 +178,75 @@ It depends on the chip *and* the cooler *and* the air *and* the workload. "This 
 
 ## Check yourself
 
-1. Positive feedback always leads to runaway. True or false?
-2. A sensor shows 80 °C. Can a transistor on the same die have 88 °C?
-3. Which three changes outside the chip make runaway more likely?
+<div class="quiz">
+
+**1.** Does positive feedback always lead to runaway?
+
+- [ ] Yes, each round adds heat
+- [ ] No
+- [ ] Only in old processes
 
 <details><summary>Answer</summary>
 
-1. False. If each round is smaller than the one before, the loop settles.
-2. Yes, at a hotspot away from the sensor.
-3. For example hotter air, a slower fan or blocked fins, and a worse thermal contact.
+- [ ] The additions can become smaller and smaller.
+- [x] If each round is smaller than the one before, the loop settles.
+- [ ] The strength of the loop decides, not the age.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A sensor shows 80 °C. Can a transistor on the same die have 88 °C?
+
+- [ ] Yes, at a hotspot
+- [ ] No, silicon conducts too well
+- [ ] Only if the sensor is faulty
+
+<details><summary>Answer</summary>
+
+- [x] The sensor knows only its own place.
+- [ ] Not well enough for a small, strong source of heat.
+- [ ] A correct sensor shows this too.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** Which changes outside the chip make runaway more likely? Select all that are true.
+
+- [ ] Hotter air
+- [ ] Blocked fins
+- [ ] A larger heat sink
+
+<details><summary>Answer</summary>
+
+- [x] The chip starts from a higher temperature.
+- [x] The resistance grows, and so does each round of the loop.
+- [ ] It makes the loop weaker.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** With 2.5 K/W, how much heat is produced and how much is removed at 100 °C? What will the temperature do from there? Do the same for 4 K/W.
 
+- [ ] Both heat up further
+- [ ] With 2.5 K/W it cools down, with 4 K/W it heats up
+- [ ] With 2.5 K/W it heats up, with 4 K/W it cools down
+
 <details><summary>Solution</summary>
+
+- [ ] With 2.5 K/W the cooling removes 30 W, more than the 24 W produced.
+- [x] 30 W and 18.8 W are removed, against 24 W produced.
+- [ ] A higher resistance removes *less* heat.
 
 At 100 °C the chip produces 24 W.
 
@@ -203,9 +255,21 @@ At 100 °C the chip produces 24 W.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** The clock is halved, so dynamic power is 8 W. The resistance is 2.5 K/W, and the air is at 25 °C. Begin with a guess of 50 °C and check it. Then use 4 K/W: is there a steady state now? Try values between 65 and 75 °C.
 
+- [ ] 50 °C; with 4 K/W, 65 °C
+- [ ] 50 °C; with 4 K/W, about 71.5 °C
+- [ ] 50 °C; with 4 K/W, no steady state
+
 <details><summary>Solution</summary>
+
+- [ ] Leakage grows with the temperature, so 10 W is no longer right.
+- [x] At half the clock, even the bad cooler finds a balance.
+- [ ] That was at the full clock.
 
 At 50 °C leakage is 2 W. Then $T$ = 25 + 2.5 x (8 + 2) = **50 °C**. The guess was right.
 
@@ -214,6 +278,8 @@ With 4 K/W, try 67 °C: leakage = $4 \times 2^{-8/25}$ = 3.2 W, so $T$ = 25 + 4 
 So there is a steady state. At half the clock, the bad cooler is good enough. This is why lowering the frequency can stop a runaway.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A chip runs a constant workload. For 20 minutes TJ is 90 °C and power 22 W. Then, within 3 minutes, TJ climbs to 105 °C and power to 25 W, and the clock is reduced. A colleague says: "The power went up, so the workload changed." Give another explanation and one measurement that separates the two.
 

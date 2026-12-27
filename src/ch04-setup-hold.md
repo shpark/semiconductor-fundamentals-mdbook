@@ -64,25 +64,79 @@ Separate chips on a board have the same needs. A temperature sensor may be conne
 
 ## Check yourself
 
-1. Which two of setup time, hold time and clock-to-Q are requirements?
-2. D changes 5 ps after the edge. Which requirement is broken?
-3. A flip-flop captured the correct value although D changed inside the window. Does this show that the timing is fine?
+<div class="quiz all">
+
+**1.** Which are requirements for the input D? Select all that are true.
+
+- [ ] Setup time
+- [ ] Clock-to-Q delay
+- [ ] Hold time
 
 <details><summary>Answer</summary>
 
-1. Setup time and hold time. Clock-to-Q is a promise about the output.
-2. Hold: D did not stay stable for 28 ps after the edge.
-3. No. Not guaranteed does not mean always wrong. Another chip, voltage or temperature may give the other value.
+- [x] D must be stable for this long before the edge.
+- [ ] This is a promise about the output.
+- [x] D must stay stable for this long after the edge.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Setup time is 30 ps and hold time is 28 ps. D changes 5 ps after the edge. What is broken?
+
+- [ ] Setup
+- [ ] Hold
+- [ ] Both
+- [ ] Nothing, the edge has passed
+
+<details><summary>Answer</summary>
+
+- [ ] Setup looks at the time before the edge, and D was stable there.
+- [x] D had to stay stable until 28 ps after the edge.
+- [ ] D was stable before the edge, so setup is met.
+- [ ] The flip-flop needs a stable D for 28 ps after the edge.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** D changed inside the window, but the flip-flop captured the correct value. What does this show?
+
+- [ ] The timing is fine
+- [ ] The window is specified too wide
+- [ ] Only that it worked this time
+
+<details><summary>Answer</summary>
+
+- [ ] Another chip, voltage or temperature may give the other value.
+- [ ] The window must cover all chips and conditions. One result says nothing about the others.
+- [x] Not guaranteed does not mean always wrong.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the waveform.** The flip-flop of the worked example gets clock edges at 1,000, 1,500 and 2,000 ps. D starts as value V0 and changes three times. For each edge, say whether setup and hold are met and what is captured.
+<div class="quiz" data-at="262 455 616">
+
+**1. Read the waveform.** The flip-flop of the worked example gets clock edges at 1,000, 1,500 and 2,000 ps. D starts as value V0 and changes three times. At which edge is the captured value not guaranteed? Select it in the figure or below.
 
 {{#include diagrams/ch04-ex-edges.html}}
 
+- [ ] 1,000 ps
+- [ ] 1,500 ps
+- [ ] 2,000 ps
+
 <details><summary>Solution</summary>
+
+- [ ] D changed at 955 ps, 45 ps before the edge. It captures V1.
+- [x] D changed at 1,480 ps, only 20 ps before the edge, but 30 are needed.
+- [ ] D changed at 2,060 ps, 60 ps after the edge, and only 28 are needed. It captures V2.
 
 *Edge at 1,000.* The window is 970 to 1,028. D changed at 955, 45 ps before the edge, and does not change again until 1,480. Setup and hold are met. It captures **V1**.
 
@@ -94,19 +148,63 @@ If the edge at 1,500 captured V1, then V2 appears one cycle late. In both cases,
 
 </details>
 
-**2. Calculate.** For the same flip-flop: (a) how wide is the interval in which D may change, if the clock period is 500 ps? (b) Which share of the period is forbidden at 500 ps, and which at 1,000 ps?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** For the same flip-flop: (a) how wide is the interval in which D may change, if the clock period is 500 ps?
+
+- [ ] 442 ps
+- [ ] 470 ps
+- [ ] 472 ps
+- [ ] 558 ps
 
 <details><summary>Solution</summary>
 
-(a) D may change from 28 ps after one edge until 30 ps before the next. 500 - 28 - 30 = **442 ps**.
-
-(b) The window is 58 ps wide. 58 / 500 = **11.6%**. 58 / 1,000 = **5.8%**. The window has a fixed size in ps, so a faster clock leaves relatively less room.
+- [x] From 28 ps after one edge until 30 ps before the next: 500 - 28 - 30.
+- [ ] This leaves out the hold time.
+- [ ] This leaves out the setup time.
+- [ ] Setup and hold time make the interval shorter, not longer.
 
 </details>
 
-**3. Decide.** An SPI device samples on the rising clock edge. It needs 5 ns setup and 3 ns hold. The clock is 20 MHz with equal high and low times. Software can make the sender change its data on the rising edge or on the falling edge. Compare both. Ignore all delays.
+</div>
+
+<div class="quiz">
+
+(b) Which share of the period is forbidden at 500 ps, and which at 1,000 ps?
+
+- [ ] 11.6% at both
+- [ ] 5.8% and 11.6%
+- [ ] 6% and 3%
+- [ ] 11.6% and 5.8%
 
 <details><summary>Solution</summary>
+
+- [ ] The window stays 58 ps wide while the period doubles.
+- [ ] The other way round: a faster clock leaves relatively less room.
+- [ ] This counts only the setup time.
+- [x] The window is 58 ps wide: 58 / 500 and 58 / 1,000.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3. Decide.** An SPI device samples on the rising clock edge. It needs 5 ns setup and 3 ns hold. The clock is 20 MHz with equal high and low times. Software chooses when the sender changes its data. Ignore all delays. What do you choose?
+
+- [ ] The rising edge
+- [ ] The rising edge, with a slower clock
+- [ ] The falling edge
+- [ ] Either edge
+
+<details><summary>Solution</summary>
+
+- [ ] The data changes at the moment of sampling, but 3 ns of hold are needed.
+- [ ] Data and sampling edge still move together, so hold is still violated.
+- [x] The data is stable for 25 ns before and 25 ns after the sampling edge.
+- [ ] Only one of them keeps the data stable after the sampling edge.
 
 One period is 50 ns, so half a period is 25 ns.
 
@@ -117,3 +215,5 @@ One period is 50 ns, so half a period is 25 ns.
 Choose the falling edge. A lower clock would *not* repair the first choice, because data and sampling edge would still move together. Chapter 5 shows the same fact inside a chip.
 
 </details>
+
+</div>

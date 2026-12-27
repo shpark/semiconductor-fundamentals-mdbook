@@ -96,25 +96,79 @@ Designers do sometimes add skew on purpose. It is called **useful skew**. FF B a
 
 ## Check yourself
 
-1. The capture clock arrives earlier than the launch clock. What is the sign of $t_{\text{skew}}$ in this book?
-2. Which check improves when the capture clock comes later?
-3. The sum of setup slack and hold slack of a path is -4 ps. Can skew repair it?
+<div class="quiz">
+
+**1.** The capture clock arrives earlier than the launch clock. What is the sign of $t_{\text{skew}}$ in this book?
+
+- [ ] Positive
+- [ ] Negative
+- [ ] It has no sign
 
 <details><summary>Answer</summary>
 
-1. Negative.
-2. Setup. Hold becomes worse by the same amount.
-3. No. Skew only moves time from one side to the other. The sum stays -4 ps, so at least one check always fails.
+- [ ] Positive skew means that the capture clock comes later.
+- [x] Skew is capture arrival minus launch arrival.
+- [ ] The direction decides which check becomes harder.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which check improves when the capture clock comes later?
+
+- [ ] Hold
+- [ ] Both
+- [ ] Setup
+
+<details><summary>Answer</summary>
+
+- [ ] The old value must then stay for longer.
+- [ ] What one check gains, the other loses.
+- [x] The new data has more time, and hold loses the same amount.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** The sum of setup slack and hold slack of a path is -4 ps. Can skew repair it?
+
+- [ ] No
+- [ ] Yes, with +4 ps
+- [ ] Yes, with -4 ps
+
+<details><summary>Answer</summary>
+
+- [x] Skew only moves time from one side to the other. The sum stays -4 ps, so one check always fails.
+- [ ] Setup gains 4 ps, but hold loses 4 ps.
+- [ ] Hold gains 4 ps, but setup loses 4 ps.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the waveform.** A different path: $t_{\text{setup}}$ = 20 ps, $t_{\text{hold}}$ = 20 ps. Find the clock period, the skew and both slacks.
+<div class="quiz all">
+
+**1. Read the waveform.** A different path: $t_{\text{setup}}$ = 20 ps, $t_{\text{hold}}$ = 20 ps. Find the clock period, the skew and both slacks. Select all that are true.
 
 {{#include diagrams/ch06-ex-skew.html}}
 
+- [ ] The period is 615 ps
+- [ ] The skew is +15 ps
+- [ ] The setup slack is +5 ps
+- [ ] The hold slack is +20 ps
+
 <details><summary>Solution</summary>
+
+- [ ] Measure the period at one clock: 0 to 600 ps at A.
+- [x] The clock at B rises 15 ps after the clock at A.
+- [x] D must be stable from 615 - 20 = 595 ps and is stable from 590.
+- [ ] This leaves out the skew. The old value is needed until 15 + 20 = 35 ps, so the slack is +5 ps.
 
 *Period:* the clock at A rises at 0 and 600, so $T$ = **600 ps**. *Skew:* 15 - 0 = **+15 ps**.
 
@@ -126,9 +180,39 @@ Both slacks are equal, so this skew is exactly in the middle of the safe skew wi
 
 </details>
 
-**2. Calculate.** Use the path of the worked example again. (a) The capture clock is 10 ps *early*. Find both slacks. (b) The period is changed to 520 ps. What is the safe skew window now?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** Use the path of the worked example again. (a) The capture clock is 10 ps *early*. What are the setup and hold slacks?
+
+- [ ] +5 and -3 ps
+- [ ] -15 and -3 ps
+- [ ] -15 and +17 ps
 
 <details><summary>Solution</summary>
+
+- [ ] This is a capture clock that is 10 ps late.
+- [ ] An early capture clock helps hold.
+- [x] Setup loses 10 ps and hold gains 10 ps. The sum is still 2 ps.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+(b) The period is changed to 520 ps. What is the safe skew window now?
+
+- [ ] +5 to +27 ps
+- [ ] -15 to +7 ps
+- [ ] -5 to +17 ps
+
+<details><summary>Solution</summary>
+
+- [ ] The upper limit comes from hold, which does not contain the period.
+- [x] The 20 ps of extra period all go to the setup side.
+- [ ] The extra time is not shared between the two sides.
 
 (a) $t_{\text{skew}}$ = -10. Setup slack = 490 - 505 = **-15 ps**. Hold slack = 35 - (28 - 10) = 35 - 18 = **+17 ps**. The sum is still 2 ps.
 
@@ -136,9 +220,43 @@ Both slacks are equal, so this skew is exactly in the middle of the safe skew wi
 
 </details>
 
-**3. Decide.** Two neighbouring flip-flops of a shift register are connected directly, so $t_{\text{logic}}$ is 0 ps. Clock-to-Q is 25/50 ps and hold is 28 ps. The clock wire runs in the same direction as the data, so it reaches the second flip-flop 5 ps later. (a) Find the hold slack. (b) Compare two repairs: a delay gate in the data wire, or a clock wire that runs in the opposite direction, so that $t_{\text{skew}}$ becomes -5 ps.
+</div>
+
+<div class="quiz">
+
+**3. Decide.** Two neighbouring flip-flops of a shift register are connected directly, so $t_{\text{logic}}$ is 0 ps. Clock-to-Q is 25/50 ps and hold is 28 ps. The clock wire runs in the same direction as the data, so it reaches the second flip-flop 5 ps later. (a) What is the hold slack?
+
+- [ ] -3 ps
+- [ ] +2 ps
+- [ ] -8 ps
+- [ ] +17 ps
 
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the skew.
+- [ ] This has the skew with the wrong sign. A later capture clock makes hold harder.
+- [x] 25 + 0 - (28 + 5).
+- [ ] Hold uses the minimum clock-to-Q delay, 25 ps, not 50 ps.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+(b) Which changes repair it? Select all that are true.
+
+- [ ] A delay gate with a minimum of 10 ps in the data wire
+- [ ] A slower clock
+- [ ] A clock wire that runs in the opposite direction
+- [ ] A delay gate with a maximum of 10 ps in the data wire
+
+<details><summary>Solution</summary>
+
+- [x] At least 8 ps are needed, so 2 ps remain.
+- [ ] Hold does not depend on the period.
+- [x] With a skew of -5 ps, the slack is 25 - (28 - 5) = +2 ps.
+- [ ] Only the minimum counts for hold, and this says nothing about it.
 
 (a) Hold slack = 25 + 0 - (28 + 5) = **-8 ps**. Violation.
 
@@ -149,3 +267,5 @@ Both slacks are equal, so this skew is exactly in the middle of the safe skew wi
 Either answer can be right. A common choice is the delay gate, because it does not change the clock for other flip-flops. A slower clock is not on the list, because it cannot help.
 
 </details>
+
+</div>

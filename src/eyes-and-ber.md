@@ -132,31 +132,117 @@ A burst every few hours is not a rate of independent errors. It is an *event*. A
 
 ## Check yourself
 
-1. Why does the eye become smaller with a longer measurement?
-2. $10^{10}$ bits without an error: which BER can you claim with 95 % confidence?
-3. What is missing in the sentence "the eye width is 60 ps"?
+<div class="quiz">
+
+**1.** Why does the eye become smaller with a longer measurement?
+
+- [ ] The receiver becomes warmer
+- [ ] Rare, large deviations appear
+- [ ] The noise grows with time
 
 <details><summary>Answer</summary>
 
-1. Rare, large deviations appear when more bits are collected.
-2. Below $3 \times 10^{-10}$.
-3. The BER or number of bits, the pattern, the place of measurement, the conditions, and the bit time.
+- [ ] It happens at constant temperature too.
+- [x] More bits contain more extreme cases.
+- [ ] Its RMS value stays the same.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** $10^{10}$ bits without an error: which BER can you claim with 95 % confidence?
+
+- [ ] 0
+- [ ] Below $10^{-10}$
+- [ ] Below $3 \times 10^{-10}$
+
+<details><summary>Answer</summary>
+
+- [ ] A rare error may simply not have happened yet.
+- [ ] With this rate, no error would still appear in 37 % of the runs.
+- [x] The rule of three.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** "The eye width is 60 ps." What is missing in this sentence? Select all that are true.
+
+- [ ] The BER or the number of bits
+- [ ] The place of measurement
+- [ ] The unit
+- [ ] The pattern
+
+<details><summary>Answer</summary>
+
+- [x] The width depends on it.
+- [x] The eye at the driver is not the eye in the receiver.
+- [ ] Picoseconds are there.
+- [x] Some patterns have more ISI than others.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the bathtub table.** Find the best sampling time. How much timing margin is there on each side at $10^{-9}$? What changes if the clock drifts by +20 ps?
+<div class="quiz">
+
+**1. Read the bathtub table.** Which sampling time is best, and how much timing margin is there on each side at $10^{-9}$?
+
+- [ ] 50 ps, 58 ps
+- [ ] 50 ps, 29 ps
+- [ ] 21 ps, 58 ps
 
 <details><summary>Solution</summary>
+
+- [ ] This is the whole width. Each side has half of it.
+- [x] The walls are at 21 and 79 ps.
+- [ ] 21 ps lies on the wall itself, with no margin to the left.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+What do you know after a clock drift of +20 ps?
+
+- [ ] Errors will show the problem at once
+- [ ] Only 9 ps of margin remain on one side
+- [ ] The margin is still 29 ps
+
+<details><summary>Solution</summary>
+
+- [ ] At 70 ps the BER is probably still below $10^{-9}$.
+- [x] An ordinary error count may show nothing. That is why margin should be measured.
+- [ ] The walls stay where they are while the sampling point moves.
 
 The centre is (21 + 79) / 2 = **50 ps**, with a margin of **29 ps** on each side. After a drift to 70 ps, 9 ps remain on the right. The table has no value at 70 ps. If the walls keep falling towards the middle, the BER there is still below $10^{-9}$, and an ordinary error count may show nothing. This is an inference. Only a measurement at 70 ps can confirm it. This is why margin should be measured, and not only errors.
 
 </details>
 
-**2. Calculate.** You must show BER below $10^{-13}$ with 95 % confidence on a lane of 32 Gb/s. How long is the test without errors? What can you say if one error appears?
+</div>
+
+<div class="quiz all">
+
+**2. Calculate.** You must show BER below $10^{-13}$ with 95 % confidence on a lane of 32 Gb/s. Select all that are true.
+
+- [ ] About 5 minutes without an error are enough
+- [ ] About 16 minutes without an error are enough
+- [ ] If one error appears, start again until a run has none
+- [ ] A plan that allows one error needs a test about 1.6 times longer
 
 <details><summary>Solution</summary>
+
+- [ ] This is $10^{13}$ bits. The rule of three needs three times as many.
+- [x] $3 \times 10^{13}$ bits.
+- [ ] Repeating a test until it passes once proves nothing.
+- [x] The limit for one error is about $4.7 / N$. Fix this before the test.
 
 $$
 \begin{aligned}
@@ -169,6 +255,8 @@ $$
 If one error appears, this claim is not shown by this run. The limit for one error is about $4.7 / N$, so the test must be about 1.6 times longer in total. This rule must be fixed *before* the test. Even then, a longer run only after an error gives about 92 % confidence and not 95 %. For the full 95 %, plan the longer test from the start and allow at most one error. Repeating a test until it passes once proves nothing.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Lane A has 100 errors, spread evenly over an hour. Lane B has 100 errors, all within 2 ms. Both have the same BER. What do you do differently?
 

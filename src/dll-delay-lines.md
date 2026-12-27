@@ -98,31 +98,95 @@ Test 3 is the strongest. The cause can be switched on and off.
 
 ## Check yourself
 
-1. Why is "code 20" not a time?
-2. A DLL with 8 elements has locked to $2T$. What delay has the tap that should give $T/4$?
-3. Does a DLL remove jitter of its input clock?
+<div class="quiz">
+
+**1.** Why is "code 20" not a time?
+
+- [ ] Codes start at 0
+- [ ] The delay of one element depends on process, voltage and temperature
+- [ ] The register may be read wrongly
 
 <details><summary>Answer</summary>
 
-1. The delay of one element depends on process, voltage and temperature.
-2. $T/2$, twice as much.
-3. No, it passes most of it on.
+- [ ] Even if you count from 0, the time is not known.
+- [x] The same code gives different times in different chips.
+- [ ] The number can be right and still say nothing about time.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A DLL with 8 elements has locked to $2T$. What delay has the tap that should give $T/4$?
+
+- [ ] $T/8$
+- [ ] $T/4$
+- [ ] $T/2$
+
+<details><summary>Answer</summary>
+
+- [ ] The whole line is longer than intended, so each tap is later, not earlier.
+- [ ] This is true when the line locks to $T$.
+- [x] Each element has twice the intended delay.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What does a DLL do with the jitter of its input clock?
+
+- [ ] It passes most of it on
+- [ ] It removes it
+- [ ] It doubles it
+
+<details><summary>Answer</summary>
+
+- [x] The output is the input, delayed.
+- [ ] There is no oscillator of its own that could smooth it.
+- [ ] It adds a little of its own, not as much again.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** After which element do you take a delay of $3T/4$? What does the tap give if the supply voltage changes slowly?
 
+- [ ] Element 3; it changes with the voltage
+- [ ] Element 6; it changes with the voltage
+- [ ] Element 6; it stays $3T/4$
+
 <details><summary>Solution</summary>
+
+- [ ] Each element gives $T/8$, and the loop corrects slow changes.
+- [ ] Only a *fast* dip moves the tap, before the loop reacts.
+- [x] $6 \times T/8$, and the loop corrects all elements.
 
 After element **6**, because $6 \times T/8 = 3T/4$. When the voltage changes slowly, the loop corrects all elements, so it stays $3T/4$. A fast dip is over before the loop reacts, and the tap moves for this time.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** $T$ = 500 ps. A measurement finds 62 elements per period. Which code is nearest to $T/4$? What is the real delay, and the error?
 
+- [ ] 15 or 16, about 121 or 129 ps, error 4 ps
+- [ ] 15.5, 125 ps, no error
+- [ ] 25, 202 ps, error 77 ps
+
 <details><summary>Solution</summary>
+
+- [x] 62 / 4 = 15.5, exactly between the two codes.
+- [ ] A code must be a whole number.
+- [ ] $T/4$ is a quarter of 62 elements, not a fixed code.
 
 $$
 \begin{aligned}
@@ -143,6 +207,8 @@ $$
 The error is -4 ps for code 15 and +4 ps for code 16.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Firmware logs the elements per period for 100 chips. 97 chips have 70 to 95. Two chips have 128, and one has 41. The line has 128 elements. Explain both groups and propose a test for each.
 

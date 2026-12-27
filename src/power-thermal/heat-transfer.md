@@ -161,23 +161,75 @@ Now let the fan stop, so that $h$ falls to 5. The last step becomes 8.0 K/W, and
 
 ## Check yourself
 
-1. Why does paste help, although its conductivity is far below that of copper?
-2. A fan is added to a sealed box, inside the box. Does all of the heat problem disappear?
-3. Which way of heat transfer works in a vacuum without contact?
+<div class="quiz">
+
+**1.** Why does paste help, although its conductivity is far below that of copper?
+
+- [ ] It cools by drying
+- [ ] It replaces air in small gaps
+- [ ] It keeps the metals apart
 
 <details><summary>Answer</summary>
 
-1. It replaces air in small gaps, and air is a much worse conductor.
-2. No. The step from the chip to the air in the box improves. The heat must still pass from the inside air through the wall to the room.
-3. Radiation.
+- [ ] It conducts. Dry paste is worse.
+- [x] Air is a much worse conductor.
+- [ ] Contact between the metals would be best.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A fan is added inside a sealed box. What improves?
+
+- [ ] Nothing
+- [ ] The whole way to the room
+- [ ] Only the step from the chip to the air in the box
+
+<details><summary>Answer</summary>
+
+- [ ] Moving air takes heat from the chip better.
+- [ ] The wall of the box is still in the way.
+- [x] The heat must still pass through the wall.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Which way of heat transfer works in a vacuum without contact?
+
+- [ ] Conduction
+- [ ] Radiation
+- [ ] Convection
+
+<details><summary>Answer</summary>
+
+- [ ] It needs contact.
+- [x] It needs no material.
+- [ ] It needs a gas or a liquid.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** The power rises to 30 W, and nothing else changes. What are the temperatures of the heat sink and the junction?
 
+- [ ] 60 and 75 °C
+- [ ] 97.5 and 112.5 °C
+- [ ] 85 and 100 °C
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the air temperature.
+- [ ] The air stays at 25 °C. Only the differences grow with the power.
+- [x] 25 + 60, and 15 more.
 
 $$
 \begin{blocks}
@@ -190,9 +242,21 @@ Resistances stay, and all differences grow in proportion to the power. (The 30 W
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A pad of 1 mm thickness and $k = 5$ is used instead of the paste, on the same 10 mm x 10 mm area. Find its resistance and the new junction temperature at 20 W.
 
+- [ ] 0.125 K/W, and 75 °C
+- [ ] 2.0 K/W, and 115 °C
+- [ ] 2.0 K/W, and 112.5 °C
+
 <details><summary>Solution</summary>
+
+- [ ] This is still the paste.
+- [ ] The pad replaces the paste, so its 0.125 K/W go away.
+- [x] The pad conducts better, but it is 20 times thicker.
 
 $$
 \begin{blocks}
@@ -206,12 +270,26 @@ The paste had only 0.125 K/W. The pad has a better $k$ than the paste, but it is
 
 </details>
 
-**3. Decide.** A small device without a fan has a shiny metal case. A designer may either polish it more or paint it matt black. The paint is thin and conducts heat badly. Which one do you choose, and which assumption do you check?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** A small device without a fan has a shiny metal case. A designer may either polish it more or paint it matt black. The paint is thin and conducts heat badly. Which one do you choose, and what do you check?
+
+- [ ] Polish, because paint blocks the heat
+- [ ] Paint, and check that the surroundings are cooler
+- [ ] Paint, and check that the colour is really black
 
 <details><summary>Solution</summary>
+
+- [ ] A thin layer adds only about 0.025 K/W.
+- [x] Radiation grows with the emissivity, but next to something hot it brings heat *in*.
+- [ ] In the infrared range, white paint can radiate well too.
 
 Choose **matt black paint**. Without a fan, radiation can carry about as much heat as natural convection, and it grows with the emissivity. A thin layer adds very little resistance: 0.05 mm with $k = 0.2$ on 0.01 m² is 0.00005 / (0.2 x 0.01) = 0.025 K/W.
 
 Check that the case can radiate to something cooler. Next to a hot engine or in strong sunlight, a black surface may *receive* heat. In the infrared range, white paint can also have a high emissivity, so the visible colour alone does not decide.
 
 </details>
+
+</div>

@@ -104,31 +104,95 @@ One place makes nearly all failures. The parts come from the same lots everywher
 
 ## Check yourself
 
-1. Three steps have yields of 90, 98 and 95 %. What is the total?
-2. A customer receives a bad part. Which of the two mistakes was it?
-3. Why can a fast part be rejected?
+<div class="quiz">
+
+**1.** Three steps have yields of 90, 98 and 95 %. What is the total?
+
+- [ ] 90 %
+- [ ] 83.8 %
+- [ ] 94.3 %
 
 <details><summary>Answer</summary>
 
-1. 0.90 x 0.98 x 0.95 = 83.8 %.
-2. An escape. (Or the part became bad later.)
-3. It may leak too much and exceed the power limit, or violate hold.
+- [ ] This is the worst step alone. The others lose parts too.
+- [x] The yields multiply.
+- [ ] This is the average.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A customer receives a bad part. Which of the two mistakes was it?
+
+- [ ] An escape
+- [ ] An overkill
+- [ ] Both
+
+<details><summary>Answer</summary>
+
+- [x] Unless the part became bad later.
+- [ ] This rejects a *good* part, and the customer never sees it.
+- [ ] One part can be only one of them.
+
+</details>
+
+</div>
+
+<div class="quiz all">
+
+**3.** Why can a fast part be rejected? Select all that are true.
+
+- [ ] It leaks too much
+- [ ] It misses setup
+- [ ] It violates hold
+
+<details><summary>Answer</summary>
+
+- [x] It can exceed the power limit.
+- [ ] Fast gates help setup.
+- [x] New data may come too early.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** What part of the parts that work at all goes to bin 1? If the 1.8 GHz test is removed and all 520 parts are sold as standard, what happens?
 
+- [ ] 42.0 %; nothing, because the parts work
+- [ ] 44.7 %; about 850 DPPM are shipped
+- [ ] 44.7 %; about 85,000 DPPM are shipped
+
 <details><summary>Solution</summary>
+
+- [ ] This counts dead parts too, and 80 of the shipped parts would be too slow.
+- [ ] 80 of 940 is 8.5 %.
+- [x] 420 of 940, and 80 of 940.
 
 420 / 940 = **44.7 %**. Without the second test, the 80 parts that are too slow are shipped: 80 of 940 parts, about 85,000 DPPM. The test costs seconds and is necessary.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** 1,000 parts are tested, and 20 are really bad. The test finds 90 % of the bad ones and wrongly rejects 1 % of the good ones. How many are shipped, and how many of them are bad? In DPPM?
 
+- [ ] 972 shipped, about 100,000 DPPM
+- [ ] 972 shipped, about 2,060 DPPM
+- [ ] 980 shipped, about 2,000 DPPM
+
 <details><summary>Solution</summary>
+
+- [ ] 10 % is the share of the *bad* parts that escape, not of the shipped ones.
+- [x] 2 bad parts among 972.2.
+- [ ] This leaves out the 9.8 good parts that are rejected and the 2 bad ones that pass.
 
 | Parts | Rejected | Shipped |
 |---|---|---|
@@ -147,12 +211,26 @@ $$
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** Management asks for more yield and proposes: "Test every failing part up to three times. If it passes once, ship it." What do you answer? What is a better way?
 
+- [ ] Agree, if every part gets the same three tries
+- [ ] Agree, but use five tries
+- [ ] Refuse, and find out why parts fail the first time
+
 <details><summary>Solution</summary>
+
+- [ ] Being equal does not help: a marginal part passes once by chance.
+- [ ] More tries let more bad parts escape.
+- [x] A dirty contact can be cleaned, and marginal parts belong in a lower bin.
 
 This adds escapes in a systematic way. A part near the limit passes by chance in one of three tries, and later fails at the customer. For contact problems, one re-test can be right, but then the reason must be known.
 
 Better: record why parts fail the first time. If re-tested parts pass, find out whether it is the contact (clean it) or marginal parts (they belong in a lower bin). Measure the repeatability of the test, and choose the guardband from it. Allow a re-test only for defined failure types, and follow the share of re-tests over time.
 
 </details>
+
+</div>

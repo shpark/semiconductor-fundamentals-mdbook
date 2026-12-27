@@ -111,23 +111,75 @@ A **sticky** "lock lost" bit keeps the information that lock was lost at some ti
 
 ## Check yourself
 
-1. Reference 40 MHz, $M$ = 2, $N$ = 100. What is the output?
-2. The lock bit is 1 and the frequency is wrong. How can this be?
-3. Which PLL value shows an approaching range problem before it fails?
+<div class="quiz">
+
+**1.** Reference 40 MHz, $M$ = 2, $N$ = 100. What is the output?
+
+- [ ] 4,000 MHz
+- [ ] 2,000 MHz
+- [ ] 8,000 MHz
 
 <details><summary>Answer</summary>
 
-1. 40 / 2 x 100 = 2,000 MHz.
-2. The dividers or the reference are not what we think. The PLL has locked correctly to the wrong target.
-3. The control voltage or control code of the oscillator, when it comes near the end of its range.
+- [ ] The reference is divided by $M$ first.
+- [x] 40 / 2 x 100.
+- [ ] $M$ divides, it does not multiply.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** The lock bit is 1 and the frequency is wrong. How can this be?
+
+- [ ] The lock bit is defective
+- [ ] The oscillator is at the end of its range
+- [ ] The dividers or the reference are not what we think
+
+<details><summary>Answer</summary>
+
+- [ ] It works. It only compares the two inputs of the loop.
+- [ ] Then it could not follow, and the lock bit would be 0.
+- [x] The PLL has locked correctly to the wrong target.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Which PLL value shows an approaching range problem before it fails?
+
+- [ ] The control voltage or control code
+- [ ] The lock bit
+- [ ] The output frequency
+
+<details><summary>Answer</summary>
+
+- [x] It comes near the end of its range first.
+- [ ] It changes only when it is too late.
+- [ ] The loop holds it at the right value until the range ends.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the block diagram.** The feedback pulse arrives *earlier* than the reference pulse. Is the output too fast or too slow, and what does the loop do? What happens if the feedback wire is broken?
 
+- [ ] Too slow: the loop speeds it up. With a broken wire it runs at its lowest frequency
+- [ ] Too fast: the loop slows it down. With a broken wire it runs at its lowest frequency
+- [ ] Too fast: the loop slows it down. With a broken wire it runs at its highest frequency
+
 <details><summary>Solution</summary>
+
+- [ ] Early feedback means that the output is ahead.
+- [ ] Without pulses, the detector thinks that the oscillator is too slow.
+- [x] The loop pushes harder and harder for pulses that never come.
 
 The feedback is early, so the output is too fast (or its phase is ahead). The loop slows the oscillator down.
 
@@ -135,13 +187,29 @@ With a broken feedback, no pulse comes. The detector thinks that the oscillator 
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A register NDIV holds $N - 1$. The reference is 25 MHz, $M$ = 1. A programmer writes 80 for 2,000 MHz. What frequency results? How large is the error in percent? Will the lock bit show it?
 
+- [ ] 2,000 MHz, no error, lock bit 1
+- [ ] 2,025 MHz, 1.25 % too fast, lock bit 0
+- [ ] 1,975 MHz, 1.25 % too slow, lock bit 1
+- [ ] 2,025 MHz, 1.25 % too fast, lock bit 1
+
 <details><summary>Solution</summary>
+
+- [ ] The register holds $N - 1$, so $N$ is 81.
+- [ ] The loop follows $N$ = 81 correctly, so it locks.
+- [ ] $N$ is one more than the register, not one less.
+- [x] 25 x 81. A frequency counter shows the error.
 
 $N$ = 81, so 25 x 81 = **2,025 MHz**, 1.25 % too fast. The lock bit is 1, because the loop works correctly. A frequency counter shows the error. Without it, the error appears as "mysterious" setup failures on a few slow chips.
 
 </details>
+
+</div>
 
 **3. Diagnose.** During a stress test, the lock bit is always 1 when firmware reads it once per second. But the data link reports short bursts of errors. The sticky "lock lost" bit is 1. What do you know, what do you not know, and what do you do next?
 

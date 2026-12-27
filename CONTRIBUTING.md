@@ -20,12 +20,39 @@ Corrections are welcome, above all from people who design or test chips. Name th
 4. `## Official term or teaching label?` where names matter: which are common, which vary between companies, which are used only here.
 5. `## Silicon validation case`: symptom, evidence, competing explanations, next measurement, and what would change your mind. Say that it is invented.
 6. `## What software sees`
-7. `## Check yourself`: three questions.
-8. `## Exercises`: three, each with a solution.
+7. `## Check yourself`: three selection questions.
+8. `## Exercises`: three, each with a solution. Selection questions too, where they fit.
 
 Answers go into `<details><summary>Solution</summary>`, with an empty line after `</summary>` and before `</details>`.
 
 Chapters 1 to 9 have no validation case. The chapters on diagnosis, the capstone and the experiments have their own shape.
+
+## Questions
+
+Selection is the standard form. Use "select all that are true" when several statements deserve a decision, and choices inside a figure when the question is about reading it. Keep a question written only when a list of choices would give away the idea that the reader should find, as in most diagnosis exercises.
+
+```html
+<div class="quiz">
+
+**1.** The question?
+
+- [ ] First choice
+- [ ] Second choice
+
+<details><summary>Answer</summary>
+
+- [ ] Why the first choice is wrong.
+- [x] Why the second choice is right.
+
+</details>
+
+</div>
+```
+
+- The explanations have the same order as the choices, and `[x]` there marks what is true. A longer solution may follow them inside `<details>`.
+- `class="quiz all"`: several choices may be true. Say "Select all that are true." in the question.
+- `data-at="262 455 616"`: one x position in the figure for each choice, or one rectangle `x,y,width,height`. The figure stands between the question and the choices.
+- Every wrong choice is a mistake that a reader could really make, and its explanation names the mistake. For a number, that is a forgotten or reversed term. The right choice must not stand out by its length or place.
 
 ## Examples that several chapters share
 

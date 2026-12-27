@@ -96,31 +96,95 @@ Now the offset. Another receiver, with the same signal, has its range from 430 t
 
 ## Check yourself
 
-1. Why is a comparator slower with a tiny input difference?
-2. What does hysteresis cost?
-3. Averaging 100 decisions removes which error: noise or offset?
+<div class="quiz">
+
+**1.** Why is a comparator slower with a tiny input difference?
+
+- [ ] The input wires become slower
+- [ ] The decision starts almost balanced and must grow
+- [ ] Hysteresis blocks small signals
 
 <details><summary>Answer</summary>
 
-1. The internal nodes start almost balanced, and the decision needs time to grow.
-2. The output reacts later, and signals smaller than the hysteresis are not seen.
-3. It reduces the effect of noise. The offset stays.
+- [ ] The delay is inside the comparator.
+- [x] A small start needs more time to reach a full level.
+- [ ] It also happens without hysteresis.
 
 </details>
 
+</div>
+
+<div class="quiz all">
+
+**2.** What does hysteresis cost? Select all that are true.
+
+- [ ] The output reacts later
+- [ ] Small signals are not seen
+- [ ] More false pulses near the level
+
+<details><summary>Answer</summary>
+
+- [x] The input must go further before the output changes.
+- [x] Anything smaller than the hysteresis is ignored.
+- [ ] It is there to prevent them.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Averaging 100 decisions reduces which error?
+
+- [ ] Offset
+- [ ] Both
+- [ ] Noise
+
+<details><summary>Answer</summary>
+
+- [ ] It is the same in every decision.
+- [ ] The offset stays.
+- [x] It differs from decision to decision and partly cancels.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** At which input voltage does the hysteresis output rise? Would it fall again if the input later came down to 490 mV?
 
+- [ ] 500 mV, and yes
+- [ ] 520 mV, and yes
+- [ ] 520 mV, and no
+
 <details><summary>Solution</summary>
+
+- [ ] This is the middle. Hysteresis has two levels.
+- [ ] On the way down, the lower level counts: 480 mV.
+- [x] The falling level is 480 mV.
 
 It rises when the input reaches **520 mV**. At 490 mV it stays 1, because the falling level is 480 mV.
 
 </details>
 
-**2. Calculate.** A receiver works from Vref = 310 mV to 430 mV at 25 °C, and from 340 mV to 450 mV at 105 °C. Find one Vref for both. What is the margin? How much larger would it be if firmware adjusted Vref at each temperature?
+</div>
+
+<div class="quiz all">
+
+**2. Calculate.** A receiver works from Vref = 310 mV to 430 mV at 25 °C, and from 340 mV to 450 mV at 105 °C. Find one Vref for both. What is the margin? How much larger would it be if firmware adjusted Vref at each temperature? Select all that are true.
+
+- [ ] One Vref for both is 385 mV
+- [ ] Its margin is 60 mV
+- [ ] Adjustment at each temperature gains 10 to 15 mV
 
 <details><summary>Solution</summary>
+
+- [x] The common range is 340 to 430 mV.
+- [ ] This is the margin at 25 °C alone. The common one is 45 mV.
+- [x] 60 and 55 mV against 45 mV.
 
 | | Centre | Margin |
 |---|---|---|
@@ -131,6 +195,8 @@ It rises when the input reaches **520 mV**. At 490 mV it stays 1, because the fa
 Adjustment gives 10 to 15 mV more. In exchange, firmware must track the temperature and change Vref safely.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Firmware sweeps Vref upwards in steps of 5 mV and finds a window of 420 to 540 mV. Downwards it finds 410 to 530 mV. What do you suspect, and which test proves it?
 

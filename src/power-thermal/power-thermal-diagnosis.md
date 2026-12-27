@@ -150,19 +150,63 @@ Use several parts, from different wafers if possible, and at least one with high
 
 ## Check yourself
 
-1. The power is higher than on the reference board, and TJ is higher too. Is the chip faulty?
-2. Which measurement separates bad paste from a bad fan?
-3. Why must the first point be repeated at the end?
+<div class="quiz">
+
+**1.** The power is higher than on the reference board, and TJ is higher too. Is the chip faulty?
+
+- [ ] Yes, both values are too high
+- [ ] Not necessarily
+- [ ] No, the workload is different
 
 <details><summary>Answer</summary>
 
-1. Not necessarily. First compare with the expected power at *this* temperature.
-2. The temperature of the heat sink.
-3. To notice a drift of the chip, the set-up or the tools during the measurement.
+- [ ] Heat alone raises leakage, and so the power.
+- [x] First compare with the expected power at *this* temperature.
+- [ ] Perhaps, but nothing shows it yet.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which measurement separates bad paste from a bad fan?
+
+- [ ] The temperature of the heat sink
+- [ ] The junction temperature
+- [ ] The chip power
+
+<details><summary>Answer</summary>
+
+- [x] Bad paste leaves the sink normal, a bad fan makes it hot.
+- [ ] Both faults raise it.
+- [ ] Both faults raise it a little, through leakage.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why must the first point be repeated at the end?
+
+- [ ] To have more data for the average
+- [ ] To cool the chip down
+- [ ] To notice a drift
+
+<details><summary>Answer</summary>
+
+- [ ] One more point hardly changes an average.
+- [ ] Cooling is not the purpose.
+- [x] Of the chip, the set-up or the tools.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Use the figure.** Two more boards run the same workload, and both have TJ = 90.3 °C:
 
@@ -173,7 +217,15 @@ Use several parts, from different wafers if possible, and at least one with high
 
 The expected power at 90.3 °C is 22.1 W. Find the cause for each board.
 
+- [ ] F: bad fan; G: bad paste
+- [ ] F: too much power; G: hot air
+- [ ] F: hot air; G: too much power
+
 <details><summary>Solution</summary>
+
+- [ ] Both boards have healthy resistances: 0.50 and 2.0 K/W.
+- [x] F uses 4 W more than expected. G has the expected power in air that is 10 K hotter.
+- [ ] Look at TA and P again: it is the other way round.
 
 | Board | Calculation | Resistance |
 |---|---|---|
@@ -188,9 +240,21 @@ The expected power at 90.3 °C is 22.1 W. Find the cause for each board.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Board H shows P = 21.0 W, TA = 25 °C, TS = 58 °C, TJ = 80.5 °C. Find both resistances and the expected power. ($2^{5.5/25}$ = 1.165.) What do you suspect, and why is the outer value strange?
 
+- [ ] Bad paste, because the inner resistance is 1.07 K/W
+- [ ] A chip with too much leakage
+- [ ] A wrong reading of TS
+
 <details><summary>Solution</summary>
+
+- [ ] Then the outer resistance would be normal, not *better* than normal.
+- [ ] The power fits: 20.7 W are expected.
+- [x] A thermocouple with bad contact reads too low and moves a part of the difference from outer to inner.
 
 $$
 \begin{aligned}
@@ -205,9 +269,21 @@ The power fits the expectation. The inner value is far too high, and the outer v
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** You have one hour, board C (outer resistance 2.5) and these tools: a new tube of paste, a second fan, a hand-held air speed meter, a camera. What do you do first, and what result do you expect if you are right?
 
+- [ ] New paste; the inner resistance returns to 0.50
+- [ ] Look at fan and fins and measure the air speed; after a repair the outer resistance returns to 2.0
+- [ ] Exchange fan and paste together; TJ falls to 75 °C
+
 <details><summary>Solution</summary>
+
+- [ ] It is already healthy.
+- [x] Take a photograph before you change anything.
+- [ ] It may work, but you would not know which one was the cause.
 
 The paste is *not* the right start, because the inner resistance is healthy.
 
@@ -216,3 +292,5 @@ First **look** at the fins and the fan, and take a photograph before changing an
 Expected: the outer resistance returns to 2.0, TJ falls to 75 °C and the power to 20.0 W, because the leakage falls too. If possible, put the old fan on board A as a counter-check. The fault should follow the fan.
 
 </details>
+
+</div>

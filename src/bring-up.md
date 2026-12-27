@@ -99,31 +99,95 @@ Three simple measurements found a board error, before anybody opened the firmwar
 
 ## Check yourself
 
-1. Why should the expected value be written down before the measurement?
-2. The first program hangs. Which steps do you check before the source code?
-3. What is a quick way to prove that a test can fail?
+<div class="quiz">
+
+**1.** Why should the expected value be written down before the measurement?
+
+- [ ] The report needs two values
+- [ ] Otherwise one easily accepts whatever is measured
+- [ ] It makes the measurement more accurate
 
 <details><summary>Answer</summary>
 
-1. Otherwise one easily accepts whatever is measured.
-2. Supplies, clock, reset, debug access and memory.
-3. Break the condition on purpose: wrong expected value, disconnected cable, changed data.
+- [ ] A value filled in afterwards satisfies the form but not the purpose.
+- [x] Afterwards, almost every value looks plausible.
+- [ ] The measurement stays the same. Your judgement improves.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** The first program hangs. What do you check before the source code?
+
+- [ ] The compiler version
+- [ ] The timing of the external interface
+- [ ] Supplies, clock, reset, debug access and memory
+
+<details><summary>Answer</summary>
+
+- [ ] This is still on the software side. The lower steps are not proven yet.
+- [ ] The first program usually does not need it.
+- [x] Everything the program stands on.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What is a quick way to prove that a test can fail?
+
+- [ ] Break the condition on purpose
+- [ ] Run it many times
+- [ ] Run it on a second board
+
+<details><summary>Answer</summary>
+
+- [x] A wrong expected value, a disconnected cable or changed data.
+- [ ] A test that always passes will pass again.
+- [ ] If both boards are good, you learn nothing about the test.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the ladder.** An interface test at full speed fails. The team proved steps 1 to 4 and "saw that the processor starts". Which proof is missing, and why does it matter here?
+<div class="quiz">
+
+**1. Read the ladder.** An interface test at full speed fails. The team proved steps 1 to 4 and "saw that the processor starts". Which proof is missing?
+
+- [ ] The clock
+- [ ] The debug access
+- [ ] The internal memory
 
 <details><summary>Solution</summary>
+
+- [ ] It belongs to the steps that were proved.
+- [ ] It belongs to the steps that were proved.
+- [x] The test program and its data are there, and a start uses only a small part of it.
 
 Step 5, the **internal memory**. The test program and its data are in this memory. If it has errors, the interface test can report failures that are not from the interface. "The processor starts" is a weak proof, because it uses only a small part of the memory.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A supply has a current limit of 0.5 A and is set to 0.80 V. A board has a short of 0.2 Ω. Which voltage and which power do you see? Why is the low limit useful?
 
+- [ ] 0.80 V and 0.4 W
+- [ ] 0.10 V and 0.05 W
+- [ ] 0.80 V and 3.2 W
+
 <details><summary>Solution</summary>
+
+- [ ] The supply cannot hold 0.80 V: this would need 4 A.
+- [x] 0.5 A through 0.2 Ω. Without the limit it would be 3.2 W.
+- [ ] This is the case without the limit.
 
 Without the limit:
 
@@ -147,9 +211,23 @@ You see 0.10 V instead of 0.80 V, and the current at its limit. Only 0.05 W is t
 
 </details>
 
-**3. Decide.** Five new boards. Two work, three do not answer on the debug port. You have two hours before a meeting. Order these actions and explain: (a) rewrite the start code, (b) compare all supply voltages and the clock between a good and a bad board, (c) exchange the chips, (d) lower the debug clock, (e) look at the boards with a microscope.
+</div>
+
+<div class="quiz">
+
+**3. Decide.** Five new boards. Two work, three do not answer on the debug port. You have two hours before a meeting. Which action comes first?
+
+- [ ] Rewrite the start code
+- [ ] Exchange the chips
+- [ ] Compare all supplies and the clock with a good board
+- [ ] Look at the boards with a microscope
 
 <details><summary>Solution</summary>
+
+- [ ] The debug port works before any start code, and two boards run with the same code.
+- [ ] It separates chip from board, but it costs time and can damage parts. Do the simple checks first.
+- [x] It is quick, changes nothing and covers the lowest steps.
+- [ ] This is without risk too, but slower and less certain than the supply check.
 
 A good order: **b, d, e, c**, and not a.
 
@@ -158,3 +236,5 @@ A good order: **b, d, e, c**, and not a.
 In the meeting, report facts: "3 of 5 boards do not answer; supplies and clock are equal to the good ones; next step ...".
 
 </details>
+
+</div>

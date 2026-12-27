@@ -214,31 +214,79 @@ The bug was one constant in firmware: code 7 for everybody. It was tuned on typi
 
 ## Check yourself
 
-1. Which single measurement contradicted "SS"?
-2. Why was the reverse test on the good part important?
-3. Which chapters would you read again after this case?
+<div class="quiz">
+
+**1.** Which measurement contradicted "SS"?
+
+- [ ] The failing voltage
+- [ ] Ring A was typical
+- [ ] The good part passed
 
 <details><summary>Answer</summary>
 
-1. Ring A was typical. An SS part would have a long period in ring A.
-2. It showed that the short high time alone is enough to cause the failure.
-3. Your own answer. If a stage was difficult: stage 2, chapters 29 and 44; stage 3, chapter 38; stage 4, chapter 19; stage 5, chapters 5 and 17; stage 6, chapter 43.
+- [ ] A slow part could fail there too.
+- [x] An SS part would have a long period in ring A.
+- [ ] This says nothing about the process of part 17.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why was the reverse test on the good part important?
+
+- [ ] It showed that the good part has more margin
+- [ ] It repaired part 17
+- [ ] It showed that the short high time alone causes the failure
+
+<details><summary>Answer</summary>
+
+- [ ] That was already known.
+- [ ] The test used the other part.
+- [x] The good part failed too, with everything else unchanged.
+
+</details>
+
+</div>
+
+If a stage was difficult, read again: stage 2, chapters 29 and 44; stage 3, chapter 38; stage 4, chapter 19; stage 5, chapters 5 and 17; stage 6, chapter 43.
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure again.** At 0.75 V and 1.8 GHz the good part passes and part 17 fails. Is this in agreement with the explanation?
 
+- [ ] No: a good path cannot pass where part 17 fails
+- [ ] Yes, if the path needs between 234 and 278 ps at 0.75 V
+- [ ] Yes, and it proves the explanation
+
 <details><summary>Solution</summary>
+
+- [ ] The good part has 44 ps more high time.
+- [x] Plausible, because it needs 285 ps at 0.70 V. It is not an independent proof.
+- [ ] It only agrees. Other explanations could agree too.
 
 At 1.8 GHz the period is 556 ps. The high time is 278 ps for the good part and about 234 ps for part 17, because the clock buffers take away about 44 ps. A path that needs between 234 and 278 ps at 0.75 V explains both results. At 0.70 V it needs 285 ps, and more voltage makes it faster, so a value such as 250 ps is plausible. **It agrees.** It is not an independent proof.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** An FS part has a high time of 57 %. Another path uses only the *low* time and needs 260 ps. What is its slack at 1.6 GHz? And with a corrected clock of 50 %?
 
+- [ ] +96.25 ps, and +52.5 ps
+- [ ] +8.75 ps, and +52.5 ps
+- [ ] +8.75 ps, and +8.75 ps
+
 <details><summary>Solution</summary>
+
+- [ ] This path uses the *low* time, 43 %.
+- [x] Without the correction it passes with little margin. Pass and fail alone would hide this.
+- [ ] The correction gives the low time 50 % of the period.
 
 With the high time of 57 %, the low time is 43 %. With the corrected clock, it is 50 %:
 
@@ -250,6 +298,8 @@ With the high time of 57 %, the low time is 43 %. With the corrected clock, it i
 Without the correction, the path passes, but with little margin. If only pass and fail are recorded, nobody sees it.
 
 </details>
+
+</div>
 
 **3. Decide.** The project leader asks: "With 0.70 V at the chip, the new firmware passes on part 17 and on ten other parts, taken at random from the same lot. Can we ship on Monday?" Give an answer in four sentences.
 

@@ -178,23 +178,75 @@ The excess is already there in the empty loop and is not there with the clock st
 
 ## Check yourself
 
-1. The voltage falls by 10 %. By how much does dynamic power fall, with everything else equal?
-2. A chip has its clock stopped but uses 3 W. Name two possible parts of this power.
-3. Why can a lower clock frequency increase the energy for a task?
+<div class="quiz">
+
+**1.** The voltage falls by 10 %. By how much does dynamic power fall, with everything else equal?
+
+- [ ] 10 %
+- [ ] 27 %
+- [ ] 19 %
 
 <details><summary>Answer</summary>
 
-1. To $0.9^2 = 0.81$ of its value, so by 19 %.
-2. Leakage, and constant currents in bias circuits or clock generators.
-3. The task takes longer, and leakage and other constant power flow for all that time.
+- [ ] The voltage enters with its square.
+- [ ] This would need the frequency to fall by 10 % too.
+- [x] $0.9^2 = 0.81$.
 
 </details>
 
+</div>
+
+<div class="quiz all">
+
+**2.** A chip has its clock stopped but uses 3 W. What can this power be? Select all that are true.
+
+- [ ] Leakage
+- [ ] Switching of the main logic
+- [ ] Constant currents of bias circuits
+
+<details><summary>Answer</summary>
+
+- [x] It flows as long as the supply is on.
+- [ ] Nothing switches without a clock.
+- [x] They do not need the clock.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why can a lower clock frequency increase the energy for a task?
+
+- [ ] Leakage and constant power flow for a longer time
+- [ ] Each cycle needs more switching energy
+- [ ] The task needs more cycles
+
+<details><summary>Answer</summary>
+
+- [x] The task takes longer.
+- [ ] At the same voltage it needs the same.
+- [ ] The number of cycles stays.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** Which of the three ways needs the smallest cooler? Which one is best if the result must be ready in 3 seconds? What would you check on the chip before using way C?
+<div class="quiz all">
+
+**1. Read the figure.** Compare the three ways. Select all that are true.
+
+- [ ] C needs the smallest cooler
+- [ ] Only A is ready in 3 seconds
+- [ ] C is safe for every chip, because it uses the least energy
 
 <details><summary>Solution</summary>
+
+- [x] It has the lowest power.
+- [x] B and C take 4 seconds.
+- [ ] Energy says nothing about timing. Check the slowest chips at 0.60 V and 1.0 GHz.
 
 **C** needs the smallest cooler, because it has the lowest power. For a limit of 3 seconds only **A** is possible: B and C take 4 seconds.
 
@@ -202,9 +254,21 @@ Before using C, check that the chip works at 0.60 V and 1.0 GHz, including the s
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** The example chip gets a new workload with $C_{\text{eff}}$ = 15 nF. It runs at 0.75 V and 1.8 GHz. Leakage at the operating temperature is 3.3 W. Find the dynamic power, the total and the current.
 
+- [ ] 20.25 W, 23.55 W, 31.4 A
+- [ ] 15.19 W, 18.49 W, 20.3 A
+- [ ] 15.19 W, 18.49 W, 24.7 A
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the square of the voltage.
+- [ ] The current is the *total* power divided by the voltage.
+- [x] Less power than the first example, but almost the same current.
 
 $$
 \begin{aligned}
@@ -218,6 +282,8 @@ $$
 The power is lower than the 20 W of the first example, but the current is almost the same. For the wires of the supply, this chip is as difficult as before.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A test at constant voltage and temperature gives: clock stopped 4.1 W, 0.5 GHz 8.0 W, 1.0 GHz 12.1 W, 2.0 GHz 25.9 W. Which point does not fit? Give two possible causes.
 

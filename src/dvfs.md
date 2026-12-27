@@ -111,31 +111,97 @@ A new operating point can also change:
 
 ## Check yourself
 
-1. Why is the frequency lowered first on the way down?
-2. A firmware function "set voltage" returns immediately. What must you check?
-3. At which power condition does race to idle win?
+<div class="quiz">
+
+**1.** Why is the frequency lowered first on the way down?
+
+- [ ] The PLL needs the high voltage to lock
+- [ ] The high voltage must still be there while the clock is fast
+- [ ] It saves more energy
 
 <details><summary>Answer</summary>
 
-1. So that the high voltage is still there while the clock is fast.
-2. Whether the voltage has really arrived, or only the command was accepted.
-3. When a large constant power runs until the job is finished and can then be switched off.
+- [ ] The reason lies in the logic paths.
+- [x] Otherwise slow paths miss setup.
+- [ ] The order is about safety, not energy.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A firmware function "set voltage" returns immediately. What must you check?
+
+- [ ] Whether the register holds the new value
+- [ ] Whether the clock has changed
+- [ ] Whether the voltage has really arrived
+
+<details><summary>Answer</summary>
+
+- [ ] The command was accepted, but the rail may still be moving.
+- [ ] The clock must wait for the voltage.
+- [x] The return may only mean that the command was accepted.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** When does race to idle win?
+
+- [ ] A large constant power can be switched off after the job
+- [ ] Dynamic power is the largest part
+- [ ] The job has no deadline
+
+<details><summary>Answer</summary>
+
+- [x] A short run then pays it for a shorter time.
+- [ ] Then a lower voltage saves more.
+- [ ] Then slow and low voltage is possible, and often better.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** How long is the wait after the voltage has reached 0.80 V on the way up? What could go wrong if the clock changed at 20 µs?
+<div class="quiz">
+
+**1. Read the figure.** How long is the wait after the voltage has reached 0.80 V on the way up, and what could go wrong if the clock changed at 20 µs?
+
+- [ ] 10 µs; slow paths would miss hold
+- [ ] 10 µs; slow paths would miss setup
+- [ ] 40 µs; slow paths would miss setup
 
 <details><summary>Solution</summary>
+
+- [ ] Too little voltage makes gates slow, and slow paths are a setup problem.
+- [x] At 20 µs the voltage is only 0.75 V.
+- [ ] The voltage arrives at 30 µs. The wait begins there.
 
 From 30 to 40 µs: **10 µs**. At 20 µs the voltage is halfway, 0.75 V. The clock of 1.6 GHz needs 0.80 V in the table. Slow paths would miss setup.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Compare dynamic power at Low and High in the table, with the same $a\,C$. Compare also the dynamic *energy for one cycle*.
 
+- [ ] Power 2.7 times, energy 1.8 times
+- [ ] Power 4.7 times, energy 4.7 times
+- [ ] Power 3.6 times, energy 1.3 times
+- [ ] Power 4.7 times, energy 1.8 times
+
 <details><summary>Solution</summary>
+
+- [ ] 2.7 is the ratio of the frequencies. The voltage counts too.
+- [ ] Each cycle is also shorter at High.
+- [ ] The voltage enters with its square.
+- [x] High also does 2.7 times the work each second.
 
 $$
 \begin{aligned}
@@ -150,12 +216,26 @@ High uses 4.7 times the power, but it also does 2.7 times the work each second. 
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** A new version of the firmware reduces the fixed wait from 40 to 25 µs "because all 20 test devices pass". The regulator is that of example 1. What do you answer?
 
+- [ ] Accept: 20 devices are enough
+- [ ] Accept, if the regulator reaches 0.785 V by then
+- [ ] Refuse: the full change needs 38 µs
+
 <details><summary>Solution</summary>
+
+- [ ] They pass because they have margin. The margin belongs to the rare slow chips.
+- [ ] It does, and that is 15 mV too little for the clock.
+- [x] Use the "ready" signal or a faster slew rate if the time must be shorter.
 
 The calculation says 38 µs for the full change. After 25 µs, 8 µs have gone to the bus and 17 µs to the ramp: the voltage is at 0.70 + 17 x 0.005 = 0.785 V. The clock then starts with 15 mV too little, runs through the rest of the ramp, and gets no settling time.
 
 The 20 devices pass because they have margin: they are perhaps not the slowest chips, nor at the worst temperature. The margin that is used up belongs to the rare chips. If a shorter time is needed, use the "ready" signal or a faster slew rate, and test with slow parts.
 
 </details>
+
+</div>

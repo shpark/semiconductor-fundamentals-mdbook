@@ -118,31 +118,95 @@ The low-power mode uses 0.70 GHz. It passes at 25 °C and hot, and fails at -20 
 
 ## Check yourself
 
-1. Why does the threshold effect win at low voltage?
-2. Setup: is it enough to test hot at low voltage?
-3. Why is the junction temperature higher than the air temperature?
+<div class="quiz">
+
+**1.** Why does the threshold effect win at low voltage?
+
+- [ ] The threshold changes more at low voltage
+- [ ] Mobility no longer depends on temperature
+- [ ] The same change is a large part of a small overdrive
 
 <details><summary>Answer</summary>
 
-1. The overdrive is small, so the same change of $V_{\text{t}}$ is a large part of it.
-2. No. At low voltage, cold may be slower. Test both ends.
-3. The chip produces heat, which must flow through a thermal resistance.
+- [ ] It changes by the same amount.
+- [ ] It still falls when hot, by the same factor.
+- [x] At high voltage, the overdrive hardly notices it.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Setup at low voltage: which temperatures do you test?
+
+- [ ] Hot only
+- [ ] Hot and cold
+- [ ] Cold only
+
+<details><summary>Answer</summary>
+
+- [ ] At low voltage, cold may be slower.
+- [x] Which end is slower depends on the voltage.
+- [ ] Near the crossing, hot may still be slower.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why is the junction temperature higher than the air temperature?
+
+- [ ] The heat of the chip flows through a thermal resistance
+- [ ] Silicon stores heat from the bench
+- [ ] The sensor always reads too high
+
+<details><summary>Answer</summary>
+
+- [x] The difference grows with the power.
+- [ ] Without power, the chip takes the temperature of the air.
+- [ ] The difference is real.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** At 0.7 V, which temperature is slower, and by which factor? Where would you test if you could choose only one voltage to find temperature inversion?
 
+- [ ] Cold, by 1.23; test at 0.7 V
+- [ ] Hot, by 1.23; test at the highest voltage
+- [ ] Hot, by 1.23; test at the lowest voltage
+
 <details><summary>Solution</summary>
+
+- [ ] At 0.7 V hot has the longer delay: 1.35 against 1.10.
+- [ ] There mobility wins, and hot is simply slower.
+- [x] At 0.5 V cold is slower, by 1.48.
 
 At 0.7 V: hot 1.35, cold 1.10. **Hot is slower by 1.35 / 1.10 = 1.23.** To find inversion, choose the *lowest* voltage of the product. At 0.5 V, cold is slower by 3.08 / 2.08 = 1.48.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Use the teaching model at 0.65 V. Is hot (125 °C) slower or faster than 25 °C? Use 1.54 for mobility and $(0.35 / 0.45)^{1.5} = 0.686$.
 
+- [ ] 54 % slower
+- [ ] 31 % faster
+- [ ] 6 % slower
+
 <details><summary>Solution</summary>
+
+- [ ] This is mobility alone. The lower threshold helps.
+- [ ] This is the threshold alone.
+- [x] 1.54 x 0.686 = 1.06. The crossing is near 0.60 V.
 
 Overdrive: 0.65 - 0.30 = 0.35 V, and 0.65 - 0.20 = 0.45 V.
 
@@ -154,9 +218,21 @@ Hot is still about 6 % slower. The crossing between 25 and 125 °C is a little l
 
 </details>
 
-**3. Decide.** You have time for 12 measurements on one block that runs at 0.60 V and 0.85 V. The risks are setup and hold. You have TT, SS and FF parts. Propose a plan, and say what it leaves out.
+</div>
+
+<div class="quiz">
+
+**3. Decide.** You have time for 12 measurements on one block that runs at 0.60 V and 0.85 V. The risks are setup and hold. You have TT, SS and FF parts. Which plan do you choose?
+
+- [ ] TT parts at six temperatures and both voltages
+- [ ] SS for setup and FF for hold, hot and cold at both voltages; TT as reference
+- [ ] SS for hold and FF for setup, hot and cold at both voltages; TT as reference
 
 <details><summary>Solution</summary>
+
+- [ ] Typical parts show neither the slowest nor the fastest case.
+- [x] 4 + 4 + 4 measurements. Write into the report what is left out, for example SF and FS.
+- [ ] Slow parts are hard for setup and fast parts for hold.
 
 One plan: temperatures cold and hot (2) x voltages at both operating points with their lower limit for setup and upper limit for hold (2).
 
@@ -169,3 +245,5 @@ One plan: temperatures cold and hot (2) x voltages at both operating points with
 Left out: SF and FS parts, points in the middle, several parts for each group, aging. Write this list into the report. A gap that is written down can be judged by others.
 
 </details>
+
+</div>

@@ -10,6 +10,14 @@ For each reader-facing release, add a dated entry here, newest first. Summarize 
 | New lessons or labs | Minor |
 | New edition or substantial restructuring | Major |
 
+## v0.2.0 — 2026-12-27
+
+Both the English and Korean editions.
+
+- **Questions you can click:** the questions in all chapters, the experiment and the exit check now offer answers to choose from: 330 questions in each edition, 45 of them "select all that are true". Each choice says at once whether it is right and why. The right answer opens the explanations of all choices, and a second click takes a choice back. Three questions are answered inside a figure.
+- **Still written:** exercises where a list of choices would give the idea away, mostly diagnoses, ask for your own answer as before. Without JavaScript, and in print, every question shows its choices and a solution to open.
+- **Correction:** in chapter 43, a repaired system must run 18.5 hours, not 18.4, before chance falls below 1 %.
+
 ## v0.1.2 — 2026-12-27
 
 Both the English and Korean editions.

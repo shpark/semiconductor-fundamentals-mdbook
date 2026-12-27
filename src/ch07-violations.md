@@ -76,25 +76,79 @@ Stay within the limits in the data sheet when you change voltage or frequency.
 
 ## Check yourself
 
-1. Why does a hold repair use the buffer's minimum delay in the calculation?
-2. Which repair makes the clock faster but delivers the result later?
-3. A chip fails at all frequencies. Does this prove a hold violation?
+<div class="quiz">
+
+**1.** Why does a hold repair use the buffer's minimum delay in the calculation?
+
+- [ ] The minimum is easier to measure
+- [ ] In the worst case for hold, the buffer adds only its minimum
+- [ ] The maximum would make setup fail
 
 <details><summary>Answer</summary>
 
-1. Hold is about the earliest possible arrival. In the worst case, the buffer adds only its minimum.
-2. Pipelining.
-3. No. It fits a hold violation, but also a logic error, a broken connection or a wrong setting.
+- [ ] Both come from the library.
+- [x] Hold is about the earliest possible arrival.
+- [ ] Setup has its own check, with the maximum.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which repair makes the clock faster but delivers the result later?
+
+- [ ] A faster cell type
+- [ ] A buffer in the short route
+- [ ] Pipelining
+
+<details><summary>Answer</summary>
+
+- [ ] The result then comes earlier too.
+- [ ] This repairs hold and does not make the clock faster.
+- [x] Each stage is shorter, but the result passes through more stages.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A chip fails at all frequencies. What does this show?
+
+- [ ] A hold violation is possible, and so are other causes
+- [ ] It is a hold violation
+- [ ] It is a setup violation
+
+<details><summary>Answer</summary>
+
+- [x] A logic error, a broken connection or a wrong setting look the same.
+- [ ] The symptom fits, but it fits other causes as well.
+- [ ] A setup violation usually disappears when the clock is slow enough.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the waveform.** $t_{\text{setup}}$ = 30 ps, $t_{\text{hold}}$ = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it?
+<div class="quiz all">
+
+**1. Read the waveform.** $t_{\text{setup}}$ = 30 ps, $t_{\text{hold}}$ = 28 ps, no skew. Find both slacks and name the violation. What is the shortest period that repairs it? Select all that are true.
 
 {{#include diagrams/ch07-ex-setup.html}}
 
+- [ ] The setup slack is -10 ps
+- [ ] The hold slack is negative
+- [ ] The shortest period is 570 ps
+- [ ] With this period, the hold slack grows by 10 ps
+
 <details><summary>Solution</summary>
+
+- [x] D must be stable from 560 - 30 = 530 ps, but is stable only from 540.
+- [ ] The old value is needed until 28 ps and stays until 32 ps: +4 ps.
+- [x] 540 + 30 ps.
+- [ ] The hold slack is +4 ps at any period.
 
 *Setup:* D must be stable from 560 - 30 = 530 ps. It is stable from 540. Slack = **-10 ps**: a setup violation.
 
@@ -104,9 +158,23 @@ The shortest period is 540 + 30 = **570 ps**. The hold slack stays +4 ps at any 
 
 </details>
 
-**2. Calculate a pipeline.** A path has $t_{\text{logic,max}}$ = 900 ps. $T$ = 500 ps, $t_{\text{cq,max}}$ = 50 ps, $t_{\text{setup}}$ = 30 ps, no skew. The logic can be cut into equal parts with flip-flops between them. (a) What is the setup slack without a cut? (b) With two parts? (c) With three? (d) How many extra cycles does the result need in case (c)?
+</div>
+
+<div class="quiz">
+
+**2. Calculate a pipeline.** A path has $t_{\text{logic,max}}$ = 900 ps. $T$ = 500 ps, $t_{\text{cq,max}}$ = 50 ps, $t_{\text{setup}}$ = 30 ps, no skew. The logic can be cut into equal parts with flip-flops between them. How many parts are needed, and how many extra cycles does the result take?
+
+- [ ] 2 parts, 1 extra cycle
+- [ ] 3 parts, 3 extra cycles
+- [ ] 3 parts, 2 extra cycles
+- [ ] 4 parts, 3 extra cycles
 
 <details><summary>Solution</summary>
+
+- [ ] Every stage pays clock-to-Q and setup again: 50 + 450 + 30 = 530 ps.
+- [ ] Three parts need only two additional flip-flop stages.
+- [x] Each stage needs 50 + 300 + 30 = 380 ps.
+- [ ] This works too, but three parts already have a slack of +120 ps.
 
 Each stage needs 50 + (its logic) + 30 ps.
 
@@ -121,6 +189,8 @@ Each stage needs 50 + (its logic) + 30 ps.
 Two parts are not enough, although 900 / 2 = 450 is less than 500. Every stage pays clock-to-Q and setup again. A new result can still leave the pipeline in every cycle.
 
 </details>
+
+</div>
 
 **3. Diagnose three boards.** What do you suspect for each, and what is your next test?
 

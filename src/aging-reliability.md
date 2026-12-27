@@ -104,31 +104,95 @@ A part on a shelf does not age like this. So the *test system* changed by 0.9 %,
 
 ## Check yourself
 
-1. Why must the time between stress and measurement be recorded for BTI?
-2. What do control parts show?
-3. Does zero failures in 77 parts prove less than 1 % failures?
+<div class="quiz">
+
+**1.** Why must the time between stress and measurement be recorded for BTI?
+
+- [ ] The shift partly recovers when the stress ends
+- [ ] The shift continues to grow without stress
+- [ ] The tester drifts
 
 <details><summary>Answer</summary>
 
-1. The shift partly recovers when the stress ends.
-2. Changes of the measurement system, which are not aging.
-3. No. With 95 % confidence it shows only about 4 % or less.
+- [x] A later measurement shows a smaller shift.
+- [ ] It goes in the other direction.
+- [ ] Control parts show this.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** What do control parts show?
+
+- [ ] How fast normal parts age
+- [ ] Changes of the measurement system
+- [ ] Whether the stress was strong enough
+
+<details><summary>Answer</summary>
+
+- [ ] They receive no stress.
+- [x] These changes are not aging.
+- [ ] Only the stressed parts can show this.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Does zero failures in 77 parts prove less than 1 % failures?
+
+- [ ] Yes, 0 is less than 1 %
+- [ ] No, it proves nothing
+- [ ] No, only about 4 % or less
+
+<details><summary>Answer</summary>
+
+- [ ] With a true rate of 1 %, 77 parts show no failure in almost half of the tests.
+- [ ] It does exclude high rates.
+- [x] With 95 % confidence: 3 / 77.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the curve.** Which period does burn-in address? Why does it not help against wear-out?
 
+- [ ] Wear-out; it makes the remaining life longer
+- [ ] Early failures; and it also removes parts that would wear out
+- [ ] Early failures; wear-out happens to normal parts
+
 <details><summary>Solution</summary>
+
+- [ ] Burn-in uses up a little life.
+- [ ] Wear-out happens to normal parts, so there is nothing to sort out.
+- [x] Weak parts fail before shipping.
 
 The **early failures**. It makes weak parts fail before shipping. Wear-out happens to normal parts. Burn-in uses up a little of their life and cannot extend it.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A product has 20 FIT. 500,000 devices run all day. How many failures are expected in a year (8,760 hours)?
 
+- [ ] 0.09
+- [ ] 4
+- [ ] 88
+
 <details><summary>Solution</summary>
+
+- [ ] This is 1,000 times too small. FIT counts failures in $10^9$ device-hours.
+- [ ] This leaves out the 20 FIT.
+- [x] $4.38 \times 10^9$ device-hours x 20 failures for each $10^9$.
 
 $$
 \begin{aligned}
@@ -141,6 +205,8 @@ $$
 For one device this is 0.018 % a year. For the service team, it is one or two parcels every week.
 
 </details>
+
+</div>
 
 **3. Diagnose.** After two years, devices in a hot factory hall fail at the start, but only in the morning after a weekend without power. They work after a second start. Two ideas: aging of a slow path, or a dry solder joint. How do you separate them?
 

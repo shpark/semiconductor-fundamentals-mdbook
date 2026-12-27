@@ -146,31 +146,95 @@ A current that rises with heat, by about the same factor in both chips, looks li
 
 ## Check yourself
 
-1. The clock is stopped. Which part of the power remains?
-2. $V$ is lowered by 20 % at the same frequency. How does dynamic power change?
-3. Why should the chip temperature be constant while you separate the two parts?
+<div class="quiz">
+
+**1.** The clock is stopped. Which part of the power remains?
+
+- [ ] The dynamic part
+- [ ] Leakage
+- [ ] None
 
 <details><summary>Answer</summary>
 
-1. Leakage, the static part.
-2. It falls to $0.8^2 = 0.64$ of its old value, so by 36 %.
-3. Leakage changes strongly with temperature. Otherwise its change is mistaken for dynamic power.
+- [ ] It needs signals that change.
+- [x] It is there as long as the supply is on.
+- [ ] The transistors still leak.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** $V$ is lowered by 20 % at the same frequency. How does dynamic power change?
+
+- [ ] It falls by 20 %
+- [ ] It falls by 40 %
+- [ ] It falls by 36 %
+
+<details><summary>Answer</summary>
+
+- [ ] The voltage enters twice: charge and energy per charge.
+- [ ] Two steps of 20 % multiply: 0.8 x 0.8.
+- [x] $0.8^2 = 0.64$.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why should the chip temperature be constant while you separate the two parts?
+
+- [ ] Leakage changes strongly with temperature
+- [ ] Capacitance changes strongly with temperature
+- [ ] The ammeter would become inaccurate
+
+<details><summary>Answer</summary>
+
+- [x] Otherwise its change is mistaken for dynamic power.
+- [ ] It hardly changes.
+- [ ] The meter is not on the chip.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** What does the point where the line meets the left axis mean? What would the line of a chip with twice the leakage but the same circuit look like?
+<div class="quiz">
+
+**1. Read the figure.** The line meets the left axis at 0.30 A. What would the line of a chip with twice the leakage but the same circuit look like?
+
+- [ ] It starts at 0.30 A and is twice as steep
+- [ ] It starts at 0.60 A and is twice as steep
+- [ ] It starts at 0.60 A and is parallel
 
 <details><summary>Solution</summary>
+
+- [ ] The slope is $a\,C\,V$, and the circuit is the same.
+- [ ] Only the static part doubles.
+- [x] The left axis is zero frequency, where only leakage remains.
 
 It is the current at zero frequency: the static part, 0.30 A. A chip with twice the leakage has a *parallel* line, starting at 0.60 A. The slope is the same, because $a\,C\,V$ is the same.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A chip uses 3 W. The air is at 25 °C, and the thermal resistance is 15 degrees per watt. Find the chip temperature. The limit is 95 °C. How much power is allowed if the air is at 50 °C?
 
+- [ ] 45 °C, and 6.3 W
+- [ ] 70 °C, and 3 W
+- [ ] 70 °C, and 4.7 W
+
 <details><summary>Solution</summary>
+
+- [ ] The heat of 3 W adds 3 x 15 degrees to the *air* temperature, and the warm air leaves less room.
+- [x] 25 + 45, and (95 - 50) / 15.
+- [ ] This uses air at 25 °C for the limit too.
 
 $$
 \begin{aligned}
@@ -183,9 +247,21 @@ At 50 °C air, 3 W is exactly the limit, with no margin. And at a higher chip te
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **3. Decide.** A sensor device must do 1 ms of work every 100 ms. Option A: run at full speed for 1 ms at 100 mW, then stop the clock; leakage is 5 mW. Option B: as A, but switch the supply of the block off after the work. Restarting it costs 0.05 mJ each time. Leakage is then 0. Which uses less energy in each 100 ms?
 
+- [ ] A: 105 µJ against 150 µJ
+- [ ] B: 150 µJ against 595 µJ
+- [ ] B, whatever the waiting time
+
 <details><summary>Solution</summary>
+
+- [ ] The leakage of A lasts 99 ms, not 1 ms.
+- [x] The leakage of A during 99 ms costs 495 µJ.
+- [ ] If the work came every 5 ms, A would use only 120 µJ.
 
 1 mW during 1 ms is 1 µJ.
 
@@ -199,3 +275,5 @@ $$
 **B** uses about a quarter. If the work came every 5 ms, A would use 100 + 5 x 4 = 120 µJ, and B still 150 µJ. The answer depends on the waiting time.
 
 </details>
+
+</div>

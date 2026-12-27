@@ -154,23 +154,75 @@ A wrong order acts on every entry and exit, so the length should not matter. Thi
 
 ## Check yourself
 
-1. Which part of the power does clock gating not remove?
-2. A block is power gated for a time shorter than the break-even time. What happened to the total energy?
-3. Why are the power switches not turned on all at once?
+<div class="quiz">
+
+**1.** Which part of the power does clock gating not remove?
+
+- [ ] The clock buffers behind the gate
+- [ ] Leakage
+- [ ] The flip-flops
 
 <details><summary>Answer</summary>
 
-1. Leakage, and other constant currents.
-2. It increased, compared with the shallower state.
-3. To limit the inrush current, which could pull down the supply of blocks that are working.
+- [ ] They stop too.
+- [x] The supply stays on.
+- [ ] Without a clock edge they do not switch.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A block is power gated for a time shorter than the break-even time. What happened to the total energy?
+
+- [ ] It fell, but only a little
+- [ ] It stayed the same
+- [ ] It increased
+
+<details><summary>Answer</summary>
+
+- [ ] Entry and exit cost more than the short rest saved.
+- [ ] That is true exactly at the break-even time.
+- [x] Compared with the shallower state.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why are the power switches not turned on all at once?
+
+- [ ] To limit the inrush current
+- [ ] To save switching energy
+- [ ] To keep the register values
+
+<details><summary>Answer</summary>
+
+- [x] It could pull down the supply of blocks that are working.
+- [ ] The charge is the same, fast or slow.
+- [ ] They are already lost, unless retention cells keep them.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** A rest of 3 ms begins. Read the three energies. Which state is best, and how much does it save compared with clock gating?
 
+- [ ] Power gated, 0.54 mJ
+- [ ] Retention, 1.35 mJ
+- [ ] Retention, 1.26 mJ
+
 <details><summary>Solution</summary>
+
+- [ ] It leaks least, but entry and exit cost 0.90 mJ.
+- [ ] Entry and exit cost 0.09 mJ too.
+- [x] 0.24 mJ against 1.50 mJ.
 
 | State | Resting for 3 ms | Entry and exit | Energy |
 |---|---|---|---|
@@ -182,9 +234,23 @@ Retention is best and saves **1.26 mJ**.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** At high temperature, the leakage of the block doubles: 1.00 W clock gated, 0.10 W in retention, 0.04 W power gated. The entry energies stay the same. Find the new break-even times for power gating against clock gating, and against retention.
 
+- [ ] 1.9 and 27 ms
+- [ ] 0.94 and 13.5 ms
+- [ ] 0.94 and 15 ms
+- [ ] 3.8 and 54 ms
+
 <details><summary>Solution</summary>
+
+- [ ] These are the values before the leakage doubled.
+- [x] Both are half as long, because twice the power is saved.
+- [ ] Retention also has an entry energy: 0.90 - 0.09.
+- [ ] More leakage makes deep states worthwhile *sooner*.
 
 | Power gating against | Extra energy / power saved |
 |---|---|
@@ -194,6 +260,8 @@ Retention is best and saves **1.26 mJ**.
 Both are half as long as before. A sleep policy that was adjusted on a cold laboratory table is not the best one for a hot product.
 
 </details>
+
+</div>
 
 **3. Diagnose.** An update changes the driver. Now a sensor block enters power gating between two readings. Average power rises from 210 to 260 mW. Readings come every 0.5 ms. All readings are correct. Explain, and propose two repairs.
 

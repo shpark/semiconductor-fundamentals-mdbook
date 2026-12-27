@@ -117,23 +117,77 @@ Going a little beyond the measured data is called **extrapolation**. A step of 1
 
 ## Check yourself
 
-1. Why can the failure rate of a skew lot not be used as the failure rate in production?
-2. An FF wafer passes all setup tests. Which other tests is it especially good for?
-3. What is the difference between target and measured value?
+<div class="quiz">
+
+**1.** Why can the failure rate of a skew lot not be used as the failure rate in production?
+
+- [ ] Skew lots are tested more strictly
+- [ ] The share of unusual parts was chosen, not natural
+- [ ] Skew lots come from another product
 
 <details><summary>Answer</summary>
 
-1. The unusual parts were made on purpose. Their share in the lot was chosen, not natural.
-2. Hold margin, leakage and power, because the gates are fast and usually leak more.
-3. The target is what the factory aimed at. The measured value is what the test structures show after production.
+- [ ] The same test would still give the wrong rate.
+- [x] They were made on purpose.
+- [ ] It is the same product with a shifted process.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** An FF wafer passes all setup tests. Which other tests is it especially good for?
+
+- [ ] Hold margin, leakage and power
+- [ ] The highest clock frequency in production
+- [ ] The balance of rising and falling edges
+
+<details><summary>Answer</summary>
+
+- [x] The gates are fast and usually leak more.
+- [ ] For the limit you need slow parts.
+- [ ] SF and FS wafers show this.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** What is the difference between target and measured value?
+
+- [ ] The target comes from simulation, the measured value from the die monitor
+- [ ] None, if the wafer was accepted
+- [ ] The factory aimed at one, and reached the other
+
+<details><summary>Answer</summary>
+
+- [ ] The target is an aim for the factory, and test structures on the wafer give the measured value.
+- [ ] An accepted wafer can still miss its target.
+- [x] Test structures show the second one after production.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** Which wafer came nearest to its target, not counting TT? Which came least near? Use the differences: SS (-8, -9), FF (+9, +8), SF (-4, +6), FS (+9, -8), and targets at ±10.
+<div class="quiz">
+
+**1. Read the figure.** Which wafer came least near to its target? Use the differences: SS (-8, -9), FF (+9, +8), SF (-4, +6), FS (+9, -8), and targets at ±10.
+
+- [ ] SS
+- [ ] FF
+- [ ] SF
+- [ ] FS
 
 <details><summary>Solution</summary>
+
+- [ ] It misses by only 2 and 1 percent points.
+- [ ] It misses by only 1 and 2 percent points.
+- [x] It misses by 6 and 4 percent points.
+- [ ] It misses by only 1 and 2 percent points.
 
 The missing distances, NMOS and PMOS, in percent points:
 
@@ -148,9 +202,23 @@ SS, FF and FS are equally near: each misses by 1 and 2. **SF is least near**, wi
 
 </details>
 
-**2. Calculate.** On TT parts (0 %) a block uses 40 mA of leakage current. On the FF wafer (+8 %) it uses 72 mA. Somebody extends this as a straight line to +10 %. What is the result? Would you trust it for leakage?
+</div>
+
+<div class="quiz all">
+
+**2. Calculate.** On TT parts (0 %) a block uses 40 mA of leakage current. On the FF wafer (+8 %) it uses 72 mA. Somebody extends this as a straight line to +10 %. What is the result? Would you trust it for leakage? Select all that are true.
+
+- [ ] The straight line gives 80 mA
+- [ ] The straight line gives 90 mA
+- [ ] The real value is probably higher than the line
+- [ ] The real value is probably lower than the line
 
 <details><summary>Solution</summary>
+
+- [x] 4 mA for each percent, so 72 + 8.
+- [ ] The line starts at 40 mA for 0 %, not at zero.
+- [x] Leakage grows by multiplication: about 83 mA.
+- [ ] Equal steps in the threshold voltage multiply leakage, so the curve bends upwards.
 
 $$
 \begin{aligned}
@@ -164,9 +232,21 @@ The value is probably **too low**. Leakage usually grows by *multiplication* and
 
 </details>
 
-**3. Decide.** You may package only 40 dies for a first test. The lot has TT, SS, FF, SF and FS wafers. The main risks are a clock that uses both edges and an uncertain highest speed. How do you share the parts, and what do you write down for each one?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** You may package only 40 dies for a first test. The lot has TT, SS, FF, SF and FS wafers. The main risks are a clock that uses both edges and an uncertain highest speed. How do you share the parts?
+
+- [ ] 20 SS and 20 FF
+- [ ] 36 TT and one of each other kind
+- [ ] 8 from each group
 
 <details><summary>Solution</summary>
+
+- [ ] This has no SF or FS part for the balance of the clock, and no TT part to compare with.
+- [ ] One part of a kind may be unusual itself. You would not notice it.
+- [x] SF and FS test the balance, SS the speed, and TT is the comparison.
 
 One sensible plan: 8 parts from each of the five groups. Both risks are covered: SF and FS for the balance of the clock, SS for speed, FF for hold and power, TT as the comparison. Dropping SF and FS "because they are rare" would remove the test for the first risk.
 
@@ -175,3 +255,5 @@ Another good plan takes 4 TT parts and 9 from each other group. What matters is 
 Write down for each part: target, wafer, position, wafer measurement, die monitor value, board, test program version, and the voltage and temperature at the chip.
 
 </details>
+
+</div>

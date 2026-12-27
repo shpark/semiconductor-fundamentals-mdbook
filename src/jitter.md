@@ -119,31 +119,95 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 
 ## Check yourself
 
-1. Periods of 498, 503 and 499 ps are measured. What are the two cycle-to-cycle values?
-2. Why does jitter from the common clock source not harm the same-edge hold check?
-3. Why is peak-to-peak random jitter without a sample count a weak statement?
+<div class="quiz">
+
+**1.** Periods of 498, 503 and 499 ps are measured. What are the two cycle-to-cycle values?
+
+- [ ] -2 and +3 ps
+- [ ] +5 and -4 ps
+- [ ] +5 and +1 ps
 
 <details><summary>Answer</summary>
 
-1. +5 ps and -4 ps.
-2. Launch and capture use the same edge. Both move together.
-3. It grows when more edges are measured, because rare large values appear.
+- [ ] These are differences from 500 ps: period jitter.
+- [x] Each period minus the one before it.
+- [ ] The second value compares 499 with 503, not with 498.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why does jitter from the common clock source not harm the same-edge hold check?
+
+- [ ] Launch and capture use the same edge
+- [ ] Hold time is longer than the jitter
+- [ ] Jitter only makes periods longer
+
+<details><summary>Answer</summary>
+
+- [x] Both move together.
+- [ ] The sizes do not matter here.
+- [ ] It makes them longer and shorter.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why is peak-to-peak random jitter without a sample count a weak statement?
+
+- [ ] Peak-to-peak is always larger than RMS
+- [ ] Random jitter has no peaks
+- [ ] It grows when more edges are measured
+
+<details><summary>Answer</summary>
+
+- [ ] That is true, but not the weakness.
+- [ ] Every finite measurement has them.
+- [x] Rare large values appear.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the figure.** What is the average of the four periods? Which single period limits the setup check, and by how much?
 
+- [ ] 500 ps; the second period, by 5 ps
+- [ ] 500 ps; the first period, by 10 ps
+- [ ] 500 ps; the third period, by 15 ps
+
 <details><summary>Solution</summary>
+
+- [ ] 495 ps is short, but the third period is shorter.
+- [ ] A long period gives setup more time.
+- [x] 485 ps is the shortest one. The average hides it.
 
 (510 + 495 + 485 + 510) / 4 = 2,000 / 4 = **500 ps**. The average is perfect. The third period, 485 ps, limits setup: **15 ps** are lost. A frequency counter would show nothing, because it averages.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** A link has a bit time of 100 ps. DJ is 12 ps peak-to-peak and RJ is 1.5 ps RMS. Use $n$ = 14. Find the total jitter and the part of the bit time that remains. What if RJ is 3 ps?
 
+- [ ] 13.5 and 86.5 ps; with 3 ps RMS, 15 and 85 ps
+- [ ] 33 and 67 ps; with 3 ps RMS, 54 and 46 ps
+- [ ] 33 and 67 ps; with 3 ps RMS, 66 and 34 ps
+
 <details><summary>Solution</summary>
+
+- [ ] RJ is given as RMS and must be multiplied by 14 first.
+- [x] 1.5 ps more RMS costs 21 ps of opening.
+- [ ] Only the random part doubles. DJ stays 12 ps.
 
 | RJ (RMS) | Total jitter | Remaining |
 |---|---|---|
@@ -153,6 +217,8 @@ This gives a diagnostic idea: **a problem that is caused by jitter of the common
 1.5 ps more RMS costs 21 ps of opening. Small RMS numbers matter.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A failure in a path disappears when the clock is slowed by 2 %, and also when the clock comes from an external clean generator at *full* speed. The supply and the temperature are the same. What do you conclude, and what is your next question?
 

@@ -119,31 +119,97 @@ This means about 1 error in 32,000.
 
 ## Check yourself
 
-1. You need noise 5 times smaller by averaging. How many readings?
-2. Which value grows if you measure longer: RMS or peak-to-peak?
-3. How do you test whether a disturbance comes from a certain clock?
+<div class="quiz">
+
+**1.** You need noise 5 times smaller by averaging. How many readings do you need, if the noise is random and independent?
+
+- [ ] 5
+- [ ] 10
+- [ ] 25
 
 <details><summary>Answer</summary>
 
-1. 25, if the noise is random and independent.
-2. Peak-to-peak.
-3. Change or stop this clock, and see whether the disturbance follows.
+- [ ] This makes it only about 2.2 times smaller.
+- [ ] This makes it only about 3.2 times smaller.
+- [x] Noise falls with the square root of the number of readings.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which value grows if you measure longer?
+
+- [ ] RMS
+- [ ] Peak-to-peak
+- [ ] The average
+
+<details><summary>Answer</summary>
+
+- [ ] It settles at a steady value.
+- [x] Rare large values appear.
+- [ ] It becomes more exact, not larger.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** How do you test whether a disturbance comes from a certain clock?
+
+- [ ] Change or stop this clock
+- [ ] Average more readings
+- [ ] Add a capacitor to the supply
+
+<details><summary>Answer</summary>
+
+- [x] See whether the disturbance follows.
+- [ ] This hides the disturbance but does not name its source.
+- [ ] This tests one path into the circuit, not the source.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** By how much do the averages differ from the true value? A colleague proposes averages of 1,600 readings. What will improve, and what will not?
+<div class="quiz">
+
+**1. Read the figure.** The averages lie around 502 mV, and the true value is 500 mV. A colleague proposes averages of 1,600 readings in place of 16. What will improve?
+
+- [ ] The offset of 2 mV
+- [ ] Spread and offset
+- [ ] Only the spread
 
 <details><summary>Solution</summary>
+
+- [ ] Every reading has it, so the average has it too. It needs calibration.
+- [ ] Averaging does not move the centre.
+- [x] It becomes 10 times smaller than with 16 readings.
 
 The averages lie around 502 mV, so the offset is **2 mV**. With 1,600 readings, the spread becomes 10 times smaller than with 16. The offset of 2 mV stays. It needs calibration against a known voltage.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Three independent random sources have 2, 3 and 6 mV RMS. Find the total. Which one do you attack first? What is the total if this one is halved?
 
+- [ ] 11 mV, the 6 mV source, then 8 mV
+- [ ] 7 mV, the 6 mV source, then 4.7 mV
+- [ ] 7 mV, the 2 mV source, then 6.8 mV
+- [ ] 7 mV, the 6 mV source, then 3.5 mV
+
 <details><summary>Solution</summary>
+
+- [ ] Independent noise does not simply add.
+- [x] $\sqrt{49}$ and $\sqrt{22}$.
+- [ ] The smallest source hardly matters in the squares.
+- [ ] Only this source halves. The other two stay.
 
 $$
 \begin{aligned}
@@ -164,6 +230,8 @@ $$
 Attack the 6 mV source. Removing the 2 mV source completely would only give $\sqrt{45} = 6.7$ mV.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A comparator output shows false pulses only while a motor of the test handler runs. An engineer adds a capacitor to the chip's supply, and nothing changes. What next?
 

@@ -118,17 +118,61 @@ The two results agree. The limit was written for the low drain voltage.
 
 ## Check yourself
 
-1. Why can two correct measurements of $V_{\text{t}}$ differ?
-2. $V_{\text{t}}$ falls by 90 mV. What happens to leakage in the example?
-3. Why may a monitor of SVT gates miss a slow critical path?
+<div class="quiz all">
+
+**1.** Two correct measurements of $V_{\text{t}}$ differ. What can be the reason? Select all that are true.
+
+- [ ] Another method of extraction
+- [ ] Another temperature
+- [ ] Another load at the output
+- [ ] Another drain voltage
 
 <details><summary>Answer</summary>
 
-1. The method, drain voltage, temperature or transistor size may be different.
-2. It becomes 10 times larger.
-3. The path may use another kind of transistor, for example LVT, which can move independently.
+- [x] $V_{\text{t}}$ is a definition, and there are several.
+- [x] $V_{\text{t}}$ falls when the transistor becomes warmer.
+- [ ] The load changes the delay, not the threshold.
+- [x] In short transistors, the drain also influences the threshold.
 
 </details>
+
+</div>
+
+<div class="quiz">
+
+**2.** $V_{\text{t}}$ falls by 90 mV. What happens to leakage in the example?
+
+- [ ] It doubles
+- [ ] It falls to a tenth
+- [ ] It becomes 10 times larger
+
+<details><summary>Answer</summary>
+
+- [ ] 90 mV is a whole decade here.
+- [ ] A lower threshold means more leakage.
+- [x] The swing of the example is 90 mV for each factor of 10.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why may a monitor of SVT gates miss a slow critical path?
+
+- [ ] The path may use another kind of transistor
+- [ ] SVT gates do not vary
+- [ ] Monitors cannot measure slow gates
+
+<details><summary>Answer</summary>
+
+- [x] LVT gates, for example, can move independently.
+- [ ] They vary too, but not always together with the others.
+- [ ] They can. They measure only themselves.
+
+</details>
+
+</div>
 
 ## Exercises
 
@@ -140,9 +184,21 @@ The two results agree. The limit was written for the low drain voltage.
 
 </details>
 
+<div class="quiz">
+
 **2. Calculate.** Leakage is 2 µA for a block. The subthreshold swing is 90 mV per decade. $V_{\text{t}}$ is 45 mV lower than expected. What leakage do you expect?
 
+- [ ] 3 µA
+- [ ] 10 µA
+- [ ] 6.3 µA
+- [ ] 0.63 µA
+
 <details><summary>Solution</summary>
+
+- [ ] This takes half of a doubling. The scale is a factor of 10 for each 90 mV.
+- [ ] Half a decade is not a factor of 5.
+- [x] Half a decade is $\sqrt{10}$ = 3.16.
+- [ ] A lower $V_{\text{t}}$ increases leakage.
 
 $$
 \begin{aligned}
@@ -156,12 +212,26 @@ Half a decade is not a factor of 5. Two such steps must multiply to 10, and 3.16
 
 </details>
 
-**3. Decide.** One path misses setup by 12 ps. It has 20 gates of about 20 ps each. A low-$V_{\text{t}}$ version of a gate saves 4 ps and leaks 10 times more. Option A: change all 20 gates. Option B: change as few as possible. How many are needed, and what must be checked besides setup?
+</div>
+
+<div class="quiz">
+
+**3. Decide.** One path misses setup by 12 ps. It has 20 gates of about 20 ps each. A low-$V_{\text{t}}$ version of a gate saves 4 ps and leaks 10 times more. How many gates do you change, and what must be checked besides setup?
+
+- [ ] All 20, and hold
+- [ ] 3 or a few more, and hold
+- [ ] 3 or a few more, and nothing else
 
 <details><summary>Solution</summary>
+
+- [ ] This saves far more time than needed and costs 200 units of leakage, against 47.
+- [x] 12 / 4 = 3. Faster gates also shorten the minimum delay of paths that share them.
+- [ ] A shared gate may now make a short path too fast.
 
 12 / 4 = **3 gates**. Option B gives the repair with 3 x 10 + 17 = 47 units of leakage, compared with 20 before and 200 for option A. For safety against variation, one or two more may be sensible.
 
 Check **hold** too: faster gates also shorten the minimum delay of paths that share them. And check a corner in which LVT and SVT gates do not move together.
 
 </details>
+
+</div>

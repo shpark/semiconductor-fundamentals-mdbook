@@ -112,23 +112,75 @@ This error is very general. A measurement that is easy to improve is not always 
 
 ## Check yourself
 
-1. Why must Vref be checked after a change of ODT?
-2. Which equalizer does not amplify noise, and what is its own danger?
-3. Why do pull-up and pull-down need separate calibration codes?
+<div class="quiz">
+
+**1.** Why must Vref be checked after a change of ODT?
+
+- [ ] ODT changes the supply voltage
+- [ ] The levels of 0 and 1 at the receiver change
+- [ ] ODT delays the signal
 
 <details><summary>Answer</summary>
 
-1. The levels of 0 and 1 at the receiver change, so their middle changes.
-2. DFE. A wrong decision can cause further wrong ones.
-3. They consist of PMOS and NMOS transistors, which vary independently.
+- [ ] The supply stays. The divider with the driver changes.
+- [x] So their middle changes too.
+- [ ] That would be a question of timing, not of Vref.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Which equalizer does not amplify noise, and what is its own danger?
+
+- [ ] CTLE; it needs an exact clock
+- [ ] DFE; it makes the signal smaller
+- [ ] DFE; one wrong decision can cause more
+
+<details><summary>Answer</summary>
+
+- [ ] It amplifies high frequencies, and noise with them.
+- [ ] It subtracts what earlier bits left behind, not signal.
+- [x] It works with the bits that it has already decided.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why do pull-up and pull-down need separate calibration codes?
+
+- [ ] PMOS and NMOS vary independently
+- [ ] They have different external resistors
+- [ ] They switch at different times
+
+<details><summary>Answer</summary>
+
+- [x] One code could be right for only one of them.
+- [ ] Both can use the same one.
+- [ ] Calibration sets the resistance, not the moment.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** In the series circuit, driver and resistor together have about 50 Ω. A driver in a slow corner has 16 Ω instead of 10 Ω, and in a fast corner 7 Ω. How large is the mismatch in each case? Why is an external series resistor helpful here?
+<div class="quiz">
+
+**1. Read the figure.** In the series circuit, driver and resistor together have about 50 Ω. A driver in a slow corner has 16 Ω instead of 10 Ω, and in a fast corner 7 Ω. How large are the reflections?
+
+- [ ] -0.52 and -0.75
+- [ ] -0.06 and +0.03
+- [ ] +0.06 and -0.03
 
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the external 40 Ω.
+- [ ] More than 50 Ω reflects with a plus sign.
+- [x] 56 and 47 Ω: the exact external resistor dominates.
 
 Driver and resistor together have 56 Ω in the slow corner and 47 Ω in the fast corner. The reflections are:
 
@@ -143,9 +195,23 @@ The exact external 40 Ω dominate. The driver changes by a large percentage, but
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** Parallel termination: 50 Ω to ground. The driver has 40 Ω and a supply of 1.1 V. Find the high level at the receiver, the best Vref for a low level of 0 V, and the current for a constant 1.
 
+- [ ] 1.1 V, 0.55 V, 27.5 mA
+- [ ] 0.611 V, 0.55 V, 12.2 mA
+- [ ] 0.611 V, 0.306 V, 12.2 mA
+- [ ] 0.489 V, 0.244 V, 12.2 mA
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the divider of driver and termination.
+- [ ] Half of the supply would leave only 0.06 V of margin for a 1.
+- [x] Vref lies in the middle of the received levels.
+- [ ] This is the voltage across the driver. The receiver sees the 50 Ω.
 
 $$
 \begin{aligned}
@@ -158,6 +224,8 @@ $$
 "Half of the supply", 0.55 V, would leave only 0.06 V of margin for a 1.
 
 </details>
+
+</div>
 
 **3. Diagnose.** Pull-up codes of 50 chips are between 18 and 26, and pull-down codes between 20 and 27, of 0 to 31. A higher code turns on more pieces. One chip has pull-up 30 and pull-down 19. What can you say about its transistors? Which corner name fits in NMOS-first order? What do you check before you say it?
 

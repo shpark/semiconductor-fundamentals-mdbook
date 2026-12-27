@@ -183,31 +183,95 @@ A repeated reading shows only the *random* part. If you read ten times and alway
 
 ## Check yourself
 
-1. Why are the sense wires of a shunt separate from the load wires?
-2. A magnetic probe shows 0.3 A with no wire in it. What do you do?
-3. In the frequency method, which quantity must be held constant besides the voltage?
+<div class="quiz">
+
+**1.** Why are the sense wires of a shunt separate from the load wires?
+
+- [ ] To halve the load current
+- [ ] Otherwise the drop on the connections is measured too
+- [ ] To protect the voltmeter
 
 <details><summary>Answer</summary>
 
-1. Otherwise the voltage on the resistance of the connections is measured too.
-2. Set the probe to zero, and repeat the check at the end of the measurement.
-3. The junction temperature. The workload per clock cycle must also stay the same.
+- [ ] The full current must pass through the shunt.
+- [x] Almost no current flows in the sense wires.
+- [ ] The voltage is only millivolts.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A magnetic probe shows 0.3 A with no wire in it. What do you do?
+
+- [ ] Subtract 0.3 A for the rest of the day
+- [ ] Ignore it at high current
+- [ ] Set it to zero, and check again at the end
+
+<details><summary>Answer</summary>
+
+- [ ] The zero drifts.
+- [ ] First set it right. It costs seconds.
+- [x] So you notice a drift during the measurement.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** In the frequency method, which quantity must be held constant besides the voltage?
+
+- [ ] The junction temperature
+- [ ] The total power
+- [ ] The current
+
+<details><summary>Answer</summary>
+
+- [x] Otherwise leakage changes with the frequency.
+- [ ] It must change. This is what you measure.
+- [ ] It grows with the frequency.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** What power do you expect at 1.5 GHz with the junction held at 75 °C? Why is the free point lower, although the voltage and clock are the same?
+<div class="quiz">
+
+**1. Read the figure.** What power do you expect at 1.5 GHz with the junction held at 75 °C, and why is the free point lower?
+
+- [ ] 14.8 W; it uses a lower voltage
+- [ ] 12 W; it has less leakage
+- [ ] 16 W; it has less leakage
 
 <details><summary>Solution</summary>
+
+- [ ] Voltage and clock are the same.
+- [ ] This leaves out the 4 W of leakage at 75 °C.
+- [x] At only 62 °C, leakage is 2.8 W instead of 4 W.
 
 4 + 8 x 1.5 = **16 W**. The free point shows 14.8 W, because the chip was only at 62 °C. Its leakage is 2.8 W instead of 4 W. The dynamic part is 12 W in both cases.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
 **2. Calculate.** At 0.80 V and a junction held at 60 °C, a chip uses 10.6 W at 1.0 GHz and 17.4 W at 1.8 GHz. Find the dynamic power per GHz, the constant part and $C_{\text{eff}}$.
 
+- [ ] 10.6 W/GHz, 0 W, 16.6 nF
+- [ ] 8.5 W/GHz, 2.1 W, 13.3 nF
+- [ ] 8.5 W/GHz, 2.1 W, 10.6 nF
+
 <details><summary>Solution</summary>
+
+- [ ] A line through zero does not reach 17.4 W at 1.8 GHz.
+- [x] (17.4 - 10.6) / 0.8, then 10.6 - 8.5, then 8.5 / 0.64.
+- [ ] $C_{\text{eff}}$ needs the *square* of the voltage.
 
 $$
 \begin{aligned}
@@ -220,6 +284,8 @@ $$
 With only two points, you cannot see whether they really lie on a line. Measure a third one, and one with the clock stopped.
 
 </details>
+
+</div>
 
 **3. Diagnose.** An outside instrument with known accuracy shows 1.00 A at idle and 25.0 A at full load. Telemetry shows 1.60 A and 25.6 A. Is this an offset or a gain error? What would you do, and which old results are now doubtful?
 

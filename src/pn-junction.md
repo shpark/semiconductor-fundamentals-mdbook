@@ -103,23 +103,77 @@ An error of 6 degrees, from a small error in one constant. If we calibrate at 25
 
 ## Check yourself
 
-1. Why does the depletion region stop growing by itself? What is zero then?
-2. Which way does a diode conduct?
-3. Why can an unpowered chip receive power through a signal pin?
+<div class="quiz">
+
+**1.** The depletion region stops growing by itself. What is zero then?
+
+- [ ] Diffusion
+- [ ] The electric field
+- [ ] The net current
 
 <details><summary>Answer</summary>
 
-1. The field of the uncovered charges grows until drift balances diffusion. Both continue, but the *net* current is zero.
-2. When P is positive compared with N, by enough voltage.
-3. The protection diode from the pin to the supply line conducts when the pin is higher than the supply.
+- [ ] It continues, but drift balances it.
+- [ ] The field is what drives the drift.
+- [x] Drift and diffusion both continue, in opposite directions.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** When does a diode conduct strongly?
+
+- [ ] P is positive compared with N, by enough voltage
+- [ ] N is positive compared with P
+- [ ] Any voltage, if it is steady
+
+<details><summary>Answer</summary>
+
+- [x] The voltage works against the built-in field.
+- [ ] This is reverse. The depletion region grows.
+- [ ] Direction and size of the voltage decide.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why can an unpowered chip receive power through a signal pin?
+
+- [ ] The input gate conducts when the supply is missing
+- [ ] The protection diode to the supply line conducts
+- [ ] The ground pin works in reverse
+
+<details><summary>Answer</summary>
+
+- [ ] The gate is insulated, with or without a supply.
+- [x] The pin is higher than the missing supply.
+- [ ] Ground stays the return path.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the figure.** In the pin drawing, the supply is 1.8 V and ground is 0 V. Which diode conducts strongly if the pin is at 2.8 V? And at -1.0 V? And at 0.9 V? Assume that a diode conducts strongly from 0.7 V.
+<div class="quiz">
+
+**1. Read the figure.** In the pin drawing, the supply is 1.8 V and ground is 0 V. Which diode conducts strongly at 2.8 V, at -1.0 V and at 0.9 V? Assume that a diode conducts strongly from 0.7 V.
+
+- [ ] Upper, lower, upper
+- [ ] Upper, lower, neither
+- [ ] Lower, upper, neither
 
 <details><summary>Solution</summary>
+
+- [ ] At 0.9 V the upper diode is in reverse: the supply is higher.
+- [x] 1.0 V above the supply, 1.0 V below ground, and a normal voltage.
+- [ ] The upper diode leads to the supply, and conducts when the pin is above it.
+
+<!-- -->
 
 - **2.8 V:** the pin is 1.0 V above the supply. The upper diode conducts.
 - **-1.0 V:** ground is 1.0 V above the pin. The lower diode conducts.
@@ -127,9 +181,25 @@ An error of 6 degrees, from a small error in one constant. If we calibrate at 25
 
 </details>
 
-**2. Calculate.** Leakage of a junction is 1 nA at 25 °C and doubles every 10 degrees. How large is it at 85 °C? At 125 °C?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** Leakage of a junction is 1 nA at 25 °C and doubles every 10 degrees. How large is it at 85 °C and at 125 °C?
+
+- [ ] 7 and 11 nA
+- [ ] 12 and 20 nA
+- [ ] 256 and 4,096 nA
+- [ ] 64 nA and about 1 µA
 
 <details><summary>Solution</summary>
+
+- [ ] This adds 1 nA for each step. Leakage doubles.
+- [ ] Six doublings are a factor of $2^6$, not 6 x 2.
+- [ ] This counts from 5 °C. The reference is 25 °C.
+- [x] 6 and 10 doublings.
+
+<!-- -->
 
 - **25 to 85 °C:** 60 degrees = 6 doublings. $1\ \text{nA} \times 2^6$ = 64 nA.
 - **25 to 125 °C:** 100 degrees = 10 doublings. $1\ \text{nA} \times 2^{10}$ = 1,024 nA, about 1 µA.
@@ -137,6 +207,8 @@ An error of 6 degrees, from a small error in one constant. If we calibrate at 25
 A test at room temperature tells very little about leakage at the hot limit. Use the rule only for a rough estimate.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A die temperature sensor (a diode) shows 31 °C in a chamber at 25 °C while the chip is idle. After switching off all clocks it falls quickly by about 2 °C, and then slowly to 26 °C over some minutes. Is the sensor wrong?
 

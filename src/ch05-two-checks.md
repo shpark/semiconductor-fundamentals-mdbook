@@ -103,25 +103,79 @@ This is the ordinary case: both flip-flops use the same edge of the same clock. 
 
 ## Check yourself
 
-1. Which check uses the fastest path?
-2. A path has a setup slack of 0 ps. Does it pass?
-3. Why is $T$ not in the hold equation?
+<div class="quiz">
+
+**1.** Which check uses the fastest path?
+
+- [ ] Setup
+- [ ] Hold
+- [ ] Both
 
 <details><summary>Answer</summary>
 
-1. Hold. The danger there is that new data comes too early.
-2. Yes, by definition. But nothing is left for effects that the numbers did not include.
-3. The new value and the hold requirement belong to the same clock edge. The next edge plays no role.
+- [ ] Setup asks whether the slowest new value is early enough.
+- [x] The danger there is that new data comes too early.
+- [ ] Setup uses the maximum delays.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** A path has a setup slack of 0 ps. What does this mean?
+
+- [ ] A violation
+- [ ] The requirement is met, with nothing to spare
+- [ ] The setup time of the cell is 0 ps
+
+<details><summary>Answer</summary>
+
+- [ ] Only negative slack is a violation.
+- [x] Nothing is left for effects that the numbers did not include.
+- [ ] Setup time belongs to the cell, slack to the path.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why is $T$ not in the hold equation?
+
+- [ ] Hold time is much shorter than $T$
+- [ ] Both events belong to the same clock edge
+- [ ] The fastest path has no clock-to-Q delay
+
+<details><summary>Answer</summary>
+
+- [ ] The size does not matter. Even a long hold time would not bring $T$ into the equation.
+- [x] The new value starts at this edge, and the old one is needed just after it. The next edge plays no role.
+- [ ] It has one: the hold check uses its minimum.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the waveform.** The drawing shows the clock and the D input of the capturing flip-flop for another path. $t_{\text{setup}}$ = 40 ps, $t_{\text{hold}}$ = 45 ps. Find both slacks.
 
 {{#include diagrams/ch05-ex-slacks.html}}
 
+- [ ] Setup +70 ps, hold +60 ps
+- [ ] Setup +30 ps, hold +15 ps
+- [ ] Setup -30 ps, hold -15 ps
+- [ ] Setup +30 ps, hold +60 ps
+
 <details><summary>Solution</summary>
+
+- [ ] This leaves out the setup time and the hold time.
+- [x] D is stable 30 ps before 760 and stays 15 ps longer than 45.
+- [ ] The sizes are right, but the data is early enough and stays long enough. Slack is positive.
+- [ ] This leaves out the hold time.
 
 *Setup.* The next edge is at 800. D must be stable from 800 - 40 = 760 ps. It is stable from 730. Setup slack = 760 - 730 = **+30 ps**.
 
@@ -131,7 +185,11 @@ Both pass. Notice that you did not need the separate clock-to-Q and logic delays
 
 </details>
 
-**2. Calculate.** Three paths use the flip-flop of the worked example and $T$ = 500 ps. Find both slacks for each path, the critical path, and the highest clock of the block.
+</div>
+
+<div class="quiz all">
+
+**2. Calculate.** Three paths use the flip-flop of the worked example and $T$ = 500 ps. Find both slacks for each path, then select all that are true.
 
 | Path | $t_{\text{logic,min}}$ | $t_{\text{logic,max}}$ |
 |---|---|---|
@@ -139,7 +197,17 @@ Both pass. Notice that you did not need the separate clock-to-Q and logic delays
 | P2 | 10 ps | 425 ps |
 | P3 | 3 ps | 120 ps |
 
+- [ ] P2 is the critical path
+- [ ] P3 violates hold
+- [ ] The block can run at 2 GHz
+- [ ] The path with the most setup slack has the least hold slack
+
 <details><summary>Solution</summary>
+
+- [x] Its setup slack is the smallest: -5 ps.
+- [ ] Its hold slack is 0 ps. That is no violation, but nothing is left.
+- [ ] P2 needs a period of 505 ps, so the highest clock is 1.98 GHz.
+- [x] P3 has +300 and 0 ps. A very short path is quick in both senses.
 
 $$
 \begin{aligned}
@@ -160,12 +228,30 @@ P2 is the critical path. The highest clock is 1 / 505 ps = 1.98 GHz. P3 passes h
 
 </details>
 
-**3. Correct the report.** A colleague writes: "The setup time of this path is -5 ps. Please ask the cell library team to raise it to at least 0." Explain what is wrong. Name two changes that could really help.
+</div>
+
+<div class="quiz all">
+
+**3. Correct the report.** A colleague writes: "The setup time of this path is -5 ps. Please ask the cell library team to raise it to at least 0." Which changes could really help? Select all that are true.
+
+- [ ] A larger setup time
+- [ ] Slowest logic that is 5 ps faster
+- [ ] More delay on the shortest route
+- [ ] A period of 505 ps
+- [ ] Another cell with a shorter clock-to-Q delay
 
 <details><summary>Solution</summary>
+
+- [ ] This makes it worse: with 35 ps the slack would be -10 ps.
+- [x] The slack becomes 0 ps.
+- [ ] This helps hold, not setup.
+- [x] The path gets the 5 ps that it lacks.
+- [x] The data starts earlier. This means choosing another cell, not editing a number.
 
 The setup *time* is a property of the cell: +30 ps. The *slack* of the path is -5 ps. A larger setup time would make things worse: with 35 ps the slack would be -10 ps.
 
 Changes that help are those that shorten the time that the path needs or give more time. For example, make the slowest logic at least 5 ps faster, or run the block with a period of 505 ps or more. A cell with a smaller setup time or a faster clock-to-Q would help too, but that means choosing another cell, not editing a number.
 
 </details>
+
+</div>

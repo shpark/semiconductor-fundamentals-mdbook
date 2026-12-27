@@ -159,23 +159,75 @@ For simplicity, the path itself is equally slow in both rows. A slower clock hel
 
 ## Check yourself
 
-1. In NMOS-first order, which edge is late at FS: rising or falling output?
-2. Why is "the die is SS" not a complete statement?
-3. A circuit passes simulation at TT, SS and FF. Name one kind of problem that can still be there.
+<div class="quiz">
+
+**1.** In NMOS-first order, which edge is late at FS?
+
+- [ ] The rising output
+- [ ] The falling output
+- [ ] Both
 
 <details><summary>Answer</summary>
 
-1. The rising output. FS means fast NMOS and slow PMOS, and the PMOS pulls the output up.
-2. It does not say whether SS was simulated, targeted in the factory or measured. It also leaves out voltage and temperature.
-3. A problem of balance, for example a clock pulse that becomes too short at SF or FS.
+- [x] The slow PMOS pulls the output up.
+- [ ] The NMOS pulls it down, and here it is fast.
+- [ ] That is SS.
 
 </details>
 
+</div>
+
+<div class="quiz all">
+
+**2.** "The die is SS." What is missing in this statement? Select all that are true.
+
+- [ ] Whether SS was simulated, targeted or measured
+- [ ] Which clock frequency was used
+- [ ] Voltage and temperature
+
+<details><summary>Answer</summary>
+
+- [x] These are three different things with one name.
+- [ ] A process corner does not depend on the clock.
+- [x] A process corner alone does not give a delay.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** A circuit passes simulation at TT, SS and FF. Which problem can still be there?
+
+- [ ] A path that is too slow when both types are slow
+- [ ] Leakage that is too high when both types are fast
+- [ ] A clock pulse that becomes too short
+
+<details><summary>Answer</summary>
+
+- [ ] SS covers this.
+- [ ] FF covers this.
+- [x] SF and FS move the two edges in opposite directions.
+
+</details>
+
+</div>
+
 ## Exercises
 
-**1. Read the map.** Use the figure. Die A is halfway between TT and FS. Die B lies on the line from SS to FF, a little to the right of TT. For each one, compare the rising and falling delays with typical. Which die would you expect to be rarer in the example?
+<div class="quiz all">
+
+**1. Read the map.** Use the figure. Die A is halfway between TT and FS. Die B lies on the line from SS to FF, a little to the right of TT. For each one, compare the rising and falling delays with typical. Which die would you expect to be rarer in the example? Select all that are true.
+
+- [ ] Die A has early falling outputs and late rising outputs
+- [ ] Die B has late rising outputs
+- [ ] Die A is rarer than die B in this example
 
 <details><summary>Solution</summary>
+
+- [x] Its NMOS is somewhat fast and its PMOS somewhat slow.
+- [ ] Both of its transistor types are a little fast.
+- [x] It lies outside the shaded area, which holds most of the dies.
 
 **Die A:** its NMOS is somewhat fast and its PMOS somewhat slow. Falling outputs come early and rising outputs late.
 
@@ -185,9 +237,23 @@ Die A lies outside the shaded area, which holds most of the dies, so it is rarer
 
 </details>
 
-**2. Calculate a ring oscillator.** A ring has 5 equal inverters. In the typical case, each has 10 ps for a rising and 10 ps for a falling output. An edge must travel around the ring twice for one full period, so the period is 5 x (rising delay + falling delay). Use the factors 1.2 and 0.8. Find the period at TT, SS, FF, SF and FS. Which corners can this ring not separate?
+</div>
+
+<div class="quiz all">
+
+**2. Calculate a ring oscillator.** A ring has 5 equal inverters. In the typical case, each has 10 ps for a rising and 10 ps for a falling output. An edge must travel around the ring twice for one full period, so the period is 5 x (rising delay + falling delay). Use the factors 1.2 and 0.8, and find the period at all five corners. Select all that are true.
+
+- [ ] The period at SS is 120 ps
+- [ ] The ring separates SF from FS
+- [ ] The ring cannot separate TT from FS
+- [ ] The period at FF is 125 ps
 
 <details><summary>Solution</summary>
+
+- [x] 5 x (12 + 12).
+- [ ] Both give 5 x (12 + 8) = 100 ps.
+- [x] Both have 100 ps. A second monitor is needed that depends mostly on one transistor type.
+- [ ] Fast gates make the period shorter: 80 ps.
 
 | Corner | Period |
 |---|---|
@@ -202,6 +268,8 @@ TT, SF and FS give the same period. The ring cannot separate them. A second moni
 The exact equality comes from the simple factors. In a real chip the values are only close, which is still a problem.
 
 </details>
+
+</div>
 
 **3. Decide.** A report says: "Two NS parts fail at 0.90 V, and the TT parts pass." You can ask three questions before the meeting. What are they, and why?
 

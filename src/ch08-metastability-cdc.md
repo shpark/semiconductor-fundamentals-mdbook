@@ -105,27 +105,99 @@ The usual solution: let reset begin immediately, but pass its *release* through 
 
 ## Check yourself
 
-1. Does a two-flip-flop synchronizer prevent metastability?
-2. Why must nothing else use the signal s1?
-3. Why does Gray code help a counter that crosses clock domains?
+<div class="quiz">
+
+**1.** What does a two-flip-flop synchronizer do about metastability?
+
+- [ ] It prevents it
+- [ ] It reports it with an error bit
+- [ ] It gives it time to end
 
 <details><summary>Answer</summary>
 
-1. No. The first flip-flop can still become metastable. The circuit gives it time to settle, so the undecided value very rarely reaches the rest of the logic.
-2. s1 may still be undecided. Two users might read two different values.
-3. Only one bit changes for each step. If it is seen early or late, the reader gets the old or the new number, and both are real values. This is true only if the delays of the bits differ by less than one sending period.
+- [ ] The first flip-flop can still become metastable.
+- [ ] Nothing reports it.
+- [x] So the undecided value very rarely reaches the rest of the logic.
 
 </details>
 
+</div>
+
+<div class="quiz">
+
+**2.** Why must nothing else use the signal s1?
+
+- [ ] Two users might read two different values
+- [ ] The extra load would make the second flip-flop fail setup
+- [ ] s1 comes one cycle too late
+
+<details><summary>Answer</summary>
+
+- [x] s1 may still be undecided when they look.
+- [ ] Even without any extra load, s1 is not safe to use.
+- [ ] It comes one cycle *earlier* than the safe signal. That is why it is tempting.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+**3.** Why does Gray code help a counter that crosses clock domains?
+
+- [ ] It removes metastability
+- [ ] Only one bit changes in each step
+- [ ] All bits arrive at the same time
+
+<details><summary>Answer</summary>
+
+- [ ] The changing bit can still be caught at its edge. It still needs a synchronizer.
+- [x] Seen early or late, the number is the old or the new one, if the bit delays differ by less than one sending period.
+- [ ] The wires still have different delays.
+
+</details>
+
+</div>
+
 ## Exercises
+
+<div class="quiz">
 
 **1. Read the waveform.** A 3-bit counter goes from 3 (binary 011) to 4 (binary 100). The three wires have slightly different delays. An unrelated clock captures all three bits at 106 ps, marked with a dashed line. Ignore setup and hold.
 
 {{#include diagrams/ch08-ex-counter.html}}
 
-(a) Which number is captured? (b) In Gray code, 3 is 010 and 4 is 110. Which numbers could be captured?
+(a) Which number is captured?
+
+- [ ] 3
+- [ ] 4
+- [ ] 5
+- [ ] 7
 
 <details><summary>Solution</summary>
+
+- [ ] Bits 2 and 1 have already changed.
+- [ ] Bit 0 falls only at 109 ps.
+- [x] Bit 2 has risen, bit 1 has fallen, bit 0 is still 1: 101.
+- [ ] Bit 1 has fallen at 104 ps.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+(b) In Gray code, 3 is 010 and 4 is 110. Which numbers could be captured?
+
+- [ ] 3 or 4
+- [ ] Only 4
+- [ ] Any number from 0 to 7
+
+<details><summary>Solution</summary>
+
+- [x] Only bit 2 changes, and both readings are real values.
+- [ ] If bit 2 is late, you still read 010.
+- [ ] Two of the three bits do not change at all.
 
 (a) At 106 ps, bit 2 has risen (at 100), bit 1 has fallen (at 104), and bit 0 has not fallen yet (109). The captured value is 101, which is **5**. The counter was never 5.
 
@@ -133,9 +205,39 @@ The usual solution: let reset begin immediately, but pass its *release* through 
 
 </details>
 
-**2. Calculate.** Use the model with $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps and $f_{\text{data}} = 10^8$ per second. The clock is raised from 1 GHz to 2 GHz, and the time to settle falls from 400 ps to 150 ps. What is the new MTBF? What would a third flip-flop do?
+</div>
+
+<div class="quiz">
+
+**2. Calculate.** Use the model with $\tau$ = 10 ps, $T_{\text{w}}$ = 20 ps and $f_{\text{data}} = 10^8$ per second. The clock is raised from 1 GHz to 2 GHz, and the time to settle falls from 400 ps to 150 ps. What is the new MTBF?
+
+- [ ] About 1,850 years
+- [ ] About 1.6 s
+- [ ] About 0.8 s
 
 <details><summary>Solution</summary>
+
+- [ ] This is only the effect of the doubled clock rate. The lost settling time matters far more.
+- [ ] This uses the old clock of 1 GHz.
+- [x] $e^{15}$ divided by $4 \times 10^6$ per second.
+
+</details>
+
+</div>
+
+<div class="quiz">
+
+What would a third flip-flop do?
+
+- [ ] MTBF grows by half
+- [ ] MTBF grows to about a month
+- [ ] Metastability becomes impossible
+
+<details><summary>Solution</summary>
+
+- [ ] The time to settle is in the exponent.
+- [x] It adds about 150 ps of settling, a factor of $e^{15}$. This is still poor for a product.
+- [ ] It becomes rarer, never impossible.
 
 $$
 \begin{aligned}
@@ -157,6 +259,8 @@ From 3,700 years to less than one second. The doubled clock rate explains only a
 A third flip-flop adds roughly one more settling interval of 150 ps: $e^{30} = 1.07 \times 10^{13}$, so MTBF is about $2.7 \times 10^6$ s, or 31 days. That is much better, but still poor for a product. It needs a fourth stage, a slower clock for the crossing, or a flip-flop with a smaller $\tau$.
 
 </details>
+
+</div>
 
 **3. Diagnose.** A block with an 800 MHz clock sends a pulse of one cycle to a block with a 200 MHz clock, through a two-flip-flop synchronizer. Software counts far fewer events than expected. Why? Which share would you expect to see? Propose a repair.
 
