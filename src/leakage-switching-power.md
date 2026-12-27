@@ -9,6 +9,8 @@ A chip spends power in two main ways:
 - **Dynamic power**: used when signals *change*.
 - **Static power**, mostly **leakage**: used all the time, even when nothing changes.
 
+Power is energy per unit of time. At a steady voltage and current, $P = V \times I$, and in a time $t$ the chip uses the energy $E = P \times t$.
+
 ## Dynamic power: filling and emptying buckets
 
 Every wire and gate input has a capacitance $C$ (chapter 21). When an output rises, the charge $C \times V$ flows from the supply to fill it. When the output falls, this charge flows to ground. One full cycle, up and down, takes from the supply

@@ -70,7 +70,7 @@ The other cases work in the same way:
 
 The worst margin is 0.10 V, although the driver sends a full volt. Now add crosstalk of 0.04 V and a Vref error of 0.03 V: 0.03 V remain for noise. With 5 mV RMS, this is 6 sigma: about one error in a billion of such worst-case bits (chapter 23).
 
-**Faster by one third.** The bit becomes shorter, and now only 50 % is covered. A lonely 1 then reaches 0.50 V, and its margin is 0. The link fails completely.
+**Faster by one third.** Each bit now lasts only 3/4 as long. With the same time constant, the part that is *not* covered grows from 0.40 to $0.40^{3/4}$ = 0.503, so only 49.7 % is covered. A lonely 1 reaches 0.497 V, just below the decision level, and can be read as 0. A 1 after a 1 still reaches at least 0.747 V, a margin of about 0.25 V. The link now fails for some patterns, not for all.
 
 ## Official term or teaching label?
 

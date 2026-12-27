@@ -4735,8 +4735,12 @@ msgid "**Symptom.** A link has an error every 20 minutes on average. An engineer
 msgstr "**증상.** 어떤 링크에서 평균 20분마다 오류가 한 번 납니다. 엔지니어가 드라이버 설정을 바꿉니다. 그 뒤 한 시간 동안 오류가 없습니다. \"고쳤습니다.\""
 
 msgctxt "diagnosis.md"
-msgid "**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is"
-msgstr "**숫자로 생각합니다.** 20분에 1번꼴이면 한 시간에 오류 3번이 예상됩니다. 우연히 0번일 확률은 약 $1 / e^3$ = 5 %입니다. 약한 근거이지만 의미가 없지는 않습니다. 그런데 그전에 설정을 몇 가지나 시도했을까요? 10가지입니다. 효과가 없는 설정 10가지를 한 시간씩 시도할 때, 적어도 하나에서 오류가 0번일 확률은 다음과 같습니다."
+msgid "**Think in numbers.** Assume that the errors are independent and come at a constant rate $\\lambda$ while the conditions stay the same. Then the probability of no error in a time $t$ is $e^{-\\lambda t}$. The average alone is not enough: errors that come in bursts leave much longer quiet times, so look at the times in the log first."
+msgstr "**숫자로 생각합니다.** 조건이 그대로인 동안 오류가 서로 독립이고 일정한 비율 $\\lambda$로 일어난다고 가정합니다. 그러면 시간 $t$ 동안 오류가 없을 확률은 $e^{-\\lambda t}$입니다. 평균만으로는 부족합니다. 오류가 한꺼번에 몰려서 나면 조용한 시간이 훨씬 길어지므로, 먼저 로그에서 오류가 난 시각을 확인합니다."
+
+msgctxt "diagnosis.md"
+msgid "Here $\\lambda$ is 3 per hour, and the probability of a quiet hour by chance is $e^{-3}$ = 5 %. This is weak evidence for a repair, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is"
+msgstr "여기서 $\\lambda$는 시간당 3번이고, 한 시간 동안 우연히 조용할 확률은 $e^{-3}$ = 5 %입니다. 고쳐졌다고 보기에는 약한 근거이지만 의미가 없지는 않습니다. 그런데 그전에 설정을 몇 가지나 시도했을까요? 10가지입니다. 효과가 없는 설정 10가지를 한 시간씩 시도할 때, 적어도 하나에서 오류가 0번일 확률은 다음과 같습니다."
 
 msgctxt "diagnosis.md"
 msgid "$$\n"
@@ -4751,8 +4755,8 @@ msgid "So \"success\" with one of ten settings is no surprise at all."
 msgstr "그러니 10가지 설정 중 하나가 \"성공\"한 것은 전혀 놀랍지 않습니다."
 
 msgctxt "diagnosis.md"
-msgid "**Better.** Run the \"fixed\" setting for 5 hours: 15 errors expected without a real improvement. If zero appear, the improvement is real. In addition, measure something continuous, such as the eye width. It shows an improvement in minutes and not in hours."
-msgstr "**더 나은 방법.** \"고친\" 설정으로 5시간 동안 돌립니다. 실제로 나아진 것이 없다면 오류 15번이 예상됩니다. 0번이라면 진짜 개선입니다. 여기에 더해 eye width처럼 연속적인 값을 측정합니다. 개선 여부가 몇 시간이 아니라 몇 분 만에 드러납니다."
+msgid "**Better.** Run the \"fixed\" setting for 5 hours: 15 errors expected without a real improvement. At the old rate, the chance of seeing zero is $e^{-15}$, about 3 in 10 million. A quiet run is strong evidence against the old rate under these assumptions. Did the setting cause the change? Go back to the old setting and then to the new one again (A-B-A). In addition, measure something continuous, such as the eye width. It shows an improvement in minutes and not in hours."
+msgstr "**더 나은 방법.** \"고친\" 설정으로 5시간 동안 돌립니다. 실제로 나아진 것이 없다면 오류 15번이 예상됩니다. 예전 오류율이 그대로라면 오류가 0번일 확률은 $e^{-15}$, 약 1,000만분의 3입니다. 앞의 가정하에서 오류가 한 번도 없었다는 관측은 예전 오류율에 반하는 강한 근거입니다. 설정을 바꾼 것이 원인이었을까요? 이를 확인하려면 예전 설정으로 되돌렸다가 다시 새 설정으로 바꾸어 봅니다(A-B-A). 여기에 더해 eye width처럼 연속적인 값을 측정합니다. 개선 여부가 몇 시간이 아니라 몇 분 만에 드러납니다."
 
 msgctxt "diagnosis.md"
 msgid "**Result.** After 5 hours: 14 errors. Nothing was fixed. The eye width had not changed either."
@@ -4810,15 +4814,19 @@ msgctxt "diagnosis.md"
 msgid "$$\n"
 "\\begin{aligned}\n"
 "\\text{time for 5 \\%} &= 3 \\times 4\\ \\text{hours} = \\res{12\\ \\text{hours}} \\\\[4pt]\n"
-"\\text{time for 1 \\%} &= 4.61 \\times 4\\ \\text{hours} = 18.44\\ \\text{hours} \\approx \\res{18.5\\ \\text{hours}}\n"
+"\\text{time for 1 \\%} &= 4.61 \\times 4\\ \\text{hours} = 18.44\\ \\text{hours} \\rightarrow \\res{18.5\\ \\text{hours}}\n"
 "\\end{aligned}\n"
 "$$"
 msgstr "$$\n"
 "\\begin{aligned}\n"
 "\\text{5 \\% 기준 시간} &= 3 \\times 4\\ \\text{시간} = \\res{12\\ \\text{시간}} \\\\[4pt]\n"
-"\\text{1 \\% 기준 시간} &= 4.61 \\times 4\\ \\text{시간} = 18.44\\ \\text{시간} \\approx \\res{18.5\\ \\text{시간}}\n"
+"\\text{1 \\% 기준 시간} &= 4.61 \\times 4\\ \\text{시간} = 18.44\\ \\text{시간} \\rightarrow \\res{18.5\\ \\text{시간}}\n"
 "\\end{aligned}\n"
 "$$"
+
+msgctxt "diagnosis.md"
+msgid "Always round **up** here. After 18.4 hours, the probability is $e^{-4.6}$ = 1.005 %, still slightly above 1 %."
+msgstr "여기서는 항상 **올림**합니다. 18.4시간 뒤의 확률은 $e^{-4.6}$ = 1.005 %로, 아직 1 %보다 조금 높습니다."
 
 msgctxt "diagnosis.md"
 msgid "If several repairs were tried, demand the stricter value. Better: find a stress that makes the original failure frequent, and test the repair there."
@@ -7431,6 +7439,10 @@ msgstr "- **동적 전력**(dynamic power): 신호가 **바뀔** 때 씁니다.\
 "- **정적 전력**(static power): 대부분 **누설**(leakage)이며, 아무것도 바뀌지 않아도 항상 씁니다."
 
 msgctxt "leakage-switching-power.md"
+msgid "Power is energy per unit of time. At a steady voltage and current, $P = V \\times I$, and in a time $t$ the chip uses the energy $E = P \\times t$."
+msgstr "전력은 단위 시간에 쓰는 에너지입니다. 전압과 전류가 일정하면 $P = V \\times I$이고, 시간 $t$ 동안 칩이 쓰는 에너지는 $E = P \\times t$입니다."
+
+msgctxt "leakage-switching-power.md"
 msgid "## Dynamic power: filling and emptying buckets"
 msgstr "## 동적 전력: 양동이 채우고 비우기"
 
@@ -7901,8 +7913,8 @@ msgid "The worst margin is 0.10 V, although the driver sends a full volt. Now ad
 msgstr "드라이버는 1 V를 온전히 보내지만 최악의 마진은 0.10 V뿐입니다. 여기에 crosstalk 0.04 V와 Vref 오차 0.03 V를 더하면, 노이즈 몫으로 남는 여유는 0.03 V뿐입니다. 노이즈가 5 mV RMS라면 6시그마입니다. 이런 최악 조건의 비트 십억 개 중 약 하나에서 오류가 납니다(23장)."
 
 msgctxt "loss-crosstalk-isi.md"
-msgid "**Faster by one third.** The bit becomes shorter, and now only 50 % is covered. A lonely 1 then reaches 0.50 V, and its margin is 0. The link fails completely."
-msgstr "**속도를 3분의 1 높이면.** 비트가 짧아져 이제 50 %만 따라갑니다. 그러면 외로운 1은 0.50 V에 그치고 마진은 0이 됩니다. 링크는 완전히 실패합니다."
+msgid "**Faster by one third.** Each bit now lasts only 3/4 as long. With the same time constant, the part that is *not* covered grows from 0.40 to $0.40^{3/4}$ = 0.503, so only 49.7 % is covered. A lonely 1 reaches 0.497 V, just below the decision level, and can be read as 0. A 1 after a 1 still reaches at least 0.747 V, a margin of about 0.25 V. The link now fails for some patterns, not for all."
+msgstr "**속도를 3분의 1 높이면.** 비트 하나의 길이가 4분의 3으로 줄어듭니다. 시간 상수는 그대로이므로 *따라가지 못한* 부분이 0.40에서 $0.40^{3/4}$ = 0.503으로 늘고, 이제 49.7 %만 따라갑니다. 외로운 1은 판정 레벨 바로 아래인 0.497 V에 그쳐 0으로 읽힐 수 있습니다. 1 다음에 오는 1은 여전히 0.747 V 이상까지 올라가 마진이 약 0.25 V입니다. 이제 링크는 모든 패턴이 아니라 일부 패턴에서 실패합니다."
 
 msgctxt "loss-crosstalk-isi.md"
 msgid "## Official term or teaching label?"
@@ -15495,8 +15507,8 @@ msgid "## Current is moving charge"
 msgstr "## 전류는 움직이는 전하다"
 
 msgctxt "semiconductors-doping.md"
-msgid "An electron carries a small negative charge. Current is charge that moves, and a voltage pushes it."
-msgstr "전자 하나는 아주 작은 음전하를 띱니다. 전류는 움직이는 전하이고, 전압이 이 전하를 밀어 줍니다."
+msgid "An electron carries a small negative charge. A voltage pushes the charge, and **current** is the charge that passes a point per unit of time: 1 ampere is 1 coulomb per second."
+msgstr "전자 하나는 아주 작은 음전하를 띱니다. 전압이 이 전하를 밀어 주며, **전류**(current)는 단위 시간에 한 지점을 지나가는 전하의 양입니다. 1암페어는 1초에 1쿨롱입니다."
 
 msgctxt "semiconductors-doping.md"
 msgid "In a metal, some electrons are free. They can move through the whole piece, so metal conducts. In glass, all electrons are held in place, so glass is an **insulator**. Silicon is in between: a **semiconductor**."
@@ -17053,8 +17065,12 @@ msgid "For $n$ = 100: 3 %. For $n$ = 1,000: 0.3 %. For small $n$ it is too rough
 msgstr "$n$ = 100이면 3 %, $n$ = 1,000이면 0.3 %입니다. $n$이 작으면 너무 거칩니다. 칩 10개라면 26 %가 아니라 30 %가 나옵니다."
 
 msgctxt "validation-statistics.md"
-msgid "Where does the 3 come from? If we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %."
-msgstr "3은 어디서 나온 숫자일까요? 불량이 평균 3건 예상될 때 하나도 보지 못할 확률은 $1 / e^3$ = 5 %입니다."
+msgid "Where does the 3 come from? If the tests are independent, all with the same small probability of failure, and we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %."
+msgstr "3은 어디서 나온 숫자일까요? 테스트가 서로 독립이고 실패 확률이 모두 똑같이 작으며 불량이 평균 3건 예상된다면, 하나도 보지 못할 확률은 $1 / e^3$ = 5 %입니다."
+
+msgctxt "validation-statistics.md"
+msgid "The same works for time. If failures are independent and come at a constant rate $\\lambda$, the probability of none in a time $t$ is $e^{-\\lambda t}$. Failures that come in bursts break this assumption. Chapter 43 uses this to judge a repair."
+msgstr "시간에도 똑같이 적용됩니다. 고장이 서로 독립이고 일정한 비율 $\\lambda$로 일어난다면, 시간 $t$ 동안 한 번도 일어나지 않을 확률은 $e^{-\\lambda t}$입니다. 고장이 한꺼번에 몰려서 일어나면 이 가정이 깨집니다. 43장에서는 이 식으로 수리 결과를 판단합니다."
 
 msgctxt "validation-statistics.md"
 msgid "If failures did appear, the limits are"
@@ -17379,8 +17395,8 @@ msgstr "| 단계 | 결과 |\n"
 "| 5. 제곱근 구하기 | 시그마 = 약 4.5 ps |"
 
 msgctxt "variation-sources.md"
-msgid "Squaring makes all distances positive and gives far values more weight. In step 4 we divide by 4 and not by 5, because five samples show a little less than the full spread of the whole production."
-msgstr "제곱하면 차이가 모두 양수가 되고, 멀리 있는 값의 비중이 커집니다. 4단계에서 5가 아니라 4로 나누는 이유는, 시료 다섯 개로는 전체 생산품의 산포가 조금 작게 보이기 때문입니다."
+msgid "Squaring makes all distances positive and gives far values more weight. In step 4 we divide by 4 and not by 5, because the mean was calculated from the same five dies. It lies closer to them than the true mean of the production does, so the squared distances are a little too small on average. Dividing by (number - 1) corrects this for the variance, the square of sigma, if the samples are independent and come from the same distribution."
+msgstr "제곱하면 차이가 모두 양수가 되고, 멀리 있는 값의 비중이 커집니다. 4단계에서 5가 아니라 4로 나누는 이유는, 평균도 같은 다이 다섯 개로 계산했기 때문입니다. 이 평균은 전체 생산품의 실제 평균보다 다섯 값에 더 가까우므로, 거리의 제곱이 평균적으로 조금 작게 나옵니다. 시료가 서로 독립이고 같은 분포에서 나왔다면, (개수 - 1)로 나누어 분산(variance, sigma의 제곱)에서 이 차이를 바로잡을 수 있습니다."
 
 msgctxt "variation-sources.md"
 msgid "Many small independent errors, added together, often give a **bell curve**, also called a normal or Gaussian distribution. For a bell curve:"
@@ -27505,8 +27521,8 @@ msgstr "- [ ] 전원, 케이블, 위치, 온도가 다를 수 있습니다. 다�
 "- [x] 두 칩에서 모두 그렇습니다."
 
 msgctxt "diagnosis.md"
-msgid "**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? ($1 / e^3$ = 5 %, $1 / e^{4.61}$ = 1 %.)"
-msgstr "**2. 계산하기.** 어떤 시스템이 평균 4시간에 한 번 고장 납니다. 수리한 시스템이 고장 없이 얼마나 오래 돌아야 우연일 확률이 5 %보다 작아질까요? 1 %보다 작아지려면 얼마나 걸릴까요? ($1 / e^3$ = 5 %, $1 / e^{4.61}$ = 1 %)"
+msgid "**2. Calculate.** A system fails once every 4 hours on average. Assume independent failures at a constant rate, here 0.25 per hour (the link in Case 3 had 3 per hour). How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? Round up to the next half hour. ($e^{-3}$ = 5 %, $e^{-4.61}$ = 1 %.)"
+msgstr "**2. 계산하기.** 어떤 시스템이 평균 4시간에 한 번 고장 납니다. 고장은 서로 독립이고 일정한 비율로 일어난다고 가정합니다. 여기서는 시간당 0.25번입니다(사례 3의 링크는 시간당 3번이었습니다). 수리한 시스템이 고장 없이 얼마나 오래 돌아야 우연일 확률이 5 %보다 작아질까요? 1 %보다 작아지려면 얼마나 걸릴까요? 30분 단위로 올림하세요. ($e^{-3}$ = 5 %, $e^{-4.61}$ = 1 %)"
 
 msgctxt "diagnosis.md"
 msgid "- [ ] 4 and 18.5 hours\n"
@@ -27518,10 +27534,10 @@ msgstr "- [ ] 4시간, 18.5시간\n"
 
 msgctxt "diagnosis.md"
 msgid "- [ ] After 4 hours, chance is still 37 %.\n"
-"- [x] 3 and 4.61 times the average time between failures, rounded up.\n"
+"- [x] 3 and 4.61 times the average time between failures, rounded up to the next half hour.\n"
 "- [ ] This divides by 5 % and 1 %. The probability falls much faster."
 msgstr "- [ ] 4시간 뒤에는 우연일 확률이 아직 37 %입니다.\n"
-"- [x] 평균 실패 간격의 3배와 4.61배를 올림한 값입니다.\n"
+"- [x] 평균 고장 간격의 3배와 4.61배를 30분 단위로 올림한 값입니다.\n"
 "- [ ] 5 %와 1 %로 나눈 값입니다. 확률은 훨씬 빨리 줄어듭니다."
 
 msgctxt "validation-statistics.md"

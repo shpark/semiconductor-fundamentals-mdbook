@@ -10,6 +10,16 @@ For each reader-facing release, add a dated entry here, newest first. Summarize 
 | New lessons or labs | Minor |
 | New edition or substantial restructuring | Major |
 
+## v0.2.1 — 2026-12-27
+
+Both the English and Korean editions.
+
+- **Zero failures:** the chapters on diagnosis and on how much testing is enough now state the assumption behind their numbers: independent failures at a constant rate. No errors in five hours shows that the rate has very probably changed, not that the new setting changed it. The A-B-A test is needed for that.
+- **Run time after a repair:** the exercise in chapter 43 names its own failure rate, separate from the one in Case 3, and says to round up: 18.44 becomes 18.5 hours, because 18.4 hours still leaves slightly more than 1 %.
+- **Correction:** in the intersymbol interference example, a link that is one third faster covers 49.7 % of the distance in each bit. A lonely 1 can then be misread, but other patterns still work. The book said that the link fails completely.
+- **Correction:** the reason for dividing by (number - 1) in the standard deviation is that the mean comes from the same samples.
+- **Current, power and energy:** current is defined as charge per unit of time, and the chapter on leakage and switching power gives P = V × I and E = P × t before it uses them.
+
 ## v0.2.0 — 2026-12-27
 
 Both the English and Korean editions.

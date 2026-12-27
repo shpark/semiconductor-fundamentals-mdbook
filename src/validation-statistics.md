@@ -31,7 +31,9 @@ with 95 % confidence.
 
 For $n$ = 100: 3 %. For $n$ = 1,000: 0.3 %. For small $n$ it is too rough: for 10 parts, it gives 30 % instead of 26 %.
 
-Where does the 3 come from? If we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %.
+Where does the 3 come from? If the tests are independent, all with the same small probability of failure, and we expect 3 failures on average, the probability to see none is $1 / e^3$ = 5 %.
+
+The same works for time. If failures are independent and come at a constant rate $\lambda$, the probability of none in a time $t$ is $e^{-\lambda t}$. Failures that come in bursts break this assumption. Chapter 43 uses this to judge a repair.
 
 If failures did appear, the limits are
 

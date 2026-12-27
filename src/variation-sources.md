@@ -43,7 +43,7 @@ The **standard deviation**, written **sigma** ($\sigma$ in formulas), measures t
 | 4. Divide by (number - 1) | 80 / 4 = 20 |
 | 5. Take the square root | sigma = about 4.5 ps |
 
-Squaring makes all distances positive and gives far values more weight. In step 4 we divide by 4 and not by 5, because five samples show a little less than the full spread of the whole production.
+Squaring makes all distances positive and gives far values more weight. In step 4 we divide by 4 and not by 5, because the mean was calculated from the same five dies. It lies closer to them than the true mean of the production does, so the squared distances are a little too small on average. Dividing by (number - 1) corrects this for the variance, the square of sigma, if the samples are independent and come from the same distribution.
 
 Many small independent errors, added together, often give a **bell curve**, also called a normal or Gaussian distribution. For a bell curve:
 

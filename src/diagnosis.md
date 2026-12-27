@@ -101,7 +101,9 @@ The chip temperature is controlled and equal. But the voltage is 7 mV lower.
 
 **Symptom.** A link has an error every 20 minutes on average. An engineer changes the driver setting. For the next hour, no error. "Fixed."
 
-**Think in numbers.** At one error per 20 minutes, we expect 3 errors in an hour. The probability of zero by chance is about $1 / e^3$ = 5 %. This is weak, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
+**Think in numbers.** Assume that the errors are independent and come at a constant rate $\lambda$ while the conditions stay the same. Then the probability of no error in a time $t$ is $e^{-\lambda t}$. The average alone is not enough: errors that come in bursts leave much longer quiet times, so look at the times in the log first.
+
+Here $\lambda$ is 3 per hour, and the probability of a quiet hour by chance is $e^{-3}$ = 5 %. This is weak evidence for a repair, but not nothing. How many settings had been tried before? Ten. If we try ten useless settings, one hour each, the probability that at least one shows zero errors is
 
 $$
 1 - 0.95^{10} = 1 - 0.60 = \res{40\ \%}
@@ -109,7 +111,7 @@ $$
 
 So "success" with one of ten settings is no surprise at all.
 
-**Better.** Run the "fixed" setting for 5 hours: 15 errors expected without a real improvement. If zero appear, the improvement is real. In addition, measure something continuous, such as the eye width. It shows an improvement in minutes and not in hours.
+**Better.** Run the "fixed" setting for 5 hours: 15 errors expected without a real improvement. At the old rate, the chance of seeing zero is $e^{-15}$, about 3 in 10 million. A quiet run is strong evidence against the old rate under these assumptions. Did the setting cause the change? Go back to the old setting and then to the new one again (A-B-A). In addition, measure something continuous, such as the eye width. It shows an improvement in minutes and not in hours.
 
 **Result.** After 5 hours: 14 errors. Nothing was fixed. The eye width had not changed either.
 
@@ -205,7 +207,7 @@ The errors follow **board 2**, for both chips. It does not follow that board 2 i
 
 <div class="quiz">
 
-**2. Calculate.** A system fails once every 4 hours on average. How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? ($1 / e^3$ = 5 %, $1 / e^{4.61}$ = 1 %.)
+**2. Calculate.** A system fails once every 4 hours on average. Assume independent failures at a constant rate, here 0.25 per hour (the link in Case 3 had 3 per hour). How long must a repaired system run without a failure until chance is below 5 %? Below 1 %? Round up to the next half hour. ($e^{-3}$ = 5 %, $e^{-4.61}$ = 1 %.)
 
 - [ ] 4 and 18.5 hours
 - [ ] 12 and 18.5 hours
@@ -214,15 +216,17 @@ The errors follow **board 2**, for both chips. It does not follow that board 2 i
 <details><summary>Solution</summary>
 
 - [ ] After 4 hours, chance is still 37 %.
-- [x] 3 and 4.61 times the average time between failures, rounded up.
+- [x] 3 and 4.61 times the average time between failures, rounded up to the next half hour.
 - [ ] This divides by 5 % and 1 %. The probability falls much faster.
 
 $$
 \begin{aligned}
 \text{time for 5 \%} &= 3 \times 4\ \text{hours} = \res{12\ \text{hours}} \\[4pt]
-\text{time for 1 \%} &= 4.61 \times 4\ \text{hours} = 18.44\ \text{hours} \approx \res{18.5\ \text{hours}}
+\text{time for 1 \%} &= 4.61 \times 4\ \text{hours} = 18.44\ \text{hours} \rightarrow \res{18.5\ \text{hours}}
 \end{aligned}
 $$
+
+Always round **up** here. After 18.4 hours, the probability is $e^{-4.6}$ = 1.005 %, still slightly above 1 %.
 
 If several repairs were tried, demand the stricter value. Better: find a stress that makes the original failure frequent, and test the repair there.
 

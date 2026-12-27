@@ -8,7 +8,7 @@ Chapters 1 to 9 used the transistor as a switch: on or off. That was enough for 
 
 ## Current is moving charge
 
-An electron carries a small negative charge. Current is charge that moves, and a voltage pushes it.
+An electron carries a small negative charge. A voltage pushes the charge, and **current** is the charge that passes a point per unit of time: 1 ampere is 1 coulomb per second.
 
 In a metal, some electrons are free. They can move through the whole piece, so metal conducts. In glass, all electrons are held in place, so glass is an **insulator**. Silicon is in between: a **semiconductor**.
 
