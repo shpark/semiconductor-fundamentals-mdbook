@@ -23,7 +23,7 @@ We have a resistance through which heat leaves, and a capacitance that stores it
 
 At the beginning, the chip is as cold as the air. No heat leaves, so all power goes into warming. The temperature rises fast. As it gets hotter, more heat leaves, and less remains for warming. The rise becomes slower and slower, until all power leaves: steady state.
 
-The speed is given by the **time constant**, written with the Greek letter tau, $\tau$. $R_{\text{th}}$ is the thermal resistance:
+The speed is given by the **time constant**, $\tau$ (tau). $R_{\text{th}}$ is the thermal resistance:
 
 $$
 \tau = R_{\text{th}} \times C_{\text{th}}

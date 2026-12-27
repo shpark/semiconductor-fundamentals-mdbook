@@ -10,6 +10,13 @@ For each reader-facing release, add a dated entry here, newest first. Summarize 
 | New lessons or labs | Minor |
 | New edition or substantial restructuring | Major |
 
+## v0.1.2 — 2026-12-27
+
+Both the English and Korean editions.
+
+- **Reader level:** the book now says that it is for technical readers who are new to silicon. It expects powers, logarithms, plots, bits, clocks, and having met voltage, current and resistance. It still needs no calculus or programming.
+- **Shorter basics:** 34 edits set this level and shorten explanations of units, series and parallel, power, registers and interrupts. Transistors, timing, variation, noise, fast signals, statistics and laboratory work are still explained from the beginning.
+
 ## v0.1.1 — 2026-12-26
 
 Both the English and Korean editions.

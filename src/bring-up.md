@@ -76,8 +76,6 @@ Three simple measurements found a board error, before anybody opened the firmwar
 
 *This case is invented.*
 
-*(IDs are often written in hexadecimal, a number system with the 16 digits 0 to 9 and A to F. Each digit stands for 4 bits. The prefix 0x marks it.)*
-
 **Symptom.** The debug tool reads the ID of a new chip as 0x3456789A. The document says 0x1A2B3C4D. The team suspects that the factory delivered the wrong chip.
 
 **Look at the number first.** 0x3456789A is exactly *twice* 0x1A2B3C4D. In binary, doubling moves all bits by one place. A wrong chip would hardly have this ID by chance. So the chip probably sends the right bits, and the tool takes each one at the wrong moment.

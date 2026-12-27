@@ -4,7 +4,7 @@ Corrections are welcome, above all from people who design or test chips. Name th
 
 ## Rules for the text
 
-- **Reader:** knows only arithmetic. No calculus, no logarithm without an explanation, no electronics. Explain every term at its first use.
+- **Reader:** a technical person who is new to silicon, such as a firmware engineer, a new validation engineer or an engineering student. Assume powers, roots, logarithms, plots, unit prefixes, bits, clocks, registers, and having met voltage, current and resistance. No calculus and no programming. Teach transistors, setup and hold, variation, sigma and confidence, noise, signal integrity, laboratory work and diagnosis from the beginning. Explain every term of these subjects at its first use.
 - **Do not explain school maths or common sense:** no "$C V^2$ means $C \times V \times V$", no powers of ten in words, no calculator keys, and no sentence that only repeats the calculation or table above it. The reader is an adult who chose a technical book.
 - **Independent:** no company, product, real foundry process or local path. The reader needs no other book.
 - **Language:** simple, clear English in short sentences, without idioms.

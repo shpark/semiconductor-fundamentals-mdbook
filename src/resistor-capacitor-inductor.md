@@ -14,9 +14,9 @@ A water picture helps, if we do not take it too far. Voltage is pressure and cur
 
 ## Resistance
 
-**Ohm's law:** $V = R\,I$. The unit of $R$ is the ohm (Ω).
+**Ohm's law:** $V = R\,I$.
 
-A wire's resistance grows with length and falls with width and thickness. In a **series** connection, one after the other, resistances add. In a **parallel** connection, the total is smaller than the smallest one: for two resistors, $R_1 R_2 / (R_1 + R_2)$.
+A wire's resistance grows with length and falls with width and thickness. In a **series** connection, resistances add. In a **parallel** connection, the total is smaller than the smallest one: for two resistors, $R_1 R_2 / (R_1 + R_2)$.
 
 **The divider.** Two resistors in series share the voltage in proportion to their resistance:
 
@@ -30,7 +30,7 @@ You will meet dividers everywhere: a weak driver against a pull-up resistor, a p
 
 ## Capacitance
 
-Two conductors with an insulator between them store charge: $Q = C\,V$. The unit of $C$ is the farad (F). On a chip we meet femtofarads (fF, $10^{-15}$ F). On a board we meet picofarads (pF, $10^{-12}$) to microfarads (µF, $10^{-6}$).
+Two conductors with an insulator between them store charge: $Q = C\,V$. On a chip we meet femtofarads (fF, $10^{-15}$ F), and on a board picofarads to microfarads.
 
 The important rule: **the voltage of a capacitor cannot jump.** To change it, current must flow for some time:
 
@@ -48,7 +48,7 @@ $$
 \text{voltage} = L \times \frac{\text{change in current}}{\text{time}}
 $$
 
-The unit of $L$ is the henry (H). Wires in a package have roughly nanohenries (nH, $10^{-9}$ H). The rule is the mirror of the capacitor: **the current of an inductor cannot jump.**
+Wires in a package have roughly nanohenries. The rule is the mirror of the capacitor: **the current of an inductor cannot jump.**
 
 Current always flows in a *loop*, out and back. The inductance depends on the area of this whole loop. So we make loops small: the return path, usually ground, stays close to the signal.
 
@@ -66,7 +66,7 @@ This explains why a voltmeter can show a perfect supply while the chip fails. Th
 
 ## Worked example: three effects of one wire
 
-*Illustrative numbers.* A supply wire has $R$ = 2 milliohms (0.002 Ω) and $L$ = 0.1 nH. The current of a chip rises from 5 A to 15 A in 20 ns.
+*Illustrative numbers.* A supply wire has $R$ = 2 mΩ and $L$ = 0.1 nH. The current of a chip rises from 5 A to 15 A in 20 ns.
 
 **Resistance**, after the step:
 
@@ -96,7 +96,7 @@ $$
 \end{aligned}
 $$
 
-(200 nC means 200 nanocoulombs of charge.) A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small $R$ and $L$ of its own, which limit the first moments.
+A capacitor is not magic: it is a small tank, and its voltage falls while it helps. A real capacitor also has a small $R$ and $L$ of its own, which limit the first moments.
 
 ## Official term or teaching label?
 

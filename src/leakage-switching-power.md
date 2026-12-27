@@ -4,7 +4,7 @@
 
 ## Two ways to spend
 
-**Power** is energy per second. Its unit is the watt (W). For electricity, power = voltage x current. A chip spends power in two main ways:
+A chip spends power in two main ways:
 
 - **Dynamic power**: used when signals *change*.
 - **Static power**, mostly **leakage**: used all the time, even when nothing changes.
@@ -183,11 +183,11 @@ At 50 °C air, 3 W is exactly the limit, with no margin. And at a higher chip te
 
 </details>
 
-**3. Decide.** A sensor device must do 1 ms of work every 100 ms. Option A: run at full speed for 1 ms at 100 mW, then stop the clock; leakage is 5 mW. Option B: as A, but switch the supply of the block off after the work. Restarting it costs 0.05 mJ (millijoule) each time. Leakage is then 0. Which uses less energy in each 100 ms?
+**3. Decide.** A sensor device must do 1 ms of work every 100 ms. Option A: run at full speed for 1 ms at 100 mW, then stop the clock; leakage is 5 mW. Option B: as A, but switch the supply of the block off after the work. Restarting it costs 0.05 mJ each time. Leakage is then 0. Which uses less energy in each 100 ms?
 
 <details><summary>Solution</summary>
 
-1 mW during 1 ms is 1 µJ (microjoule).
+1 mW during 1 ms is 1 µJ.
 
 $$
 \begin{blocks}

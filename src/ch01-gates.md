@@ -21,7 +21,7 @@ In a steady state exactly one switch conducts. So the output is always tied firm
 
 ## Two inputs: NAND
 
-Now use two NMOS switches **in series**, one after the other, and two PMOS switches **in parallel**, side by side.
+Now use two NMOS switches **in series** and two PMOS switches **in parallel**.
 
 {{#include diagrams/ch01-nand.html}}
 
@@ -73,10 +73,10 @@ The formula is a simple model: a fixed resistance and one lump of capacitance. R
 
 ## What software sees
 
-Software that controls hardware directly is called **firmware**. It talks to hardware through **registers**: small storage places with an address, which it can read and write. Firmware never sees a gate. It sees three consequences.
+Firmware reads and writes registers. It never sees a gate, but it sees three consequences.
 
 - **Inputs need a driver.** A pin with nothing connected has no path to 1 or 0. It *floats*, and may read as either. This is why many pins have a *pull-up* or *pull-down* setting: a weak connection to 1 or 0 that decides the value when nothing else does.
-- **Active-low names.** Signals such as `reset_n` are 0 when active. (A *reset* forces a circuit into a known starting state.) With NAND and NOR as natural gates, inverted signals are everywhere. Check the polarity before you write the bit.
+- **Active-low names.** Signals such as `reset_n` are 0 when active. With NAND and NOR as natural gates, inverted signals are everywhere. Check the polarity before you write the bit.
 - **Speed has a cost.** A long chain of gates needs time. A chip has a highest allowed speed, because its slowest chain must be able to finish.
 
 ## Check yourself

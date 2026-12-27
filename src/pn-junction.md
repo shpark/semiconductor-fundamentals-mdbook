@@ -68,7 +68,7 @@ $$
 
 An error of 6 degrees, from a small error in one constant. If we calibrate at 25 °C only, the error is zero there and grows with distance. A second calibration point at a high temperature removes most of it.
 
-**A second trap.** The current itself heats the diode. And if the wires have resistance, their voltage is added. With 100 µA (microamperes, millionths of an ampere) and 50 ohms of wire, 100 µA x 50 ohms = 5 mV. The voltage reads 5 mV too high, which looks like 2.5 degrees too cold.
+**A second trap.** The current itself heats the diode. And if the wires have resistance, their voltage is added. With 100 µA and 50 ohms of wire, 100 µA x 50 ohms = 5 mV. The voltage reads 5 mV too high, which looks like 2.5 degrees too cold.
 
 ## Official term or teaching label?
 

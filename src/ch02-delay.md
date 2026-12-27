@@ -79,7 +79,7 @@ So glitches are normal. The answer is not to remove them. It is to **look at the
 ## What software sees
 
 - Normally nothing. Glitches are gone before anybody looks at the result.
-- You do see them when a combinational signal (one that comes straight from gates, with no storage) is used where *every change counts*: as a clock, a reset, a "write now" signal, or an **interrupt**, which is a signal that makes a processor stop and react. Then a false pulse is a real event.
+- You do see them when a combinational signal (one that comes straight from gates, with no storage) is used where *every change counts*: as a clock, a reset, a "write now" signal, or an interrupt. Then a false pulse is a real event.
 - A delay in a data sheet with "min" and "max" columns has two meanings. Use the maximum to decide how long to wait. Use the minimum to decide how long the old value can still be trusted.
 
 ## Check yourself

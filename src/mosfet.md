@@ -174,7 +174,7 @@ $$
 \end{aligned}
 $$
 
-The unit fC is the femtocoulomb. With 5 fF, the charge is 3.75 fC:
+With 5 fF, the charge is 3.75 fC:
 
 $$
 \text{time} = \frac{3.75\ \text{fC}}{50\ \text{µA}} = \res{75\ \text{ps}}

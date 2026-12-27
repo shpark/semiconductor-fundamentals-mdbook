@@ -6,7 +6,7 @@
 
 A driver has a resistance $R$. The load has a capacitance $C$. At the start, the full voltage lies across $R$, so the current is large and the capacitor fills quickly. As it fills, less voltage remains across $R$. The current falls, and the filling becomes slower.
 
-The speed is described by one number, the **time constant**, written with the Greek letter tau:
+The speed is described by one number, the **time constant**, $\tau$ (tau):
 
 $$
 \tau = R\,C
@@ -74,7 +74,7 @@ $$
 t = R\,C \times \ln\frac{1}{1 - p}
 $$
 
-where ln is the natural logarithm. For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$. The reset ends after 1.2 ms.
+For $p = 0.70$ it is $\ln(3.33) = 1.20$, so the time is $1.20\,RC$. The reset ends after 1.2 ms.
 
 This counts from a supply that rises at once. If the supply rises slowly, the capacitor follows it, and reset can end before the supply is valid. A supervisor chip, which measures the supply, is safer.
 

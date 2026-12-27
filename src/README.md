@@ -10,9 +10,9 @@ This book teaches what you need to answer such questions. It begins with a singl
 
 ## Who this is for
 
-You only need basic arithmetic and curiosity. No programming or electronics experience is required. Every term is explained when it first appears.
+This book is for technical readers who are new to silicon: new validation engineers, software and firmware engineers, technicians and engineering students.
 
-The book is written for people who will test real chips or who work with those who do: new validation engineers, software and firmware engineers, students and technicians.
+You should be comfortable with powers, logarithms and plots, know what bits and a clock are, and have met voltage, current and resistance. You do not need calculus or programming. Transistors, timing, variation, noise, fast signals, statistics and laboratory work are explained from the beginning.
 
 ## What you can do afterwards
 
@@ -26,7 +26,7 @@ The book is written for people who will test real chips or who work with those w
 
 The whole book is long. You do not need all of it to begin. These 14 chapters take you from a logic gate to your first diagnosis of a failing board. Allow about 14 hours with the exercises, in as many sittings as you like.
 
-**Before you begin,** you need only arithmetic and these ideas:
+**Before you begin,** a short reminder:
 
 - **Voltage** pushes, **current** flows, and **resistance** limits the flow: voltage = current x resistance. For example, 10 A through 2 mΩ loses 20 mV.
 - **Capacitance** stores charge, so a voltage needs time to change. **Inductance** resists a quick change of current.
@@ -173,9 +173,7 @@ Allow about 30 minutes for each chapter, and as much again for its exercises. **
 
 Drawings write these names on one line, for example tcq_max for $t_{\text{cq,max}}$.
 
-Times are in picoseconds (ps) unless stated. 1 ns = 1,000 ps. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. Where they cross, the value changes. A grey box means that the value may be changing. Rising and falling edges are drawn with a slope, because a real signal needs time to change. The time of an edge is the middle of its slope. The slope itself is not to scale. Thin dashed lines help you to compare times.
-
-**Small and large units:** m (milli) is a thousandth, µ (micro) a millionth, n (nano) a billionth, p (pico) a thousandth of n, f (femto) a thousandth of p. k (kilo) is a thousand, M (mega) a million, G (giga) a billion.
+Times are in picoseconds (ps) unless stated. In waveforms, a low line is 0 and a high line is 1. Two parallel lines show a value that is steady, but may be 0 or 1. Where they cross, the value changes. A grey box means that the value may be changing. Rising and falling edges are drawn with a slope, because a real signal needs time to change. The time of an edge is the middle of its slope. The slope itself is not to scale. Thin dashed lines help you to compare times.
 
 ## How facts are labelled
 

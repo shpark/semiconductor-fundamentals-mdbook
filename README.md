@@ -2,11 +2,11 @@
 
 *From Transistors and Timing to Signal Integrity and Silicon Characterization*
 
-[v0.1.1 · Changelog](changelog.md)
+[v0.1.2 · Changelog](changelog.md)
 
 A book for people who test real chips, or work with those who do. It starts with a single logic gate and explains timing, transistors, process variation, analog basics, clocks, power, heat and fast signals. It ends in the laboratory, with one failing part and a written report.
 
-You need basic arithmetic, but no programming or electronics experience. The book has 57 chapters with exercises and worked solutions, five interactive experiments, an exit check and a glossary.
+It is written for technical readers who are new to silicon. They should know powers, logarithms and plots, bits and clocks, and have met voltage, current and resistance; no calculus or programming is needed. The book has 57 chapters with exercises and worked solutions, five interactive experiments, an exit check and a glossary.
 
 Live: https://semiconductor-fundamentals.pages.dev
 

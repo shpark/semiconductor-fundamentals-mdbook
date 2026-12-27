@@ -4,9 +4,9 @@
 
 ## Power and energy are different
 
-**Energy** is what a job costs. It is measured in joules (J). **Power** is how fast the energy is used. One watt (W) is one joule per second.
+**Energy** is what a job costs, in joules. **Power** is how fast the energy is used, in watts.
 
-**Current**, $I$, is the charge that flows per second. Its unit is the ampere (A). For electricity, power $P$ is voltage $V$ times current. Energy $E$ is power times time $t$:
+With voltage $V$, current $I$ and time $t$:
 
 $$
 \begin{aligned}

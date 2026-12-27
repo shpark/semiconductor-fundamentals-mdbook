@@ -106,7 +106,7 @@ Two warnings. First, the numbers change with temperature. A hot block leaks more
 
 ## Waking up pulls current
 
-When the power switches are turned on, the empty capacitance of the block fills. The charge is capacitance x voltage. For 100 nF and 0.80 V this is 80 nC (nanocoulomb). Current is charge divided by time.
+When the power switches are turned on, the empty capacitance of the block fills. The charge is capacitance x voltage. For 100 nF and 0.80 V this is 80 nC.
 
 $$
 \begin{aligned}

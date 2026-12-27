@@ -8,7 +8,7 @@ Chapters 1 to 9 used the transistor as a switch: on or off. That was enough for 
 
 ## Current is moving charge
 
-**Electric charge** is a property of matter, like mass. An electron carries a small negative charge. When charges move together in one direction, we call it **current**. A **voltage** between two points is what pushes them.
+An electron carries a small negative charge. Current is charge that moves, and a voltage pushes it.
 
 In a metal, some electrons are free. They can move through the whole piece, so metal conducts. In glass, all electrons are held in place, so glass is an **insulator**. Silicon is in between: a **semiconductor**.
 
@@ -23,7 +23,7 @@ At room temperature, heat shakes the crystal. Now and then an electron breaks fr
 
 A useful picture is a full row of seats with one empty seat. When the people move one by one to the left, the empty seat moves to the right.
 
-But this is rare. Pure silicon at room temperature has about 10,000,000,000 ($10^{10}$) free electrons in a cubic centimetre. That sounds like many. The same volume has about $5 \times 10^{22}$ atoms. So only about one atom in 5,000,000,000,000 has given one.
+But this is rare. Pure silicon at room temperature has about $10^{10}$ free electrons in a cubic centimetre. That sounds like many. The same volume has about $5 \times 10^{22}$ atoms. So only about one atom in $5 \times 10^{12}$ has given one.
 
 ## Doping: a few guests change everything
 
@@ -77,7 +77,7 @@ $$
 
 One atom in a million makes five million times more free electrons. This is why the material can be *controlled* so well, and also why purity matters so much.
 
-**Now make it small.** A transistor's active volume may be 100 nm x 20 nm x 10 nm. (1 nm, one nanometre, is a billionth of a metre; 1 cm = $10^7$ nm.)
+**Now make it small.** A transistor's active volume may be 100 nm x 20 nm x 10 nm. (1 cm = $10^7$ nm.)
 
 $$
 \begin{aligned}
